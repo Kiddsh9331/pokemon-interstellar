@@ -71,6 +71,9 @@ Interstellar_Slateport_EventScript_Arrival::
 	addobject LOCALID_INTERSTELLAR_SLATEPORT_RIFT_SCAR
 	setflag FLAG_HIDE_SLATEPORT_CITY_TEAM_AQUA
 	setflag FLAG_HIDE_SLATEPORT_CITY_SCOTT
+	@ Act 2 begins: painted HOENN arrival card
+	setvar VAR_0x8004, 1
+	special Interstellar_ShowSplashCard
 	msgbox Interstellar_Slateport_Text_Arrival, MSGBOX_DEFAULT
 	closemessage
 	msgbox Interstellar_Slateport_Text_BirchReunion, MSGBOX_DEFAULT

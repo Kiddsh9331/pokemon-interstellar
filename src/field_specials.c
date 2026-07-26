@@ -5784,6 +5784,13 @@ bool8 CheckAddCoins(void)
 // Removes the most recently caught boss (species in gSpecialVar_0x8004) from the
 // player's party or PC: cleansed anchors are entrusted to the Rift Vault and
 // returned, awakened, in the postgame.
+void Interstellar_ShowSplashCard(void)
+{
+    extern void CB2_ShowInterstellarSplash(void);
+    SetMainCallback2(CB2_ShowInterstellarSplash);
+    LockPlayerFieldControls();
+}
+
 void Interstellar_SealCaughtBoss(void)
 {
     u16 species = gSpecialVar_0x8004;
