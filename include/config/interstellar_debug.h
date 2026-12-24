@@ -16,8 +16,10 @@
 #define INTERSTELLAR_DEMO_ALWAYS_OBEY   TRUE
 
 // TRUE: OAK hands out the tester's bag -- 999 RARE CANDIES and MASTER BALLS, the RIFT
-// TEST KIT, PHASE MODULE and RIFT REPEL. Follows the debug start, so the build people
-// play has none of it. Set TRUE by hand to test ACT 1 from the bedroom with the kit.
-#define INTERSTELLAR_DEMO_TEST_KIT      INTERSTELLAR_DEBUG_ACT2_START
+// TEST KIT (refills both), the PHASE MODULE (walk through walls) and the RIFT REPEL (no
+// wild battles). A save without them gets them by talking to OAK in his lab, or on
+// entering SLATEPORT. On while the demo is being tested; set it to
+// INTERSTELLAR_DEBUG_ACT2_START for a build that goes to players.
+#define INTERSTELLAR_DEMO_TEST_KIT      TRUE
 
 #endif // GUARD_CONFIG_INTERSTELLAR_DEBUG_H
