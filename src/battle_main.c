@@ -31,6 +31,7 @@
 #include "graphics.h"
 #include "gpu_regs.h"
 #include "international_string_util.h"
+#include "interstellar_rift_glow.h"
 #include "item.h"
 #include "link.h"
 #include "link_rfu.h"
@@ -513,6 +514,8 @@ void CB2_InitBattle(void)
 static void CB2_InitBattleInternal(void)
 {
     s32 i;
+
+    Interstellar_ResetRiftGlow();
 
     SetHBlankCallback(NULL);
     SetVBlankCallback(NULL);
@@ -1753,6 +1756,7 @@ void BattleMainCB2(void)
     RunTextPrinters();
     UpdatePaletteFade();
     RunTasks();
+    Interstellar_UpdateRiftGlow();
 
     if (JOY_HELD(B_BUTTON) && gBattleTypeFlags & BATTLE_TYPE_RECORDED && RecordedBattle_CanStopPlayback())
     {

@@ -10,6 +10,7 @@
 #include "dma3.h"
 #include "malloc.h"
 #include "graphics.h"
+#include "interstellar_rift_glow.h"
 #include "random.h"
 #include "util.h"
 #include "pokemon.h"
@@ -632,7 +633,8 @@ bool32 Interstellar_IsRiftTouchedWild(enum BattlerId battler)
 
 // Hue over hue: the shadows and outlines take most of the rift's colour, the
 // highlights almost none, and light stays lighter than dark. A PIKACHU still
-// reads as a PIKACHU, only a wrong one. The full fracture is for the anchors.
+// reads as a PIKACHU, only a wrong one; the light on top of it is in
+// interstellar_rift_glow.c. The full fracture is for the anchors.
 static void ApplyInterstellarRiftTint(u32 paletteOffset, u32 variant)
 {
     static const struct { u8 r, g, b; } sRiftTints[4] =
@@ -666,21 +668,25 @@ bool32 Interstellar_IsAnchor(enum Species species)
     return species == SPECIES_MEWTWO || species == SPECIES_RAYQUAZA;
 }
 
+// Wild personalities are not evenly distributed in their low bits. Mix the
+// whole value first, so consecutive wild encounters do not repeatedly receive
+// the same rift treatment.
+static u32 GetInterstellarRiftSeed(enum Species species, u32 personality)
+{
+    u32 seed = personality ^ (species * 0x9E3779B9);
+
+    seed ^= seed >> 16;
+    seed *= 0x7FEB352D;
+    seed ^= seed >> 15;
+    return seed;
+}
+
 static void ApplyInterstellarRiftCorruption(u32 paletteOffset, enum Species species, u32 personality)
 {
     u8 i;
-    u32 corruptionSeed = personality ^ (species * 0x9E3779B9);
-    u8 variant;
-
-    // Wild personalities are not evenly distributed in their low bits. Mix
-    // the whole value before selecting a visual state, so consecutive wild
-    // encounters do not repeatedly receive the same rift treatment.
-    corruptionSeed ^= corruptionSeed >> 16;
-    corruptionSeed *= 0x7FEB352D;
-    corruptionSeed ^= corruptionSeed >> 15;
     // Eight distinct treatments make consecutive encounters feel genuinely
     // unstable instead of repeatedly rolling one of four broad tints.
-    variant = corruptionSeed >> 29;
+    u8 variant = GetInterstellarRiftSeed(species, personality) >> 29;
 
     if (!Interstellar_IsAnchor(species))
     {
@@ -823,6 +829,31 @@ static void ApplyInterstellarRiftCorruption(u32 paletteOffset, enum Species spec
     }
 }
 
+// The whole look of a rift-touched wild Pokémon. The picture has just been
+// decompressed and its own palette has just been loaded. A shiny keeps its own
+// colours, or nobody would ever know they met one.
+static void TryApplyInterstellarRiftLook(enum BattlerId battler, enum Species species, u32 personality, bool32 isShiny, u8 *gfx, const u16 *palette)
+{
+    Interstellar_ClearRiftGlow(battler);
+    if (isShiny || !Interstellar_IsRiftTouchedWild(battler))
+        return;
+
+    if (Interstellar_IsAnchor(species))
+    {
+        ApplyInterstellarRiftCorruption(OBJ_PLTT_ID(battler), species, personality);
+    }
+    else
+    {
+        u32 seed = GetInterstellarRiftSeed(species, personality);
+        const u32 *pic = gSpeciesInfo[SanitizeSpeciesId(species)].frontPic;
+
+        // Some pictures have one frame; what is behind it is another Pokémon's.
+        Interstellar_DrawRiftGlow(battler, gfx, pic != NULL ? GetDecompressedDataSize(pic) : MON_PIC_SIZE, palette, seed);
+        ApplyInterstellarRiftCorruption(OBJ_PLTT_ID(battler), species, personality);
+        Interstellar_LoadRiftGlowColors(battler, seed >> 29);
+    }
+}
+
 void BattleLoadMonSpriteGfx(struct Pokemon *mon, enum BattlerId battler)
 {
     u32 personalityValue, isShiny, species, paletteOffset;
@@ -868,9 +899,7 @@ void BattleLoadMonSpriteGfx(struct Pokemon *mon, enum BattlerId battler)
     LoadPalette(paletteData, paletteOffset, PLTT_SIZE_4BPP);
     LoadPalette(paletteData, BG_PLTT_ID(8) + BG_PLTT_ID(battler), PLTT_SIZE_4BPP);
 
-    // A shiny keeps its own colours, or nobody would ever know they met one
-    if (Interstellar_IsRiftTouchedWild(battler) && !isShiny)
-        ApplyInterstellarRiftCorruption(paletteOffset, species, personalityValue);
+    TryApplyInterstellarRiftLook(battler, species, personalityValue, isShiny, gMonSpritesGfxPtr->spritesGfx[position], paletteData);
 
     // transform's pink color
     if (gBattleMons[battler].volatiles.transformed)
@@ -1172,11 +1201,13 @@ void HandleSpeciesGfxDataChange(enum BattlerId battlerAtk, enum BattlerId battle
                                  personalityValue);
     }
     src = gMonSpritesGfxPtr->spritesGfx[position];
-    dst = (void *)(OBJ_VRAM0 + gSprites[gBattlerSpriteIds[battlerAtk]].oam.tileNum * 32);
-    DmaCopy32(3, src, dst, MON_PIC_SIZE);
     paletteOffset = OBJ_PLTT_ID(battlerAtk);
     paletteData = GetMonSpritePalFromSpeciesAndPersonality(targetSpecies, isShiny, personalityValue);
     LoadPalette(paletteData, paletteOffset, PLTT_SIZE_4BPP);
+    if (!IsContest())
+        TryApplyInterstellarRiftLook(battlerAtk, targetSpecies, personalityValue, isShiny, gMonSpritesGfxPtr->spritesGfx[position], paletteData);
+    dst = (void *)(OBJ_VRAM0 + gSprites[gBattlerSpriteIds[battlerAtk]].oam.tileNum * 32);
+    DmaCopy32(3, src, dst, MON_PIC_SIZE);
 
     if (changeType == SPECIES_GFX_CHANGE_GHOST_UNVEIL)
     {
