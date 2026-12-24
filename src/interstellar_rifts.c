@@ -50,7 +50,7 @@ static u32 sRiftSeed; // zero at boot, rolled on first overworld load
 // Dry lightning: the Act 1 storm never breaks into rain, it just keeps
 // flashing. Runs on any overcast (WEATHER_SHADE) map.
 // ---------------------------------------------------------------------------
-static u16 sLightningTimer;
+static u16 sLightningTimer; // frames left until the next strike, 0 = not rolled yet
 static u8 sLightningPhase;
 static u16 sLightningSavedBldCnt;
 
@@ -79,8 +79,26 @@ static void SetLightningBlendWindows(bool32 enable)
     }
 }
 
+// Hand the blend registers back. Left alone, a fade that begins mid-strike
+// would freeze the flash on screen for as long as the fade lasts.
+static void EndLightningStrike(void)
+{
+    sLightningPhase = 0;
+
+    // A hardware fade has already taken the same registers over
+    if (gPaletteFade.active && gPaletteFade.mode == HARDWARE_FADE)
+        return;
+
+    SetGpuReg(REG_OFFSET_BLDY, 0);
+    SetGpuReg(REG_OFFSET_BLDCNT, sLightningSavedBldCnt);
+    SetLightningBlendWindows(FALSE);
+}
+
 void Interstellar_UpdateStormLightning(void)
 {
+    if (gPaletteFade.active && sLightningPhase != 0)
+        EndLightningStrike();
+
     // Overcast outdoors only -- a few vanilla interiors are WEATHER_SHADE too,
     // and lightning flashing inside a mansion would be nonsense. ROUTE 1 is the
     // exception: it carries the rain as well, so it is named rather than picked
@@ -123,20 +141,18 @@ void Interstellar_UpdateStormLightning(void)
         else
         {
             SetGpuReg(REG_OFFSET_BLDY, 0);
-            if (sLightningPhase == 0) // hand the registers back
-            {
-                SetGpuReg(REG_OFFSET_BLDCNT, sLightningSavedBldCnt);
-                SetLightningBlendWindows(FALSE);
-            }
+            if (sLightningPhase == 0)
+                EndLightningStrike();
         }
         return;
     }
 
     // Roughly every 8-16 seconds. This is the far edge of the storm, not the
     // middle of it -- the middle is waiting in CERULEAN.
-    if (++sLightningTimer >= 480 + (Random() % 480))
+    if (sLightningTimer == 0)
+        sLightningTimer = 480 + (Random() % 480);
+    if (--sLightningTimer == 0)
     {
-        sLightningTimer = 0;
         sLightningPhase = 24;
         sLightningSavedBldCnt = GetGpuReg(REG_OFFSET_BLDCNT);
         SetLightningBlendWindows(TRUE);

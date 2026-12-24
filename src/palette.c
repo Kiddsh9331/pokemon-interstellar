@@ -10,14 +10,6 @@
 #include "constants/field_weather.h"
 #include "constants/rgb.h"
 
-enum
-{
-    NORMAL_FADE,
-    FAST_FADE,
-    HARDWARE_FADE,
-    TIME_OF_DAY_FADE,
-};
-
 static u32 UpdateNormalPaletteFade(void);
 static void BeginFastPaletteFadeInternal(u32);
 static u32 UpdateFastPaletteFade(void);

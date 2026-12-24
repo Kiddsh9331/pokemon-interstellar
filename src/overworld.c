@@ -1862,6 +1862,10 @@ static void UpdateInterstellarRiftPulse(void)
 
     if (palNum == 0xFF || gPaletteFade.active)
         return;
+    // A screen faded out by the weather code stays dark after the palette fade ends
+    if (gWeatherPtr->palProcessingState == WEATHER_PAL_STATE_SCREEN_FADING_IN
+     || gWeatherPtr->palProcessingState == WEATHER_PAL_STATE_SCREEN_FADING_OUT)
+        return;
     t = (sRiftPulse += 2) & 0xFF;
     tri = t < 128 ? t : 256 - t;
     BlendPalette(OBJ_PLTT_ID(palNum), 16, 1 + (tri * 3) / 128, RGB(24, 22, 31));

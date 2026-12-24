@@ -14233,9 +14233,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Phase Module"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "Toggle on or off to\n"
-            "walk through walls\n"
-            "during demo testing."),
+            "Toggles walking\n"
+            "through walls, for\n"
+            "demo testing."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
@@ -14249,9 +14249,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Rift Test Kit"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "Refills RARE CANDIES\n"
-            "and MASTER BALLS\n"
-            "for demo testing."),
+            "Refills Candies and\n"
+            "Master Balls, for\n"
+            "demo testing."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,

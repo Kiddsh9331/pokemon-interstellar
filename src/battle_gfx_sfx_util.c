@@ -825,7 +825,8 @@ void BattleLoadMonSpriteGfx(struct Pokemon *mon, enum BattlerId battler)
     LoadPalette(paletteData, paletteOffset, PLTT_SIZE_4BPP);
     LoadPalette(paletteData, BG_PLTT_ID(8) + BG_PLTT_ID(battler), PLTT_SIZE_4BPP);
 
-    if (IsInterstellarRiftWildBattler(battler))
+    // A shiny keeps its own colours, or nobody would ever know they met one
+    if (IsInterstellarRiftWildBattler(battler) && !isShiny)
         ApplyInterstellarRiftCorruption(paletteOffset, species, personalityValue);
 
     // transform's pink color
