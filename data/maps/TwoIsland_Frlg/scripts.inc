@@ -158,8 +158,7 @@ TwoIsland_EventScript_ShopExpanded3::
 
 	.align 2
 TwoIsland_Items_ShopExpanded3::
-	.2byte ITEM_REPEAT_BALL
-	.2byte ITEM_TIMER_BALL
+	.2byte ITEM_POKE_BALL
 	.2byte ITEM_LEMONADE
 	.2byte ITEM_SODA_POP
 	.2byte ITEM_FRESH_WATER

@@ -1,6 +1,7 @@
 #include "global.h"
 #include "battle.h"
 #include "battle_hold_effects.h"
+#include "battle_gfx_sfx_util.h"
 #include "battle_message.h"
 #include "battle_anim.h"
 #include "battle_anim_scripts.h"
@@ -9732,6 +9733,24 @@ static void ComputeBallData(u32 wildMonBattler, u32 playerBattler, struct BallDa
     ball->flatBonus = 0;
     ball->guaranteedCapture = FALSE;
 
+    // Interstellar: the AEON BALL is the only ball there is, and it works the
+    // way the BEAST BALL did in Sun and Moon. The rift-touched POKeMON are its
+    // Ultra Beasts: x5 on those, x0.1 on any other. An anchor always counts. The MASTER BALL (test kit)
+    // stays what it is.
+    if (IS_FRLG && ballId != BALL_MASTER && !(gBattleTypeFlags & BATTLE_TYPE_SAFARI))
+    {
+        if (Interstellar_IsRiftTouchedWild(wildMonBattler) || Interstellar_IsAnchor(battleMon->species))
+        {
+            ball->multiplier = 500;
+        }
+        else
+        {
+            ball->multiplier = 410;
+            ball->divider = 4096;
+        }
+        return;
+    }
+
     if (gSpeciesInfo[battleMon->species].isUltraBeast)
     {
         if (ballId == BALL_BEAST)
@@ -9745,15 +9764,6 @@ static void ComputeBallData(u32 wildMonBattler, u32 playerBattler, struct BallDa
     }
     switch (ballId)
     {
-    case BALL_POKE:
-    {
-        // Interstellar: the AEON BALL is the only ball there is, so it climbs
-        // with the badges instead of being replaced by a better one.
-        static const u16 sAeonBallMultiplier[AEON_BALL_TIERS] = { 100, 150, 200 };
-        // The capture tests set badges and measure everything against a plain POKe BALL
-        ball->multiplier = TESTING ? 100 : sAeonBallMultiplier[Interstellar_AeonBallTier()];
-        break;
-    }
     case BALL_GREAT:
         ball->multiplier = 150;
         break;
@@ -10043,6 +10053,8 @@ static bool32 CriticalCapture(u32 odds)
 
 static u32 ComputeBallShakeOdds(u32 odds)
 {
+    if (odds == 0) // x0.1 on a rare POKeMON rounds down to nothing
+        odds = 1;
     odds = Sqrt(Sqrt(16711680 / odds));
     odds = 1048560 / odds;
     return odds;

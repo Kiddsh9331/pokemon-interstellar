@@ -1183,6 +1183,8 @@ static void BuyMenuSubtractMoney(u8 taskId)
 static void Task_ReturnToItemListAfterItemPurchase(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
+    // Interstellar: there is no other ball, so the extra one is an AEON BALL too
+    enum Item extraBall = IS_FRLG ? ITEM_POKE_BALL : ITEM_PREMIER_BALL;
 
     if (JOY_NEW(A_BUTTON | B_BUTTON))
     {
@@ -1191,7 +1193,7 @@ static void Task_ReturnToItemListAfterItemPurchase(u8 taskId)
          && ((I_PREMIER_BALL_BONUS <= GEN_7 && tItemId == ITEM_POKE_BALL)
           || (I_PREMIER_BALL_BONUS >= GEN_8 && (GetItemPocket(tItemId) == POCKET_POKE_BALLS))))
         {
-            u32 spaceAvailable = GetFreeSpaceForItemInBag(ITEM_PREMIER_BALL);
+            u32 spaceAvailable = GetFreeSpaceForItemInBag(extraBall);
             if (spaceAvailable < premierBallsToAdd)
                 premierBallsToAdd = spaceAvailable;
         }
@@ -1201,7 +1203,7 @@ static void Task_ReturnToItemListAfterItemPurchase(u8 taskId)
         }
 
         PlaySE(SE_SELECT);
-        AddBagItem(ITEM_PREMIER_BALL, premierBallsToAdd);
+        AddBagItem(extraBall, premierBallsToAdd);
         if (premierBallsToAdd > 0)
         {
             ConvertIntToDecimalStringN(gStringVar1, premierBallsToAdd, STR_CONV_MODE_LEFT_ALIGN, MAX_ITEM_DIGITS);

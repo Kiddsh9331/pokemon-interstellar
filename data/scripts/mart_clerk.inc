@@ -10,7 +10,7 @@ gText_PlayerWhatCanIDoForYou::
 	.string "What can I do for you?$"
 
 Pokemart_DefaultItemList::
-	.2byte ITEM_ULTRA_BALL
+	.2byte ITEM_POKE_BALL
 	.2byte ITEM_HYPER_POTION
 	.2byte ITEM_MAX_POTION
 	.2byte ITEM_FULL_RESTORE

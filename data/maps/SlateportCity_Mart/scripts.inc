@@ -38,8 +38,8 @@ SlateportCity_Mart_Text_SomeItemsOnlyAtMart:
 	.string "get at a POKéMON MART.$"
 
 SlateportCity_Mart_Text_GreatBallIsBetter:
-	.string "A GREAT BALL is better than a POKé BALL\n"
-	.string "at catching POKéMON.\p"
-	.string "With this, I should be able to get that\n"
-	.string "elusive POKéMON…$"
+	.string "An AEON BALL is made for POKéMON the\n"
+	.string "rift has touched. They're hard to miss.\p"
+	.string "Throw one at a POKéMON that's still\n"
+	.string "well, and it bounces right off…$"
 
