@@ -2530,6 +2530,10 @@ static const struct SpriteFrameImage sPicTable_InterstellarGateJohto[] = {
     overworld_frame(gObjectEventPic_InterstellarGateJohto, 8, 8, 0),
 };
 
+static const struct SpriteFrameImage sPicTable_InterstellarMewtwo[] = {
+    overworld_ascending_frames(gObjectEventPic_InterstellarMewtwo, 4, 4),
+};
+
 static const struct SpriteFrameImage sPicTable_InterstellarGateStorm[] = {
     overworld_frame(gObjectEventPic_InterstellarGateStorm, 8, 8, 0),
 };

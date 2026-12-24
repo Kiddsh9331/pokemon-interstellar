@@ -36,7 +36,7 @@ static const struct RiftSpot sRiftSpots_VIRIDIAN_FOREST[] = {
 
 static const struct RiftSpot sRiftSpots_PEWTER_CITY[] = {
     {22, 35, RIFT_MED}, {24, 22, RIFT_MED}, {17, 33, RIFT_LARGE}, {24, 15, RIFT_MED}, {23, 29, RIFT_MED},
-    {32, 29, RIFT_MED}, {29, 14, RIFT_LARGE}, { 8, 27, RIFT_MED}, {28, 35, RIFT_MED}, {15, 11, RIFT_LARGE},
+    {29, 14, RIFT_LARGE}, { 8, 27, RIFT_MED}, {28, 35, RIFT_MED}, {15, 11, RIFT_LARGE},
     {33, 22, RIFT_MED}, {37, 18, RIFT_MED}, {34,  5, RIFT_LARGE}, {10, 12, RIFT_MED},
 };
 

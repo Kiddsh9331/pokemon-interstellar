@@ -555,6 +555,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_InterstellarGateKanto,  OBJ_EVENT_PAL_TAG_INTERSTELLAR_GATE_KANTO},
     {gObjectEventPal_InterstellarGateJohto,  OBJ_EVENT_PAL_TAG_INTERSTELLAR_GATE_JOHTO},
     {gObjectEventPal_InterstellarGateStorm,  OBJ_EVENT_PAL_TAG_INTERSTELLAR_GATE_STORM},
+    {gObjectEventPal_InterstellarMewtwo,     OBJ_EVENT_PAL_TAG_INTERSTELLAR_MEWTWO},
     // Both Galactic grunt variants share this palette (identical in source).
     {gObjectEventPal_InterstellarGalactic,   OBJ_EVENT_PAL_TAG_INTERSTELLAR_GALACTIC},
 #endif // IS_FRLG
@@ -9838,8 +9839,13 @@ static void GetGroundEffectFlags_Reflection(struct ObjectEvent *objEvent, u32 *f
         [REFL_TYPE_ICE   - 1] = GROUND_EFFECT_FLAG_ICE_REFLECTION,
         [REFL_TYPE_WATER - 1] = GROUND_EFFECT_FLAG_WATER_REFLECTION
     };
-    u8 reflType = ObjectEventGetNearbyReflectionType(objEvent);
+    u8 reflType;
 
+    // Interstellar: a hole in the ground has nothing to mirror, nor does a tear in the air
+    if (GetInterstellarRiftShape(objEvent->graphicsId) != RIFT_SHAPE_NONE)
+        return;
+
+    reflType = ObjectEventGetNearbyReflectionType(objEvent);
     if (reflType)
     {
         if (objEvent->hasReflection == 0)
