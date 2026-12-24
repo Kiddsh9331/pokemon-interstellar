@@ -547,10 +547,15 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Meteorite,             OBJ_EVENT_PAL_TAG_METEORITE},
     {gObjectEventPal_SSAnne,                OBJ_EVENT_PAL_TAG_SS_ANNE},
     {gObjectEventPal_Seagallop,             OBJ_EVENT_PAL_TAG_SEAGALLOP},
-    // All Interstellar rift effects share this one registered palette.  The
-    // scar and blight sprites intentionally use the gate tag so their dark
+    // Scars, blights and veils share this one registered palette, so their dark
     // void, violet, and cyan colours cannot be replaced by an NPC palette.
-    {gObjectEventPal_InterstellarRiftGate,   OBJ_EVENT_PAL_TAG_INTERSTELLAR_RIFT_GATE},
+    {gObjectEventPal_InterstellarRift,       OBJ_EVENT_PAL_TAG_INTERSTELLAR_RIFT},
+    // Rift gates: one palette per view, and never more than one gate on a map.
+    {gObjectEventPal_InterstellarGateHoenn,  OBJ_EVENT_PAL_TAG_INTERSTELLAR_GATE_HOENN},
+    {gObjectEventPal_InterstellarGateKanto,  OBJ_EVENT_PAL_TAG_INTERSTELLAR_GATE_KANTO},
+    {gObjectEventPal_InterstellarGateJohto,  OBJ_EVENT_PAL_TAG_INTERSTELLAR_GATE_JOHTO},
+    {gObjectEventPal_InterstellarGateStorm,  OBJ_EVENT_PAL_TAG_INTERSTELLAR_GATE_STORM},
+    {gObjectEventPal_InterstellarMewtwo,     OBJ_EVENT_PAL_TAG_INTERSTELLAR_MEWTWO},
     // Both Galactic grunt variants share this palette (identical in source).
     {gObjectEventPal_InterstellarGalactic,   OBJ_EVENT_PAL_TAG_INTERSTELLAR_GALACTIC},
 #endif // IS_FRLG
@@ -1844,6 +1849,138 @@ u16 LoadSheetGraphicsInfo(const struct ObjectEventGraphicsInfo *info, u16 uuid, 
     return tag;
 }
 
+// ---------------------------------------------------------------------------
+// Interstellar: rift sprites. Scars in the ground (three sizes, several kinds of
+// each) and things that stand up in the air (gates and veils).
+// ---------------------------------------------------------------------------
+enum InterstellarRiftShape
+{
+    RIFT_SHAPE_NONE,
+    RIFT_SHAPE_HOLE_LARGE,
+    RIFT_SHAPE_HOLE_MEDIUM,
+    RIFT_SHAPE_HOLE_SMALL,
+    RIFT_SHAPE_GATE,
+    RIFT_SHAPE_VEIL,
+};
+
+static enum InterstellarRiftShape GetInterstellarRiftShape(u32 graphicsId)
+{
+    switch (graphicsId)
+    {
+    case OBJ_EVENT_GFX_INTERSTELLAR_RIFT_SCAR:
+        return RIFT_SHAPE_HOLE_LARGE;
+    case OBJ_EVENT_GFX_INTERSTELLAR_RIFT_SCAR_MED:
+        return RIFT_SHAPE_HOLE_MEDIUM;
+    case OBJ_EVENT_GFX_INTERSTELLAR_RIFT_BLIGHT:
+        return RIFT_SHAPE_HOLE_SMALL;
+    case OBJ_EVENT_GFX_INTERSTELLAR_RIFT_GATE:
+    case OBJ_EVENT_GFX_INTERSTELLAR_RIFT_GATE_KANTO:
+    case OBJ_EVENT_GFX_INTERSTELLAR_RIFT_GATE_JOHTO:
+    case OBJ_EVENT_GFX_INTERSTELLAR_RIFT_GATE_STORM:
+        return RIFT_SHAPE_GATE;
+    case OBJ_EVENT_GFX_INTERSTELLAR_RIFT_VEIL:
+        return RIFT_SHAPE_VEIL;
+    default:
+        return RIFT_SHAPE_NONE;
+    }
+}
+
+// How many kinds of scar each size has. The sheets are ordered so that two
+// neighbouring frames are never the same kind: shattered ground, fissure,
+// crystals, shattered, whirl, lifted slabs, fissure, and so on.
+#define RIFT_KINDS       11
+#define RIFT_KINDS_SMALL 7
+
+// Scars take turns: the first one on a map shows some kind, the second one the
+// next kind, so a screen with several of them never repeats itself. Where a map
+// starts counting changes with every launch, like the layout of the rifts, and
+// stays put while the game runs, so a scar looks the same when you walk back.
+static u32 GetInterstellarScarFrame(const struct ObjectEvent *objectEvent, u32 count)
+{
+    const struct MapHeader *map = Overworld_GetMapHeaderByGroupAndId(objectEvent->mapGroup, objectEvent->mapNum);
+    u32 i, turn = Interstellar_GetRiftSeed() + objectEvent->mapGroup * 5 + objectEvent->mapNum * 3;
+
+    if (map == NULL || map->events == NULL)
+        return turn % count;
+
+    for (i = 0; i < map->events->objectEventCount; i++)
+    {
+        const struct ObjectEventTemplate *template = &map->events->objectEvents[i];
+
+        if (template->localId == objectEvent->localId)
+            break;
+        switch (GetInterstellarRiftShape(template->graphicsId))
+        {
+        case RIFT_SHAPE_HOLE_LARGE:
+        case RIFT_SHAPE_HOLE_MEDIUM:
+        case RIFT_SHAPE_HOLE_SMALL:
+            turn++;
+            break;
+        default:
+            break;
+        }
+    }
+    return turn % count;
+}
+
+// Sprites are bottom-aligned to their tile. A hole has to sit centred on the tile
+// it blocks instead, so nudge the larger ones down.
+static void SetUpInterstellarRiftSprite(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    u32 count = RIFT_KINDS;
+
+    switch (GetInterstellarRiftShape(objectEvent->graphicsId))
+    {
+    case RIFT_SHAPE_HOLE_LARGE:
+        sprite->y2 = 15;
+        break;
+    case RIFT_SHAPE_HOLE_MEDIUM:
+        sprite->y2 = 5;
+        break;
+    case RIFT_SHAPE_HOLE_SMALL:
+        count = RIFT_KINDS_SMALL;
+        break;
+    default:
+        return;
+    }
+    StartSpriteAnim(sprite, GetInterstellarScarFrame(objectEvent, count));
+}
+
+// The tiles a rift's picture covers. NPCs that wander on their own keep out of
+// them, so nobody ends up standing on a hole or half inside a gate. The player
+// and scripted movement are not held back: only the rift's own tile blocks them.
+static bool32 IsInterstellarRiftAt(s32 x, s32 y)
+{
+    static const struct { u8 side, up, down; } sReach[] =
+    {
+        [RIFT_SHAPE_HOLE_LARGE]  = {.side = 1, .up = 1, .down = 2},
+        [RIFT_SHAPE_HOLE_MEDIUM] = {.side = 1, .up = 0, .down = 1},
+        [RIFT_SHAPE_HOLE_SMALL]  = {.side = 0, .up = 0, .down = 1},
+        [RIFT_SHAPE_GATE]        = {.side = 1, .up = 3, .down = 1},
+        [RIFT_SHAPE_VEIL]        = {.side = 1, .up = 1, .down = 1},
+    };
+    u32 i;
+
+    for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+    {
+        struct ObjectEvent *rift = &gObjectEvents[i];
+        enum InterstellarRiftShape shape;
+        s32 dx, dy;
+
+        if (!rift->active)
+            continue;
+        shape = GetInterstellarRiftShape(rift->graphicsId);
+        if (shape == RIFT_SHAPE_NONE)
+            continue;
+        dx = x - rift->currentCoords.x;
+        dy = y - rift->currentCoords.y;
+        if (dx >= -sReach[shape].side && dx <= sReach[shape].side
+         && dy >= -sReach[shape].up && dy <= sReach[shape].down)
+            return TRUE;
+    }
+    return FALSE;
+}
+
 static u8 TrySetupObjectEventSprite(const struct ObjectEventTemplate *objectEventTemplate, struct SpriteTemplate *spriteTemplate, u8 mapNum, u8 mapGroup, s16 cameraX, s16 cameraY)
 {
     u8 spriteId;
@@ -1921,6 +2058,7 @@ u8 TrySpawnObjectEventTemplate(const struct ObjectEventTemplate *objectEventTemp
     gSprites[gObjectEvents[objectEventId].spriteId].images = graphicsInfo->images;
     if (subspriteTables)
         SetSubspriteTables(&gSprites[gObjectEvents[objectEventId].spriteId], subspriteTables);
+    SetUpInterstellarRiftSprite(&gObjectEvents[objectEventId], &gSprites[gObjectEvents[objectEventId].spriteId]);
 
     OnOverworldWildEncounterSpawn(&gObjectEvents[objectEventId]);
     return objectEventId;
@@ -3058,6 +3196,7 @@ static void SpawnObjectEventOnReturnToField(u8 objectEventId, s16 x, s16 y)
 
         ResetObjectEventFldEffData(objectEvent);
         SetObjectSubpriorityByElevation(objectEvent->previousElevation, sprite, 1);
+        SetUpInterstellarRiftSprite(objectEvent, sprite);
         RestoreSavedOWEBehaviorState(objectEvent, sprite);
     }
 }
@@ -6476,6 +6615,10 @@ static enum Collision GetVanillaCollision(struct ObjectEvent *objectEvent, s16 x
         return COLLISION_ELEVATION_MISMATCH;
     else if (DoesObjectCollideWithObjectAt(objectEvent, x, y))
         return COLLISION_OBJECT_EVENT;
+    else if (!objectEvent->isPlayer
+          && objectEvent->localId != OBJ_EVENT_ID_FOLLOWER && objectEvent->localId != OBJ_EVENT_ID_NPC_FOLLOWER
+          && IsInterstellarRiftAt(x, y))
+        return COLLISION_OBJECT_EVENT;
 
     return COLLISION_NONE;
 }
@@ -9736,8 +9879,13 @@ static void GetGroundEffectFlags_Reflection(struct ObjectEvent *objEvent, u32 *f
         [REFL_TYPE_ICE   - 1] = GROUND_EFFECT_FLAG_ICE_REFLECTION,
         [REFL_TYPE_WATER - 1] = GROUND_EFFECT_FLAG_WATER_REFLECTION
     };
-    u8 reflType = ObjectEventGetNearbyReflectionType(objEvent);
+    u8 reflType;
 
+    // Interstellar: a hole in the ground has nothing to mirror, nor does a tear in the air
+    if (GetInterstellarRiftShape(objEvent->graphicsId) != RIFT_SHAPE_NONE)
+        return;
+
+    reflType = ObjectEventGetNearbyReflectionType(objEvent);
     if (reflType)
     {
         if (objEvent->hasReflection == 0)
@@ -10104,16 +10252,22 @@ static void ObjectEventUpdateSubpriority(struct ObjectEvent *objEvent, struct Sp
     if (objEvent->fixedPriority)
         return;
 
-    // Interstellar: rift visuals (portal, scars, blights) always render
-    // behind the player and NPCs — they are part of the world, not actors.
-    if (objEvent->graphicsId == OBJ_EVENT_GFX_INTERSTELLAR_RIFT_SCAR
-     || objEvent->graphicsId == OBJ_EVENT_GFX_INTERSTELLAR_RIFT_SCAR_MED
-     || objEvent->graphicsId == OBJ_EVENT_GFX_INTERSTELLAR_RIFT_VEIL
-     || objEvent->graphicsId == OBJ_EVENT_GFX_INTERSTELLAR_RIFT_BLIGHT
-     || objEvent->graphicsId == OBJ_EVENT_GFX_INTERSTELLAR_RIFT_GATE)
+    // Interstellar: scars are holes in the ground, so everyone stands over them.
+    // Gates and veils stand upright: whoever is north of one is behind it, and
+    // whoever steps out of one (same tile) is in front of it.
+    switch (GetInterstellarRiftShape(objEvent->graphicsId))
     {
+    case RIFT_SHAPE_HOLE_LARGE:
+    case RIFT_SHAPE_HOLE_MEDIUM:
+    case RIFT_SHAPE_HOLE_SMALL:
         sprite->subpriority = 0xFF;
         return;
+    case RIFT_SHAPE_GATE:
+    case RIFT_SHAPE_VEIL:
+        SetObjectSubpriorityByElevation(objEvent->previousElevation, sprite, 2);
+        return;
+    case RIFT_SHAPE_NONE:
+        break;
     }
 
     // If transitioning between elevations, use the player's elevation

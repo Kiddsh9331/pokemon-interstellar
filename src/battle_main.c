@@ -5339,7 +5339,9 @@ static void HandleEndTurn_BattleWon(void)
         switch (GetTrainerClassFromId(TRAINER_BATTLE_PARAM.opponentA))
         {
         case TRAINER_CLASS_ELITE_FOUR:
+        case TRAINER_CLASS_ELITE_FOUR_FRLG:
         case TRAINER_CLASS_CHAMPION:
+        case TRAINER_CLASS_CHAMPION_FRLG:
             PlayBGM(MUS_VICTORY_LEAGUE);
             break;
         case TRAINER_CLASS_TEAM_AQUA:
@@ -5351,6 +5353,7 @@ static void HandleEndTurn_BattleWon(void)
             PlayBGM(MUS_VICTORY_AQUA_MAGMA);
             break;
         case TRAINER_CLASS_LEADER:
+        case TRAINER_CLASS_LEADER_FRLG:
             PlayBGM(MUS_VICTORY_GYM_LEADER);
             break;
         default:

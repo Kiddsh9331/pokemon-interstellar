@@ -721,6 +721,23 @@ enum BattleEnvironments BattleSetup_GetEnvironmentId(void)
 
     tileBehavior = MapGridGetMetatileBehaviorAt(x, y);
 
+#if IS_FRLG
+    // The desert of ROUTE 111 is a salt marsh now: mud, puddles, reeds and all. The road
+    // west of the ridge is still a meadow.
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_ROUTE111)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_ROUTE111)
+     && !MetatileBehavior_IsSurfableWaterOrUnderwater(tileBehavior))
+    {
+        s32 mapX = x - MAP_OFFSET, mapY = y - MAP_OFFSET;
+        if ((mapY >= 36 && mapY <= 62 && mapX >= 11) || (mapY >= 63 && mapY <= 106 && mapX >= 18))
+            return BATTLE_ENVIRONMENT_MARSH;
+    }
+    // NEW MAUVILLE is machinery wall to wall, whatever the tile under the player says.
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_NEW_MAUVILLE_INSIDE)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_NEW_MAUVILLE_INSIDE))
+        return BATTLE_ENVIRONMENT_BUILDING;
+#endif
+
     if (MetatileBehavior_IsTallGrass(tileBehavior))
         return BATTLE_ENVIRONMENT_GRASS;
     if (MetatileBehavior_IsLongGrass(tileBehavior))

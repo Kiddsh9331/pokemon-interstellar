@@ -54,7 +54,9 @@ static inline u16 GetBorderBlockAt(int x, int y)
 {
     const struct MapLayout *mapLayout = gMapHeader.mapLayout;
 
-    if (mapLayout->isFrlg)
+    // Interstellar: Hoenn maps in this build carry a border size too (the
+    // sealed ones have a 16x16 sky), so go by the size and not by the format.
+    if (mapLayout->isFrlg || mapLayout->borderWidth != 0)
     {
         s32 xprime;
         s32 yprime;

@@ -48,6 +48,7 @@ const u32 gBattleEnvironmentTilemap_Gym[] = INCGFX_U32("graphics/battle_environm
 const u32 gBattleEnvironmentTiles_Leader[] = INCGFX_U32("graphics/battle_environment/leader/tiles.png", ".4bpp.smol");
 const u16 gBattleEnvironmentPalette_BuildingLeader[] = INCGFX_U16("graphics/battle_environment/leader/palette.pal", ".gbapal");
 const u32 gBattleEnvironmentTilemap_Leader[] = INCGFX_U32("graphics/battle_environment/leader/map.bin", ".smolTM");
+const u16 gBattleEnvironmentPalette_GymHall[] = INCGFX_U16("graphics/battle_environment/leader/gym.pal", ".gbapal");
 
 const u32 gBattleEnvironmentTiles_Stadium[] = INCGFX_U32("graphics/battle_environment/stadium/tiles.png", ".4bpp.smol");
 const u32 gBattleEnvironmentTilemap_Stadium[] = INCGFX_U32("graphics/battle_environment/stadium/map.bin", ".smolTM");
@@ -104,6 +105,24 @@ const u16 gBattleEnvironmentPalette_Volcano[] = INCGFX_U16("graphics/battle_envi
 const u32 gBattleEnvironmentTilemap_Volcano[] = INCGFX_U32("graphics/battle_environment/hns_volcano/map.bin", ".smolTM");
 const u32 gBattleEnvironmentAnimTiles_Volcano[] = INCGFX_U32("graphics/battle_environment/hns_volcano/anim_tiles.png", ".4bpp.smol");
 const u32 gBattleEnvironmentAnimTilemap_Volcano[] = INCGFX_U32("graphics/battle_environment/hns_volcano/anim_map.bin", ".smolTM");
+
+// Interstellar backdrops: the waterfall garden, the salt marsh, the Rift Chamber and cave lakes
+const u32 gBattleEnvironmentTiles_Falls[] = INCGFX_U32("graphics/battle_environment/falls/tiles.png", ".4bpp.smol");
+const u32 gBattleEnvironmentTilemap_Falls[] = INCGFX_U32("graphics/battle_environment/falls/map.bin", ".smolTM");
+const u16 gBattleEnvironmentPalette_Falls[] = INCGFX_U16("graphics/battle_environment/falls/palette.pal", ".gbapal");
+const u16 gBattleEnvironmentPalette_FallsTwilight[] = INCGFX_U16("graphics/battle_environment/falls/palette_morning.pal", ".gbapal");
+const u16 gBattleEnvironmentPalette_FallsNight[] = INCGFX_U16("graphics/battle_environment/falls/palette_night.pal", ".gbapal");
+const u32 gBattleEnvironmentTiles_Marsh[] = INCGFX_U32("graphics/battle_environment/marsh/tiles.png", ".4bpp.smol");
+const u32 gBattleEnvironmentTilemap_Marsh[] = INCGFX_U32("graphics/battle_environment/marsh/map.bin", ".smolTM");
+const u16 gBattleEnvironmentPalette_Marsh[] = INCGFX_U16("graphics/battle_environment/marsh/palette.pal", ".gbapal");
+const u16 gBattleEnvironmentPalette_MarshTwilight[] = INCGFX_U16("graphics/battle_environment/marsh/palette_morning.pal", ".gbapal");
+const u16 gBattleEnvironmentPalette_MarshNight[] = INCGFX_U16("graphics/battle_environment/marsh/palette_night.pal", ".gbapal");
+const u32 gBattleEnvironmentTiles_Rift[] = INCGFX_U32("graphics/battle_environment/rift/tiles.png", ".4bpp.smol");
+const u32 gBattleEnvironmentTilemap_Rift[] = INCGFX_U32("graphics/battle_environment/rift/map.bin", ".smolTM");
+const u16 gBattleEnvironmentPalette_Rift[] = INCGFX_U16("graphics/battle_environment/rift/palette.pal", ".gbapal");
+const u32 gBattleEnvironmentTiles_CaveWater[] = INCGFX_U32("graphics/battle_environment/hns_cave_water/tiles.png", ".4bpp.smol");
+const u32 gBattleEnvironmentTilemap_CaveWater[] = INCGFX_U32("graphics/battle_environment/hns_cave_water/map.bin", ".smolTM");
+const u16 gBattleEnvironmentPalette_CaveWater[] = INCGFX_U16("graphics/battle_environment/hns_cave_water/palette.pal", ".gbapal");
 
 // Heart & Soul time-of-day battle palettes (battlebg port, apply.py --tod)
 const u16 gBattleEnvironmentPalette_TallGrassTwilight[] = INCGFX_U16("graphics/battle_environment/hns_tall_grass/palette_morning.pal", ".gbapal");

@@ -26,10 +26,18 @@ const u16 gMetatileAttributes_BrendansMaysHouse[] = INCBIN_U16("data/tilesets/se
 // Act 2 brings these Hoenn tilesets into the FireRed build.
 const u16 gMetatiles_Mauville[] = INCBIN_U16("data/tilesets/secondary/mauville/metatiles.bin");
 const u16 gMetatileAttributes_Mauville[] = INCBIN_U16("data/tilesets/secondary/mauville/metatile_attributes.bin");
+const u16 gMetatiles_InterstellarMauville[] = INCBIN_U16("data/tilesets/secondary/interstellar_mauville/metatiles.bin");
+const u16 gMetatileAttributes_InterstellarMauville[] = INCBIN_U16("data/tilesets/secondary/interstellar_mauville/metatile_attributes.bin");
+const u16 gMetatiles_InterstellarSaltMarsh[] = INCBIN_U16("data/tilesets/secondary/interstellar_salt_marsh/metatiles.bin");
+const u16 gMetatileAttributes_InterstellarSaltMarsh[] = INCBIN_U16("data/tilesets/secondary/interstellar_salt_marsh/metatile_attributes.bin");
 const u16 gMetatiles_MauvilleGym[] = INCBIN_U16("data/tilesets/secondary/mauville_gym/metatiles.bin");
 const u16 gMetatileAttributes_MauvilleGym[] = INCBIN_U16("data/tilesets/secondary/mauville_gym/metatile_attributes.bin");
 const u16 gMetatiles_Lavaridge[] = INCBIN_U16("data/tilesets/secondary/lavaridge/metatiles.bin");
 const u16 gMetatileAttributes_Lavaridge[] = INCBIN_U16("data/tilesets/secondary/lavaridge/metatile_attributes.bin");
+const u16 gMetatiles_InterstellarMtChimney[] = INCBIN_U16("data/tilesets/secondary/interstellar_mt_chimney/metatiles.bin");
+const u16 gMetatileAttributes_InterstellarMtChimney[] = INCBIN_U16("data/tilesets/secondary/interstellar_mt_chimney/metatile_attributes.bin");
+const u16 gMetatiles_InterstellarJaggedPass[] = INCBIN_U16("data/tilesets/secondary/interstellar_jagged_pass/metatiles.bin");
+const u16 gMetatileAttributes_InterstellarJaggedPass[] = INCBIN_U16("data/tilesets/secondary/interstellar_jagged_pass/metatile_attributes.bin");
 const u16 gMetatiles_LavaridgeGym[] = INCBIN_U16("data/tilesets/secondary/lavaridge_gym/metatiles.bin");
 const u16 gMetatileAttributes_LavaridgeGym[] = INCBIN_U16("data/tilesets/secondary/lavaridge_gym/metatile_attributes.bin");
 const u16 gMetatiles_PokemonCenter[] = INCBIN_U16("data/tilesets/secondary/pokemon_center/metatiles.bin");
@@ -360,12 +368,16 @@ const u16 gMetatileAttributes_SSAnne[] = INCBIN_U16("data/tilesets/secondary/ss_
 
 const u16 gMetatiles_ViridianForest[] = INCBIN_U16("data/tilesets/secondary/viridian_forest_frlg/metatiles.bin");
 const u16 gMetatileAttributes_ViridianForest[] = INCBIN_U16("data/tilesets/secondary/viridian_forest_frlg/metatile_attributes.bin");
+const u16 gMetatiles_InterstellarPrimevalForest[] = INCBIN_U16("data/tilesets/secondary/interstellar_primeval_forest/metatiles.bin");
+const u16 gMetatileAttributes_InterstellarPrimevalForest[] = INCBIN_U16("data/tilesets/secondary/interstellar_primeval_forest/metatile_attributes.bin");
 
 const u16 gMetatiles_UnusedGatehouse1[] = INCBIN_U16("data/tilesets/secondary/unused_gatehouse_1_frlg/metatiles.bin");
 const u16 gMetatileAttributes_UnusedGatehouse1[] = INCBIN_U16("data/tilesets/secondary/unused_gatehouse_1_frlg/metatile_attributes.bin");
 
 const u16 gMetatiles_RockTunnel[] = INCBIN_U16("data/tilesets/secondary/rock_tunnel_frlg/metatiles.bin");
 const u16 gMetatileAttributes_RockTunnel[] = INCBIN_U16("data/tilesets/secondary/rock_tunnel_frlg/metatile_attributes.bin");
+const u16 gMetatiles_InterstellarRiftChamber[] = INCBIN_U16("data/tilesets/secondary/interstellar_rift_chamber/metatiles.bin");
+const u16 gMetatileAttributes_InterstellarRiftChamber[] = INCBIN_U16("data/tilesets/secondary/interstellar_rift_chamber/metatile_attributes.bin");
 
 const u16 gMetatiles_DiglettsCave[] = INCBIN_U16("data/tilesets/secondary/digletts_cave_frlg/metatiles.bin");
 const u16 gMetatileAttributes_DiglettsCave[] = INCBIN_U16("data/tilesets/secondary/digletts_cave_frlg/metatile_attributes.bin");

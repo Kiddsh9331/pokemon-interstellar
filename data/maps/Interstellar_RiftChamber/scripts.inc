@@ -132,7 +132,7 @@ Interstellar_EventScript_RiftCollapse::
 	clearflag FLAG_INTERSTELLAR_RIFT_PORTAL_CLOSED
 	addobject LOCALID_INTERSTELLAR_KANTO_RIFT_PORTAL
 	fadescreenspeed FADE_FROM_WHITE, 2
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
 	waitmovement 0
 	delay 20
 	msgbox Interstellar_Text_PulledThrough, MSGBOX_DEFAULT
@@ -151,7 +151,7 @@ Interstellar_EventScript_RiftCollapse::
 	setflag FLAG_INTERSTELLAR_KANTO_GATE_LOCKED
 	call Interstellar_RiftChamber_EventScript_SetCrossed
 	fadescreenspeed FADE_TO_WHITE, 1
-	warp MAP_SLATEPORT_CITY, 18, 42
+	warp MAP_SLATEPORT_CITY, 18, 38
 	waitstate
 	releaseall
 	end
@@ -213,7 +213,7 @@ Interstellar_EventScript_KantoCrossOut::
 	delay 30
 	fadescreenspeed FADE_TO_WHITE, 2
 	call Interstellar_RiftChamber_EventScript_SetCrossed
-	warp MAP_SLATEPORT_CITY, 18, 42
+	warp MAP_SLATEPORT_CITY, 18, 38
 	waitstate
 	release
 	end

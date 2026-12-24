@@ -1841,30 +1841,70 @@ u8 UpdateSpritePaletteWithTime(u8 paletteNum)
 
 #include "util.h"
 
-// All rift objects (gate, scars, blights) share one sprite palette. Breathe
-// its brightness so every rift pulses with light. Palette-only: the swirl
-// model itself is never touched, so it cannot glitch like frame animation.
-
-// Palette slots 10-13 of the rift art are starlight scattered through the tear.
-// Each one rides this ramp on its own phase, so the scar glitters: a star fades
-// up to white, then sinks back until it is lost in the bruise around it.
+// Rift sprites live through their palettes alone, so nothing can glitch the way a
+// frame animation can. Scars, blights and veils share one palette that breathes.
+// Slots 10-13 of it are starlight scattered through the hole. Each one rides this
+// ramp on its own phase: a star fades up to white, then sinks back out of sight.
 static const u16 sRiftStarRamp[9] = {
     RGB(3, 1, 6),   RGB(6, 5, 12),  RGB(9, 11, 18),
     RGB(13, 17, 23), RGB(17, 22, 27), RGB(21, 26, 30),
     RGB(25, 29, 31), RGB(28, 31, 31), RGB(31, 31, 31),
 };
 
+static const u16 sGatePalTags[] = {
+    OBJ_EVENT_PAL_TAG_INTERSTELLAR_GATE_HOENN,
+    OBJ_EVENT_PAL_TAG_INTERSTELLAR_GATE_KANTO,
+    OBJ_EVENT_PAL_TAG_INTERSTELLAR_GATE_JOHTO,
+    OBJ_EVENT_PAL_TAG_INTERSTELLAR_GATE_STORM,
+};
+
+// Slots 4-6 of a gate's palette sit in turn around its torn rim. Passing one bright
+// colour along them, a third of the way apart, makes the light run around the edge.
+#define GATE_RIM_SLOT   4
+#define GATE_RIM_PERIOD 48 // frames for the light to travel three segments
+
+static void UpdateInterstellarGateRim(u32 palNum)
+{
+    static u8 sGateTimer = 0;
+    u32 i, base = OBJ_PLTT_ID(palNum);
+
+    if (++sGateTimer >= GATE_RIM_PERIOD)
+        sGateTimer = 0;
+
+    // The view behind the tear is somewhere else, so it ignores our time of day.
+    CpuFastCopy(&gPlttBufferUnfaded[base], &gPlttBufferFaded[base], PLTT_SIZE_4BPP);
+    for (i = 0; i < 3; i++)
+    {
+        u32 ph = (sGateTimer + GATE_RIM_PERIOD - i * (GATE_RIM_PERIOD / 3)) % GATE_RIM_PERIOD;
+        u32 lvl = ph < GATE_RIM_PERIOD / 2 ? ph : GATE_RIM_PERIOD - ph; // 0..24
+        gPlttBufferFaded[base + GATE_RIM_SLOT + i] = RGB(8 + (lvl * 23) / 24, 20 + (lvl * 11) / 24, 31);
+    }
+}
+
 static void UpdateInterstellarRiftPulse(void)
 {
     static u8 sRiftPulse = 0;
-    u8 palNum = IndexOfSpritePaletteTag(OBJ_EVENT_PAL_TAG_INTERSTELLAR_RIFT_GATE);
-    u32 t, tri, i, base;
+    u32 t, tri, i, base, palNum;
 
-    if (palNum == 0xFF || gPaletteFade.active)
+    if (gPaletteFade.active)
         return;
     // A screen faded out by the weather code stays dark after the palette fade ends
     if (gWeatherPtr->palProcessingState == WEATHER_PAL_STATE_SCREEN_FADING_IN
      || gWeatherPtr->palProcessingState == WEATHER_PAL_STATE_SCREEN_FADING_OUT)
+        return;
+
+    for (i = 0; i < ARRAY_COUNT(sGatePalTags); i++)
+    {
+        palNum = IndexOfSpritePaletteTag(sGatePalTags[i]);
+        if (palNum != 0xFF)
+        {
+            UpdateInterstellarGateRim(palNum);
+            break;
+        }
+    }
+
+    palNum = IndexOfSpritePaletteTag(OBJ_EVENT_PAL_TAG_INTERSTELLAR_RIFT);
+    if (palNum == 0xFF)
         return;
     t = (sRiftPulse += 2) & 0xFF;
     tri = t < 128 ? t : 256 - t;

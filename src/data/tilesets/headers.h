@@ -101,6 +101,28 @@ const struct Tileset gTileset_Mauville =
     .metatileAttributes = gMetatileAttributes_Mauville,
     .callback = InitTilesetAnim_Mauville,
 };
+const struct Tileset gTileset_InterstellarMauville =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_InterstellarMauville,
+    .palettes = gTilesetPalettes_InterstellarMauville,
+    .metatiles = gMetatiles_InterstellarMauville,
+    .metatileAttributes = gMetatileAttributes_InterstellarMauville,
+    .callback = InitTilesetAnim_Mauville,
+};
+
+const struct Tileset gTileset_InterstellarSaltMarsh =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_InterstellarSaltMarsh,
+    .palettes = gTilesetPalettes_InterstellarSaltMarsh,
+    .metatiles = gMetatiles_InterstellarSaltMarsh,
+    .metatileAttributes = gMetatileAttributes_InterstellarSaltMarsh,
+    .callback = InitTilesetAnim_Mauville,
+};
+
 const struct Tileset gTileset_MauvilleGym =
 {
     .isCompressed = TRUE,
@@ -121,6 +143,28 @@ const struct Tileset gTileset_Lavaridge =
     .metatileAttributes = gMetatileAttributes_Lavaridge,
     .callback = InitTilesetAnim_Lavaridge,
 };
+
+const struct Tileset gTileset_InterstellarMtChimney =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_InterstellarMtChimney,
+    .palettes = gTilesetPalettes_InterstellarMtChimney,
+    .metatiles = gMetatiles_InterstellarMtChimney,
+    .metatileAttributes = gMetatileAttributes_InterstellarMtChimney,
+    .callback = InitTilesetAnim_InterstellarMtChimney,
+};
+const struct Tileset gTileset_InterstellarJaggedPass =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_InterstellarJaggedPass,
+    .palettes = gTilesetPalettes_InterstellarJaggedPass,
+    .metatiles = gMetatiles_InterstellarJaggedPass,
+    .metatileAttributes = gMetatileAttributes_InterstellarJaggedPass,
+    .callback = InitTilesetAnim_InterstellarJaggedPass,
+};
+
 const struct Tileset gTileset_LavaridgeGym =
 {
     .isCompressed = TRUE,
@@ -1415,6 +1459,17 @@ const struct Tileset gTileset_ViridianForest =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_InterstellarPrimevalForest =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_InterstellarPrimevalForest,
+    .palettes = gTilesetPalettes_InterstellarPrimevalForest,
+    .metatiles = gMetatiles_InterstellarPrimevalForest,
+    .metatileAttributes = gMetatileAttributes_InterstellarPrimevalForest,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_UnusedGatehouse1 =
 {
     .isCompressed = TRUE,
@@ -1434,6 +1489,17 @@ const struct Tileset gTileset_RockTunnel =
     .palettes = gTilesetPalettes_RockTunnel,
     .metatiles = gMetatiles_RockTunnel,
     .metatileAttributes = gMetatileAttributes_RockTunnel,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_InterstellarRiftChamber =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_InterstellarRiftChamber,
+    .palettes = gTilesetPalettes_InterstellarRiftChamber,
+    .metatiles = gMetatiles_InterstellarRiftChamber,
+    .metatileAttributes = gMetatileAttributes_InterstellarRiftChamber,
     .callback = NULL,
 };
 

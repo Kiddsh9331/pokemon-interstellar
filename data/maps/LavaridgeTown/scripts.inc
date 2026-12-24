@@ -286,7 +286,7 @@ LavaridgeTown_Text_MayNiceBadgesTakeThis:
 LavaridgeTown_Text_MayExplainGoGogglesChallengeDad:
 	.string "MAY: With those GO-GOGGLES, you'll\n"
 	.string "have no trouble getting through the\l"
-	.string "desert near ROUTE 111.\p"
+	.string "marsh near ROUTE 111.\p"
 	.string "But, wow, {PLAYER}{KUN}…\n"
 	.string "Challenging GYMS…\p"
 	.string "You're trying hard because you don't\n"
@@ -305,10 +305,10 @@ LavaridgeTown_Text_BrendanNiceBadgesTakeThis:
 
 LavaridgeTown_Text_BrendanExplainGoGogglesChallengeDad:
 	.string "BRENDAN: Keep those with you if you're\n"
-	.string "planning on going into that desert near\l"
+	.string "planning on going into that marsh near\l"
 	.string "ROUTE 111.\p"
 	.string "There should be some POKéMON that\n"
-	.string "are exclusively desert-dwellers.\l"
+	.string "are exclusively marsh-dwellers.\l"
 	.string "You might look around for those.\p"
 	.string "As for me…\n"
 	.string "I'm considering challenging NORMAN,\l"

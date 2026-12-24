@@ -2,6 +2,7 @@
 #include "malloc.h"
 #include "battle.h"
 #include "battle_message.h"
+#include "battle_setup.h"
 #include "bg.h"
 #include "data.h"
 #include "decompress.h"
@@ -238,7 +239,7 @@ void EvolutionScene(struct Pokemon *mon, enum Species postEvoSpecies, bool32 can
     gBattle_BG3_X = 256;
     gBattle_BG3_Y = 0;
 
-    gBattleEnvironment = BATTLE_ENVIRONMENT_PLAIN;
+    gBattleEnvironment = BattleSetup_GetEnvironmentId();
 
     InitBattleBgsVideo();
     LoadBattleTextboxAndBackground();
@@ -344,7 +345,7 @@ static void CB2_EvolutionSceneLoadGraphics(void)
     gBattle_BG3_X = 256;
     gBattle_BG3_Y = 0;
 
-    gBattleEnvironment = BATTLE_ENVIRONMENT_PLAIN;
+    gBattleEnvironment = BattleSetup_GetEnvironmentId();
 
     InitBattleBgsVideo();
     LoadBattleTextboxAndBackground();

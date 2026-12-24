@@ -672,6 +672,9 @@ enum BattleEnvironments
     BATTLE_ENVIRONMENT_DISTORTION_WORLD,
     BATTLE_ENVIRONMENT_SPACE,
     BATTLE_ENVIRONMENT_ULTRA_SPACE,
+    // Pictures only: GetBattleEnvironmentArt picks these, gBattleEnvironment never holds them.
+    BATTLE_ENVIRONMENT_FALLS,
+    BATTLE_ENVIRONMENT_CAVE_WATER,
     BATTLE_ENVIRONMENT_COUNT,
 };
 

@@ -70,7 +70,7 @@ Route111_EventScript_CheckSetSandstorm::
 	goto_if_gt VAR_TEMP_0, 2000, Route111_EventScript_EndCheckSetSandstorm
 	goto_if_lt VAR_TEMP_0, 8, Route111_EventScript_EndCheckSetSandstorm
 Route111_EventScript_SetSandstorm::
-	setweather WEATHER_SANDSTORM
+	setweather WEATHER_RAIN
 Route111_EventScript_EndCheckSetSandstorm::
 	return
 
@@ -194,7 +194,7 @@ Route111_EventScript_ViciousSandstormTrigger::
 	end
 
 Route111_EventScript_PreventRouteAccess::
-	msgbox gText_SandstormIsVicious, MSGBOX_DEFAULT
+	msgbox Route111_Text_BrineInYourEyes, MSGBOX_DEFAULT
 	closemessage
 	call_if_eq VAR_0x8004, 0, Route111_EventScript_PushUpFromRoute
 	call_if_eq VAR_0x8004, 1, Route111_EventScript_PushDownFromRoute
@@ -247,7 +247,7 @@ Route111_EventScript_SunTrigger::
 	end
 
 Route111_EventScript_SandstormTrigger::
-	setweather WEATHER_SANDSTORM
+	setweather WEATHER_RAIN
 	fadenewbgm MUS_DESERT
 	doweather
 	end
@@ -717,3 +717,7 @@ Route111_Text_TrainerHillSign:
 	.string "“Scale the heights, you hot-blooded\n"
 	.string "TRAINERS!”$"
 
+Route111_Text_BrineInYourEyes:
+	.string "Salt rain, straight in the eyes.\n"
+	.string "You can't see a step ahead.\p"
+	.string "GOGGLES would help out here.$"

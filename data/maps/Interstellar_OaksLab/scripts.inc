@@ -66,6 +66,9 @@ Interstellar_OaksLab_EventScript_Wake::
 	setrespawn HEAL_LOCATION_PALLET_TOWN
 	setflag FLAG_INTERSTELLAR_PALLET_ROAD_CLEARED
 	setvar VAR_INTERSTELLAR_STATE, 6
+	@ Act 1 begins: painted KANTO arrival card
+	setvar VAR_0x8004, 0
+	special Interstellar_ShowSplashCard
 	releaseall
 	end
 

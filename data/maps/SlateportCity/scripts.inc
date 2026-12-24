@@ -83,8 +83,8 @@ Interstellar_Slateport_EventScript_Arrival::
 	closemessage
 	@ Mid-conversation, the tear behind you finally gives out and
 	@ crystallizes into the standing scar. Both of you turn at the sound.
-	turnobject LOCALID_PLAYER, DIR_SOUTH
-	turnobject LOCALID_INTERSTELLAR_SLATEPORT_BIRCH, DIR_SOUTH
+	turnobject LOCALID_PLAYER, DIR_NORTH
+	turnobject LOCALID_INTERSTELLAR_SLATEPORT_BIRCH, DIR_NORTH
 	delay 16
 	playse SE_M_TELEPORT
 	clearflag FLAG_INTERSTELLAR_SLATEPORT_RIFT_SCAR_HIDDEN
@@ -102,16 +102,21 @@ Interstellar_Slateport_EventScript_Arrival::
 	.if IS_FRLG
 	call Interstellar_EventScript_ReceiveRiftGauge
 	.endif
+	@ Act 2 begins: painted HOENN arrival card. Last, and only once the state has
+	@ moved on: the card reloads the field, which runs this frame script again if it
+	@ is still at 8, and the arrival would then start over for ever.
+	setvar VAR_0x8004, 1
+	special Interstellar_ShowSplashCard
 	releaseall
 	end
 
-@ Three steps up out of the tear: the scar sprite is 64px, so its arms reach
-@ a tile past their anchor -- two clear tiles keeps the art off the player
-@ from the rift. BIRCH waits beside that spot rather than on it.
+@ Three steps down out of the tear. It stands four tiles tall, so walking up would
+@ take the player behind it, and the scar it leaves reaches a tile past its own.
+@ BIRCH waits beside that spot rather than on it.
 Interstellar_Slateport_Movement_ExitRift:
-	walk_up
-	walk_up
-	walk_up
+	walk_down
+	walk_down
+	walk_down
 	step_end
 
 Interstellar_EventScript_BirchSlateport::
