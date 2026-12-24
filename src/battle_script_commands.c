@@ -3954,8 +3954,12 @@ static void Cmd_getexp(void)
             else
             {
                 *exp = calculatedExp;
-                // Interstellar: the whole party gets the full amount once Deoxys is caught
-                gBattleStruct->expShareExpValue = FlagGet(FLAG_INTERSTELLAR_DEOXYS_CAUGHT) ? calculatedExp : calculatedExp / 2;
+                // Interstellar: the whole party gets the full amount, not half
+            #if IS_FRLG
+                gBattleStruct->expShareExpValue = calculatedExp;
+            #else
+                gBattleStruct->expShareExpValue = calculatedExp / 2;
+            #endif
                 if (gBattleStruct->expShareExpValue == 0)
                     gBattleStruct->expShareExpValue = 1;
             }
