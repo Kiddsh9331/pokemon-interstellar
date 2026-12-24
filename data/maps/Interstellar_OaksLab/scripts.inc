@@ -54,6 +54,7 @@ Interstellar_OaksLab_EventScript_Wake::
 	giveitem ITEM_EXP_SHARE
 	msgbox Interstellar_OaksLab_Text_OakExpShare, MSGBOX_DEFAULT
 	closemessage
+	call Interstellar_EventScript_ReceiveRiftGauge
 	setrespawn HEAL_LOCATION_PALLET_TOWN
 	setflag FLAG_INTERSTELLAR_PALLET_ROAD_CLEARED
 	setvar VAR_INTERSTELLAR_STATE, 6
@@ -63,6 +64,7 @@ Interstellar_OaksLab_EventScript_Wake::
 Interstellar_EventScript_Oak::
 	lock
 	faceplayer
+	call Interstellar_EventScript_ReceiveRiftGauge
 	goto_if_unset FLAG_INTERSTELLAR_TEST_KIT_ISSUED, Interstellar_EventScript_OakIssueTestKit
 	goto_if_eq VAR_INTERSTELLAR_STATE, 7, Interstellar_EventScript_OakGateOpen
 	goto_if_eq VAR_INTERSTELLAR_STATE, 8, Interstellar_EventScript_OakGateOpen
@@ -71,6 +73,26 @@ Interstellar_EventScript_Oak::
 	call Interstellar_EventScript_OakHeal
 	goto Interstellar_EventScript_OakHint
 	end
+
+@ Check the bag itself so old saves receive the Gauge without a new flag.
+@ A full bag leaves the handout retryable on the next conversation.
+Interstellar_EventScript_ReceiveRiftGauge::
+	checkitem ITEM_RIFT_GAUGE
+	goto_if_eq VAR_RESULT, TRUE, Interstellar_EventScript_HasRiftGauge
+	giveitem ITEM_RIFT_GAUGE
+	checkitem ITEM_RIFT_GAUGE
+	goto_if_eq VAR_RESULT, FALSE, Interstellar_EventScript_HasRiftGauge
+	msgbox Interstellar_Text_RiftGaugeInstructions, MSGBOX_DEFAULT
+	closemessage
+Interstellar_EventScript_HasRiftGauge::
+	return
+
+Interstellar_Text_RiftGaugeInstructions:
+	.string "The RIFT GAUGE tracks your next\n"
+	.string "step through the broken regions.\p"
+	.string "Use it from KEY ITEMS whenever\n"
+	.string "you need your bearings. You can\l"
+	.string "register it for a quick reading.$"
 
 Interstellar_EventScript_OakIssueTestKit::
 	msgbox Interstellar_OaksLab_Text_OakTestKit, MSGBOX_DEFAULT

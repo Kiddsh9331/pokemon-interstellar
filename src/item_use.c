@@ -1,5 +1,6 @@
 #include "global.h"
 #include "item_use.h"
+#include "interstellar_gauge.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_stat_change.h"
@@ -792,6 +793,17 @@ static void RefillDemoBagItem(enum Item itemId)
     }
 
     AddBagItem(itemId, MAX_BAG_ITEM_CAPACITY);
+}
+
+void ItemUseOutOfBattle_RiftGauge(u8 taskId)
+{
+    const u8 *text = Interstellar_GetRiftGaugeHint();
+
+    PlaySE(SE_SELECT);
+    if (!gTasks[taskId].tUsingRegisteredKeyItem)
+        DisplayItemMessage(taskId, FONT_NORMAL, text, CloseItemMessage);
+    else
+        DisplayItemMessageOnField(taskId, text, Task_CloseCantUseKeyItemMessage);
 }
 
 void ItemUseOutOfBattle_RiftTestKit(u8 taskId)

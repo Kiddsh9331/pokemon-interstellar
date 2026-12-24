@@ -99,6 +99,9 @@ Interstellar_Slateport_EventScript_Arrival::
 	closemessage
 	setrespawn HEAL_LOCATION_SLATEPORT_CITY
 	setvar VAR_INTERSTELLAR_STATE, 9
+	.if IS_FRLG
+	call Interstellar_EventScript_ReceiveRiftGauge
+	.endif
 	releaseall
 	end
 
@@ -114,6 +117,9 @@ Interstellar_Slateport_Movement_ExitRift:
 Interstellar_EventScript_BirchSlateport::
 	lock
 	faceplayer
+	.if IS_FRLG
+	call Interstellar_EventScript_ReceiveRiftGauge
+	.endif
 	goto_if_ge VAR_INTERSTELLAR_STATE, 14, Interstellar_EventScript_BirchStorm
 	msgbox Interstellar_Slateport_Text_BirchTalk, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, Interstellar_EventScript_BirchSlateportHint

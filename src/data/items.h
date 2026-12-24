@@ -14163,6 +14163,22 @@ const struct ItemInfo gItemsInfo[] =
 
 // Story Key Items
 
+    [ITEM_RIFT_GAUGE] =
+    {
+        .name = ITEM_NAME("Rift Gauge"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Tracks rift signals\n"
+            "and reminds you\n"
+            "where to go next."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_RiftGauge,
+        .iconPic = gItemIcon_DevonScope,
+        .iconPalette = gItemIconPalette_DevonScope,
+    },
+
     [ITEM_SS_TICKET] =
     {
         .name = ITEM_NAME("S.S. Ticket"),

@@ -39,4 +39,5 @@ Interstellar_EventScript_DebugAct2Setup::
 	additem ITEM_SUPER_POTION, 20
 	additem ITEM_REVIVE, 10
 	additem ITEM_FULL_HEAL, 10
+	additem ITEM_RIFT_GAUGE
 	end
