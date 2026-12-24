@@ -247,7 +247,7 @@ static const struct PokeBallParticles sBallParticles[POKEBALL_COUNT] =
     [BALL_POKE] =
     {
         POKE_BALL_ANIMATION(TAG_PARTICLES_POKE_BALL, gBattleAnimSpriteGfx_Particles, gBattleAnimSpritePal_CircleImpact),
-        .openFadeColor = RGB(31, 22, 30),
+        .openFadeColor = RGB(20, 28, 31),
         .animNums = 0,
         .particleAnimationFunc = PokeBallOpenParticleAnimation,
     },

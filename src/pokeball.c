@@ -1424,7 +1424,8 @@ void LoadBallGfx(enum PokeBall ballId)
 
     switch (ballId)
     {
-    case BALL_POKE ... BALL_MASTER:
+    // The Aeon Ball (BALL_POKE) has an open frame of its own.
+    case BALL_GREAT ... BALL_MASTER:
     case BALL_NET ... BALL_NEST:
     case BALL_REPEAT:
     case BALL_SAFARI:
