@@ -229,7 +229,7 @@
     {
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_INTERSTELLAR_RIFT_SCAR_MED",
-      "x": 45,
+      "x": 44,
       "y": 12,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
@@ -369,7 +369,7 @@
     {
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_INTERSTELLAR_RIFT_SCAR_MED",
-      "x": 23,
+      "x": 24,
       "y": 17,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",

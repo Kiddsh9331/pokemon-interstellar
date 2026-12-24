@@ -23,10 +23,20 @@
 #include "constants/songs.h"
 #include "gpu_regs.h"
 
+// The largest rift a spot has room for. Anything bigger would be drawn across a
+// neighbouring character, sign, item, door or wall.
+enum RiftSize
+{
+    RIFT_SMALL,
+    RIFT_MED,
+    RIFT_LARGE,
+};
+
 struct RiftSpot
 {
     u8 x;
     u8 y;
+    u8 maxSize;
 };
 
 struct RiftSpotList
@@ -43,6 +53,12 @@ struct RiftSpotList
 #include "data/interstellar_rift_spots.h"
 
 #define MAX_RIFT_SPOTS 16
+
+static const u16 sRiftSizeGfx[] = {
+    [RIFT_SMALL] = OBJ_EVENT_GFX_INTERSTELLAR_RIFT_BLIGHT,
+    [RIFT_MED]   = OBJ_EVENT_GFX_INTERSTELLAR_RIFT_SCAR_MED,
+    [RIFT_LARGE] = OBJ_EVENT_GFX_INTERSTELLAR_RIFT_SCAR,
+};
 
 static u32 sRiftSeed; // zero at boot, rolled on first overworld load
 
@@ -239,36 +255,26 @@ void Interstellar_RandomiseRifts(void)
         if (next >= count)
             break;
 
-        t->x = list->spots[order[next]].x;
-        t->y = list->spots[order[next]].y;
+        const struct RiftSpot *spot = &list->spots[order[next]];
+        u32 size;
 
-        // An anchor was only cleared for a mid-size tear -- it sits close to an
-        // NPC, where a 64px scar would be sliced by the scenery around them.
+        t->x = spot->x;
+        t->y = spot->y;
+
         if (next < anchors)
         {
-            t->graphicsId = OBJ_EVENT_GFX_INTERSTELLAR_RIFT_SCAR_MED;
-            next++;
-            continue;
+            // An anchor sits close to an NPC, so it is never a large one.
+            size = RIFT_MED;
         }
-        next++;
-
-        // ...and vary how badly the world is torn at that spot.
-        switch (RiftRand(&stream) % 10)
+        else
         {
-        case 0:
-        case 1:
-        case 2:
-            t->graphicsId = OBJ_EVENT_GFX_INTERSTELLAR_RIFT_SCAR;
-            break;
-        case 3:
-        case 4:
-        case 5:
-        case 6:
-            t->graphicsId = OBJ_EVENT_GFX_INTERSTELLAR_RIFT_SCAR_MED;
-            break;
-        default:
-            t->graphicsId = OBJ_EVENT_GFX_INTERSTELLAR_RIFT_BLIGHT;
-            break;
+            // ...and vary how badly the world is torn at the rest.
+            u32 roll = RiftRand(&stream) % 10;
+            size = (roll < 5) ? RIFT_LARGE : (roll < 8) ? RIFT_MED : RIFT_SMALL;
         }
+        if (size > spot->maxSize)
+            size = spot->maxSize;
+        t->graphicsId = sRiftSizeGfx[size];
+        next++;
     }
 }

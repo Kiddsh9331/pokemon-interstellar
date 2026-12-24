@@ -6426,31 +6426,11 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Meteorite = {
     .affineAnims = gDummySpriteAffineAnimTable,
 };
 
-const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_InterstellarRiftGate = {
+// Interstellar: a rift gate is a standing window onto where it leads. Each view has its
+// own palette; colours 4-6 are the light on the torn rim, see UpdateInterstellarRiftPulse.
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_InterstellarGateHoenn = {
     .tileTag = TAG_NONE,
-    .paletteTag = OBJ_EVENT_PAL_TAG_INTERSTELLAR_RIFT_GATE,
-    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
-    .size = 512,
-    .width = 32,
-    .height = 32,
-    .paletteSlot = PALSLOT_NPC_SPECIAL,
-    .shadowSize = SHADOW_SIZE_NONE,
-    .inanimate = TRUE,
-    .compressed = FALSE,
-    .tracks = TRACKS_NONE,
-    .oam = &gObjectEventBaseOam_32x32,
-    .subspriteTables = sOamTables_32x32,
-    .anims = sAnimTable_Inanimate,
-    .images = sPicTable_InterstellarRiftGate,
-    .affineAnims = gDummySpriteAffineAnimTable,
-};
-
-const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_InterstellarRiftScar = {
-    .tileTag = TAG_NONE,
-    // All Act 1 rift effects deliberately share one palette.  Loading separate
-    // custom palettes alongside local NPCs can exceed the overworld palette pool
-    // and make the scar fall back to white.
-    .paletteTag = OBJ_EVENT_PAL_TAG_INTERSTELLAR_RIFT_GATE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_INTERSTELLAR_GATE_HOENN,
     .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
     .size = 2048,
     .width = 64,
@@ -6463,14 +6443,92 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_InterstellarRiftSc
     .oam = &gObjectEventBaseOam_64x64,
     .subspriteTables = sOamTables_64x64,
     .anims = sAnimTable_Inanimate,
-    // v0.14 look: the jagged starburst crack left where a portal closed.
+    .images = sPicTable_InterstellarGateHoenn,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_InterstellarGateKanto = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_INTERSTELLAR_GATE_KANTO,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 2048,
+    .width = 64,
+    .height = 64,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_NONE,
+    .inanimate = TRUE,
+    .compressed = FALSE,
+    .tracks = TRACKS_NONE,
+    .oam = &gObjectEventBaseOam_64x64,
+    .subspriteTables = sOamTables_64x64,
+    .anims = sAnimTable_Inanimate,
+    .images = sPicTable_InterstellarGateKanto,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_InterstellarGateJohto = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_INTERSTELLAR_GATE_JOHTO,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 2048,
+    .width = 64,
+    .height = 64,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_NONE,
+    .inanimate = TRUE,
+    .compressed = FALSE,
+    .tracks = TRACKS_NONE,
+    .oam = &gObjectEventBaseOam_64x64,
+    .subspriteTables = sOamTables_64x64,
+    .anims = sAnimTable_Inanimate,
+    .images = sPicTable_InterstellarGateJohto,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_InterstellarGateStorm = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_INTERSTELLAR_GATE_STORM,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 2048,
+    .width = 64,
+    .height = 64,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_NONE,
+    .inanimate = TRUE,
+    .compressed = FALSE,
+    .tracks = TRACKS_NONE,
+    .oam = &gObjectEventBaseOam_64x64,
+    .subspriteTables = sOamTables_64x64,
+    .anims = sAnimTable_Inanimate,
+    .images = sPicTable_InterstellarGateStorm,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_InterstellarRiftScar = {
+    .tileTag = TAG_NONE,
+    // All Act 1 rift effects deliberately share one palette.  Loading separate
+    // custom palettes alongside local NPCs can exceed the overworld palette pool
+    // and make the scar fall back to white.
+    .paletteTag = OBJ_EVENT_PAL_TAG_INTERSTELLAR_RIFT,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 2048,
+    .width = 64,
+    .height = 64,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_NONE,
+    .inanimate = TRUE,
+    .compressed = FALSE,
+    .tracks = TRACKS_NONE,
+    .oam = &gObjectEventBaseOam_64x64,
+    .subspriteTables = sOamTables_64x64,
+    .anims = sAnimTable_InterstellarRift,
     .images = sPicTable_InterstellarRiftScar,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
 
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_InterstellarRiftBlight = {
     .tileTag = TAG_NONE,
-    .paletteTag = OBJ_EVENT_PAL_TAG_INTERSTELLAR_RIFT_GATE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_INTERSTELLAR_RIFT,
     .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
     .size = 128,
     .width = 16,
@@ -6482,8 +6540,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_InterstellarRiftBl
     .tracks = TRACKS_NONE,
     .oam = &gObjectEventBaseOam_16x16,
     .subspriteTables = sOamTables_16x16,
-    .anims = sAnimTable_Inanimate,
-    // v0.14 look: small residual rift splat.
+    .anims = sAnimTable_InterstellarRift,
     .images = sPicTable_InterstellarRiftBlight,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
@@ -6491,7 +6548,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_InterstellarRiftBl
 // Mid-size rift scar, so the overworld tears vary in scale.
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_InterstellarRiftScarMed = {
     .tileTag = TAG_NONE,
-    .paletteTag = OBJ_EVENT_PAL_TAG_INTERSTELLAR_RIFT_GATE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_INTERSTELLAR_RIFT,
     .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
     .size = 512,
     .width = 32,
@@ -6503,7 +6560,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_InterstellarRiftSc
     .tracks = TRACKS_NONE,
     .oam = &gObjectEventBaseOam_32x32,
     .subspriteTables = sOamTables_32x32,
-    .anims = sAnimTable_Inanimate,
+    .anims = sAnimTable_InterstellarRift,
     .images = sPicTable_InterstellarRiftScarMed,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
@@ -6511,7 +6568,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_InterstellarRiftSc
 // Interstellar: the veil -- a hole with the void behind it, only at sealed slice edges.
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_InterstellarRiftVeil = {
     .tileTag = TAG_NONE,
-    .paletteTag = OBJ_EVENT_PAL_TAG_INTERSTELLAR_RIFT_GATE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_INTERSTELLAR_RIFT,
     .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
     .size = 512,
     .width = 32,

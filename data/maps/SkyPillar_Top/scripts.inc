@@ -170,8 +170,9 @@ Interstellar_EventScript_StormParts::
 
 	fadescreenswapbuffers FADE_TO_WHITE
 	removeobject LOCALID_INTERSTELLAR_SP_STEVEN
-	setobjectxy LOCALID_PLAYER, 14, 7
-	turnobject LOCALID_PLAYER, DIR_NORTH
+	@ In front of the tile the gate will open on, with their back to it
+	setobjectxy LOCALID_PLAYER, 14, 9
+	turnobject LOCALID_PLAYER, DIR_SOUTH
 	clearflag FLAG_TEMP_11
 	addobject 5
 	fadescreenswapbuffers FADE_FROM_WHITE
@@ -201,7 +202,7 @@ Interstellar_EventScript_StormParts::
 	clearflag FLAG_INTERSTELLAR_SKYPILLAR_PORTAL_CLOSED
 	addobject LOCALID_INTERSTELLAR_SP_GATE
 	fadescreenswapbuffers FADE_FROM_WHITE
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
 	waitmovement 0
 	delay 20
 	msgbox Interstellar_SkyPillar_Text_PulledThrough, MSGBOX_DEFAULT
@@ -223,7 +224,7 @@ Interstellar_EventScript_StormParts::
 	fadescreenspeed FADE_TO_WHITE, 1
 	msgbox Interstellar_SkyPillar_Text_FarSideWontHold, MSGBOX_DEFAULT
 	closemessage
-	warp MAP_SLATEPORT_CITY, 19, 42
+	warp MAP_SLATEPORT_CITY, 19, 41
 	waitstate
 	releaseall
 	end
@@ -260,7 +261,7 @@ Interstellar_EventScript_StevenSkyPillar::
 	fadescreen FADE_TO_BLACK
 	playse SE_M_WING_ATTACK
 	waitse
-	warp MAP_SLATEPORT_CITY, 19, 42
+	warp MAP_SLATEPORT_CITY, 19, 41
 	waitstate
 	release
 	end

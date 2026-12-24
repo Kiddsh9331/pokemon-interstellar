@@ -343,7 +343,10 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Sign;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_TrainerTips;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Clipboard;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Meteorite;
-extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_InterstellarRiftGate;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_InterstellarGateHoenn;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_InterstellarGateKanto;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_InterstellarGateJohto;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_InterstellarGateStorm;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_InterstellarRiftScar;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_InterstellarRiftBlight;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_InterstellarRiftScarMed;
@@ -755,11 +758,14 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_TRAINER_TIPS]             = &gObjectEventGraphicsInfo_TrainerTips,
     [OBJ_EVENT_GFX_CLIPBOARD]                = &gObjectEventGraphicsInfo_Clipboard,
     [OBJ_EVENT_GFX_METEORITE]                = &gObjectEventGraphicsInfo_Meteorite,
-    [OBJ_EVENT_GFX_INTERSTELLAR_RIFT_GATE]   = &gObjectEventGraphicsInfo_InterstellarRiftGate,
+    [OBJ_EVENT_GFX_INTERSTELLAR_RIFT_GATE]   = &gObjectEventGraphicsInfo_InterstellarGateHoenn,
     [OBJ_EVENT_GFX_INTERSTELLAR_RIFT_SCAR]   = &gObjectEventGraphicsInfo_InterstellarRiftScar,
     [OBJ_EVENT_GFX_INTERSTELLAR_RIFT_BLIGHT] = &gObjectEventGraphicsInfo_InterstellarRiftBlight,
     [OBJ_EVENT_GFX_INTERSTELLAR_RIFT_SCAR_MED] = &gObjectEventGraphicsInfo_InterstellarRiftScarMed,
     [OBJ_EVENT_GFX_INTERSTELLAR_RIFT_VEIL]     = &gObjectEventGraphicsInfo_InterstellarRiftVeil,
+    [OBJ_EVENT_GFX_INTERSTELLAR_RIFT_GATE_KANTO] = &gObjectEventGraphicsInfo_InterstellarGateKanto,
+    [OBJ_EVENT_GFX_INTERSTELLAR_RIFT_GATE_JOHTO] = &gObjectEventGraphicsInfo_InterstellarGateJohto,
+    [OBJ_EVENT_GFX_INTERSTELLAR_RIFT_GATE_STORM] = &gObjectEventGraphicsInfo_InterstellarGateStorm,
     [OBJ_EVENT_GFX_GALACTIC_GRUNT_M]         = &gObjectEventGraphicsInfo_GalacticGruntM,
     [OBJ_EVENT_GFX_GALACTIC_GRUNT_F]         = &gObjectEventGraphicsInfo_GalacticGruntF,
     [OBJ_EVENT_GFX_LAPRAS_DOLL]              = &gObjectEventGraphicsInfo_LaprasDoll,

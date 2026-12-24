@@ -1193,6 +1193,32 @@ static const union AnimCmd sAnim_HoOhStayStill[] =
     ANIMCMD_JUMP(0),
 };
 
+// Interstellar: rift scars come in three shapes a size. Which one a scar gets is
+// picked once from its position (SetUpInterstellarRiftSprite); none of them move.
+static const union AnimCmd sAnim_RiftShape0[] =
+{
+    ANIMCMD_FRAME(0, 32),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_RiftShape1[] =
+{
+    ANIMCMD_FRAME(1, 32),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_RiftShape2[] =
+{
+    ANIMCMD_FRAME(2, 32),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd *const sAnimTable_InterstellarRift[] = {
+    sAnim_RiftShape0,
+    sAnim_RiftShape1,
+    sAnim_RiftShape2,
+};
+
 static const union AnimCmd *const sAnimTable_Inanimate[] = {
     [ANIM_STAY_STILL] = sAnim_StayStill,
 };
