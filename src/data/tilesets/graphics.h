@@ -130,6 +130,28 @@ const u16 gTilesetPalettes_Lavaridge[][16] =
     INCGFX_U16("data/tilesets/secondary/lavaridge/palettes/15.pal", ".gbapal"),
 };
 
+const u32 gTilesetTiles_InterstellarMtChimney[] = INCGFX_U32("data/tilesets/secondary/interstellar_mt_chimney/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_InterstellarMtChimney[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_chimney/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_chimney/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_chimney/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_chimney/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_chimney/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_chimney/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_chimney/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_chimney/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_chimney/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_chimney/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_chimney/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_chimney/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_chimney/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_chimney/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_chimney/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_chimney/palettes/15.pal", ".gbapal"),
+};
+
 const u32 gTilesetTiles_InterstellarJaggedPass[] = INCGFX_U32("data/tilesets/secondary/interstellar_jagged_pass/tiles.png", ".4bpp.fastSmol");
 
 const u16 gTilesetPalettes_InterstellarJaggedPass[][16] =

@@ -143,6 +143,17 @@ const struct Tileset gTileset_Lavaridge =
     .metatileAttributes = gMetatileAttributes_Lavaridge,
     .callback = InitTilesetAnim_Lavaridge,
 };
+
+const struct Tileset gTileset_InterstellarMtChimney =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_InterstellarMtChimney,
+    .palettes = gTilesetPalettes_InterstellarMtChimney,
+    .metatiles = gMetatiles_InterstellarMtChimney,
+    .metatileAttributes = gMetatileAttributes_InterstellarMtChimney,
+    .callback = InitTilesetAnim_InterstellarMtChimney,
+};
 const struct Tileset gTileset_InterstellarJaggedPass =
 {
     .isCompressed = TRUE,

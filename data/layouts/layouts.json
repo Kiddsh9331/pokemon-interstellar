@@ -1583,7 +1583,7 @@
       "width": 40,
       "height": 47,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Lavaridge",
+      "secondary_tileset": "gTileset_InterstellarMtChimney",
       "border_filepath": "data/layouts/MtChimney/border.bin",
       "blockdata_filepath": "data/layouts/MtChimney/map.bin",
       "layout_version": "frlg",
