@@ -546,6 +546,7 @@ SlateportCity_Harbor_Text_ThisWillHelpResearch:
 Interstellar_EventScript_RangerLaunch::
 	lock
 	faceplayer
+	goto_if_ge VAR_INTERSTELLAR_STATE, 15, Interstellar_Harbor_EventScript_LaunchAgain
 	goto_if_ge VAR_INTERSTELLAR_STATE, 14, Interstellar_Harbor_EventScript_LaunchReady
 	msgbox Interstellar_Harbor_Text_StormEatsBoats, MSGBOX_DEFAULT
 	release
@@ -555,6 +556,20 @@ Interstellar_Harbor_EventScript_LaunchReady::
 	msgbox Interstellar_Harbor_Text_LaunchReady, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, Interstellar_Harbor_EventScript_LaunchLater
 	msgbox Interstellar_Harbor_Text_CastOff, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	playse SE_SHIP
+	waitse
+	warp MAP_SKY_PILLAR_OUTSIDE, 19, 14
+	waitstate
+	release
+	end
+
+@ Still sails after ACT 2: a RAYQUAZA that was beaten, not caught, waits there.
+Interstellar_Harbor_EventScript_LaunchAgain::
+	msgbox Interstellar_Harbor_Text_LaunchAgain, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Interstellar_Harbor_EventScript_LaunchLater
+	msgbox Interstellar_Harbor_Text_FlatWater, MSGBOX_DEFAULT
 	closemessage
 	fadescreen FADE_TO_BLACK
 	playse SE_SHIP
@@ -576,6 +591,19 @@ Interstellar_Harbor_Text_StormEatsBoats:
 	.string "Eats radio, some nights.\p"
 	.string "Nobody sails there until the\n"
 	.string "PROFESSOR says otherwise.$"
+
+Interstellar_Harbor_Text_LaunchAgain:
+	.string "RANGER: Eleven years I've logged\n"
+	.string "this water. Today, first time since\l"
+	.string "the sky broke, it says 'clear.'\p"
+	.string "I checked it twice.\p"
+	.string "Fancy another run out to the\n"
+	.string "SKY PILLAR?$"
+
+Interstellar_Harbor_Text_FlatWater:
+	.string "RANGER: Flat water all the way.\n"
+	.string "I barely know what to do with\l"
+	.string "my hands.$"
 
 Interstellar_Harbor_Text_LaunchReady:
 	.string "RANGER: PROF. BIRCH radioed ahead.\n"

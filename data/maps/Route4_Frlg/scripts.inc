@@ -133,21 +133,25 @@ Interstellar_Route4_EventScript_BrendanMudkip::
 Interstellar_Route4_EventScript_RivalMay::
 	applymovement LOCALID_INTERSTELLAR_RIVAL_MAY, Interstellar_Route4_Movement_RivalNotice
 	waitmovement 0
-	@ May idles at (43,5); the player trips this anywhere in x41-42, rows 6-9.
+	@ May idles at (43,5); the player trips this anywhere in x41-42, rows 6-11.
 	@ Walk her into their column so she ends up directly above them, facing down.
+	@ On the lower road (rows 10-11) a ledge is in the way of her exit from
+	@ there, so she stops beside them instead.
 	getplayerxy VAR_0x8004, VAR_0x8005
 	call_if_eq VAR_0x8005, 6, Interstellar_Route4_EventScript_MayRow6
 	call_if_eq VAR_0x8005, 7, Interstellar_Route4_EventScript_MayRow7
 	call_if_eq VAR_0x8005, 8, Interstellar_Route4_EventScript_MayRow8
 	call_if_eq VAR_0x8005, 9, Interstellar_Route4_EventScript_MayRow9
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
+	call_if_eq VAR_0x8005, 10, Interstellar_Route4_EventScript_MayRow10
+	call_if_eq VAR_0x8005, 11, Interstellar_Route4_EventScript_MayRow11
+	call_if_le VAR_0x8005, 9, Interstellar_Route4_EventScript_PlayerFaceUp
+	call_if_ge VAR_0x8005, 10, Interstellar_Route4_EventScript_PlayerFaceRight
 	msgbox Interstellar_Route4_Text_RivalAlive, MSGBOX_DEFAULT
 	closemessage
 	switch VAR_STARTER_MON
 	case 0, Interstellar_Route4_EventScript_MayTreecko
 	case 1, Interstellar_Route4_EventScript_MayTorchic
-	case 2, Interstellar_Route4_EventScript_MayMudkip
+	goto Interstellar_Route4_EventScript_MayMudkip
 	end
 
 Interstellar_Route4_EventScript_MayTreecko::
@@ -267,6 +271,33 @@ Interstellar_Route4_EventScript_MayRow9::
 	call_if_eq VAR_0x8004, 42, Interstellar_Route4_EventScript_MayTo42_9
 	return
 
+Interstellar_Route4_EventScript_MayRow10::
+	applymovement LOCALID_INTERSTELLAR_RIVAL_MAY, Interstellar_Route4_Movement_MayDownTo10
+	waitmovement 0
+	goto Interstellar_Route4_EventScript_MayCloseIn
+
+Interstellar_Route4_EventScript_MayRow11::
+	applymovement LOCALID_INTERSTELLAR_RIVAL_MAY, Interstellar_Route4_Movement_MayDownTo11
+	waitmovement 0
+	goto Interstellar_Route4_EventScript_MayCloseIn
+
+@ She is at x43 now, already beside a player at x42.
+Interstellar_Route4_EventScript_MayCloseIn::
+	goto_if_eq VAR_0x8004, 42, Common_EventScript_NopReturn
+	applymovement LOCALID_INTERSTELLAR_RIVAL_MAY, Interstellar_Route4_Movement_MayOneLeft
+	waitmovement 0
+	return
+
+Interstellar_Route4_EventScript_PlayerFaceUp::
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	return
+
+Interstellar_Route4_EventScript_PlayerFaceRight::
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
+	waitmovement 0
+	return
+
 Interstellar_Route4_EventScript_MayTo41_6::
 	applymovement LOCALID_INTERSTELLAR_RIVAL_MAY, Interstellar_Route4_Movement_MayTo41_6
 	waitmovement 0
@@ -306,6 +337,29 @@ Interstellar_Route4_EventScript_MayTo42_9::
 	applymovement LOCALID_INTERSTELLAR_RIVAL_MAY, Interstellar_Route4_Movement_MayTo42_9
 	waitmovement 0
 	return
+
+Interstellar_Route4_Movement_MayDownTo10:
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	face_left
+	step_end
+
+Interstellar_Route4_Movement_MayDownTo11:
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	face_left
+	step_end
+
+Interstellar_Route4_Movement_MayOneLeft:
+	walk_left
+	step_end
 
 @ (43,5) -> (41,5), one tile above a player stood at (41,6)
 Interstellar_Route4_Movement_MayTo41_6:

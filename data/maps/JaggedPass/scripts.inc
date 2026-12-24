@@ -266,14 +266,15 @@ JaggedPass_Text_AutumnPostBattle:
 
 
 @ ---------------------------------------------------------------------------
-@ Interstellar: the real MAY, an hour behind her own face. She waits on the
-@ lower pass once the wrong one has come and gone, and moves ahead when the
-@ CHIMNEY arc is done (state 13).
+@ Interstellar: the real MAY, an hour behind her own face. She catches the
+@ player on ROUTE 112 and then works the lower pass, until badge four sends
+@ everyone to the SKY PILLAR (state 14). Saves from before the ROUTE 112
+@ scene existed get the whole conversation here instead.
 @ ---------------------------------------------------------------------------
 Interstellar_JaggedPass_EventScript_SyncMay::
 	setflag FLAG_TEMP_11
 	goto_if_unset FLAG_INTERSTELLAR_WRONG_RIVAL_DONE, Interstellar_JaggedPass_EventScript_SyncMayDone
-	goto_if_ge VAR_INTERSTELLAR_STATE, 13, Interstellar_JaggedPass_EventScript_SyncMayDone
+	goto_if_ge VAR_INTERSTELLAR_STATE, 14, Interstellar_JaggedPass_EventScript_SyncMayDone
 	clearflag FLAG_TEMP_11
 Interstellar_JaggedPass_EventScript_SyncMayDone::
 	return
@@ -282,7 +283,9 @@ Interstellar_EventScript_RivalAftermath::
 	lock
 	faceplayer
 	goto_if_set FLAG_INTERSTELLAR_RIVAL_AFTERMATH_DONE, Interstellar_JaggedPass_EventScript_MayShort
-	msgbox Interstellar_JaggedPass_Text_MayRattled, MSGBOX_DEFAULT
+	msgbox Interstellar_Text_MayRattled, MSGBOX_DEFAULT
+	call Interstellar_EventScript_MayWhereFlannery
+	msgbox Interstellar_Text_MayBadgeCase, MSGBOX_DEFAULT
 	setflag FLAG_INTERSTELLAR_RIVAL_AFTERMATH_DONE
 	release
 	end
@@ -292,12 +295,24 @@ Interstellar_JaggedPass_EventScript_MayShort::
 	release
 	end
 
-Interstellar_JaggedPass_Text_MayRattled:
-	.string "MAY: Hey. {PLAYER}.\p"
+@ Shared with ROUTE 112. FLANNERY is on the rim until the crater scene, and
+@ back in her gym after it.
+Interstellar_EventScript_MayWhereFlannery::
+	goto_if_ge VAR_INTERSTELLAR_STATE, 13, Interstellar_EventScript_MayFlanneryHome
+	msgbox Interstellar_Text_MayFlanneryOnRim, MSGBOX_DEFAULT
+	return
+
+Interstellar_EventScript_MayFlanneryHome::
+	msgbox Interstellar_Text_MayFlanneryHome, MSGBOX_DEFAULT
+	return
+
+Interstellar_Text_MayRattled:
+	.string "MAY: {PLAYER}!\p"
 	.string "Tell me you saw her too.\p"
-	.string "She came down the pass wearing my\n"
-	.string "jacket and my scanner, and she\l"
-	.string "looked at ME like I was the ghost.\p"
+	.string "She walked right past me an hour\n"
+	.string "ago, wearing my jacket and my\l"
+	.string "scanner, and she looked at ME\l"
+	.string "like I was the ghost.\p"
 	.string "A JOHTO badge case, {PLAYER}.\n"
 	.string "Five badges. I have never set\l"
 	.string "foot in JOHTO.\p"
@@ -306,12 +321,22 @@ Interstellar_JaggedPass_Text_MayRattled:
 	.string "holds. Whole camps that fell in\l"
 	.string "from somebody else's weather.\p"
 	.string "...I am fine. I am counting\n"
-	.string "rifts, not faces.\p"
-	.string "Go on up. If you find FLANNERY,\n"
-	.string "tell her the hot springs are the\l"
-	.string "least of it.\p"
-	.string "And {PLAYER}? If you meet me\n"
-	.string "again up there...\p"
+	.string "rifts, not faces.$"
+
+Interstellar_Text_MayFlanneryOnRim:
+	.string "MAY: FLANNERY is still up on the\n"
+	.string "rim. If you find her, tell her\l"
+	.string "the hot springs are the least\l"
+	.string "of it.$"
+
+Interstellar_Text_MayFlanneryHome:
+	.string "MAY: LAVARIDGE is just west of\n"
+	.string "the steps. Tell FLANNERY the hot\l"
+	.string "springs are the least of it.$"
+
+Interstellar_Text_MayBadgeCase:
+	.string "MAY: And {PLAYER}? If you meet me\n"
+	.string "again somewhere out there...\p"
 	.string "Check the badge case before you\n"
 	.string "trust her.$"
 

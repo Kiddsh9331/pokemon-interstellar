@@ -96,7 +96,7 @@ int main(void)
 
     Check(10, "TRICK HOUSE");
     Check(11, "NEW MAUVILLE");
-    Check(12, "JAGGED PASS steps");
+    Check(12, "CABLE CAR up");
     flags[FLAG_INTERSTELLAR_WRONG_RIVAL_DONE] = TRUE;
     Check(12, "west overlook");
     Check(13, "LAVARIDGE GYM");

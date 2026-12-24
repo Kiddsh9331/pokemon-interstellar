@@ -31,9 +31,18 @@ Route112_CableCarStation_EventScript_ExitCableCar::
 Route112_CableCarStation_EventScript_Attendant::
 	lock
 	faceplayer
+	.if IS_FRLG
+	@ Interstellar: the car hangs on WATTSON's grid, so badge three comes first.
+	goto_if_lt VAR_INTERSTELLAR_STATE, 12, Interstellar_CableCarStation_EventScript_NoPower
+	.endif
 	msgbox Route112_CableCarStation_Text_CableCarReadyGetOn, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, Route112_CableCarStation_EventScript_RideCableCar
 	goto_if_eq VAR_RESULT, NO, Route112_CableCarStation_EventScript_DeclineRide
+	end
+
+Interstellar_CableCarStation_EventScript_NoPower::
+	msgbox Interstellar_CableCarStation_Text_NoPower, MSGBOX_DEFAULT
+	release
 	end
 
 Route112_CableCarStation_EventScript_RideCableCar::
@@ -82,6 +91,12 @@ Route112_CableCarStation_Movement_ExitCableCar:
 	walk_down
 	delay_16
 	step_end
+
+Interstellar_CableCarStation_Text_NoPower:
+	.string "Sorry. No power for the CABLE CAR.\p"
+	.string "MAUVILLE needs every volt WATTSON\n"
+	.string "has. Until his grid settles down,\l"
+	.string "nobody goes up.$"
 
 Route112_CableCarStation_Text_CableCarReadyGetOn:
 	.string "The CABLE CAR is ready to go up.\n"

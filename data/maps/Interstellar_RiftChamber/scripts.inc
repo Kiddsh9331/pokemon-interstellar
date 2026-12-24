@@ -38,11 +38,15 @@ Interstellar_EventScript_CorruptedMewtwo::
 	delay 40
 	waitmoncry
 	settotemboost B_POSITION_OPPONENT_LEFT, 1, 0, 0, 1
+	@ setwildbattle clears the enemy party; createmon then gives the anchor its moves
 	setwildbattle SPECIES_MEWTWO, 26
+	createmon 1, 0, SPECIES_MEWTWO, 26, move1=MOVE_CONFUSION, move2=MOVE_SWIFT, move3=MOVE_ANCIENT_POWER, move4=MOVE_DISABLE
+	setflag FLAG_INTERSTELLAR_SMART_WILD
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 	special BattleSetup_StartLegendaryBattle
 	waitstate
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	clearflag FLAG_INTERSTELLAR_SMART_WILD
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, Interstellar_EventScript_MewtwoCaught
 	goto_if_eq VAR_RESULT, B_OUTCOME_WON, Interstellar_EventScript_MewtwoDefeated
@@ -69,10 +73,15 @@ Interstellar_EventScript_MewtwoCaught::
 	end
 
 Interstellar_EventScript_MewtwoDefeated::
-	@ Beaten is not the same as cleansed. The rift is still knotted through it,
-	@ so it stays exactly where it is until someone brings an AEON BALL back.
-	msgbox Interstellar_Text_MewtwoDriven, MSGBOX_DEFAULT
+	@ Beating an anchor frees it just as catching it does (docs/story.md). It
+	@ withdraws to heal. removeobject sets its hide flag, which is the CAUGHT
+	@ flag, so take that back: it is still out there to be caught one day.
+	msgbox Interstellar_Text_MewtwoCleansed, MSGBOX_DEFAULT
 	closemessage
+	fadescreenswapbuffers FADE_TO_BLACK
+	removeobject VAR_LAST_TALKED
+	clearflag FLAG_INTERSTELLAR_MEWTWO_CAUGHT
+	fadescreenswapbuffers FADE_FROM_BLACK
 	goto Interstellar_EventScript_RiftCollapse
 	end
 
@@ -82,6 +91,12 @@ Interstellar_EventScript_MewtwoDefeated::
 @ player and takes them across.
 @ ---------------------------------------------------------------------------
 Interstellar_EventScript_RiftCollapse::
+	@ STEVEN has been at the cave mouth the whole time. He never comes in;
+	@ there is no room for him in what happens next.
+	delay 30
+	msgbox Interstellar_Text_StevenItWorked, MSGBOX_DEFAULT
+	closemessage
+	delay 20
 	playse SE_M_EARTHQUAKE
 	call Interstellar_EventScript_CollapseRumble
 	msgbox Interstellar_Text_ChamberComesApart, MSGBOX_DEFAULT
@@ -134,12 +149,18 @@ Interstellar_EventScript_RiftCollapse::
 	removeobject LOCALID_INTERSTELLAR_COLLAPSE_SCAR_3
 	removeobject LOCALID_INTERSTELLAR_COLLAPSE_SCAR_4
 	setflag FLAG_INTERSTELLAR_KANTO_GATE_LOCKED
-	setvar VAR_INTERSTELLAR_STATE, 8
+	call Interstellar_RiftChamber_EventScript_SetCrossed
 	fadescreenspeed FADE_TO_WHITE, 1
 	warp MAP_SLATEPORT_CITY, 18, 42
 	waitstate
 	releaseall
 	end
+
+@ Only ever forward: a later visit must not rewind ACT 2 to the arrival.
+Interstellar_RiftChamber_EventScript_SetCrossed::
+	goto_if_ge VAR_INTERSTELLAR_STATE, 8, Common_EventScript_NopReturn
+	setvar VAR_INTERSTELLAR_STATE, 8
+	return
 
 Interstellar_EventScript_CollapseRumble::
 	playse SE_MUD_BALL
@@ -191,7 +212,7 @@ Interstellar_EventScript_KantoCrossOut::
 	waitstate
 	delay 30
 	fadescreenspeed FADE_TO_WHITE, 2
-	setvar VAR_INTERSTELLAR_STATE, 8
+	call Interstellar_RiftChamber_EventScript_SetCrossed
 	warp MAP_SLATEPORT_CITY, 18, 42
 	waitstate
 	release
@@ -293,7 +314,6 @@ Interstellar_Text_VaultCustody:
 	.string "Its AEON BALL was entrusted\n"
 	.string "to the RIFT VAULT.$"
 
-@ Unused: the anchor is only freed by catching it, never by winning.
 Interstellar_Text_MewtwoCleansed:
 	.string "The corrupted aura shatters\n"
 	.string "like old glass.\p"
@@ -306,15 +326,13 @@ Interstellar_Text_MewtwoCleansed:
 	.string "Perhaps, someday, it will let\l"
 	.string "you prove yourself again.$"
 
-Interstellar_Text_MewtwoDriven:
-	.string "The corrupted aura gutters--\n"
-	.string "then draws itself back in.\p"
-	.string "The creature sinks down where it\n"
-	.string "stands. It does not leave.\p"
-	.string "It cannot. The rift is knotted\n"
-	.string "through it, and beating a thing\l"
-	.string "is not the same as freeing it.\p"
-	.string "Only the ball can do that.$"
+Interstellar_Text_StevenItWorked:
+	.string "A voice carries in from the cave\n"
+	.string "mouth, half swallowed by stone.\p"
+	.string "STEVEN: Ha ha! It WORKED!\p"
+	.string "The rain has stopped, {PLAYER}!\n"
+	.string "All over CERULEAN! It just--\p"
+	.string "...Wait. What is that sound?$"
 
 Interstellar_Text_ChamberComesApart:
 	.string "The floor answers with a sound\n"
@@ -351,7 +369,7 @@ Interstellar_Text_KantoRiftScarWait:
 	.string "It will not open by itself.$"
 
 Interstellar_Text_ForestRiftScar:
-	.string "The fog bends toward a black\n"
+	.string "The rain bends toward a black\n"
 	.string "scar between the trees.\p"
 	.string "It is no gate--only the husk\n"
 	.string "of a wound that never quite\l"

@@ -96,9 +96,7 @@ Interstellar_Prologue_Text_BirchOutsideNow:
 
 @ ---------- 12-starter selection (all Gen 1-4 starters, era menu first) ----------
 Interstellar_EventScript_ChooseStarter::
-	msgbox Interstellar_Text_OakTwelve, MSGBOX_DEFAULT
-	closemessage
-	@ BIRCH opens the case. It hands over the mon and sets VAR_STARTER_MON
+	@ OAK has already said his piece (OakTwelveGathered). The case hands over the mon and sets VAR_STARTER_MON
 	@ itself, so the rival's counter pick still reads the same variable.
 	special StartInterstellarStarterCase
 	waitstate
@@ -275,18 +273,6 @@ Interstellar_EventScript_OfferPiplup::
 	givemon SPECIES_PIPLUP, 5
 	setvar VAR_STARTER_MON, 2
 	return
-
-@ The choice happens in OAK's lab now, and nobody sent these -- he found them
-@ waiting. The old BIRCH wording went with the lab it used to be set in.
-Interstellar_Text_OakTwelve:
-	.string "PROF. OAK: Twelve of them.\p"
-	.string "Every starter I know, and several\n"
-	.string "I have only read about-- JOHTO,\l"
-	.string "HOENN, SINNOH.\p"
-	.string "They were waiting in here when I\n"
-	.string "opened up this morning.\p"
-	.string "Any era. Any partner.\n"
-	.string "The choice is yours.$"
 
 Interstellar_Prologue_Text_WhichEra:
 	.string "Which region's partner\n"

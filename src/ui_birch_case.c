@@ -757,8 +757,8 @@ static void BirchCase_InitWindows(void)
 //
 static const u8 sText_ChooseMon[] = _("Choose your partner.");
 static const u8 sText_AreYouSure[] = _("This one?    {A_BUTTON} Yes  {B_BUTTON} No");
-// The storm hits before anyone gets to name it -- see docs/story.md.
-static const u8 sText_RecievedMon[] = _("BIRCH hands over the ball.    {A_BUTTON}");
+// OAK's lab, not BIRCH's: nobody hands this one over -- see docs/story.md.
+static const u8 sText_RecievedMon[] = _("It chose you, too.    {A_BUTTON}");
 static void PrintTextToBottomBar(u8 textId)
 {
     u8 speciesNameArray[16];

@@ -801,10 +801,10 @@ PewterCity_Text_TrainerTipsEarningEXP::
 
 PewterCity_Text_CallPoliceIfInfoOnThieves::
 	.string "NOTICE!\p"
-	.string "Thieves have been stealing POKéMON\n"
-	.string "fossils from MT. MOON.\p"
-	.string "Please call the PEWTER POLICE if\n"
-	.string "you have any information.$"
+	.string "The MUSEUM's fossils are awake.\n"
+	.string "Please do not chase them.\p"
+	.string "Call the PEWTER POLICE if one\n"
+	.string "follows you home.$"
 
 PewterCity_Text_MuseumOfScience::
 	.string "PEWTER MUSEUM OF SCIENCE$"

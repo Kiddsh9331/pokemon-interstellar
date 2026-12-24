@@ -85,7 +85,7 @@ PewterCity_Gym_Text_BrockIntro::
 	.string "of the sky.\p"
 	.string "I'm BROCK. PEWTER's LEADER--\n"
 	.string "and lately, its wall.\p"
-	.string "Ash on the rooftops. Fossils\n"
+	.string "Snow on the rooftops. Fossils\n"
 	.string "stirring in the MUSEUM. Half my\l"
 	.string "neighbors packed for a town that\l"
 	.string "may not exist this year.\p"
@@ -155,7 +155,7 @@ PewterCity_Gym_Text_LiamDefeat::
 	.string "Maybe it was only a thousand.$"
 
 PewterCity_Gym_Text_LiamPostBattle::
-	.string "BROCK hasn't slept since the ash\n"
+	.string "BROCK hasn't slept since the snow\n"
 	.string "started falling.\p"
 	.string "He stands at that podium like\n"
 	.string "the mountain is holding HIM up.\p"

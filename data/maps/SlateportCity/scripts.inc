@@ -120,6 +120,7 @@ Interstellar_EventScript_BirchSlateport::
 	.if IS_FRLG
 	call Interstellar_EventScript_ReceiveRiftGauge
 	.endif
+	goto_if_ge VAR_INTERSTELLAR_STATE, 15, Interstellar_EventScript_BirchStormGone
 	goto_if_ge VAR_INTERSTELLAR_STATE, 14, Interstellar_EventScript_BirchStorm
 	msgbox Interstellar_Slateport_Text_BirchTalk, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, Interstellar_EventScript_BirchSlateportHint
@@ -141,6 +142,24 @@ Interstellar_EventScript_BirchHintLavaridge::
 	release
 	end
 
+@ The anchor is free and the sky is open. He stops sending the player there.
+Interstellar_EventScript_BirchStormGone::
+	msgbox Interstellar_Slateport_Text_BirchStormGone, MSGBOX_DEFAULT
+	closemessage
+	msgbox Interstellar_Slateport_Text_BirchRest, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Interstellar_EventScript_BirchStormGoneNoRest
+	playfanfare MUS_HEAL
+	waitfanfare
+	special HealPlayerParty
+	msgbox Interstellar_Slateport_Text_BirchHealed, MSGBOX_DEFAULT
+	release
+	end
+
+Interstellar_EventScript_BirchStormGoneNoRest::
+	msgbox Interstellar_Slateport_Text_BirchWestward, MSGBOX_DEFAULT
+	release
+	end
+
 Interstellar_EventScript_BirchStorm::
 	msgbox Interstellar_Slateport_Text_BirchStorm, MSGBOX_DEFAULT
 	closemessage
@@ -157,6 +176,22 @@ Interstellar_EventScript_BirchStormNoRest::
 	msgbox Interstellar_Slateport_Text_BirchGoodLuck, MSGBOX_DEFAULT
 	release
 	end
+
+Interstellar_Slateport_Text_BirchStormGone:
+	.string "PROF. BIRCH: Look at that horizon.\n"
+	.string "Go on, look at it.\p"
+	.string "That storm has been on my charts\n"
+	.string "since the sky broke. This morning\l"
+	.string "I had to rub it out.\p"
+	.string "HOENN can breathe again. That was\n"
+	.string "you, {PLAYER}.$"
+
+Interstellar_Slateport_Text_BirchWestward:
+	.string "PROF. BIRCH: The readings keep\n"
+	.string "drifting westward. Old wood and\l"
+	.string "incense, STEVEN says.\p"
+	.string "It isn't ready to open. Neither\n"
+	.string "are you. Enjoy the sunshine.$"
 
 Interstellar_Slateport_Text_Arrival:
 	.string "The rift releases you onto warm\n"
@@ -1447,8 +1482,8 @@ SlateportCity_Text_HarborFerryUnderConstruction:
 	.string "SLATEPORT HARBOR\p"
 	.string "“The ferry S.S. TIDAL is under\n"
 	.string "construction in the SHIPYARD.\p"
-	.string "“Service is scheduled to begin\n"
-	.string "shortly.”$"
+	.string "“No ferry service until further\n"
+	.string "notice.”$"
 
 SlateportCity_Text_HarborSign:
 	.string "SLATEPORT HARBOR\p"
@@ -1562,15 +1597,16 @@ SlateportCity_Text_TakingBattleTentChallenge:
 
 @ Old saves from before the flag remap arrive without the ACT 1 field kit
 @ (the flag moved out from under them). Quietly restock it on arrival: the
-@ RIFT TEST KIT, PHASE MODULE and RIFT REPEL key items plus the testing
-@ stacks. additem is silent, so this is safe in ON_TRANSITION.
+@ running shoes, and in a test build the key items and testing stacks. additem is silent, so this is safe in ON_TRANSITION.
 Interstellar_EventScript_SlateportKitCatchUp::
+	.if INTERSTELLAR_DEMO_TEST_KIT
 	additem ITEM_OLD_SEA_MAP
 	additem ITEM_AURORA_TICKET
 	additem ITEM_MYSTIC_TICKET
 	additem ITEM_RARE_CANDY, 999
 	additem ITEM_MASTER_BALL, 999
+	setflag FLAG_INTERSTELLAR_TEST_KIT_ISSUED
+	.endif
 	setflag FLAG_SYS_B_DASH
 	setflag FLAG_RECEIVED_RUNNING_SHOES
-	setflag FLAG_INTERSTELLAR_TEST_KIT_ISSUED
 	return

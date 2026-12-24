@@ -456,11 +456,12 @@ CeruleanCity_Text_PokemonEncyclopediaAmusing::
 	.string "POKéMON? That sounds amusing.$"
 
 CeruleanCity_Text_PeopleHereWereRobbed::
-	.string "The people here were robbed.\p"
-	.string "It's obvious that TEAM ROCKET is\n"
-	.string "behind this most heinous crime!\p"
-	.string "Even our POLICE FORCE has\n"
-	.string "trouble with the ROCKETS!$"
+	.string "Everyone says the people here were\n"
+	.string "robbed.\p"
+	.string "Ten years on this beat, and I never\n"
+	.string "saw a thief cut a wall like glass.\p"
+	.string "I'm putting 'weather' in the\n"
+	.string "report.$"
 
 CeruleanCity_Text_SlowbroUseSonicboom::
 	.string "Okay! SLOWBRO!\n"

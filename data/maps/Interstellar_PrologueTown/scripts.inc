@@ -70,6 +70,7 @@ Interstellar_EventScript_InitKantoState::
 	setvar VAR_MAP_SCENE_PEWTER_CITY, 2
 	setflag FLAG_HIDE_PEWTER_CITY_RUNNING_SHOES_GUY
 	setflag FLAG_INTERSTELLAR_GARY_SCAR_HIDDEN
+	setflag FLAG_INTERSTELLAR_GARY_PORTAL_HIDDEN
 	setvar VAR_MAP_SCENE_CERULEAN_CITY_RIVAL, 1
 	setflag FLAG_HIDE_CERULEAN_RIVAL
 	setvar VAR_MAP_SCENE_CERULEAN_CITY_ROCKET, 1
@@ -83,11 +84,10 @@ Interstellar_EventScript_InitKantoState::
 	setflag FLAG_INTERSTELLAR_RIFT_PORTAL_CLOSED
 	setflag FLAG_INTERSTELLAR_SLATEPORT_RIFT_SCAR_HIDDEN
 	@ Testing convenience: the RIFT REPEL key item (repurposed Mystic Ticket)
-	@ blocks all wild encounters while its flag is set. It starts toggled ON;
-	@ use the item from the bag to switch it off/on. Remove for release.
+	@ blocks all wild encounters while its flag is set. Test builds only.
+	.if INTERSTELLAR_DEMO_TEST_KIT
 	additem ITEM_MYSTIC_TICKET
-	setflag FLAG_HIDE_PEWTER_CITY_RUNNING_SHOES_GUY
-	setflag FLAG_INTERSTELLAR_GARY_SCAR_HIDDEN
+	.endif
 	@ Rift Repel starts OFF: encounters are normal until the player toggles
 	@ the key item on from the KEY ITEMS pocket.
 	clearflag FLAG_INTERSTELLAR_INFINITE_REPEL

@@ -8,7 +8,13 @@ SkyPillar_Outside_MapScripts::
 @ doorway until the scanner has said the anchor's name out loud.
 SkyPillar_Outside_OnTransition:
 	call Interstellar_SkyPillar_EventScript_SyncMay
+	call_if_ge VAR_INTERSTELLAR_STATE, 15, Interstellar_SkyPillar_EventScript_ClearSky
 	end
+
+@ RAYQUAZA is free and the storm over the tower is gone.
+Interstellar_SkyPillar_EventScript_ClearSky::
+	setweather WEATHER_SUNNY
+	return
 
 Interstellar_SkyPillar_EventScript_SyncMay::
 	setflag FLAG_TEMP_11
@@ -41,7 +47,7 @@ Interstellar_EventScript_MaySkyPillar::
 	switch VAR_STARTER_MON
 	case 0, Interstellar_SkyPillarOut_EventScript_MayBlaziken
 	case 1, Interstellar_SkyPillarOut_EventScript_MaySwampert
-	case 2, Interstellar_SkyPillarOut_EventScript_MaySceptile
+	goto Interstellar_SkyPillarOut_EventScript_MaySceptile
 	end
 
 Interstellar_SkyPillarOut_EventScript_MayBlaziken::
@@ -86,10 +92,19 @@ Interstellar_EventScript_MayShore::
 	release
 	end
 
+Interstellar_SkyPillarOut_EventScript_SailorReturn::
+	msgbox Interstellar_SkyPillarOut_Text_SailorReturn, MSGBOX_YESNO
+	return
+
+Interstellar_SkyPillarOut_EventScript_SailorReturnClear::
+	msgbox Interstellar_SkyPillarOut_Text_SailorReturnClear, MSGBOX_YESNO
+	return
+
 Interstellar_EventScript_LaunchReturn::
 	lock
 	faceplayer
-	msgbox Interstellar_SkyPillarOut_Text_SailorReturn, MSGBOX_YESNO
+	call_if_lt VAR_INTERSTELLAR_STATE, 15, Interstellar_SkyPillarOut_EventScript_SailorReturn
+	call_if_ge VAR_INTERSTELLAR_STATE, 15, Interstellar_SkyPillarOut_EventScript_SailorReturnClear
 	goto_if_eq VAR_RESULT, NO, Interstellar_EventScript_LaunchWaits
 	msgbox Interstellar_SkyPillarOut_Text_SailorCastOff, MSGBOX_DEFAULT
 	closemessage
@@ -175,6 +190,11 @@ Interstellar_SkyPillarOut_Text_MayShore:
 Interstellar_SkyPillarOut_Text_SailorReturn:
 	.string "RANGER: Some weather, eh?\n"
 	.string "Launch is ready when you are.\p"
+	.string "Back to SLATEPORT?$"
+
+Interstellar_SkyPillarOut_Text_SailorReturnClear:
+	.string "RANGER: You can see the whole\n"
+	.string "tower from here. Who knew?\p"
 	.string "Back to SLATEPORT?$"
 
 Interstellar_SkyPillarOut_Text_SailorCastOff:

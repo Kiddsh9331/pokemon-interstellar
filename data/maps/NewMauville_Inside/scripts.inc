@@ -23,7 +23,14 @@ NewMauville_Inside_OnTransition:
 	call_if_unset FLAG_DEFEATED_VOLTORB_2_NEW_MAUVILLE, NewMauville_Inside_EventScript_ShowVoltorb2
 	call_if_unset FLAG_DEFEATED_VOLTORB_3_NEW_MAUVILLE, NewMauville_Inside_EventScript_ShowVoltorb3
 	call_if_set FLAG_INTERSTELLAR_NM_GENERATOR_OFF, NewMauville_Inside_EventScript_DisarmRedButton
+	call_if_set FLAG_BADGE03_GET, NewMauville_Inside_EventScript_WattsonGoneHome
 	end
+
+@ He stays by the generator for as long as the player is down here with him,
+@ and is back in his gym the next time.
+NewMauville_Inside_EventScript_WattsonGoneHome::
+	setflag FLAG_INTERSTELLAR_HIDE_NEWMAUVILLE_WATTSON
+	return
 
 NewMauville_Inside_EventScript_DisarmRedButton::
 	setvar VAR_TEMP_4, 1
@@ -155,7 +162,7 @@ NewMauville_Inside_EventScript_RedButton::
 	call NewMauville_Inside_EventScript_SetGeneratorOffMetatiles
 	setflag FLAG_INTERSTELLAR_NM_GENERATOR_OFF
 	setvar VAR_TEMP_4, 1
-	goto_if_unset FLAG_INTERSTELLAR_HIDE_NEWMAUVILLE_WATTSON, NewMauville_Inside_EventScript_WattsonSwitchPraise
+	goto_if_eq VAR_TEMP_5, 1, NewMauville_Inside_EventScript_WattsonSwitchPraise
 	releaseall
 	end
 
@@ -307,8 +314,11 @@ Interstellar_EventScript_WattsonNewMauville::
 	call MauvilleCity_Gym_EventScript_GiveShockWave
 	msgbox Interstellar_NewMauville_Text_WattsonAfter, MSGBOX_DEFAULT
 	setvar VAR_INTERSTELLAR_STATE, 12
-	setflag FLAG_INTERSTELLAR_HIDE_NEWMAUVILLE_WATTSON
 	clearflag FLAG_HIDE_MAUVILLE_GYM_WATTSON
+	@ Rearm the red switch in case the player already tried it, and note that
+	@ he is still in the room to see it stamped.
+	setvar VAR_TEMP_4, 0
+	setvar VAR_TEMP_5, 1
 	release
 	end
 
@@ -366,8 +376,8 @@ Interstellar_NewMauville_Text_WattsonAfter:
 	.string "FLANNERY should hear it from you.\p"
 	.string "LAVARIDGE. West, up ROUTE 112.\p"
 	.string "The cable car runs on my grid now.\n"
-	.string "It holds. Mostly. The pass is there\l"
-	.string "if it does not.\p"
+	.string "It holds. Mostly. Ride it up, and\l"
+	.string "walk down the far side.\p"
 	.string "Me? One more night down here.\n"
 	.string "Somebody has to sing to her.$"
 
@@ -380,7 +390,7 @@ Interstellar_NewMauville_Text_WattsonListening:
 	.string "Rain on the rock, and an old\n"
 	.string "machine cooling down.\p"
 	.string "Best sound in HOENN.\p"
-	.string "LAVARIDGE, kid. Up the pass.$"
+	.string "LAVARIDGE, kid. Over the mountain.$"
 
 Interstellar_NewMauville_Text_WattsonSwitchDone:
 	.string "WATTSON: HA! Good stamp!\p"

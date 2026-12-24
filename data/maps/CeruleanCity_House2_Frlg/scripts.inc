@@ -23,11 +23,10 @@ CeruleanCity_House2_EventScript_WallHole::
 	end
 
 CeruleanCity_House2_Text_RocketsStoleTMForDig::
-	.string "Those miserable ROCKETS!\p"
-	.string "Look what they've done to my\n"
-	.string "house!\p"
-	.string "They stole a TM for teaching\n"
-	.string "POKéMON how to DIG holes!\p"
+	.string "That miserable sky!\p"
+	.string "Look what it's done to my house!\p"
+	.string "It took the back wall, and my TM\n"
+	.string "for teaching POKéMON how to DIG!\p"
 	.string "I was going to use it on a\n"
 	.string "MANKEY or a SANDSHREW…\p"
 	.string "That cost me a bundle, it did!$"
@@ -38,9 +37,9 @@ CeruleanCity_House2_Text_TeachDiglettDigWithoutTM::
 	.string "DIG without a TM.$"
 
 CeruleanCity_House2_Text_TeamRocketTryingToDigIntoNoGood::
-	.string "TEAM ROCKET must be trying to DIG\n"
-	.string "their way into no good!$"
+	.string "It tore in the front and tore out\n"
+	.string "the back. Never wiped its feet!$"
 
 CeruleanCity_House2_Text_TeamRocketLeftWayOut::
-	.string "TEAM ROCKET left a way out!$"
+	.string "The edges are smooth as glass.$"
 

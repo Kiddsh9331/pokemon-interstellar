@@ -8,15 +8,14 @@ Route112_OnTransition:
 	call Interstellar_Route112_EventScript_SyncPassScene
 	end
 
-@ Interstellar: the MAY who comes down the pass is not the player's MAY.
-@ She stands at the JAGGED PASS steps only while the scene is armed
-@ (badge three earned, encounter not yet fought).
+@ Interstellar: two MAYs meet the player at the JAGGED PASS steps, and neither
+@ is standing there beforehand. The scene places both. The first comes down
+@ the steps behind the player, so she must not be on the arrival tile. The
+@ trigger is on y 48, not 47: the warp walks the player out onto 47 by itself,
+@ and a forced step never fires a trigger.
 Interstellar_Route112_EventScript_SyncPassScene::
 	setflag FLAG_TEMP_11
-	goto_if_set FLAG_INTERSTELLAR_WRONG_RIVAL_DONE, Interstellar_Route112_EventScript_SyncPassDone
-	goto_if_lt VAR_INTERSTELLAR_STATE, 12, Interstellar_Route112_EventScript_SyncPassDone
-	clearflag FLAG_TEMP_11
-Interstellar_Route112_EventScript_SyncPassDone::
+	setflag FLAG_TEMP_12
 	return
 
 Route112_EventScript_MagmaGrunts::
@@ -135,12 +134,12 @@ Route112_Text_CantLetAnyonePassUntilTheyreBack:
 	.string "we're not to let anyone pass, right.$"
 
 Route112_Text_NotEasyToGetBackToLavaridge:
-	.string "The cable car runs again -- WATTSON\n"
-	.string "put it on his grid.\p"
-	.string "And someone cut a path through the\n"
-	.string "ledges. The rift, or a kid with a\l"
-	.string "shovel.\p"
-	.string "Either way, thank you.$"
+	.string "Only one way up the mountain: the\n"
+	.string "cable car. WATTSON put it on his\l"
+	.string "grid.\p"
+	.string "Only one way down: your own two\n"
+	.string "feet.\p"
+	.string "Good knees, I hope?$"
 
 Route112_Text_MtChimneyCableCarSign:
 	.string "MT. CHIMNEY CABLE CAR\n"
@@ -157,26 +156,22 @@ Route112_Text_RouteSignLavaridge:
 
 
 @ ---------------------------------------------------------------------------
-@ Interstellar: the foot of MT. CHIMNEY. Below badge three the pass turns
-@ the player back; at state 12 the first step toward it is met by a MAY
-@ who climbed out of a different timeline entirely.
+@ Interstellar: the foot of JAGGED PASS. The cable car is the way up, so the
+@ player arrives here from above, on the way down to LAVARIDGE. The first MAY
+@ climbed out of a different timeline entirely. The second is the real one.
 @ ---------------------------------------------------------------------------
 Interstellar_Route112_EventScript_PassTrigger::
 	lockall
-	goto_if_ge VAR_INTERSTELLAR_STATE, 12, Interstellar_Route112_EventScript_PassOpen
-	msgbox Interstellar_Route112_Text_PassSealed, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_PLAYER, Interstellar_Route112_Movement_StepBack
-	waitmovement 0
-	releaseall
-	end
-
-Interstellar_Route112_EventScript_PassOpen::
+	goto_if_lt VAR_INTERSTELLAR_STATE, 12, Interstellar_Route112_EventScript_PassClear
 	goto_if_set FLAG_INTERSTELLAR_WRONG_RIVAL_DONE, Interstellar_Route112_EventScript_PassClear
+	@ The player's follower stands on the very tile she appears on.
+	hidefollower
+	playse SE_EXIT
+	clearflag FLAG_TEMP_11
+	addobject LOCALID_INTERSTELLAR_WRONG_MAY
+	delay 20
 	playse SE_PIN
 	applymovement LOCALID_INTERSTELLAR_WRONG_MAY, Common_Movement_ExclamationMark
-	waitmovement 0
-	applymovement LOCALID_INTERSTELLAR_WRONG_MAY, Common_Movement_WalkInPlaceFasterDown
 	waitmovement 0
 	getplayerxy VAR_0x8004, VAR_0x8005
 	call_if_eq VAR_0x8004, 6, Interstellar_Route112_EventScript_WrongMayShiftLeft
@@ -192,10 +187,59 @@ Interstellar_Route112_EventScript_PassOpen::
 	setflag FLAG_TEMP_11
 	fadescreenswapbuffers FADE_FROM_BLACK
 	msgbox Interstellar_Route112_Text_WrongMayGone, MSGBOX_DEFAULT
+	closemessage
 	setflag FLAG_INTERSTELLAR_WRONG_RIVAL_DONE
 	setvar VAR_TEMP_2, 1
+	goto_if_set FLAG_INTERSTELLAR_RIVAL_AFTERMATH_DONE, Interstellar_Route112_EventScript_PassDone
+	@ An old save past badge four: the real MAY has moved on to SKY PILLAR.
+	goto_if_ge VAR_INTERSTELLAR_STATE, 14, Interstellar_Route112_EventScript_PassDone
+	@ ...and the real one, up from the LAVARIDGE side at a run.
+	delay 40
+	clearflag FLAG_TEMP_12
+	addobject LOCALID_INTERSTELLAR_R112_MAY
+	getplayerxy VAR_0x8004, VAR_0x8005
+	call_if_eq VAR_0x8004, 6, Interstellar_Route112_EventScript_MayBesidePlayer
+	call_if_eq VAR_0x8004, 7, Interstellar_Route112_EventScript_MayBelowPlayer
+	msgbox Interstellar_Text_MayRattled, MSGBOX_DEFAULT
+	call Interstellar_EventScript_MayWhereFlannery
+	msgbox Interstellar_Text_MayBadgeCase, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_INTERSTELLAR_RIVAL_AFTERMATH_DONE
+	@ She goes up after the readings. She is on the pass if the player follows.
+	call_if_eq VAR_0x8004, 6, Interstellar_Route112_EventScript_MayExitBeside
+	call_if_eq VAR_0x8004, 7, Interstellar_Route112_EventScript_MayExitBelow
+	playse SE_EXIT
+	removeobject LOCALID_INTERSTELLAR_R112_MAY
+	setflag FLAG_TEMP_12
+Interstellar_Route112_EventScript_PassDone::
 	releaseall
 	end
+
+@ Player at (6,48): she stops next to them at (7,48).
+Interstellar_Route112_EventScript_MayBesidePlayer::
+	applymovement LOCALID_INTERSTELLAR_R112_MAY, Interstellar_Route112_Movement_MayBesidePlayer
+	waitmovement 0
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
+	waitmovement 0
+	return
+
+@ Player at (7,48): she stops below them at (7,49).
+Interstellar_Route112_EventScript_MayBelowPlayer::
+	applymovement LOCALID_INTERSTELLAR_R112_MAY, Interstellar_Route112_Movement_MayBelowPlayer
+	waitmovement 0
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	return
+
+Interstellar_Route112_EventScript_MayExitBeside::
+	applymovement LOCALID_INTERSTELLAR_R112_MAY, Interstellar_Route112_Movement_MayExitBeside
+	waitmovement 0
+	return
+
+Interstellar_Route112_EventScript_MayExitBelow::
+	applymovement LOCALID_INTERSTELLAR_R112_MAY, Interstellar_Route112_Movement_MayExitBelow
+	waitmovement 0
+	return
 
 Interstellar_Route112_EventScript_WrongMayShiftLeft::
 	applymovement LOCALID_INTERSTELLAR_WRONG_MAY, Interstellar_Route112_Movement_WrongMayLeft
@@ -207,22 +251,42 @@ Interstellar_Route112_EventScript_PassClear::
 	releaseall
 	end
 
-Interstellar_Route112_Movement_StepBack:
-	walk_down
+Interstellar_Route112_Movement_MayBesidePlayer:
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	face_left
+	step_end
+
+Interstellar_Route112_Movement_MayBelowPlayer:
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+@ (7,48) -> (7,46), the steps
+Interstellar_Route112_Movement_MayExitBeside:
+	walk_up
+	walk_up
+	step_end
+
+@ (7,49) -> (6,49) -> (6,46), round the player
+Interstellar_Route112_Movement_MayExitBelow:
+	walk_left
+	walk_up
+	walk_up
+	walk_up
 	step_end
 
 Interstellar_Route112_Movement_WrongMayLeft:
 	walk_left
 	face_down
 	step_end
-
-Interstellar_Route112_Text_PassSealed:
-	.string "Cold static breathes down the\n"
-	.string "steps.\p"
-	.string "Past the tree line, time runs\n"
-	.string "loose. The rangers' rule is\l"
-	.string "chalked on the rock:\p"
-	.string "“No DYNAMO BADGE, no mountain.”$"
 
 Interstellar_Route112_Text_WrongMayIntro:
 	.string "MAY: {PLAYER}?\p"

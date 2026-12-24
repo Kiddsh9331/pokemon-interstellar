@@ -7,7 +7,14 @@ MtMoon_B2F_OnTransition::
 	@ GARY is not standing in the cave waiting -- he arrives through the tear.
 	@ A TEMP flag, so it is recomputed on every load and can never latch.
 	setflag FLAG_TEMP_11
+	@ Neither is the tear. A lost battle can also leave it standing open.
+	call_if_unset FLAG_INTERSTELLAR_GARY_MT_MOON_DONE, MtMoon_B2F_EventScript_HideGaryTear
 	end
+
+MtMoon_B2F_EventScript_HideGaryTear::
+	setflag FLAG_INTERSTELLAR_GARY_PORTAL_HIDDEN
+	setflag FLAG_INTERSTELLAR_GARY_SCAR_HIDDEN
+	return
 
 MtMoon_B2F_EventScript_ShowFossils::
 	clearflag FLAG_HIDE_DOME_FOSSIL
@@ -47,7 +54,7 @@ MtMoon_B2F_EventScript_GaryRiftTrigger::
 	switch VAR_STARTER_MON
 	case 0, MtMoon_B2F_EventScript_GaryBattleCharmander
 	case 1, MtMoon_B2F_EventScript_GaryBattleSquirtle
-	case 2, MtMoon_B2F_EventScript_GaryBattleBulbasaur
+	goto MtMoon_B2F_EventScript_GaryBattleBulbasaur
 	end
 
 MtMoon_B2F_EventScript_GaryBattleCharmander::
