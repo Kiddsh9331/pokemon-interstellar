@@ -200,12 +200,17 @@ PalletTown_RivalsHouse_Text_PleaseGiveMonsRest::
 	.string "them a rest.$"
 
 PalletTown_RivalsHouse_Text_ItsBigMapOfKanto::
-	.string "It's a big map of the KANTO region.\n"
-	.string "Now this would be useful!$"
+	.string "It's a big map of the KANTO region.\p"
+	.string "On the west edge there's a coastline\n"
+	.string "that nobody printed. Someone has\l"
+	.string "written: “JOHTO?”$"
 
 PalletTown_RivalsHouse_Text_ShelvesCrammedFullOfBooks::
 	.string "The shelves are crammed full of\n"
-	.string "books on POKéMON.$"
+	.string "books on POKéMON.\p"
+	.string "PROF. OAK's handwriting is in the margins.\n"
+	.string "In one of them, so is his grandson's, very\l"
+	.string "neat, signed “PROF.”$"
 
 PalletTown_RivalsHouse_Text_LikeMeToGroomMon::
 	.string "DAISY: Hi, {PLAYER}!\n"

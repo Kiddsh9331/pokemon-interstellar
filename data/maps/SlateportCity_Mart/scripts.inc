@@ -4,7 +4,7 @@ SlateportCity_Mart_MapScripts::
 SlateportCity_Mart_EventScript_Clerk::
 	lock
 	faceplayer
-	message gText_HowMayIServeYou
+	interstellar_message_random gText_HowMayIServeYou, Interstellar_Text_SlateportCity_Mart_Welcome1, Interstellar_Text_SlateportCity_Mart_Welcome2
 	waitmessage
 	pokemart SlateportCity_Mart_Pokemart
 	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
@@ -33,9 +33,10 @@ SlateportCity_Mart_EventScript_Man::
 
 SlateportCity_Mart_Text_SomeItemsOnlyAtMart:
 	.string "The MARKET does have some interesting\n"
-	.string "merchandise.\p"
-	.string "But there are some items you can only\n"
-	.string "get at a POKéMON MART.$"
+	.string "merchandise. One man sells key chains\l"
+	.string "from cities I can't find.\p"
+	.string "CASTELIA. LUMIOSE. HAU'OLI. I\n"
+	.string "bought one of each.$"
 
 SlateportCity_Mart_Text_GreatBallIsBetter:
 	.string "An AEON BALL is made for POKéMON the\n"

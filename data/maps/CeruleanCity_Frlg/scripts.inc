@@ -431,9 +431,10 @@ CeruleanCity_Text_MakeRoomForThisCantRun::
 	.string "I can't run until I give it to you!$"
 
 CeruleanCity_Text_TrainerLifeIsToughIsntIt::
-	.string "You're a TRAINER, too?\p"
-	.string "Collecting, battling…\n"
-	.string "It's a tough life, isn't it?$"
+	.string "You're a TRAINER, too? Collecting,\n"
+	.string "battling… It's a tough life, isn't it?\p"
+	.string "I met another me by the bridge. He'd\n"
+	.string "stayed home. He looked rested.$"
 
 CeruleanCity_Text_YouCanCutDownSmallTrees::
 	.string "Did you know that you can CUT down\n"
@@ -453,7 +454,9 @@ CeruleanCity_Text_IfSlowbroWasntThereCouldCutTree::
 
 CeruleanCity_Text_PokemonEncyclopediaAmusing::
 	.string "You're making an encyclopedia on\n"
-	.string "POKéMON? That sounds amusing.$"
+	.string "POKéMON? That sounds amusing.\p"
+	.string "Leave room at the back. They\n"
+	.string "keep arriving.$"
 
 CeruleanCity_Text_PeopleHereWereRobbed::
 	.string "Everyone says the people here were\n"
@@ -499,9 +502,9 @@ CeruleanCity_Text_SlowbroIgnoredOrders::
 	.string "SLOWBRO ignored orders…$"
 
 CeruleanCity_Text_WantBrightRedBicycle::
-	.string "I want a bright red bicycle.\p"
-	.string "I'll keep it at home, so it won't\n"
-	.string "get dirty.$"
+	.string "I want a bright red bicycle. I'll keep it\n"
+	.string "at home, so it won't get dirty.\p"
+	.string "Or wet. Or older than me.$"
 
 CeruleanCity_Text_ThisIsCeruleanCave::
 	.string "This is CERULEAN CAVE.\p"

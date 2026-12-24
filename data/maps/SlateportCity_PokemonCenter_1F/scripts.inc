@@ -25,16 +25,15 @@ SlateportCity_PokemonCenter_1F_EventScript_Woman::
 	end
 
 SlateportCity_PokemonCenter_1F_Text_RaiseDifferentTypesOfPokemon:
-	.string "Want a tip for battling?\p"
-	.string "I'd say it's raising different kinds\n"
-	.string "of POKéMON in a balanced manner.\p"
-	.string "It's no good to make just one\n"
-	.string "POKéMON strong.\p"
-	.string "If it has a type disadvantage,\n"
-	.string "it might not stand a chance.$"
+	.string "Want a tip for battling? Raise different\n"
+	.string "kinds of POKéMON in a balanced manner.\p"
+	.string "I met one with a type my chart doesn't\n"
+	.string "have. Small, pink, very polite. My dragon\l"
+	.string "couldn't scratch it.$"
 
 SlateportCity_PokemonCenter_1F_Text_TradedMonWithFriend:
-	.string "I trade POKéMON with my friends.\p"
-	.string "If a traded POKéMON is holding an\n"
-	.string "item, it makes me twice as happy!$"
+	.string "I trade POKéMON with a friend over the\n"
+	.string "wireless. She lives in SINNOH, she says.\p"
+	.string "She asked me what it was like,\n"
+	.string "back in the old days.$"
 

@@ -12,7 +12,7 @@ CeruleanCity_Mart_EventScript_Woman::
 CeruleanCity_Mart_EventScript_Clerk::
 	lock
 	faceplayer
-	message gText_HowMayIServeYou
+	interstellar_message_random gText_HowMayIServeYou, Interstellar_Text_CeruleanCity_Mart_Welcome1, Interstellar_Text_CeruleanCity_Mart_Welcome2
 	waitmessage
 	pokemart CeruleanCity_Mart_Items
 	msgbox gText_PleaseComeAgain
@@ -35,12 +35,11 @@ CeruleanCity_Mart_Items::
 	end
 
 CeruleanCity_Mart_Text_RepelWorksOnWeakMons::
-	.string "REPEL not only keeps bugs away,\n"
-	.string "it also works on weak POKéMON.\p"
+	.string "REPEL keeps weak wild POKéMON away.\n"
+	.string "Even the ones that run right at you.\p"
 	.string "Put your strongest POKéMON at the\n"
-	.string "left of the POKéMON LIST.\p"
-	.string "If your first POKéMON is strong,\n"
-	.string "REPEL's effect is boosted.$"
+	.string "left of the POKéMON LIST. That's\l"
+	.string "the one they smell.$"
 
 CeruleanCity_Mart_Text_DoYouKnowAboutRareCandy::
 	.string "Do you know about RARE CANDY?\n"

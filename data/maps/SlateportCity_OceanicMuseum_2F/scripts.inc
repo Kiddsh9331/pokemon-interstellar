@@ -362,9 +362,11 @@ SlateportCity_OceanicMuseum_2F_Text_SternIveGotToGo:
 	.string "out our facilities, though.$"
 
 SlateportCity_OceanicMuseum_2F_Text_RemindsMeOfAbandonedShip:
-	.string "I saw a model of a ship here.\p"
-	.string "It reminded me of the ABANDONED SHIP\n"
-	.string "near DEWFORD TOWN…$"
+	.string "I saw a model of a ship here. It\n"
+	.string "reminded me of the ABANDONED SHIP\l"
+	.string "near DEWFORD TOWN.\p"
+	.string "Fishermen say its lights were on last\n"
+	.string "night. There was music.$"
 
 SlateportCity_OceanicMuseum_2F_Text_DontRunInMuseum:
 	.string "Don't you dare run around inside\n"
@@ -375,16 +377,18 @@ SlateportCity_OceanicMuseum_2F_Text_WantToRideSubmarine:
 	.string "I want to go for a ride!$"
 
 SlateportCity_OceanicMuseum_2F_Text_WaterQualitySample1:
-	.string "“WATER QUALITY SAMPLE 1,” the\n"
-	.string "label says.\p"
+	.string "“WATER QUALITY SAMPLE 1,”\n"
+	.string "the label says.\p"
 	.string "The sea is all connected, but the\n"
-	.string "water seems to differ by region.$"
+	.string "water seems to differ by region.\l"
+	.string "This one is from “the lake that isn't\l"
+	.string "there anymore.”$"
 
 SlateportCity_OceanicMuseum_2F_Text_WaterQualitySample2:
-	.string "“WATER QUALITY SAMPLE 2,” the\n"
-	.string "label says.\p"
-	.string "Does the saltiness of seawater differ\n"
-	.string "by region, too?$"
+	.string "“WATER QUALITY SAMPLE 2,” the label\n"
+	.string "says. It's from ROUTE 111.\p"
+	.string "The word “desert” has been\n"
+	.string "crossed out.$"
 
 SlateportCity_OceanicMuseum_2F_Text_PressureExperiment:
 	.string "A rubber ball is expanding and\n"
@@ -399,9 +403,10 @@ SlateportCity_OceanicMuseum_2F_Text_PressureExperiment:
 
 SlateportCity_OceanicMuseum_2F_Text_HoennModel:
 	.string "“MODEL OF HOENN REGION”\p"
-	.string "It's a miniature diorama of the\n"
-	.string "HOENN region.\p"
-	.string "Where is LITTLEROOT TOWN on this?$"
+	.string "It's a miniature diorama. Where is\n"
+	.string "LITTLEROOT TOWN on this?\p"
+	.string "There. Somebody has pinned a note to\n"
+	.string "it. “Two kids. Found.”$"
 
 SlateportCity_OceanicMuseum_2F_Text_DeepSeawaterDisplay:
 	.string "It's a display on the flow of seawater.\p"
@@ -430,6 +435,8 @@ SlateportCity_OceanicMuseum_2F_Text_SumbersibleReplica:
 	.string "pod for seafloor exploration.”$"
 
 SlateportCity_OceanicMuseum_2F_Text_SSAnneReplica:
-	.string "“S.S. ANNE\p"
-	.string "“A replica of the luxury liner that\n"
-	.string "circles the globe.”$"
+	.string "“S.S. ANNE\n"
+	.string "A replica of the luxury liner that\l"
+	.string "circles the globe.”\p"
+	.string "“Last seen leaving VERMILION\n"
+	.string "and arriving in it.”$"

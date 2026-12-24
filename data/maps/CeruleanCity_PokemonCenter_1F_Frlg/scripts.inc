@@ -35,29 +35,29 @@ CeruleanCity_PokemonCenter_1F_EventScript_Lass::
 	end
 
 CeruleanCity_PokemonCenter_1F_Text_BillDoesWhateverForRareMons::
-	.string "That BILL!\p"
-	.string "I heard that he'll do whatever it\n"
-	.string "takes to get rare POKéMON.\p"
-	.string "He's not above doing all sorts\n"
-	.string "of things, I've heard.$"
+	.string "That BILL! He and OAK are building\n"
+	.string "something with a needle on it.\p"
+	.string "He asked his PC friends for help. One\n"
+	.string "answered from SINNOH.\p"
+	.string "Nobody here has ever heard\n"
+	.string "of a SINNOH.$"
 
 CeruleanCity_PokemonCenter_1F_Text_EveryoneCallsBillPokemaniac::
-	.string "Have you heard about BILL?\p"
-	.string "Everyone calls him a POKéMANIAC!\p"
-	.string "I think people are just jealous of\n"
-	.string "BILL, though.\p"
-	.string "Who wouldn't want to boast about\n"
-	.string "their POKéMON?$"
+	.string "BILL invented the POKéMON Storage\n"
+	.string "System. So did somebody called LANETTE.\l"
+	.string "So did somebody called BEBE.\p"
+	.string "They wrote each other angry letters for\n"
+	.string "a day. Now they have a newsletter.$"
 
 CeruleanCity_PokemonCenter_1F_Text_BillCollectsRareMons::
-	.string "BILL has lots of POKéMON!\n"
-	.string "He collects rare ones, too!$"
+	.string "BILL's book on EEVEE has three pages\n"
+	.string "at the back, one for each evolution.\p"
+	.string "He looked last week, and there were\n"
+	.string "eight. He had to sit down.$"
 
 CeruleanCity_PokemonCenter_1F_Text_TryTradingUpstairs::
 	.string "Why don't you go upstairs and try\n"
 	.string "trading POKéMON with your friends?\p"
-	.string "You could get a lot more variety\n"
-	.string "by trading.\p"
-	.string "The POKéMON you get in trades grow\n"
-	.string "quickly, too.$"
+	.string "A boy up there traded with himself. He\n"
+	.string "was older, and he drove a hard bargain.$"
 

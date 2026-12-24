@@ -27,20 +27,25 @@ ViridianCity_PokemonCenter_1F_EventScript_Youngster::
 	end
 
 ViridianCity_PokemonCenter_1F_Text_FeelFreeToUsePC::
-	.string "Please feel free to use that PC in\n"
-	.string "the corner.\p"
-	.string "The receptionist told me so.\n"
-	.string "It's so kind of her!$"
+	.string "Please feel free to use that\n"
+	.string "PC in the corner.\p"
+	.string "It used to say it was BILL's. This\n"
+	.string "morning it said LANETTE's.\p"
+	.string "It still finds my POKéMON. That's\n"
+	.string "all I ask of it.$"
 
 ViridianCity_PokemonCenter_1F_Text_PokeCenterInEveryTown::
-	.string "There's a POKéMON CENTER in every\n"
-	.string "town ahead.\p"
-	.string "They charge no money, so don't\n"
-	.string "be shy about healing POKéMON.$"
+	.string "There's a POKéMON CENTER in every town\n"
+	.string "ahead. They charge no money.\p"
+	.string "I counted on the way here. One of\n"
+	.string "them hasn't been built yet. They\l"
+	.string "healed me anyway.$"
 
 ViridianCity_PokemonCenter_1F_Text_PokeCentersHealMons::
-	.string "POKéMON CENTERS heal your tired,\n"
-	.string "hurt, or fainted POKéMON.\p"
-	.string "They make all POKéMON completely\n"
-	.string "healthy.$"
+	.string "Some wild POKéMON don't wait in the\n"
+	.string "grass anymore. They spot you, and\l"
+	.string "they charge.\p"
+	.string "Walk around behind them, or use a REPEL.\p"
+	.string "They aren't mean. They woke up in\n"
+	.string "the wrong century.$"
 

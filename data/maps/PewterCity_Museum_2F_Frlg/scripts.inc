@@ -53,20 +53,24 @@ Text_SeismicTossTaught::
 	.string "Keep it up.$"
 
 PewterCity_Museum_1F_Text_WhatsSpecialAboutMoonStone::
-	.string "MOON STONE, huh?\p"
-	.string "What's so special about it?\n"
-	.string "Looks like an ordinary rock to me.$"
+	.string "MOON STONE, huh? What's so\n"
+	.string "special about it? Looks like an\l"
+	.string "ordinary rock to me.\p"
+	.string "…All right. An ordinary rock\n"
+	.string "with two shadows.$"
 
 PewterCity_Museum_1F_Text_BoughtColorTVForMoonLanding::
-	.string "July 20, 1969!\p"
-	.string "Humankind first set foot on the\n"
-	.string "moon that day.\p"
-	.string "I bought a color TV just so I\n"
-	.string "could watch that news.$"
+	.string "July 20, 1969! Humankind first set foot\n"
+	.string "on the moon that day. I bought a color\l"
+	.string "TV just to watch it.\p"
+	.string "Last night it was on again. Live. This\n"
+	.string "time something waved back.$"
 
 PewterCity_Museum_1F_Text_RunningSpaceExhibitThisMonth::
-	.string "This month, we're running a space\n"
-	.string "exhibit.$"
+	.string "This month, we're running a space exhibit.\n"
+	.string "We planned it before all this.\p"
+	.string "It's never been so busy. Nobody looks at\n"
+	.string "the rockets. They look out the window.$"
 
 PewterCity_Museum_1F_Text_AskedDaddyToCatchPikachu::
 	.string "I want a PIKACHU!\n"
@@ -77,9 +81,14 @@ PewterCity_Museum_1F_Text_PikachuSoonIPromise::
 	.string "Yeah, a PIKACHU soon, I promise!$"
 
 PewterCity_Museum_1F_Text_SpaceShuttle::
-	.string "Space Shuttle$"
+	.string "SPACE SHUTTLE\p"
+	.string "“On loan from the MOSSDEEP SPACE\n"
+	.string "CENTER, HOENN. Please return by” …the\l"
+	.string "year has been changed three times.$"
 
 PewterCity_Museum_1F_Text_MeteoriteThatFellOnMtMoon::
-	.string "A meteorite that fell on MT. MOON.\n"
-	.string "It is thought to be a MOON STONE.$"
+	.string "A meteorite that fell on MT. MOON. It is\n"
+	.string "thought to be a MOON STONE.\p"
+	.string "In fresher ink: “Not the one\n"
+	.string "from the news.”$"
 

@@ -229,10 +229,10 @@ PewterCity_Museum_1F_Text_PleaseGoAround::
 	.string "あちらへ　おまわりください$"
 
 PewterCity_Museum_1F_Text_ShouldBeGratefulForLongLife::
-	.string "I should be grateful for my long\n"
-	.string "life.\p"
-	.string "Never did I think I would get to\n"
-	.string "see the bones of a dragon!$"
+	.string "I never thought I'd live to see the\n"
+	.string "bones of a dragon.\p"
+	.string "Then some of them got up and stretched.\n"
+	.string "I held the door.$"
 
 PewterCity_Museum_1F_Text_WantYouToGetAmberExamined::
 	.string "Ssh! Listen, I need to share a\n"
@@ -261,7 +261,8 @@ PewterCity_Museum_1F_Text_DontHaveSpaceForThis::
 
 PewterCity_Museum_1F_Text_WeHaveTwoFossilsOnExhibit::
 	.string "We have two fossils of rare,\n"
-	.string "prehistoric POKéMON on exhibit.$"
+	.string "prehistoric POKéMON on exhibit.\p"
+	.string "We had five. The others left on Tuesday.$"
 
 PewterCity_Museum_1F_Text_BeautifulPieceOfAmber::
 	.string "There is a beautiful piece of\n"
@@ -269,9 +270,13 @@ PewterCity_Museum_1F_Text_BeautifulPieceOfAmber::
 
 PewterCity_Museum_1F_Text_AerodactylFossil::
 	.string "AERODACTYL Fossil\n"
-	.string "A primitive and rare POKéMON.$"
+	.string "A primitive and rare POKéMON.\p"
+	.string "A card has been added: “This one is still\n"
+	.string "asleep. Please whisper.”$"
 
 PewterCity_Museum_1F_Text_KabutopsFossil::
 	.string "KABUTOPS Fossil\n"
-	.string "A primitive and rare POKéMON.$"
+	.string "A primitive and rare POKéMON.\p"
+	.string "Someone has left a saucer of water by\n"
+	.string "the glass. It's half empty.$"
 

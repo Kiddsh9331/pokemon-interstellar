@@ -12,7 +12,7 @@ PewterCity_Mart_EventScript_Boy::
 PewterCity_Mart_EventScript_Clerk::
 	lock
 	faceplayer
-	message gText_HowMayIServeYou
+	interstellar_message_random gText_HowMayIServeYou, Interstellar_Text_PewterCity_Mart_Welcome1, Interstellar_Text_PewterCity_Mart_Welcome2
 	waitmessage
 	pokemart PewterCity_Mart_Items
 	msgbox gText_PleaseComeAgain
@@ -34,13 +34,14 @@ PewterCity_Mart_Items::
 	end
 
 PewterCity_Mart_Text_BoughtWeirdFishFromShadyGuy::
-	.string "A shady old guy sucked me into\n"
-	.string "buying this weird fish POKéMON!\p"
-	.string "It's totally weak and it cost ¥500!$"
+	.string "A shady old guy sold me this weird\n"
+	.string "fish POKéMON for ¥500!\p"
+	.string "An hour later he tried again. Same fish,\n"
+	.string "same joke, younger mustache.$"
 
 PewterCity_Mart_Text_GoodThingsIfRaiseMonsDiligently::
 	.string "Good things can happen if you raise\n"
-	.string "POKéMON diligently.\p"
-	.string "Even the weak ones can surprise\n"
-	.string "you if you don't give up on them.$"
+	.string "POKéMON diligently. Even the weak ones.\p"
+	.string "That fish? In some other year it's a\n"
+	.string "GYARADOS, and somebody is very sorry.$"
 

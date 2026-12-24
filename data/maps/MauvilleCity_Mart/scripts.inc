@@ -4,7 +4,7 @@ MauvilleCity_Mart_MapScripts::
 MauvilleCity_Mart_EventScript_Clerk::
 	lock
 	faceplayer
-	message gText_HowMayIServeYou
+	interstellar_message_random gText_HowMayIServeYou, Interstellar_Text_MauvilleCity_Mart_Welcome1, Interstellar_Text_MauvilleCity_Mart_Welcome2
 	waitmessage
 	pokemart MauvilleCity_Mart_Pokemart
 	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
@@ -35,16 +35,17 @@ MauvilleCity_Mart_EventScript_Man::
 	end
 
 MauvilleCity_Mart_Text_ItemsToTemporarilyElevateStats:
-	.string "There are items that temporarily\n"
-	.string "elevate the stats of POKéMON.\p"
-	.string "The ones I know you use in battle\n"
-	.string "are X ATTACK and X DEFEND…\p"
-	.string "I do believe that there are others\n"
-	.string "like them.$"
+	.string "X ATTACK and X DEFEND raise a POKéMON's\n"
+	.string "stats in battle.\p"
+	.string "There used to be a third box, X SPECIAL.\n"
+	.string "Now there are two boxes, and the clerk\l"
+	.string "and I don't discuss it.$"
 
 MauvilleCity_Mart_Text_DecisionsDetermineBattle:
 	.string "Use a certain move, or use an item\n"
-	.string "instead…\p"
-	.string "The TRAINER's decisions determine how\n"
-	.string "battles turn out, I think.$"
+	.string "instead… A TRAINER's decisions\l"
+	.string "decide the battle.\p"
+	.string "I fought a girl who fell in last week. Her\n"
+	.string "POKéMON decided to become enormous. I\l"
+	.string "had no answer to that.$"
 

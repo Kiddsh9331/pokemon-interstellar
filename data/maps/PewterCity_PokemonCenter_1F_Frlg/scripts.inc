@@ -45,11 +45,10 @@ PewterCity_PokemonCenter_1F_EventScript_GBAKid2::
 	end
 
 PewterCity_PokemonCenter_1F_Text_TeamRocketMtMoonImOnPhone::
-	.string "What!?\p"
-	.string "TEAM ROCKET is at MT. MOON?\n"
-	.string "Huh?\p"
-	.string "I'm on the phone!\n"
-	.string "Scram!$"
+	.string "What!? A man in a ROCKET uniform is at MT.\n"
+	.string "MOON, asking what year it is?\p"
+	.string "…And what did you tell him? Huh? I'm\n"
+	.string "on the phone! Scram!$"
 
 PewterCity_PokemonCenter_1F_Text_Jigglypuff::
 	.string "JIGGLYPUFF: Puu pupuu!$"
@@ -62,12 +61,15 @@ PewterCity_PokemonCenter_1F_Text_WhenJiggylypuffSingsMonsGetDrowsy::
 	.string "Snore…$"
 
 PewterCity_PokemonCenter_1F_Text_TradingMyClefairyForPikachu::
-	.string "I really want a PIKACHU, so I'm\n"
-	.string "trading my CLEFAIRY for one.$"
+	.string "I really want a PIKACHU, so I'm trading\n"
+	.string "my CLEFAIRY for one.\p"
+	.string "My machine says we need a cable.\n"
+	.string "Hers says it's never heard of\l"
+	.string "cables. Same machine.$"
 
 PewterCity_PokemonCenter_1F_Text_TradingPikachuWithKid::
-	.string "I'm trading POKéMON with that kid\n"
-	.string "there.\p"
-	.string "I had two PIKACHU, so I figured\n"
-	.string "I might as well trade one.$"
+	.string "I caught one PIKACHU and woke up\n"
+	.string "with two. Same freckle.\p"
+	.string "I figured I might as well trade one. I\n"
+	.string "just can't tell which.$"
 

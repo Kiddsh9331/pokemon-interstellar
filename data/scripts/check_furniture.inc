@@ -1,27 +1,27 @@
 EventScript_PictureBookShelf::
-	msgbox Text_PictureBookShelf, MSGBOX_SIGN
+	interstellar_msgbox_random MSGBOX_SIGN, Text_PictureBookShelf, Interstellar_Text_Picture1
 	end
 
 EventScript_BookShelf::
-	msgbox Text_BookShelf, MSGBOX_SIGN
+	interstellar_msgbox_random MSGBOX_SIGN, Text_BookShelf, Interstellar_Text_Bookshelf1, Interstellar_Text_Bookshelf2, Interstellar_Text_Bookshelf3
 	end
 
 EventScript_PokemonCenterBookShelf::
-	msgbox Text_PokemonCenterBookShelf, MSGBOX_SIGN
+	interstellar_msgbox_random MSGBOX_SIGN, Text_PokemonCenterBookShelf, Interstellar_Text_Magazine1, Interstellar_Text_Magazine2
 	end
 
 EventScript_Vase::
-	msgbox Text_Vase, MSGBOX_SIGN
+	interstellar_msgbox_random MSGBOX_SIGN, Text_Vase, Interstellar_Text_Vase1
 	end
 
 EventScript_EmptyTrashCan::
-	msgbox Text_EmptyTrashCan, MSGBOX_SIGN
+	interstellar_msgbox_random MSGBOX_SIGN, Text_EmptyTrashCan, Interstellar_Text_Trash1, Interstellar_Text_Trash2
 	end
 
 EventScript_ShopShelf::
-	msgbox Text_ShopShelf, MSGBOX_SIGN
+	interstellar_msgbox_random MSGBOX_SIGN, Text_ShopShelf, Interstellar_Text_PokeMartShelf1, Interstellar_Text_PokeMartShelf2, Interstellar_Text_PokeMartShelf3
 	end
 
 EventScript_Blueprint::
-	msgbox Text_Blueprint, MSGBOX_SIGN
+	interstellar_msgbox_random MSGBOX_SIGN, Text_Blueprint, Interstellar_Text_Blueprints1, Interstellar_Text_Blueprints2
 	end

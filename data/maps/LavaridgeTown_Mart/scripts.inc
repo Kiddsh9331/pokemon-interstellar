@@ -4,7 +4,7 @@ LavaridgeTown_Mart_MapScripts::
 LavaridgeTown_Mart_EventScript_Clerk::
 	lock
 	faceplayer
-	message gText_HowMayIServeYou
+	interstellar_message_random gText_HowMayIServeYou, Interstellar_Text_LavaridgeTown_Mart_Welcome1, Interstellar_Text_LavaridgeTown_Mart_Welcome2
 	waitmessage
 	pokemart LavaridgeTown_Mart_Pokemart
 	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
@@ -38,7 +38,9 @@ LavaridgeTown_Mart_Text_XSpeedFirstStrike:
 	.string "strike--a decided advantage!$"
 
 LavaridgeTown_Mart_Text_LocalSpecialtyOnMtChimney:
-	.string "On MT. CHIMNEY's peak, there's a local\n"
-	.string "specialty that you can buy only there.\p"
-	.string "Give it to a POKéMON--it will be elated.$"
+	.string "There's a local specialty you could\n"
+	.string "only buy on MT. CHIMNEY's peak.\l"
+	.string "Baked on hot rock.\p"
+	.string "Now they've had to buy an oven. It isn't\n"
+	.string "the same. Don't tell them I said so.$"
 

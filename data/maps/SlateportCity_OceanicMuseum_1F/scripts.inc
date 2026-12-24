@@ -281,8 +281,9 @@ SlateportCity_OceanicMuseum_1F_Text_SternIsRoleModel:
 SlateportCity_OceanicMuseum_1F_Text_MustBePokemonWeDontKnow:
 	.string "The sea is vast without end, and\n"
 	.string "infinitely deep…\p"
-	.string "There must be many POKéMON that\n"
-	.string "we don't know about.$"
+	.string "I used to say there must be POKéMON in\n"
+	.string "it that we don't know about. There were.\l"
+	.string "They're in the harbor now.$"
 
 SlateportCity_OceanicMuseum_1F_Text_WantSeaPokemon:
 	.string "I want a sea POKéMON.\p"
@@ -321,13 +322,12 @@ SlateportCity_OceanicMuseum_1F_Text_WaterfallExperiment:
 	.string "WATERFALL using the ball's buoyancy.”$"
 
 SlateportCity_OceanicMuseum_1F_Text_OceanSoilDisplay:
-	.string "It's a sample of soil from the ocean\n"
-	.string "floor.\p"
-	.string "“Over many years, the remains of\n"
-	.string "life-forms settle at the bottom of\l"
-	.string "the sea, making sedimentary layers.\p"
-	.string "“By analyzing these layers, the\n"
-	.string "ancient past is revealed.”$"
+	.string "It's a sample of soil from\n"
+	.string "the ocean floor.\p"
+	.string "“By analyzing its layers, the ancient\n"
+	.string "past is revealed.”\p"
+	.string "The top layer is the oldest one.\n"
+	.string "Somebody has underlined that twice.$"
 
 SlateportCity_OceanicMuseum_1F_Text_BeachSandDisplay:
 	.string "It's a sample of beach sand.\p"
@@ -359,10 +359,10 @@ SlateportCity_OceanicMuseum_1F_Text_OceanicMinifact2:
 SlateportCity_OceanicMuseum_1F_Text_OceanicMinifact3:
 	.string "“OCEANIC MINIFACT 3\n"
 	.string "Which is bigger? The sea or land?\p"
-	.string "“The sea covers about 70% of\n"
-	.string "the planet, and the rest is land.\p"
-	.string "“The sea is therefore more than twice\n"
-	.string "the size of land.”$"
+	.string "“The sea covers about 70%\n"
+	.string "of the planet.”\p"
+	.string "The 70 has been crossed out.\n"
+	.string "“71 as of Monday.”$"
 
 SlateportCity_OceanicMuseum_1F_Text_FossilDisplay:
 	.string "It's a fossil with wavy ridges on it.\p"
@@ -374,8 +374,8 @@ SlateportCity_OceanicMuseum_1F_Text_FossilDisplay:
 	.string "called a ripple mark.”$"
 
 SlateportCity_OceanicMuseum_1F_Text_DepthMeasuringMachine:
-	.string "A strange machine is rotating under\n"
-	.string "a glass dome.\p"
-	.string "Maybe it's for measuring the depth\n"
-	.string "of something…$"
+	.string "A strange machine is rotating\n"
+	.string "under a glass dome.\p"
+	.string "It was built to measure how deep\n"
+	.string "something is. It used to point down.$"
 

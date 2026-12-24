@@ -10,10 +10,11 @@ PewterCity_House2_EventScript_LittleBoy::
 	end
 
 PewterCity_House2_Text_MonsLearnTechniquesAsTheyGrow::
-	.string "POKéMON learn new techniques as\n"
-	.string "they grow.\p"
-	.string "But some moves must be taught to\n"
-	.string "them by people.$"
+	.string "My grandson taught GEODUDE a move that\n"
+	.string "hasn't been thought of yet. He read it\l"
+	.string "off a disc that fell in.\p"
+	.string "It worked fine. I suppose a rock\n"
+	.string "doesn't check the date.$"
 
 PewterCity_House2_Text_MonsEasierCatchIfStatused::
 	.string "A POKéMON becomes easier to \n"

@@ -94,13 +94,16 @@ ViridianCity_School_EventScript_ExitBlackboard::
 	end
 
 ViridianCity_School_Text_TryingToMemorizeNotes::
-	.string "Whew! I'm trying to memorize all my\n"
-	.string "notes.$"
+	.string "Whew! I'm trying to memorize the types.\p"
+	.string "There were fifteen on the chart when I\n"
+	.string "went to lunch. Now there are seventeen.\p"
+	.string "The test is still on Friday.$"
 
 ViridianCity_School_Text_ReadBlackboardCarefully::
-	.string "Okay!\p"
-	.string "Be sure to read what's on the\n"
-	.string "blackboard carefully!$"
+	.string "Okay! Be sure to read what's on the\n"
+	.string "blackboard carefully!\p"
+	.string "If the writing changes halfway,\n"
+	.string "start over. We all do.$"
 
 ViridianCity_School_Text_NotebookFirstPage::
 	.string "Let's check out the notebook.\p"
@@ -142,8 +145,9 @@ ViridianCity_School_Text_TurnThePage::
 	.string "Turn the page?$"
 
 ViridianCity_School_Text_HeyDontLookAtMyNotes::
-	.string "GIRL: Hey!\n"
-	.string "Don't look at my notes!$"
+	.string "GIRL: Hey! Don't look at my notes!\p"
+	.string "…Huh. That last page isn't\n"
+	.string "my handwriting.$"
 
 ViridianCity_School_Text_BlackboardListsStatusProblems::
 	.string "The blackboard lists POKéMON\n"

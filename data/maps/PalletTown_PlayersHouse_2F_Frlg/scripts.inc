@@ -30,6 +30,8 @@ PalletTown_PlayersHouse_2F_EventScript_Sign::
 
 PalletTown_PlayersHouse_2F_Text_PlayedWithNES::
 	.string "{PLAYER} played with the NES.\p"
+	.string "The cartridge says it's for a machine\n"
+	.string "with two screens. It works anyway.\p"
 	.string "…Okay!\n"
 	.string "It's time to go!$"
 

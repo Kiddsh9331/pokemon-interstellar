@@ -738,8 +738,9 @@ MauvilleCity_GameCorner_Text_RouletteTablesDifferentRates:
 	.string "pick a table.$"
 
 MauvilleCity_GameCorner_Text_EasyToLoseTrackOfTime:
-	.string "It's easy to lose track of time in here. \n"
-	.string "I should get back to work.$"
+	.string "It's easy to lose track of time in here.\p"
+	.string "It's easy outside too, these days. In\n"
+	.string "here you at least do it on purpose.$"
 
 MauvilleCity_GameCorner_Text_CoinsAreNeededToPlay:
 	.string "COINS are needed to play here\n"

@@ -1,31 +1,31 @@
 @ Flavor text for interacting with various background objects
 
 EventScript_Bookshelf::
-	msgbox Text_Bookshelf, MSGBOX_SIGN
+	interstellar_msgbox_random MSGBOX_SIGN, Text_Bookshelf, Interstellar_Text_Bookshelf1, Interstellar_Text_Bookshelf2, Interstellar_Text_Bookshelf3
 	end
 
 EventScript_PokeMartShelf::
-	msgbox Text_PokeMartShelf, MSGBOX_SIGN
+	interstellar_msgbox_random MSGBOX_SIGN, Text_PokeMartShelf, Interstellar_Text_PokeMartShelf1, Interstellar_Text_PokeMartShelf2, Interstellar_Text_PokeMartShelf3
 	end
 
 EventScript_Food::
-	msgbox Text_Food, MSGBOX_SIGN
+	interstellar_msgbox_random MSGBOX_SIGN, Text_Food, Interstellar_Text_Food1, Interstellar_Text_Food2, Interstellar_Text_Food3
 	end
 
 EventScript_VideoGame::
-	msgbox Text_VideoGame, MSGBOX_SIGN
+	interstellar_msgbox_random MSGBOX_SIGN, Text_VideoGame, Interstellar_Text_VideoGame1, Interstellar_Text_VideoGame2, Interstellar_Text_VideoGame3
 	end
 
 EventScript_Computer::
-	msgbox Text_Computer, MSGBOX_SIGN
+	interstellar_msgbox_random MSGBOX_SIGN, Text_Computer, Interstellar_Text_Computer1, Interstellar_Text_Computer2, Interstellar_Text_Computer3
 	end
 
 EventScript_ImpressiveMachine::
-	msgbox Text_ImpressiveMachine, MSGBOX_SIGN
+	interstellar_msgbox_random MSGBOX_SIGN, Text_ImpressiveMachine, Interstellar_Text_Machine1
 	end
 
 EventScript_Blueprints::
-	msgbox Text_Blueprints, MSGBOX_SIGN
+	interstellar_msgbox_random MSGBOX_SIGN, Text_Blueprints, Interstellar_Text_Blueprints1, Interstellar_Text_Blueprints2
 	end
 
 EventScript_Burglary::
@@ -33,27 +33,27 @@ EventScript_Burglary::
 	end
 
 EventScript_PlayerFacingTVScreen::
-	msgbox Text_PlayerFacingTVScreen, MSGBOX_SIGN
+	interstellar_msgbox_random MSGBOX_SIGN, Text_PlayerFacingTVScreen, Interstellar_Text_TV1, Interstellar_Text_TV2, Interstellar_Text_TV3
 	end
 
 EventScript_Cabinet::
-	msgbox Text_DishesPlatesNeatlyLinedUp, MSGBOX_SIGN
+	interstellar_msgbox_random MSGBOX_SIGN, Text_DishesPlatesNeatlyLinedUp, Interstellar_Text_Cabinet1
 	end
 
 EventScript_Kitchen::
-	msgbox Text_Kitchen, MSGBOX_SIGN
+	interstellar_msgbox_random MSGBOX_SIGN, Text_Kitchen, Interstellar_Text_Kitchen1, Interstellar_Text_Kitchen2
 	end
 
 EventScript_Dresser::
-	msgbox Text_Dresser, MSGBOX_SIGN
+	interstellar_msgbox_random MSGBOX_SIGN, Text_Dresser, Interstellar_Text_Dresser1
 	end
 
 EventScript_Snacks::
-	msgbox Text_Snacks, MSGBOX_SIGN
+	interstellar_msgbox_random MSGBOX_SIGN, Text_Snacks, Interstellar_Text_Snacks1, Interstellar_Text_Snacks2
 	end
 
 EventScript_Painting::
-	msgbox Text_Painting, MSGBOX_SIGN
+	interstellar_msgbox_random MSGBOX_SIGN, Text_Painting, Interstellar_Text_Painting1, Interstellar_Text_Painting2
 	end
 
 EventScript_PowerPlantMachine::
@@ -61,11 +61,11 @@ EventScript_PowerPlantMachine::
 	end
 
 EventScript_Telephone::
-	msgbox Text_Telephone, MSGBOX_SIGN
+	interstellar_msgbox_random MSGBOX_SIGN, Text_Telephone, Interstellar_Text_Telephone1, Interstellar_Text_Telephone2
 	end
 
 EventScript_AdvertisingPoster::
-	msgbox Text_AdvertisingPoster, MSGBOX_SIGN
+	interstellar_msgbox_random MSGBOX_SIGN, Text_AdvertisingPoster, Interstellar_Text_AdvertisingPoster1, Interstellar_Text_AdvertisingPoster2
 	end
 
 EventScript_TastyFood::
@@ -73,11 +73,11 @@ EventScript_TastyFood::
 	end
 
 EventScript_TrashBin::
-	msgbox Text_TrashBin, MSGBOX_SIGN
+	interstellar_msgbox_random MSGBOX_SIGN, Text_TrashBin, Interstellar_Text_Trash1, Interstellar_Text_Trash2
 	end
 
 EventScript_Cup::
-	msgbox Text_Cup, MSGBOX_SIGN
+	interstellar_msgbox_random MSGBOX_SIGN, Text_Cup, Interstellar_Text_Cup1
 	end
 
 EventScript_PolishedWindow::

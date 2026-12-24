@@ -384,10 +384,12 @@ SlateportCity_PokemonFanClub_Text_PokemonDontLikeFainting:
 	.string "like you very much.$"
 
 SlateportCity_PokemonFanClub_Text_MonEnjoyedProtein:
-	.string "Do POKéMON enjoy having items used\n"
-	.string "on them?\p"
-	.string "Mine acted really happy when I gave\n"
-	.string "it some PROTEIN.$"
+	.string "Do POKéMON enjoy having items used on\n"
+	.string "them? Mine loved the PROTEIN from our\l"
+	.string "friends at the VERMILION FAN CLUB.\p"
+	.string "We wrote back to thank them. They'd\n"
+	.string "never heard of us. They said to try\l"
+	.string "again in a few years.$"
 
 SlateportCity_PokemonFanClub_Text_Skitty:
 	.string "SKITTY: Fffnyaaaah…$"

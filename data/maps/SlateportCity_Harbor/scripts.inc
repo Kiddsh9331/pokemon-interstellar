@@ -381,10 +381,12 @@ SlateportCity_Harbor_EventScript_TradedScanner::
 	end
 
 SlateportCity_Harbor_Text_FerryServiceUnavailable:
-	.string "I beg your pardon?\n"
-	.string "You're looking for a ship?\p"
-	.string "I'm sorry, the ferry service isn't\n"
-	.string "available at present…$"
+	.string "I beg your pardon? You're\n"
+	.string "looking for a ship?\p"
+	.string "I'm sorry, there are no ferries.\n"
+	.string "LILYCOVE isn't answering.\p"
+	.string "OLIVINE is, and we've never had\n"
+	.string "a line to OLIVINE.$"
 
 SlateportCity_Harbor_Text_MayISeeYourTicket:
 	.string "Hello, are you here for the ferry?\n"
@@ -418,10 +420,11 @@ SlateportCity_Harbor_Text_WhereWouldYouLikeToGo:
 	.string "Then, where would you like to go?$"
 
 SlateportCity_Harbor_Text_LoveToGoDeepUnderwaterSomeday:
-	.string "A journey to the bottom of the sea…\n"
-	.string "I wonder what it'd be like?\p"
-	.string "I'd love to go deep underwater like\n"
-	.string "that someday.$"
+	.string "For a ship to sail safely, we need\n"
+	.string "to know the weather. Now we need to\l"
+	.string "know the year, too.\p"
+	.string "Last week we docked before we'd left.\n"
+	.string "You should have seen the paperwork.$"
 
 SlateportCity_Harbor_Text_AbnormalWeather:
 	.string "For a ship to sail safely, we need to\n"

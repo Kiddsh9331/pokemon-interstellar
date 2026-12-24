@@ -19,7 +19,7 @@ ViridianCity_Mart_EventScript_HideQuestionnaire::
 ViridianCity_Mart_EventScript_Clerk::
 	lock
 	faceplayer
-	message gText_HowMayIServeYou
+	interstellar_message_random gText_HowMayIServeYou, Interstellar_Text_ViridianCity_Mart_Welcome1, Interstellar_Text_ViridianCity_Mart_Welcome2
 	waitmessage
 	pokemart ViridianCity_Mart_Items
 	msgbox gText_PleaseComeAgain
@@ -54,10 +54,13 @@ ViridianCity_Mart_Text_SayHiToOakForMe::
 	.string "PROF. OAK for me, too.$"
 
 ViridianCity_Mart_Text_ShopDoesGoodBusinessInAntidotes::
-	.string "This shop does good business in\n"
-	.string "ANTIDOTES, I've heard.$"
+	.string "This shop used to live off ANTIDOTES.\p"
+	.string "Now people come in for rope, lamps, and\n"
+	.string "a calendar they can trust.$"
 
 ViridianCity_Mart_Text_GotToBuySomePotions::
 	.string "I've got to buy some POTIONS.\p"
-	.string "You never know when your POKéMON\n"
-	.string "will need quick healing.$"
+	.string "The label says one price, the till\n"
+	.string "says another, and grandma swears\l"
+	.string "it was half that.\p"
+	.string "I think they're all right.$"

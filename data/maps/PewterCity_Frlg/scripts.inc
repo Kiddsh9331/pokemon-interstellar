@@ -744,25 +744,26 @@ Text_DreamEaterTaught::
 	.string "I…can't eat…anymore…$"
 
 PewterCity_Text_ClefairyCameFromMoon::
-	.string "CLEFAIRY came from the moon.\n"
-	.string "That's what the rumor is.\p"
-	.string "They appeared after MOON STONES\n"
-	.string "fell on MT. MOON.$"
+	.string "CLEFAIRY came from the moon. That's\n"
+	.string "what the rumor is.\p"
+	.string "Last winter I'd have laughed. Now I'd\n"
+	.string "only ask which moon.$"
 
 PewterCity_Text_BrockOnlySeriousTrainerHere::
-	.string "There aren't many serious POKéMON\n"
-	.string "TRAINERS here.\p"
-	.string "They're all like BUG CATCHERS,\n"
-	.string "you know, just hobbyists.\p"
-	.string "But PEWTER GYM's BROCK isn't like\n"
-	.string "that, not one bit.$"
+	.string "There aren't many serious\n"
+	.string "TRAINERS here. BROCK isn't like\l"
+	.string "the rest, not one bit.\p"
+	.string "He hasn't slept since the fossils woke\n"
+	.string "up. One was afraid of the snow. He sat\l"
+	.string "with it all night.$"
 
 PewterCity_Text_DidYouCheckOutMuseum::
 	.string "Did you check out the MUSEUM?$"
 
 PewterCity_Text_WerentThoseFossilsAmazing::
-	.string "Weren't those fossils from MT. MOON\n"
-	.string "amazing?$"
+	.string "Weren't those fossils from\n"
+	.string "MT. MOON amazing?\p"
+	.string "One of them looked back at me.$"
 
 PewterCity_Text_ReallyYouHaveToGo::
 	.string "Really?\n"
@@ -782,8 +783,11 @@ PewterCity_Text_ThatsRightItsHardWork::
 	.string "It's hard work!$"
 
 PewterCity_Text_SprayingRepelToKeepWildMonsOut::
-	.string "I'm spraying REPEL to keep wild\n"
-	.string "POKéMON out of my garden!$"
+	.string "I'm spraying REPEL to keep wild POKéMON\n"
+	.string "out of my garden!\p"
+	.string "The tulips came up from a spring\n"
+	.string "we haven't had yet. I'd like to\l"
+	.string "see it through.$"
 
 PewterCity_Text_BrocksLookingForChallengersFollowMe::
 	.string "You're a TRAINER, right?\p"
@@ -816,7 +820,8 @@ PewterCity_Text_GymSign::
 
 PewterCity_Text_CitySign::
 	.string "PEWTER CITY\n"
-	.string "A Stone Gray City$"
+	.string "A Stone Gray City\p"
+	.string "Someone has added: “Snow not included.”$"
 
 PewterCity_Text_OhPlayer::
 	.string "Oh, {PLAYER}{KUN}!$"
