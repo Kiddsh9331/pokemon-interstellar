@@ -29,6 +29,9 @@
 #include "constants/trainers.h"
 #include "constants/battle_anim.h"
 #include "constants/battle_partner.h"
+#include "constants/maps.h"
+#include "constants/map_types.h"
+#include "constants/rtc.h"
 #include "data/battle_environment.h"
 
 // .rodata
@@ -875,15 +878,21 @@ extern const u16 gBattleEnvironmentPalette_PondWaterTwilight[];
 extern const u16 gBattleEnvironmentPalette_PondWaterNight[];
 extern const u16 gBattleEnvironmentPalette_RockTwilight[];
 extern const u16 gBattleEnvironmentPalette_RockNight[];
+extern const u16 gBattleEnvironmentPalette_FallsTwilight[];
+extern const u16 gBattleEnvironmentPalette_FallsNight[];
+extern const u16 gBattleEnvironmentPalette_MarshTwilight[];
+extern const u16 gBattleEnvironmentPalette_MarshNight[];
 static const u16 *const sBattleEnvironmentTimePalettes[BATTLE_ENVIRONMENT_COUNT][2] =
 {
     [BATTLE_ENVIRONMENT_GRASS] = {gBattleEnvironmentPalette_TallGrassTwilight, gBattleEnvironmentPalette_TallGrassNight},
     [BATTLE_ENVIRONMENT_PLAIN] = {gBattleEnvironmentPalette_TallGrassTwilight, gBattleEnvironmentPalette_TallGrassNight},
-    [BATTLE_ENVIRONMENT_LONG_GRASS] = {NULL, gBattleEnvironmentPalette_LongGrassNight},
+    [BATTLE_ENVIRONMENT_LONG_GRASS] = {gBattleEnvironmentPalette_TallGrassTwilight, gBattleEnvironmentPalette_LongGrassNight},
     [BATTLE_ENVIRONMENT_SAND] = {gBattleEnvironmentPalette_SandTwilight, gBattleEnvironmentPalette_SandNight},
     [BATTLE_ENVIRONMENT_WATER] = {gBattleEnvironmentPalette_WaterTwilight, gBattleEnvironmentPalette_WaterNight},
     [BATTLE_ENVIRONMENT_POND] = {gBattleEnvironmentPalette_PondWaterTwilight, gBattleEnvironmentPalette_PondWaterNight},
     [BATTLE_ENVIRONMENT_MOUNTAIN] = {gBattleEnvironmentPalette_RockTwilight, gBattleEnvironmentPalette_RockNight},
+    [BATTLE_ENVIRONMENT_FALLS] = {gBattleEnvironmentPalette_FallsTwilight, gBattleEnvironmentPalette_FallsNight},
+    [BATTLE_ENVIRONMENT_MARSH] = {gBattleEnvironmentPalette_MarshTwilight, gBattleEnvironmentPalette_MarshNight},
 };
 
 static const u16 *GetBattleEnvironmentPalette(u16 environment)
@@ -904,6 +913,11 @@ static const u16 *GetBattleEnvironmentPalette(u16 environment)
     switch (GetTimeOfDay())
     {
     case TIME_MORNING:
+        // The map is halfway to full daylight here; the low sun belongs to the hours before it
+        if (gLocalTime.hours >= (MORNING_HOUR_BEGIN + MORNING_HOUR_END) / 2)
+            return palette;
+        slot = 0;
+        break;
     case TIME_EVENING:
         slot = 0;
         break;
@@ -940,6 +954,49 @@ static void LoadBattleEnvironmentEntryGfx(u16 environment)
     DecompressDataWithHeaderVram(gBattleEnvironmentInfo[environment].entry.tilemap, (void *)BG_SCREEN_ADDR(28));
 }
 
+static bool32 IsOnMap(u32 map)
+{
+    return gSaveBlock1Ptr->location.mapGroup == (map >> 8) && gSaveBlock1Ptr->location.mapNum == (map & 0xFF);
+}
+
+// Some places have a picture of their own. This only changes what is drawn: gBattleEnvironment
+// (Nature Power, Secret Power, Camouflage, form changes) stays what the tile says.
+static u8 GetBattleEnvironmentArt(u8 environment)
+{
+#if IS_FRLG
+    if (IsOnMap(MAP_INTERSTELLAR_RIFT_CHAMBER))
+        return BATTLE_ENVIRONMENT_SPACE;
+    if (IsOnMap(MAP_MT_CHIMNEY) || IsOnMap(MAP_JAGGED_PASS))
+    {
+        switch (environment)
+        {
+        case BATTLE_ENVIRONMENT_GRASS:
+        case BATTLE_ENVIRONMENT_LONG_GRASS:
+        case BATTLE_ENVIRONMENT_PLAIN:
+        case BATTLE_ENVIRONMENT_MOUNTAIN:
+            return BATTLE_ENVIRONMENT_FALLS;
+        case BATTLE_ENVIRONMENT_WATER: // a crater lake, not the open sea
+            return BATTLE_ENVIRONMENT_POND;
+        }
+    }
+#endif
+    if (environment == BATTLE_ENVIRONMENT_POND && gMapHeader.mapType == MAP_TYPE_UNDERGROUND)
+        return BATTLE_ENVIRONMENT_CAVE_WATER;
+    return environment;
+}
+
+// The FireRed classes count as well. WATTSON at NEW MAUVILLE is a leader too, but has no arena there.
+static bool32 IsLeaderInGym(u32 trainerClass)
+{
+    return trainerClass == TRAINER_CLASS_LEADER
+        || (trainerClass == TRAINER_CLASS_LEADER_FRLG && GetCurrentMapBattleScene() == MAP_BATTLE_SCENE_GYM);
+}
+
+static bool32 IsChampion(u32 trainerClass)
+{
+    return trainerClass == TRAINER_CLASS_CHAMPION || trainerClass == TRAINER_CLASS_CHAMPION_FRLG;
+}
+
 static u8 GetBattleEnvironmentOverride(void)
 {
     u8 battleScene = GetCurrentMapBattleScene();
@@ -963,20 +1020,20 @@ static u8 GetBattleEnvironmentOverride(void)
         case SPECIES_RAYQUAZA:
             return BATTLE_ENVIRONMENT_RAYQUAZA;
         default:
-            return gBattleEnvironment;
+            return GetBattleEnvironmentArt(gBattleEnvironment);
         }
     }
     else if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
     {
         u32 trainerClass = GetTrainerClassFromId(TRAINER_BATTLE_PARAM.opponentA);
-        if (trainerClass == TRAINER_CLASS_LEADER)
+        if (IsLeaderInGym(trainerClass))
             return BATTLE_ENVIRONMENT_LEADER;
-        else if (trainerClass == TRAINER_CLASS_CHAMPION)
+        else if (IsChampion(trainerClass))
             return BATTLE_ENVIRONMENT_CHAMPION;
     }
 
     if (battleScene == MAP_BATTLE_SCENE_NORMAL)
-        return gBattleEnvironment;
+        return GetBattleEnvironmentArt(gBattleEnvironment);
 
     return GetBattleEnvironmentByMapScene(battleScene);
 }
@@ -1358,7 +1415,7 @@ void DrawBattleEntryBackground(void)
         if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
         {
             enum TrainerClassID trainerClass = GetTrainerClassFromId(TRAINER_BATTLE_PARAM.opponentA);
-            if (trainerClass == TRAINER_CLASS_LEADER || trainerClass == TRAINER_CLASS_CHAMPION)
+            if (IsLeaderInGym(trainerClass) || IsChampion(trainerClass))
             {
                 LoadBattleEnvironmentEntryGfx(GetBattleEnvironmentOverride());
                 return;

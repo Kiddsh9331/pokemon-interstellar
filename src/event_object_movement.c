@@ -1850,7 +1850,7 @@ u16 LoadSheetGraphicsInfo(const struct ObjectEventGraphicsInfo *info, u16 uuid, 
 }
 
 // ---------------------------------------------------------------------------
-// Interstellar: rift sprites. Holes in the ground (three sizes, three shapes
+// Interstellar: rift sprites. Scars in the ground (three sizes, several kinds of
 // each) and things that stand up in the air (gates and veils).
 // ---------------------------------------------------------------------------
 enum InterstellarRiftShape
@@ -1885,11 +1885,50 @@ static enum InterstellarRiftShape GetInterstellarRiftShape(u32 graphicsId)
     }
 }
 
+// How many kinds of scar each size has. The sheets are ordered so that two
+// neighbouring frames are never the same kind: shattered ground, fissure,
+// crystals, shattered, whirl, lifted slabs, fissure, and so on.
+#define RIFT_KINDS       11
+#define RIFT_KINDS_SMALL 7
+
+// Scars take turns: the first one on a map shows some kind, the second one the
+// next kind, so a screen with several of them never repeats itself. Where a map
+// starts counting changes with every launch, like the layout of the rifts, and
+// stays put while the game runs, so a scar looks the same when you walk back.
+static u32 GetInterstellarScarFrame(const struct ObjectEvent *objectEvent, u32 count)
+{
+    const struct MapHeader *map = Overworld_GetMapHeaderByGroupAndId(objectEvent->mapGroup, objectEvent->mapNum);
+    u32 i, turn = Interstellar_GetRiftSeed() + objectEvent->mapGroup * 5 + objectEvent->mapNum * 3;
+
+    if (map == NULL || map->events == NULL)
+        return turn % count;
+
+    for (i = 0; i < map->events->objectEventCount; i++)
+    {
+        const struct ObjectEventTemplate *template = &map->events->objectEvents[i];
+
+        if (template->localId == objectEvent->localId)
+            break;
+        switch (GetInterstellarRiftShape(template->graphicsId))
+        {
+        case RIFT_SHAPE_HOLE_LARGE:
+        case RIFT_SHAPE_HOLE_MEDIUM:
+        case RIFT_SHAPE_HOLE_SMALL:
+            turn++;
+            break;
+        default:
+            break;
+        }
+    }
+    return turn % count;
+}
+
 // Sprites are bottom-aligned to their tile. A hole has to sit centred on the tile
-// it blocks instead, so nudge the larger ones down. The shape comes from the
-// position, so a scar looks the same every time the player walks back past it.
+// it blocks instead, so nudge the larger ones down.
 static void SetUpInterstellarRiftSprite(struct ObjectEvent *objectEvent, struct Sprite *sprite)
 {
+    u32 count = RIFT_KINDS;
+
     switch (GetInterstellarRiftShape(objectEvent->graphicsId))
     {
     case RIFT_SHAPE_HOLE_LARGE:
@@ -1899,11 +1938,12 @@ static void SetUpInterstellarRiftSprite(struct ObjectEvent *objectEvent, struct 
         sprite->y2 = 5;
         break;
     case RIFT_SHAPE_HOLE_SMALL:
+        count = RIFT_KINDS_SMALL;
         break;
     default:
         return;
     }
-    StartSpriteAnim(sprite, (objectEvent->currentCoords.x * 5 + objectEvent->currentCoords.y * 3) % 3);
+    StartSpriteAnim(sprite, GetInterstellarScarFrame(objectEvent, count));
 }
 
 // The tiles a rift's picture covers. NPCs that wander on their own keep out of

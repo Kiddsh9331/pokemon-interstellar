@@ -282,6 +282,7 @@ extern const u16 gBattleEnvironmentPalette_Rayquaza[];
 extern const u16 gBattleEnvironmentPalette_Kyogre[];
 extern const u16 gBattleEnvironmentPalette_Groudon[];
 extern const u16 gBattleEnvironmentPalette_BuildingGym[];
+extern const u16 gBattleEnvironmentPalette_GymHall[];
 extern const u16 gBattleEnvironmentPalette_BuildingLeader[];
 extern const u16 gBattleEnvironmentPalette_StadiumAqua[];
 extern const u16 gBattleEnvironmentPalette_StadiumMagma[];
@@ -295,6 +296,18 @@ extern const u32 gBattleEnvironmentTilemap_Volcano[];
 extern const u32 gBattleEnvironmentAnimTiles_Volcano[];
 extern const u32 gBattleEnvironmentAnimTilemap_Volcano[];
 extern const u16 gBattleEnvironmentPalette_Volcano[];
+extern const u32 gBattleEnvironmentTiles_Falls[];
+extern const u32 gBattleEnvironmentTilemap_Falls[];
+extern const u16 gBattleEnvironmentPalette_Falls[];
+extern const u32 gBattleEnvironmentTiles_Marsh[];
+extern const u32 gBattleEnvironmentTilemap_Marsh[];
+extern const u16 gBattleEnvironmentPalette_Marsh[];
+extern const u32 gBattleEnvironmentTiles_Rift[];
+extern const u32 gBattleEnvironmentTilemap_Rift[];
+extern const u16 gBattleEnvironmentPalette_Rift[];
+extern const u32 gBattleEnvironmentTiles_CaveWater[];
+extern const u32 gBattleEnvironmentTilemap_CaveWater[];
+extern const u16 gBattleEnvironmentPalette_CaveWater[];
 
 // Pokédex
 extern const u32 gPokedexInterface_Gfx[];

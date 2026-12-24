@@ -1193,30 +1193,42 @@ static const union AnimCmd sAnim_HoOhStayStill[] =
     ANIMCMD_JUMP(0),
 };
 
-// Interstellar: rift scars come in three shapes a size. Which one a scar gets is
-// picked once from its position (SetUpInterstellarRiftSprite); none of them move.
-static const union AnimCmd sAnim_RiftShape0[] =
-{
-    ANIMCMD_FRAME(0, 32),
-    ANIMCMD_JUMP(0),
+// Interstellar: every rift scar sheet holds several kinds -- shattered ground, a
+// fissure, crystals, a whirl of stars, lifted slabs -- one still frame each.
+// SetUpInterstellarRiftSprite picks the frame; none of them move.
+#define RIFT_SHAPE_ANIM(n)                          \
+static const union AnimCmd sAnim_RiftShape##n[] =   \
+{                                                   \
+    ANIMCMD_FRAME(n, 32),                           \
+    ANIMCMD_JUMP(0),                                \
 };
 
-static const union AnimCmd sAnim_RiftShape1[] =
-{
-    ANIMCMD_FRAME(1, 32),
-    ANIMCMD_JUMP(0),
-};
+RIFT_SHAPE_ANIM(0)
+RIFT_SHAPE_ANIM(1)
+RIFT_SHAPE_ANIM(2)
+RIFT_SHAPE_ANIM(3)
+RIFT_SHAPE_ANIM(4)
+RIFT_SHAPE_ANIM(5)
+RIFT_SHAPE_ANIM(6)
+RIFT_SHAPE_ANIM(7)
+RIFT_SHAPE_ANIM(8)
+RIFT_SHAPE_ANIM(9)
+RIFT_SHAPE_ANIM(10)
 
-static const union AnimCmd sAnim_RiftShape2[] =
-{
-    ANIMCMD_FRAME(2, 32),
-    ANIMCMD_JUMP(0),
-};
+#undef RIFT_SHAPE_ANIM
 
 static const union AnimCmd *const sAnimTable_InterstellarRift[] = {
     sAnim_RiftShape0,
     sAnim_RiftShape1,
     sAnim_RiftShape2,
+    sAnim_RiftShape3,
+    sAnim_RiftShape4,
+    sAnim_RiftShape5,
+    sAnim_RiftShape6,
+    sAnim_RiftShape7,
+    sAnim_RiftShape8,
+    sAnim_RiftShape9,
+    sAnim_RiftShape10,
 };
 
 static const union AnimCmd *const sAnimTable_Inanimate[] = {

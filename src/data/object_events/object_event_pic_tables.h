@@ -2542,18 +2542,38 @@ static const struct SpriteFrameImage sPicTable_InterstellarRiftScar[] = {
     overworld_frame(gObjectEventPic_InterstellarRiftScar, 8, 8, 0),
     overworld_frame(gObjectEventPic_InterstellarRiftScar, 8, 8, 1),
     overworld_frame(gObjectEventPic_InterstellarRiftScar, 8, 8, 2),
+    overworld_frame(gObjectEventPic_InterstellarRiftScar, 8, 8, 3),
+    overworld_frame(gObjectEventPic_InterstellarRiftScar, 8, 8, 4),
+    overworld_frame(gObjectEventPic_InterstellarRiftScar, 8, 8, 5),
+    overworld_frame(gObjectEventPic_InterstellarRiftScar, 8, 8, 6),
+    overworld_frame(gObjectEventPic_InterstellarRiftScar, 8, 8, 7),
+    overworld_frame(gObjectEventPic_InterstellarRiftScar, 8, 8, 8),
+    overworld_frame(gObjectEventPic_InterstellarRiftScar, 8, 8, 9),
+    overworld_frame(gObjectEventPic_InterstellarRiftScar, 8, 8, 10),
 };
 
 static const struct SpriteFrameImage sPicTable_InterstellarRiftBlight[] = {
     overworld_frame(gObjectEventPic_InterstellarRiftBlight, 2, 2, 0),
     overworld_frame(gObjectEventPic_InterstellarRiftBlight, 2, 2, 1),
     overworld_frame(gObjectEventPic_InterstellarRiftBlight, 2, 2, 2),
+    overworld_frame(gObjectEventPic_InterstellarRiftBlight, 2, 2, 3),
+    overworld_frame(gObjectEventPic_InterstellarRiftBlight, 2, 2, 4),
+    overworld_frame(gObjectEventPic_InterstellarRiftBlight, 2, 2, 5),
+    overworld_frame(gObjectEventPic_InterstellarRiftBlight, 2, 2, 6),
 };
 
 static const struct SpriteFrameImage sPicTable_InterstellarRiftScarMed[] = {
     overworld_frame(gObjectEventPic_InterstellarRiftScarMed, 4, 4, 0),
     overworld_frame(gObjectEventPic_InterstellarRiftScarMed, 4, 4, 1),
     overworld_frame(gObjectEventPic_InterstellarRiftScarMed, 4, 4, 2),
+    overworld_frame(gObjectEventPic_InterstellarRiftScarMed, 4, 4, 3),
+    overworld_frame(gObjectEventPic_InterstellarRiftScarMed, 4, 4, 4),
+    overworld_frame(gObjectEventPic_InterstellarRiftScarMed, 4, 4, 5),
+    overworld_frame(gObjectEventPic_InterstellarRiftScarMed, 4, 4, 6),
+    overworld_frame(gObjectEventPic_InterstellarRiftScarMed, 4, 4, 7),
+    overworld_frame(gObjectEventPic_InterstellarRiftScarMed, 4, 4, 8),
+    overworld_frame(gObjectEventPic_InterstellarRiftScarMed, 4, 4, 9),
+    overworld_frame(gObjectEventPic_InterstellarRiftScarMed, 4, 4, 10),
 };
 static const struct SpriteFrameImage sPicTable_InterstellarRiftVeil[] = {
     overworld_frame(gObjectEventPic_InterstellarRiftVeil, 4, 4, 0),

@@ -194,6 +194,16 @@ static bool32 IsRandomisableRift(const struct ObjectEventTemplate *t)
         || t->graphicsId == OBJ_EVENT_GFX_INTERSTELLAR_RIFT_BLIGHT;
 }
 
+// One roll per launch, taken the first time anything asks for it.
+u32 Interstellar_GetRiftSeed(void)
+{
+    // Entropy: RNG state plus how many frames the player spent getting
+    // here (title screen dwell time differs every launch).
+    if (sRiftSeed == 0)
+        sRiftSeed = (Random32() ^ (gMain.vblankCounter1 * 2654435761u)) | 1;
+    return sRiftSeed;
+}
+
 void Interstellar_RandomiseRifts(void)
 {
     const struct RiftSpotList *list = NULL;
@@ -216,15 +226,8 @@ void Interstellar_RandomiseRifts(void)
     if (list == NULL)
         return;
 
-    if (sRiftSeed == 0)
-    {
-        // Entropy: RNG state plus how many frames the player spent getting
-        // here (title screen dwell time differs every launch).
-        sRiftSeed = (Random32() ^ (gMain.vblankCounter1 * 2654435761u)) | 1;
-    }
-
     // One stream per map, so re-entering a map during a session is stable.
-    stream = sRiftSeed ^ (list->mapGroup * 2654435761u) ^ (list->mapNum * 2246822519u);
+    stream = Interstellar_GetRiftSeed() ^ (list->mapGroup * 2654435761u) ^ (list->mapNum * 2246822519u);
 
     count = list->count;
     if (count > MAX_RIFT_SPOTS)

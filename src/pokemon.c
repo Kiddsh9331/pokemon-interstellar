@@ -5008,8 +5008,11 @@ void AdjustFriendship(struct Pokemon *mon, u8 event)
 
             enum TrainerClassID opponentTrainerClass = GetTrainerClassFromId(TRAINER_BATTLE_PARAM.opponentA);
             if (!(opponentTrainerClass == TRAINER_CLASS_LEADER
+                || opponentTrainerClass == TRAINER_CLASS_LEADER_FRLG
                 || opponentTrainerClass == TRAINER_CLASS_ELITE_FOUR
-                || opponentTrainerClass == TRAINER_CLASS_CHAMPION))
+                || opponentTrainerClass == TRAINER_CLASS_ELITE_FOUR_FRLG
+                || opponentTrainerClass == TRAINER_CLASS_CHAMPION
+                || opponentTrainerClass == TRAINER_CLASS_CHAMPION_FRLG))
                 return;
         }
 
