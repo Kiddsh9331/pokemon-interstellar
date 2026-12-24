@@ -219,7 +219,7 @@
     {
       "type": "trigger",
       "x": 7,
-      "y": 19,
+      "y": 18,
       "elevation": 0,
       "var": "VAR_TEMP_D",
       "var_value": "0",
@@ -228,7 +228,7 @@
     {
       "type": "trigger",
       "x": 8,
-      "y": 19,
+      "y": 18,
       "elevation": 0,
       "var": "VAR_TEMP_D",
       "var_value": "0",
@@ -237,7 +237,7 @@
     {
       "type": "trigger",
       "x": 9,
-      "y": 19,
+      "y": 18,
       "elevation": 0,
       "var": "VAR_TEMP_D",
       "var_value": "0",
@@ -246,7 +246,7 @@
     {
       "type": "trigger",
       "x": 10,
-      "y": 19,
+      "y": 18,
       "elevation": 0,
       "var": "VAR_TEMP_D",
       "var_value": "0",

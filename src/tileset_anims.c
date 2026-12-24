@@ -30,6 +30,7 @@ static void TilesetAnim_Dewford(u16);
 static void TilesetAnim_Slateport(u16);
 static void TilesetAnim_Mauville(u16);
 static void TilesetAnim_Lavaridge(u16);
+static void TilesetAnim_InterstellarJaggedPass(u16);
 static void TilesetAnim_EverGrande(u16);
 static void TilesetAnim_Pacifidlog(u16);
 static void TilesetAnim_Sootopolis(u16);
@@ -159,6 +160,22 @@ const u16 *const gTilesetAnims_General_LandWaterEdge[] = {
     gTilesetAnims_General_LandWaterEdge_Frame1,
     gTilesetAnims_General_LandWaterEdge_Frame2,
     gTilesetAnims_General_LandWaterEdge_Frame3
+};
+
+// Interstellar: the river down Jagged Pass. One sheet per step; the tiles sit
+// in one run at INTERSTELLAR_RIVER_TILE of the map's own tileset.
+#define INTERSTELLAR_RIVER_TILE 160
+
+const u16 gTilesetAnims_InterstellarJaggedPass_River_Frame0[] = INCGFX_U16("data/tilesets/secondary/interstellar_jagged_pass/anim/river/0.png", ".4bpp", "-num_tiles 165 -Wnum_tiles");
+const u16 gTilesetAnims_InterstellarJaggedPass_River_Frame1[] = INCGFX_U16("data/tilesets/secondary/interstellar_jagged_pass/anim/river/1.png", ".4bpp", "-num_tiles 165 -Wnum_tiles");
+const u16 gTilesetAnims_InterstellarJaggedPass_River_Frame2[] = INCGFX_U16("data/tilesets/secondary/interstellar_jagged_pass/anim/river/2.png", ".4bpp", "-num_tiles 165 -Wnum_tiles");
+const u16 gTilesetAnims_InterstellarJaggedPass_River_Frame3[] = INCGFX_U16("data/tilesets/secondary/interstellar_jagged_pass/anim/river/3.png", ".4bpp", "-num_tiles 165 -Wnum_tiles");
+
+const u16 *const gTilesetAnims_InterstellarJaggedPass_River[] = {
+    gTilesetAnims_InterstellarJaggedPass_River_Frame0,
+    gTilesetAnims_InterstellarJaggedPass_River_Frame1,
+    gTilesetAnims_InterstellarJaggedPass_River_Frame2,
+    gTilesetAnims_InterstellarJaggedPass_River_Frame3
 };
 
 const u16 gTilesetAnims_Lavaridge_Steam_Frame0[] = INCGFX_U16("data/tilesets/secondary/lavaridge/anim/steam/0.png", ".4bpp");
@@ -741,6 +758,13 @@ void InitTilesetAnim_Lavaridge(void)
     sSecondaryTilesetAnimCallback = TilesetAnim_Lavaridge;
 }
 
+void InitTilesetAnim_InterstellarJaggedPass(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = sPrimaryTilesetAnimCounterMax;
+    sSecondaryTilesetAnimCallback = TilesetAnim_InterstellarJaggedPass;
+}
+
 void InitTilesetAnim_Fallarbor(void)
 {
     sSecondaryTilesetAnimCounter = 0;
@@ -921,6 +945,15 @@ static void TilesetAnim_Lavaridge(u16 timer)
         QueueAnimTiles_Lavaridge_Steam(timer / 16);
     if (timer % 16 == 1)
         QueueAnimTiles_Lavaridge_Lava(timer / 16);
+}
+
+static void TilesetAnim_InterstellarJaggedPass(u16 timer)
+{
+    if (timer % 8 == 5)
+    {
+        u16 i = (timer / 8) % ARRAY_COUNT(gTilesetAnims_InterstellarJaggedPass_River);
+        AppendTilesetAnimToBuffer(gTilesetAnims_InterstellarJaggedPass_River[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + INTERSTELLAR_RIVER_TILE)), sizeof(gTilesetAnims_InterstellarJaggedPass_River_Frame0));
+    }
 }
 
 static void TilesetAnim_EverGrande(u16 timer)

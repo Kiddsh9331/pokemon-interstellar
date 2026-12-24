@@ -486,7 +486,7 @@
     {
       "type": "trigger",
       "x": 16,
-      "y": 0,
+      "y": 1,
       "elevation": 0,
       "var": "VAR_TEMP_D",
       "var_value": "0",
@@ -495,7 +495,7 @@
     {
       "type": "trigger",
       "x": 17,
-      "y": 0,
+      "y": 1,
       "elevation": 0,
       "var": "VAR_TEMP_D",
       "var_value": "0",
@@ -504,7 +504,7 @@
     {
       "type": "trigger",
       "x": 18,
-      "y": 0,
+      "y": 1,
       "elevation": 0,
       "var": "VAR_TEMP_D",
       "var_value": "0",
@@ -513,7 +513,7 @@
     {
       "type": "trigger",
       "x": 19,
-      "y": 0,
+      "y": 1,
       "elevation": 0,
       "var": "VAR_TEMP_D",
       "var_value": "0",
@@ -522,7 +522,7 @@
     {
       "type": "trigger",
       "x": 20,
-      "y": 0,
+      "y": 1,
       "elevation": 0,
       "var": "VAR_TEMP_D",
       "var_value": "0",
@@ -531,7 +531,7 @@
     {
       "type": "trigger",
       "x": 22,
-      "y": 0,
+      "y": 1,
       "elevation": 0,
       "var": "VAR_TEMP_D",
       "var_value": "0",
@@ -540,7 +540,7 @@
     {
       "type": "trigger",
       "x": 23,
-      "y": 0,
+      "y": 1,
       "elevation": 0,
       "var": "VAR_TEMP_D",
       "var_value": "0",
@@ -549,7 +549,7 @@
     {
       "type": "trigger",
       "x": 24,
-      "y": 0,
+      "y": 1,
       "elevation": 0,
       "var": "VAR_TEMP_D",
       "var_value": "0",
@@ -585,7 +585,7 @@
     {
       "type": "trigger",
       "x": 30,
-      "y": 0,
+      "y": 1,
       "elevation": 0,
       "var": "VAR_TEMP_D",
       "var_value": "0",
@@ -594,7 +594,7 @@
     {
       "type": "trigger",
       "x": 31,
-      "y": 0,
+      "y": 1,
       "elevation": 0,
       "var": "VAR_TEMP_D",
       "var_value": "0",
@@ -603,7 +603,7 @@
     {
       "type": "trigger",
       "x": 32,
-      "y": 0,
+      "y": 1,
       "elevation": 0,
       "var": "VAR_TEMP_D",
       "var_value": "0",
@@ -612,7 +612,7 @@
     {
       "type": "trigger",
       "x": 33,
-      "y": 0,
+      "y": 1,
       "elevation": 0,
       "var": "VAR_TEMP_D",
       "var_value": "0",
@@ -621,7 +621,7 @@
     {
       "type": "trigger",
       "x": 34,
-      "y": 0,
+      "y": 1,
       "elevation": 0,
       "var": "VAR_TEMP_D",
       "var_value": "0",
@@ -630,7 +630,7 @@
     {
       "type": "trigger",
       "x": 35,
-      "y": 0,
+      "y": 1,
       "elevation": 0,
       "var": "VAR_TEMP_D",
       "var_value": "0",
@@ -639,7 +639,7 @@
     {
       "type": "trigger",
       "x": 36,
-      "y": 0,
+      "y": 1,
       "elevation": 0,
       "var": "VAR_TEMP_D",
       "var_value": "0",
@@ -648,7 +648,7 @@
     {
       "type": "trigger",
       "x": 37,
-      "y": 0,
+      "y": 1,
       "elevation": 0,
       "var": "VAR_TEMP_D",
       "var_value": "0",
@@ -657,7 +657,7 @@
     {
       "type": "trigger",
       "x": 38,
-      "y": 0,
+      "y": 1,
       "elevation": 0,
       "var": "VAR_TEMP_D",
       "var_value": "0",
@@ -666,7 +666,7 @@
     {
       "type": "trigger",
       "x": 39,
-      "y": 0,
+      "y": 1,
       "elevation": 0,
       "var": "VAR_TEMP_D",
       "var_value": "0",
@@ -675,7 +675,7 @@
     {
       "type": "trigger",
       "x": 40,
-      "y": 0,
+      "y": 1,
       "elevation": 0,
       "var": "VAR_TEMP_D",
       "var_value": "0",
@@ -684,7 +684,7 @@
     {
       "type": "trigger",
       "x": 41,
-      "y": 0,
+      "y": 1,
       "elevation": 0,
       "var": "VAR_TEMP_D",
       "var_value": "0",
@@ -693,7 +693,7 @@
     {
       "type": "trigger",
       "x": 42,
-      "y": 0,
+      "y": 1,
       "elevation": 0,
       "var": "VAR_TEMP_D",
       "var_value": "0",
@@ -702,7 +702,7 @@
     {
       "type": "trigger",
       "x": 43,
-      "y": 0,
+      "y": 1,
       "elevation": 0,
       "var": "VAR_TEMP_D",
       "var_value": "0",
@@ -711,7 +711,7 @@
     {
       "type": "trigger",
       "x": 44,
-      "y": 0,
+      "y": 1,
       "elevation": 0,
       "var": "VAR_TEMP_D",
       "var_value": "0",
@@ -720,7 +720,7 @@
     {
       "type": "trigger",
       "x": 45,
-      "y": 0,
+      "y": 1,
       "elevation": 0,
       "var": "VAR_TEMP_D",
       "var_value": "0",
@@ -729,173 +729,11 @@
     {
       "type": "trigger",
       "x": 46,
-      "y": 0,
+      "y": 1,
       "elevation": 0,
       "var": "VAR_TEMP_D",
       "var_value": "0",
       "script": "Interstellar_EventScript_RiftVeilNorth"
-    },
-    {
-      "type": "trigger",
-      "x": 47,
-      "y": 0,
-      "elevation": 0,
-      "var": "VAR_TEMP_D",
-      "var_value": "0",
-      "script": "Interstellar_EventScript_RiftVeilNorth"
-    },
-    {
-      "type": "trigger",
-      "x": 15,
-      "y": 39,
-      "elevation": 0,
-      "var": "VAR_TEMP_D",
-      "var_value": "0",
-      "script": "Interstellar_EventScript_RiftVeilSouth"
-    },
-    {
-      "type": "trigger",
-      "x": 16,
-      "y": 39,
-      "elevation": 0,
-      "var": "VAR_TEMP_D",
-      "var_value": "0",
-      "script": "Interstellar_EventScript_RiftVeilSouth"
-    },
-    {
-      "type": "trigger",
-      "x": 17,
-      "y": 39,
-      "elevation": 0,
-      "var": "VAR_TEMP_D",
-      "var_value": "0",
-      "script": "Interstellar_EventScript_RiftVeilSouth"
-    },
-    {
-      "type": "trigger",
-      "x": 18,
-      "y": 39,
-      "elevation": 0,
-      "var": "VAR_TEMP_D",
-      "var_value": "0",
-      "script": "Interstellar_EventScript_RiftVeilSouth"
-    },
-    {
-      "type": "trigger",
-      "x": 20,
-      "y": 39,
-      "elevation": 0,
-      "var": "VAR_TEMP_D",
-      "var_value": "0",
-      "script": "Interstellar_EventScript_RiftVeilSouth"
-    },
-    {
-      "type": "trigger",
-      "x": 21,
-      "y": 39,
-      "elevation": 0,
-      "var": "VAR_TEMP_D",
-      "var_value": "0",
-      "script": "Interstellar_EventScript_RiftVeilSouth"
-    },
-    {
-      "type": "trigger",
-      "x": 22,
-      "y": 39,
-      "elevation": 0,
-      "var": "VAR_TEMP_D",
-      "var_value": "0",
-      "script": "Interstellar_EventScript_RiftVeilSouth"
-    },
-    {
-      "type": "trigger",
-      "x": 23,
-      "y": 39,
-      "elevation": 0,
-      "var": "VAR_TEMP_D",
-      "var_value": "0",
-      "script": "Interstellar_EventScript_RiftVeilSouth"
-    },
-    {
-      "type": "trigger",
-      "x": 24,
-      "y": 39,
-      "elevation": 0,
-      "var": "VAR_TEMP_D",
-      "var_value": "0",
-      "script": "Interstellar_EventScript_RiftVeilSouth"
-    },
-    {
-      "type": "trigger",
-      "x": 25,
-      "y": 39,
-      "elevation": 0,
-      "var": "VAR_TEMP_D",
-      "var_value": "0",
-      "script": "Interstellar_EventScript_RiftVeilSouth"
-    },
-    {
-      "type": "trigger",
-      "x": 26,
-      "y": 39,
-      "elevation": 0,
-      "var": "VAR_TEMP_D",
-      "var_value": "0",
-      "script": "Interstellar_EventScript_RiftVeilSouth"
-    },
-    {
-      "type": "trigger",
-      "x": 27,
-      "y": 39,
-      "elevation": 0,
-      "var": "VAR_TEMP_D",
-      "var_value": "0",
-      "script": "Interstellar_EventScript_RiftVeilSouth"
-    },
-    {
-      "type": "trigger",
-      "x": 29,
-      "y": 39,
-      "elevation": 0,
-      "var": "VAR_TEMP_D",
-      "var_value": "0",
-      "script": "Interstellar_EventScript_RiftVeilSouth"
-    },
-    {
-      "type": "trigger",
-      "x": 30,
-      "y": 39,
-      "elevation": 0,
-      "var": "VAR_TEMP_D",
-      "var_value": "0",
-      "script": "Interstellar_EventScript_RiftVeilSouth"
-    },
-    {
-      "type": "trigger",
-      "x": 31,
-      "y": 39,
-      "elevation": 0,
-      "var": "VAR_TEMP_D",
-      "var_value": "0",
-      "script": "Interstellar_EventScript_RiftVeilSouth"
-    },
-    {
-      "type": "trigger",
-      "x": 32,
-      "y": 39,
-      "elevation": 0,
-      "var": "VAR_TEMP_D",
-      "var_value": "0",
-      "script": "Interstellar_EventScript_RiftVeilSouth"
-    },
-    {
-      "type": "trigger",
-      "x": 47,
-      "y": 0,
-      "elevation": 0,
-      "var": "VAR_TEMP_D",
-      "var_value": "0",
-      "script": "Interstellar_EventScript_RiftVeilEast"
     },
     {
       "type": "trigger",
@@ -904,11 +742,173 @@
       "elevation": 0,
       "var": "VAR_TEMP_D",
       "var_value": "0",
+      "script": "Interstellar_EventScript_RiftVeilNorth"
+    },
+    {
+      "type": "trigger",
+      "x": 15,
+      "y": 38,
+      "elevation": 0,
+      "var": "VAR_TEMP_D",
+      "var_value": "0",
+      "script": "Interstellar_EventScript_RiftVeilSouth"
+    },
+    {
+      "type": "trigger",
+      "x": 16,
+      "y": 38,
+      "elevation": 0,
+      "var": "VAR_TEMP_D",
+      "var_value": "0",
+      "script": "Interstellar_EventScript_RiftVeilSouth"
+    },
+    {
+      "type": "trigger",
+      "x": 17,
+      "y": 38,
+      "elevation": 0,
+      "var": "VAR_TEMP_D",
+      "var_value": "0",
+      "script": "Interstellar_EventScript_RiftVeilSouth"
+    },
+    {
+      "type": "trigger",
+      "x": 18,
+      "y": 38,
+      "elevation": 0,
+      "var": "VAR_TEMP_D",
+      "var_value": "0",
+      "script": "Interstellar_EventScript_RiftVeilSouth"
+    },
+    {
+      "type": "trigger",
+      "x": 20,
+      "y": 38,
+      "elevation": 0,
+      "var": "VAR_TEMP_D",
+      "var_value": "0",
+      "script": "Interstellar_EventScript_RiftVeilSouth"
+    },
+    {
+      "type": "trigger",
+      "x": 21,
+      "y": 38,
+      "elevation": 0,
+      "var": "VAR_TEMP_D",
+      "var_value": "0",
+      "script": "Interstellar_EventScript_RiftVeilSouth"
+    },
+    {
+      "type": "trigger",
+      "x": 22,
+      "y": 38,
+      "elevation": 0,
+      "var": "VAR_TEMP_D",
+      "var_value": "0",
+      "script": "Interstellar_EventScript_RiftVeilSouth"
+    },
+    {
+      "type": "trigger",
+      "x": 23,
+      "y": 38,
+      "elevation": 0,
+      "var": "VAR_TEMP_D",
+      "var_value": "0",
+      "script": "Interstellar_EventScript_RiftVeilSouth"
+    },
+    {
+      "type": "trigger",
+      "x": 24,
+      "y": 38,
+      "elevation": 0,
+      "var": "VAR_TEMP_D",
+      "var_value": "0",
+      "script": "Interstellar_EventScript_RiftVeilSouth"
+    },
+    {
+      "type": "trigger",
+      "x": 25,
+      "y": 38,
+      "elevation": 0,
+      "var": "VAR_TEMP_D",
+      "var_value": "0",
+      "script": "Interstellar_EventScript_RiftVeilSouth"
+    },
+    {
+      "type": "trigger",
+      "x": 26,
+      "y": 38,
+      "elevation": 0,
+      "var": "VAR_TEMP_D",
+      "var_value": "0",
+      "script": "Interstellar_EventScript_RiftVeilSouth"
+    },
+    {
+      "type": "trigger",
+      "x": 27,
+      "y": 38,
+      "elevation": 0,
+      "var": "VAR_TEMP_D",
+      "var_value": "0",
+      "script": "Interstellar_EventScript_RiftVeilSouth"
+    },
+    {
+      "type": "trigger",
+      "x": 29,
+      "y": 38,
+      "elevation": 0,
+      "var": "VAR_TEMP_D",
+      "var_value": "0",
+      "script": "Interstellar_EventScript_RiftVeilSouth"
+    },
+    {
+      "type": "trigger",
+      "x": 30,
+      "y": 38,
+      "elevation": 0,
+      "var": "VAR_TEMP_D",
+      "var_value": "0",
+      "script": "Interstellar_EventScript_RiftVeilSouth"
+    },
+    {
+      "type": "trigger",
+      "x": 31,
+      "y": 38,
+      "elevation": 0,
+      "var": "VAR_TEMP_D",
+      "var_value": "0",
+      "script": "Interstellar_EventScript_RiftVeilSouth"
+    },
+    {
+      "type": "trigger",
+      "x": 32,
+      "y": 38,
+      "elevation": 0,
+      "var": "VAR_TEMP_D",
+      "var_value": "0",
+      "script": "Interstellar_EventScript_RiftVeilSouth"
+    },
+    {
+      "type": "trigger",
+      "x": 46,
+      "y": 0,
+      "elevation": 0,
+      "var": "VAR_TEMP_D",
+      "var_value": "0",
       "script": "Interstellar_EventScript_RiftVeilEast"
     },
     {
       "type": "trigger",
-      "x": 47,
+      "x": 46,
+      "y": 1,
+      "elevation": 0,
+      "var": "VAR_TEMP_D",
+      "var_value": "0",
+      "script": "Interstellar_EventScript_RiftVeilEast"
+    },
+    {
+      "type": "trigger",
+      "x": 46,
       "y": 2,
       "elevation": 0,
       "var": "VAR_TEMP_D",
@@ -917,7 +917,7 @@
     },
     {
       "type": "trigger",
-      "x": 47,
+      "x": 46,
       "y": 3,
       "elevation": 0,
       "var": "VAR_TEMP_D",
@@ -926,7 +926,7 @@
     },
     {
       "type": "trigger",
-      "x": 47,
+      "x": 46,
       "y": 16,
       "elevation": 0,
       "var": "VAR_TEMP_D",
@@ -935,7 +935,7 @@
     },
     {
       "type": "trigger",
-      "x": 47,
+      "x": 46,
       "y": 18,
       "elevation": 0,
       "var": "VAR_TEMP_D",
@@ -944,7 +944,7 @@
     },
     {
       "type": "trigger",
-      "x": 47,
+      "x": 46,
       "y": 19,
       "elevation": 0,
       "var": "VAR_TEMP_D",
@@ -953,7 +953,7 @@
     },
     {
       "type": "trigger",
-      "x": 47,
+      "x": 46,
       "y": 21,
       "elevation": 0,
       "var": "VAR_TEMP_D",

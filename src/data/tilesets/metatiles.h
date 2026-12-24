@@ -26,10 +26,14 @@ const u16 gMetatileAttributes_BrendansMaysHouse[] = INCBIN_U16("data/tilesets/se
 // Act 2 brings these Hoenn tilesets into the FireRed build.
 const u16 gMetatiles_Mauville[] = INCBIN_U16("data/tilesets/secondary/mauville/metatiles.bin");
 const u16 gMetatileAttributes_Mauville[] = INCBIN_U16("data/tilesets/secondary/mauville/metatile_attributes.bin");
+const u16 gMetatiles_InterstellarMauville[] = INCBIN_U16("data/tilesets/secondary/interstellar_mauville/metatiles.bin");
+const u16 gMetatileAttributes_InterstellarMauville[] = INCBIN_U16("data/tilesets/secondary/interstellar_mauville/metatile_attributes.bin");
 const u16 gMetatiles_MauvilleGym[] = INCBIN_U16("data/tilesets/secondary/mauville_gym/metatiles.bin");
 const u16 gMetatileAttributes_MauvilleGym[] = INCBIN_U16("data/tilesets/secondary/mauville_gym/metatile_attributes.bin");
 const u16 gMetatiles_Lavaridge[] = INCBIN_U16("data/tilesets/secondary/lavaridge/metatiles.bin");
 const u16 gMetatileAttributes_Lavaridge[] = INCBIN_U16("data/tilesets/secondary/lavaridge/metatile_attributes.bin");
+const u16 gMetatiles_InterstellarJaggedPass[] = INCBIN_U16("data/tilesets/secondary/interstellar_jagged_pass/metatiles.bin");
+const u16 gMetatileAttributes_InterstellarJaggedPass[] = INCBIN_U16("data/tilesets/secondary/interstellar_jagged_pass/metatile_attributes.bin");
 const u16 gMetatiles_LavaridgeGym[] = INCBIN_U16("data/tilesets/secondary/lavaridge_gym/metatiles.bin");
 const u16 gMetatileAttributes_LavaridgeGym[] = INCBIN_U16("data/tilesets/secondary/lavaridge_gym/metatile_attributes.bin");
 const u16 gMetatiles_PokemonCenter[] = INCBIN_U16("data/tilesets/secondary/pokemon_center/metatiles.bin");

@@ -130,6 +130,50 @@ const u16 gTilesetPalettes_Lavaridge[][16] =
     INCGFX_U16("data/tilesets/secondary/lavaridge/palettes/15.pal", ".gbapal"),
 };
 
+const u32 gTilesetTiles_InterstellarJaggedPass[] = INCGFX_U32("data/tilesets/secondary/interstellar_jagged_pass/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_InterstellarJaggedPass[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/interstellar_jagged_pass/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_jagged_pass/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_jagged_pass/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_jagged_pass/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_jagged_pass/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_jagged_pass/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_jagged_pass/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_jagged_pass/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_jagged_pass/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_jagged_pass/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_jagged_pass/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_jagged_pass/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_jagged_pass/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_jagged_pass/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_jagged_pass/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_jagged_pass/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_InterstellarMauville[] = INCGFX_U32("data/tilesets/secondary/interstellar_mauville/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_InterstellarMauville[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/interstellar_mauville/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mauville/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mauville/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mauville/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mauville/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mauville/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mauville/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mauville/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mauville/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mauville/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mauville/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mauville/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mauville/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mauville/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mauville/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mauville/palettes/15.pal", ".gbapal"),
+};
+
 const u32 gTilesetTiles_Fallarbor[] = INCGFX_U32("data/tilesets/secondary/fallarbor/tiles.png", ".4bpp.fastSmol");
 
 const u16 gTilesetPalettes_Fallarbor[][16] =
