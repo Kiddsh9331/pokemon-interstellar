@@ -30,9 +30,15 @@ copyrighted ROMs.
   invites reuse and asks that the full credit chain be kept. Heart & Soul is itself built on
   **[Modern Emerald](https://github.com/resetes12/pokeemerald)** (resetes12). The scenery Pokémon wandering
   the routes and the HGSS-style Pokédex setting follow Heart & Soul's lead.
-- **Team Galactic overworld sprites** — ripped from **Pokémon Retro Platinum** (v0.1.2). These were taken
+- **Battle backgrounds (plain, gym and leader rooms)** — from the **Battle Backgrounds Patch FR** kit by
+  **LibertyTwins**, **princess-phoenix**, **carchagui**, **aveontrainer**, **WesleyFG**, **kWharever**,
+  **worldslayer608** and **knizz**.
+- **Pewter City** — 104 of its metatiles are taken from **Pokémon Soulgold** (see above).
+- **Starter case screen** — the "Birch case" UI code is by **Archie** and its art by **Mudskip**, by way of
+  **Pokémon Soulgold**. We changed the starters and the text.
+- **Team Galactic overworld sprites and trainer battle pictures** — ripped from **Pokémon Retro Platinum** (v0.1.2). These were taken
   from the ROM rather than from a source release; if you are the author and would rather they were not
   used, open an issue and they will be removed or redrawn.
 
-Everything else — story, maps, scripts, the rift visuals, the title screen, the Birch case UI — is
+Everything else — story, maps, scripts, the rift visuals, the title screen — is
 original to this project or vanilla Game Freak material carried through the decomp.
