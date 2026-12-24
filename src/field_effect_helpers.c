@@ -17,6 +17,7 @@
 #include "constants/rgb.h"
 #include "constants/songs.h"
 #include "constants/species.h"
+#include "constants/weather.h"
 
 #define OBJ_EVENT_PAL_TAG_NONE 0x11FF // duplicate of define in event_object_movement.c
 #define PAL_TAG_REFLECTION_OFFSET 0x0800 // reflection tag value is paletteTag + 0x0800
@@ -694,6 +695,8 @@ void UpdateShortGrassFieldEffect(struct Sprite *sprite)
 #define sTimer   data[1]
 #define sFldEff  data[7]
 
+extern const struct SpriteFrameImage gPicTable_SnowFootprints[];
+
 u32 FldEff_SandFootprints(void)
 {
     u8 spriteId;
@@ -706,6 +709,8 @@ u32 FldEff_SandFootprints(void)
         sprite->coordOffsetEnabled = TRUE;
         sprite->oam.priority = gFieldEffectArguments[3];
         sprite->sFldEff = FLDEFF_SAND_FOOTPRINTS;
+        if (gMapHeader.weather == WEATHER_SNOW)
+            sprite->images = gPicTable_SnowFootprints;
         StartSpriteAnim(sprite, gFieldEffectArguments[4]);
     }
     return 0;
