@@ -617,16 +617,53 @@ bool8 IsBattleSEPlaying(enum BattlerId battler)
     return TRUE;
 }
 
-static bool8 IsInterstellarRiftWildBattler(enum BattlerId battler)
+// Also what the AEON BALL is made for: see ComputeBallData.
+bool32 Interstellar_IsRiftTouchedWild(enum BattlerId battler)
 {
     // State 6 spans the damaged Kanto portion of Act 1; state 9 onward is
     // Hoenn under the SKY PILLAR anchor, corrupted until Act 4 knits the
     // world. Player-owned mons (including the starter) deliberately retain
     // their normal appearance.
-    u16 state = VarGet(VAR_INTERSTELLAR_STATE);
+    u32 state = VarGet(VAR_INTERSTELLAR_STATE);
     return !(gBattleTypeFlags & (BATTLE_TYPE_TRAINER | BATTLE_TYPE_LINK))
         && !IsOnPlayerSide(battler)
         && (state == 6 || state >= 9);
+}
+
+// Hue over hue: the shadows and outlines take most of the rift's colour, the
+// highlights almost none, and light stays lighter than dark. A PIKACHU still
+// reads as a PIKACHU, only a wrong one. The full fracture is for the anchors.
+static void ApplyInterstellarRiftTint(u32 paletteOffset, u32 variant)
+{
+    static const struct { u8 r, g, b; } sRiftTints[4] =
+    {
+        {17, 3, 28},  // violet
+        {3, 16, 28},  // cyan
+        {26, 3, 20},  // magenta
+        {5, 7, 29},   // deep blue
+    };
+    static const u8 sRiftTintShadow[2] = {10, 7}; // out of 16, on black
+    u32 tint = variant % ARRAY_COUNT(sRiftTints);
+    u32 shadow = sRiftTintShadow[(variant / ARRAY_COUNT(sRiftTints)) % ARRAY_COUNT(sRiftTintShadow)];
+
+    for (u32 i = 1; i < 16; i++)
+    {
+        struct PlttData color = *(struct PlttData *)&gPlttBufferUnfaded[paletteOffset + i];
+        u32 light = (color.r * 2 + color.g * 5 + color.b) / 8;
+        s32 weight = shadow - (shadow - 1) * light / 31;
+
+        color.r += (sRiftTints[tint].r - color.r) * weight / 16;
+        color.g += (sRiftTints[tint].g - color.g) * weight / 16;
+        color.b += (sRiftTints[tint].b - color.b) * weight / 16;
+
+        gPlttBufferUnfaded[paletteOffset + i] = *(u16 *)&color;
+        gPlttBufferFaded[paletteOffset + i] = *(u16 *)&color;
+    }
+}
+
+bool32 Interstellar_IsAnchor(enum Species species)
+{
+    return species == SPECIES_MEWTWO || species == SPECIES_RAYQUAZA;
 }
 
 static void ApplyInterstellarRiftCorruption(u32 paletteOffset, enum Species species, u32 personality)
@@ -644,6 +681,12 @@ static void ApplyInterstellarRiftCorruption(u32 paletteOffset, enum Species spec
     // Eight distinct treatments make consecutive encounters feel genuinely
     // unstable instead of repeatedly rolling one of four broad tints.
     variant = corruptionSeed >> 29;
+
+    if (!Interstellar_IsAnchor(species))
+    {
+        ApplyInterstellarRiftTint(paletteOffset, variant);
+        return;
+    }
 
     // The corruption is based on the individual Pokémon's personality, not
     // the global RNG. That makes it stable while a battle is rendered, but
@@ -826,7 +869,7 @@ void BattleLoadMonSpriteGfx(struct Pokemon *mon, enum BattlerId battler)
     LoadPalette(paletteData, BG_PLTT_ID(8) + BG_PLTT_ID(battler), PLTT_SIZE_4BPP);
 
     // A shiny keeps its own colours, or nobody would ever know they met one
-    if (IsInterstellarRiftWildBattler(battler) && !isShiny)
+    if (Interstellar_IsRiftTouchedWild(battler) && !isShiny)
         ApplyInterstellarRiftCorruption(paletteOffset, species, personalityValue);
 
     // transform's pink color
