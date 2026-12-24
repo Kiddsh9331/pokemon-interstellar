@@ -15,4 +15,9 @@
 // A demo convenience only: set FALSE for a full release, where the badges are earned.
 #define INTERSTELLAR_DEMO_ALWAYS_OBEY   TRUE
 
+// TRUE: OAK hands out the tester's bag -- 999 RARE CANDIES and MASTER BALLS, the RIFT
+// TEST KIT, PHASE MODULE and RIFT REPEL. Follows the debug start, so the build people
+// play has none of it. Set TRUE by hand to test ACT 1 from the bedroom with the kit.
+#define INTERSTELLAR_DEMO_TEST_KIT      INTERSTELLAR_DEBUG_ACT2_START
+
 #endif // GUARD_CONFIG_INTERSTELLAR_DEBUG_H

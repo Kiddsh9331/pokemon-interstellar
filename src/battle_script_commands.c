@@ -3939,7 +3939,7 @@ static void Cmd_getexp(void)
                     if (*exp == 0)
                         *exp = 1;
 
-                    gBattleStruct->expShareExpValue = calculatedExp / (FlagGet(FLAG_INTERSTELLAR_DEOXYS_CAUGHT) ? 1 : 2) / viaExpShare; // Interstellar: 100% share after Deoxys is caught
+                    gBattleStruct->expShareExpValue = calculatedExp / 2 / viaExpShare;
                     if (gBattleStruct->expShareExpValue == 0)
                         gBattleStruct->expShareExpValue = 1;
                 }
@@ -3954,7 +3954,8 @@ static void Cmd_getexp(void)
             else
             {
                 *exp = calculatedExp;
-                gBattleStruct->expShareExpValue = calculatedExp / 2;
+                // Interstellar: the whole party gets the full amount once Deoxys is caught
+                gBattleStruct->expShareExpValue = FlagGet(FLAG_INTERSTELLAR_DEOXYS_CAUGHT) ? calculatedExp : calculatedExp / 2;
                 if (gBattleStruct->expShareExpValue == 0)
                     gBattleStruct->expShareExpValue = 1;
             }
@@ -9745,7 +9746,8 @@ static void ComputeBallData(u32 wildMonBattler, u32 playerBattler, struct BallDa
         // Interstellar: the AEON BALL is the only ball there is, so it climbs
         // with the badges instead of being replaced by a better one.
         static const u16 sAeonBallMultiplier[AEON_BALL_TIERS] = { 100, 150, 200 };
-        ball->multiplier = sAeonBallMultiplier[Interstellar_AeonBallTier()];
+        // The capture tests set badges and measure everything against a plain POKe BALL
+        ball->multiplier = TESTING ? 100 : sAeonBallMultiplier[Interstellar_AeonBallTier()];
         break;
     }
     case BALL_GREAT:

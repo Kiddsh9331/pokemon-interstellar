@@ -586,17 +586,7 @@
 #define FLAG_OAKS_RATING_IS_VIA_PC                       0x2FF
 
 // Unused?
-#define FLAG_0x300               0x300
-#define FLAG_0x301               0x301
-#define FLAG_0x302               0x302
-#define FLAG_0x303               0x303
-#define FLAG_0x304               0x304
-#define FLAG_0x305               0x305
-#define FLAG_0x306               0x306
-#define FLAG_0x307               0x307
-#define FLAG_0x308               0x308
-#define FLAG_0x309               0x309
-#define FLAG_0x30A               0x30A
+#define FLAG_INTERSTELLAR_SMART_WILD 0x300 // set only while an anchor battle runs, see WE_SMART_WILD_AI_FLAG
 #define FLAG_0x30B               0x30B
 #define FLAG_0x30C               0x30C
 #define FLAG_0x30D               0x30D
@@ -1368,7 +1358,7 @@
 
 #define FLAG_OCEANIC_MUSEUM_MET_REPORTER     0
 #define FLAG_RECEIVED_HM_STRENGTH            0
-#define FLAG_RECEIVED_HM_ROCK_SMASH          0
+#define FLAG_RECEIVED_HM_ROCK_SMASH          0x302 // was 0 = "no flag", so it never stuck
 #define FLAG_WHITEOUT_TO_LAVARIDGE           0 // Set after defeating Flannery, so the player can't white out from poison before receiving Go Goggles
 #define FLAG_RECEIVED_HM_FLASH               0
 #define FLAG_RECEIVED_HM_FLY                 0
@@ -1462,11 +1452,11 @@
 #define FLAG_TRICK_HOUSE_PUZZLE_7_SWITCH_4   0 //
 #define FLAG_TRICK_HOUSE_PUZZLE_7_SWITCH_5   0 //
 #define FLAG_RUSTURF_TUNNEL_OPENED           0
-#define FLAG_RECEIVED_RED_SCARF              0
-#define FLAG_RECEIVED_BLUE_SCARF             0
-#define FLAG_RECEIVED_PINK_SCARF             0
-#define FLAG_RECEIVED_GREEN_SCARF            0
-#define FLAG_RECEIVED_YELLOW_SCARF           0
+#define FLAG_RECEIVED_RED_SCARF              0x305 // was 0 = "no flag", so it never stuck
+#define FLAG_RECEIVED_BLUE_SCARF             0x306 // was 0 = "no flag", so it never stuck
+#define FLAG_RECEIVED_PINK_SCARF             0x307 // was 0 = "no flag", so it never stuck
+#define FLAG_RECEIVED_GREEN_SCARF            0x308 // was 0 = "no flag", so it never stuck
+#define FLAG_RECEIVED_YELLOW_SCARF           0x309 // was 0 = "no flag", so it never stuck
 #define FLAG_INTERACTED_WITH_STEVEN_SPACE_CENTER    0
 #define FLAG_ENCOUNTERED_LATIAS_OR_LATIOS    0
 #define FLAG_MET_ARCHIE_METEOR_FALLS         0
@@ -1489,8 +1479,8 @@
 #define FLAG_WINGULL_SENT_ON_ERRAND          0
 #define FLAG_RECEIVED_MENTAL_HERB            0
 #define FLAG_WINGULL_DELIVERED_MAIL          0
-#define FLAG_RECEIVED_20_COINS               0
-#define FLAG_RECEIVED_STARTER_DOLL           0
+#define FLAG_RECEIVED_20_COINS               0x304 // was 0 = "no flag", so it never stuck
+#define FLAG_RECEIVED_STARTER_DOLL           0x303 // was 0 = "no flag", so it never stuck
 #define FLAG_RECEIVED_GOOD_ROD               0
 #define FLAG_REGI_DOORS_OPENED               0
 #define FLAG_RECEIVED_TM_RETURN              0
@@ -1542,7 +1532,7 @@
 #define FLAG_RECEIVED_QUICK_CLAW             0
 #define FLAG_RECEIVED_KINGS_ROCK             0
 #define FLAG_RECEIVED_MACHO_BRACE            0
-#define FLAG_RECEIVED_SOOTHE_BELL            0
+#define FLAG_RECEIVED_SOOTHE_BELL            0x301 // was 0 = "no flag", so it never stuck
 #define FLAG_RECEIVED_WHITE_HERB             0
 #define FLAG_RECEIVED_SOFT_SAND              0
 #define FLAG_ENABLE_PROF_BIRCH_MATCH_CALL    0
@@ -1589,7 +1579,7 @@
 #define FLAG_MET_BATTLE_FRONTIER_BREEDER     0
 #define FLAG_MET_BATTLE_FRONTIER_MANIAC      0
 #define FLAG_ENTERED_CONTEST                 0
-#define FLAG_MET_SLATEPORT_FANCLUB_CHAIRMAN  0
+#define FLAG_MET_SLATEPORT_FANCLUB_CHAIRMAN  0x30A // was 0 = "no flag", so it never stuck
 #define FLAG_MET_BATTLE_FRONTIER_GAMBLER     0
 #define FLAG_ENABLE_MR_STONE_POKENAV         0
 #define FLAG_NURSE_MENTIONS_GOLD_CARD        0
