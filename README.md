@@ -53,7 +53,12 @@ you apply to a Pokémon FireRed (U) 1.0 ROM that you own:
    [Rom Patcher JS](https://www.marcrobledo.com/RomPatcher.js/) or any BPS patcher.
 3. Play the result in [mGBA](https://mgba.io).
 
-Or just build from source with the steps above.
+There is no patch for the current version yet. Until there is, build from source with the steps above.
+
+### On a dual-screen handheld
+
+The game has its own kit for PokeDaisy, which shows your party, bag and a guide on the second screen.
+See [`POKEDAISY.md`](POKEDAISY.md).
 
 ### Making a patch (maintainers)
 
