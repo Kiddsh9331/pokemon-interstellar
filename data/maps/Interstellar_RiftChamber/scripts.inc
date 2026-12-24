@@ -1,11 +1,23 @@
 Interstellar_RiftChamber_MapScripts::
+	map_script MAP_SCRIPT_ON_RESUME, Interstellar_RiftChamber_OnResume
 	map_script MAP_SCRIPT_ON_TRANSITION, Interstellar_RiftChamber_OnTransition
 	.byte 0
 
+@ A caught MEWTWO is in its ball: take it off the map before the field is drawn
+@ again. After a KO it stays for its bow and leaves in the scene.
+Interstellar_RiftChamber_OnResume::
+	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, Interstellar_RiftChamber_EventScript_TryRemoveMewtwo
+	end
+
+Interstellar_RiftChamber_EventScript_TryRemoveMewtwo::
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, Common_EventScript_NopReturn
+	removeobject VAR_LAST_TALKED
+	return
+
 Interstellar_RiftChamber_OnTransition::
-	@ While the anchor still holds the mega-rift, the tear behind it is a
-	@ live, open portal. Only after the anchor is resolved does it settle
-	@ into the crystallized scar the travel flow reopens on demand.
+	@ While the anchor holds the mega-rift, only the broken ground behind it
+	@ shows. The portal opens in the scene, when the text says so.
 	call Interstellar_RiftChamber_EventScript_SyncRift
 	@ The collapse tears are placed by the scene, never by the map. TEMP flags,
 	@ so if the player ever walks back in here the room is whole again.
@@ -16,11 +28,14 @@ Interstellar_RiftChamber_OnTransition::
 	end
 
 Interstellar_RiftChamber_EventScript_SyncRift::
-	@ The tear is a live, open portal until the crossing is complete (the
-	@ SLATEPORT arrival, state 9). Only then does it settle into the
-	@ crystallized scar the travel flow reopens on demand.
-	goto_if_le VAR_INTERSTELLAR_STATE, 8, Interstellar_RiftChamber_EventScript_SyncRiftLive
+	@ Three stages: a scar while the anchor holds, an open portal from the
+	@ moment it lets go until the crossing is complete (the SLATEPORT arrival,
+	@ state 9), and then the scar the travel flow reopens on demand.
 	setflag FLAG_INTERSTELLAR_RIFT_PORTAL_CLOSED
+	goto_if_ge VAR_INTERSTELLAR_STATE, 9, Common_EventScript_NopReturn
+	goto_if_ge VAR_INTERSTELLAR_STATE, 7, Interstellar_RiftChamber_EventScript_SyncRiftLive
+	goto_if_set FLAG_INTERSTELLAR_MEWTWO_CAUGHT, Interstellar_RiftChamber_EventScript_SyncRiftLive
+	clearflag FLAG_INTERSTELLAR_KANTO_GATE_LOCKED
 	return
 
 Interstellar_RiftChamber_EventScript_SyncRiftLive::
@@ -65,10 +80,6 @@ Interstellar_EventScript_MewtwoCaught::
 	waitfanfare
 	waitmessage
 	closemessage
-	@ Cleansed and sealed. The chamber is empty from here on.
-	fadescreenswapbuffers FADE_TO_BLACK
-	removeobject VAR_LAST_TALKED
-	fadescreenswapbuffers FADE_FROM_BLACK
 	goto Interstellar_EventScript_RiftCollapse
 	end
 
@@ -81,6 +92,8 @@ Interstellar_EventScript_MewtwoDefeated::
 	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject VAR_LAST_TALKED
 	clearflag FLAG_INTERSTELLAR_MEWTWO_CAUGHT
+	@ With the flag clear, a camera step would spawn it again.
+	setobjectxyperm LOCALID_INTERSTELLAR_MEWTWO, 127, 127
 	fadescreenswapbuffers FADE_FROM_BLACK
 	goto Interstellar_EventScript_RiftCollapse
 	end
@@ -126,9 +139,10 @@ Interstellar_EventScript_RiftCollapse::
 	fadescreenspeed FADE_FROM_WHITE, 3
 	call Interstellar_EventScript_CollapseRumble
 
-	@ ...and then a whole one opens.
+	@ ...and then a whole one opens, out of the scar the anchor left.
 	playse SE_M_TELEPORT
 	fadescreenspeed FADE_TO_WHITE, 2
+	removeobject LOCALID_INTERSTELLAR_KANTO_RIFT_SCAR
 	clearflag FLAG_INTERSTELLAR_RIFT_PORTAL_CLOSED
 	addobject LOCALID_INTERSTELLAR_KANTO_RIFT_PORTAL
 	fadescreenspeed FADE_FROM_WHITE, 2
@@ -174,6 +188,7 @@ Interstellar_EventScript_CollapseRumble::
 
 Interstellar_EventScript_KantoRiftScar::
 	lock
+	goto_if_lt VAR_INTERSTELLAR_STATE, 7, Interstellar_EventScript_KantoRiftScarHeld
 	msgbox Interstellar_Text_KantoRiftScar, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, Interstellar_EventScript_KantoRiftScarWait
 	closemessage
@@ -184,13 +199,14 @@ Interstellar_EventScript_KantoRiftScar::
 	goto Interstellar_EventScript_KantoCrossOut
 	end
 
-@ The open portal is touchable while the crossing is pending. Before the
-@ anchor is resolved it refuses passage; after, stepping through IS the
-@ crossing -- same staging as the reopened scar.
+@ The open portal is touchable while the crossing is pending: stepping through
+@ IS the crossing -- same staging as the reopened scar. An older save may still
+@ stand in front of a portal with the anchor in place, and that one refuses.
 Interstellar_EventScript_KantoRiftPortalTouch::
 	lock
 	goto_if_set FLAG_INTERSTELLAR_MEWTWO_CAUGHT, Interstellar_EventScript_KantoPortalOffer
 	goto_if_ge VAR_INTERSTELLAR_STATE, 7, Interstellar_EventScript_KantoPortalOffer
+Interstellar_EventScript_KantoRiftScarHeld::
 	msgbox Interstellar_Text_PortalAnchorHolds, MSGBOX_DEFAULT
 	release
 	end

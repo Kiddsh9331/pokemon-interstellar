@@ -103,9 +103,6 @@ Interstellar_EventScript_RayquazaCaught::
 	waitfanfare
 	waitmessage
 	closemessage
-	fadescreenswapbuffers FADE_TO_BLACK
-	removeobject VAR_LAST_TALKED
-	fadescreenswapbuffers FADE_FROM_BLACK
 	goto Interstellar_EventScript_StormParts
 	end
 
