@@ -50,6 +50,12 @@ static const struct MapConnection *GetIncomingConnection(enum Connection directi
 static bool8 IsPosInIncomingConnectingMap(enum Connection direction, int x, int y, const struct MapConnection *connection);
 static bool8 IsCoordInIncomingConnectingMap(int coord, int srcMax, int destMax, int offset);
 
+// Interstellar: companion apps read the map at these offsets, see struct MapLayout.
+STATIC_ASSERT(offsetof(struct MapLayout, companionPrimary) == 0x10
+           && offsetof(struct MapLayout, borderWidth) == 0x18
+           && offsetof(struct MapLayout, primaryTileset) == 0x1C
+           && offsetof(struct Tileset, metatileAttributes) == 0x14, CompanionAppsReadMapLayoutAtFireRedsOffsets);
+
 static inline u16 GetBorderBlockAt(int x, int y)
 {
     const struct MapLayout *mapLayout = gMapHeader.mapLayout;

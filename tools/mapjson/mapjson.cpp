@@ -773,9 +773,7 @@ string generate_layout_headers_text(Json layouts_data) {
              << "\t.4byte " << json_to_string(layout, "width") << "\n"
              << "\t.4byte " << json_to_string(layout, "height") << "\n"
              << "\t.4byte " << border_label << "\n"
-             << "\t.4byte " << blockdata_label << "\n"
-             << "\t.4byte " << json_to_string(layout, "primary_tileset") << "\n"
-             << "\t.4byte " << json_to_string(layout, "secondary_tileset") << "\n";
+             << "\t.4byte " << blockdata_label << "\n";
         // Interstellar: isFrlg picks the tileset split used at runtime -- 640
         // tiles and 7 primary palettes for FireRed, 512 and 6 for Emerald. A
         // Hoenn map imported into the FireRed build must be emitted here
@@ -785,22 +783,32 @@ string generate_layout_headers_text(Json layouts_data) {
         string layout_format = json_to_string(layout, "layout_format", true);
         if (layout_format.empty())
             layout_format = layout_version;
-        if (layout_format == "frlg")
-            text << "\t.byte TRUE\n";
-        else
-            text << "\t.byte FALSE\n";
 
+        // The order is struct MapLayout's in include/global.fieldmap.h. First
+        // the tilesets companion apps read; for an imported Hoenn layout those
+        // come from tools/companion_tilesets.
+        string primary = json_to_string(layout, "primary_tileset");
+        string secondary = json_to_string(layout, "secondary_tileset");
+        string companion_primary = primary;
+        string companion_secondary = secondary;
+        if (layout_version == "frlg" && layout_format != "frlg")
+        {
+            const string prefix = "gTileset_";
+            string pair = primary.substr(prefix.length()) + "_" + secondary.substr(prefix.length());
+            companion_primary = "gCompanionPrimary_" + pair;
+            companion_secondary = "gCompanionSecondary_" + pair;
+        }
+        text << "\t.4byte " << companion_primary << "\n"
+             << "\t.4byte " << companion_secondary << "\n";
         if (layout_version == "frlg")
-        {
             text << "\t.byte " << json_to_string(layout, "border_width") << "\n"
-                 << "\t.byte " << json_to_string(layout, "border_height") << "\n"
-                 << "\t.byte 0\n";
-        }
+                 << "\t.byte " << json_to_string(layout, "border_height") << "\n";
         else
-        {
-            text << "\t.2byte 0\n"
-                 << "\t.byte 0\n";
-        }
+            text << "\t.2byte 0\n";
+        text << (layout_format == "frlg" ? "\t.byte TRUE\n" : "\t.byte FALSE\n")
+             << "\t.byte 0\n"
+             << "\t.4byte " << primary << "\n"
+             << "\t.4byte " << secondary << "\n";
         text << "\n";
     }
 

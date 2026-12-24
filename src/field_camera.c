@@ -21,7 +21,12 @@ struct FieldCameraOffset
     u8 xTileOffset;
     u8 yTileOffset;
     bool8 copyBGToVRAM;
+    // Interstellar: the pan sits 8 bytes in, where companion apps look for it.
+    u8 unused[3];
+    s16 horizontalPan;
+    s16 verticalPan;
 };
+STATIC_ASSERT(offsetof(struct FieldCameraOffset, horizontalPan) == 8, CompanionAppsReadThePanEightBytesIn);
 
 static void RedrawMapSliceNorth(struct FieldCameraOffset *, const struct MapLayout *);
 static void RedrawMapSliceSouth(struct FieldCameraOffset *, const struct MapLayout *);
@@ -34,8 +39,8 @@ static void DrawMetatile(s32, const u16 *, u16);
 static void CameraPanningCB_PanAhead(void);
 
 static struct FieldCameraOffset sFieldCameraOffset;
-static s16 sHorizontalCameraPan;
-static s16 sVerticalCameraPan;
+#define sHorizontalCameraPan sFieldCameraOffset.horizontalPan
+#define sVerticalCameraPan sFieldCameraOffset.verticalPan
 static bool8 sBikeCameraPanFlag;
 static void (*sFieldCameraPanningCallback)(void);
 

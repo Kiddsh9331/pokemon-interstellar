@@ -104,22 +104,31 @@ struct Tileset
     /*0x04*/ const u32 *tiles;
     /*0x08*/ const u16 (*palettes)[16];
     /*0x0C*/ const u16 *metatiles;
-    /*0x10*/ const u16 *metatileAttributes;
-    /*0x14*/ TilesetCB callback;
+    // Interstellar: these two in FireRed's order, which is where companion apps look for
+    // them in a game with code BPRE.
+    /*0x10*/ TilesetCB callback;
+    /*0x14*/ const u16 *metatileAttributes;
 };
 
+// Interstellar: 0x00-0x19 is FireRed's own layout, so companion apps can read the map
+// (PokeDaisy's EXPAND). The tilesets there are the ones in FireRed's numbering, 640
+// metatiles in the primary: a KANTO layout's own, or a HOENN layout's pair from
+// data/tilesets/companion.h. The game uses primaryTileset and secondaryTileset.
+// tools/mapjson writes these; keep the two in step.
 struct MapLayout
 {
     /*0x00*/ s32 width;
     /*0x04*/ s32 height;
     /*0x08*/ const u16 *border;
     /*0x0C*/ const u16 *map;
-    /*0x10*/ const struct Tileset *primaryTileset;
-    /*0x14*/ const struct Tileset *secondaryTileset;
-    bool8 isFrlg;
-    u8 borderWidth;
-    u8 borderHeight;
-    u8 padding;
+    /*0x10*/ const struct Tileset *companionPrimary;
+    /*0x14*/ const struct Tileset *companionSecondary;
+    /*0x18*/ u8 borderWidth;
+    /*0x19*/ u8 borderHeight;
+    /*0x1A*/ bool8 isFrlg;
+    /*0x1B*/ u8 padding;
+    /*0x1C*/ const struct Tileset *primaryTileset;
+    /*0x20*/ const struct Tileset *secondaryTileset;
 };
 
 struct BackupMapLayout
