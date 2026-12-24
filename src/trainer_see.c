@@ -5,6 +5,7 @@
 #include "event_scripts.h"
 #include "field_effect.h"
 #include "field_player_avatar.h"
+#include "field_specials.h"
 #include "follower_npc.h"
 #include "pokemon.h"
 #include "script.h"
@@ -453,6 +454,9 @@ bool8 CheckForTrainersWantingBattle(void)
         if (!gObjectEvents[i].active)
             continue;
         if (gObjectEvents[i].trainerType != TRAINER_TYPE_NORMAL && gObjectEvents[i].trainerType != TRAINER_TYPE_SEE_ALL_DIRECTIONS && gObjectEvents[i].trainerType != TRAINER_TYPE_BURIED)
+            continue;
+        // An aggressive Pokemon, not a person
+        if (IS_OW_MON_OBJ(&gObjectEvents[i]) && Interstellar_IsMonKeptAway())
             continue;
         trainerObjects[trainerObjectsCount++] = i;
     }

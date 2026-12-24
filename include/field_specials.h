@@ -41,4 +41,6 @@ bool32 CheckPartyHasSpecies(enum Species);
 bool8 CutMoveRuinValleyCheck(void);
 void CutMoveOpenDottedHoleDoor(void);
 
+bool32 Interstellar_IsMonKeptAway(void);
+
 #endif // GUARD_FIELD_SPECIALS_H

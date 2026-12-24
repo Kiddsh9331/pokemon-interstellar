@@ -688,6 +688,26 @@ static void CB2_EndScriptedWildBattle(void)
     }
 }
 
+// An aggressive Pokemon met on the map is gone afterwards, however the battle
+// went. It leaves before the field is drawn, or it would be seen vanishing.
+static void CB2_EndAggressiveMonBattle(void)
+{
+    u32 objectEventId = GetObjectEventIdByLocalIdAndMap(gSpecialVar_LastTalked, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup);
+
+    if (!IsPlayerDefeated(gBattleOutcome) && objectEventId < OBJECT_EVENTS_COUNT)
+    {
+        FlagSet(GetObjectEventFlagIdByObjectEventId(objectEventId));
+        gObjectEvents[objectEventId].active = FALSE;
+    }
+    CB2_EndScriptedWildBattle();
+}
+
+void BattleSetup_StartAggressiveMonBattle(void)
+{
+    BattleSetup_StartScriptedWildBattle();
+    gMain.savedCallback = CB2_EndAggressiveMonBattle;
+}
+
 static void CB2_EndMarowakBattle(void)
 {
     CpuFill16(0, (void *)BG_PLTT, BG_PLTT_SIZE);

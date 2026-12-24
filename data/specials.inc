@@ -643,3 +643,5 @@ gSpecials::
 	def_special Interstellar_ShowSplashCard, waitstate=1
 	def_special StartInterstellarStarterCase
 	def_special Interstellar_GetTalkedMonSpecies
+	def_special Interstellar_IsMonKeptAway
+	def_special Interstellar_StartAggressiveMonBattle

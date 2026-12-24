@@ -17,6 +17,9 @@
 #include "field_player_avatar.h"
 #include "field_screen_effect.h"
 #include "field_specials.h"
+#include "battle_setup.h"
+#include "script_pokemon_util.h"
+#include "wild_encounter.h"
 #include "ui_birch_case.h"
 #include "field_weather.h"
 #include "graphics.h"
@@ -5837,4 +5840,36 @@ void StartInterstellarStarterCase(void)
 void Interstellar_GetTalkedMonSpecies(void)
 {
     gSpecialVar_0x8004 = OW_SPECIES(&gObjectEvents[gSelectedObjectEvent]);
+}
+
+// Interstellar: aggressive Pokemon. Placed on the map like a trainer: a
+// trainer type, a sight range and Interstellar_EventScript_AggressiveMon.
+// As strong as the strongest Pokemon in the grass around it.
+static u32 GetAggressiveMonLevel(void)
+{
+    u32 headerId = GetCurrentMapWildMonHeaderId();
+    const struct WildPokemonInfo *info;
+    u32 level = 0;
+
+    if (headerId == HEADER_NONE)
+        return 5;
+    info = gWildMonHeaders[headerId].encounterTypes[GetTimeOfDayForEncounters(headerId, WILD_AREA_LAND)].landMonsInfo;
+    if (info == NULL)
+        return 5;
+    for (u32 i = 0; i < LAND_WILD_COUNT; i++)
+        level = max(level, info->wildPokemon[i].maxLevel);
+    return level;
+}
+
+// The same rule as for the grass: a repel keeps it off, unless it is stronger
+// than the Pokemon in front.
+bool32 Interstellar_IsMonKeptAway(void)
+{
+    return FlagGet(FLAG_INTERSTELLAR_INFINITE_REPEL) || !IsWildLevelAllowedByRepel(GetAggressiveMonLevel());
+}
+
+void Interstellar_StartAggressiveMonBattle(void)
+{
+    CreateScriptedWildMon(gSpecialVar_0x8004, GetAggressiveMonLevel(), ITEM_NONE);
+    BattleSetup_StartAggressiveMonBattle();
 }
