@@ -10,6 +10,8 @@ extern const u16 gMessageBox_Pal[];
 extern const u32 gBallGfx_Strange[];
 extern const u16 gBallPal_Strange[];
 extern const u32 gBallGfx_Poke[];
+extern const u32 gBallGfx_Classic[];
+extern const u16 gBallPal_Classic[];
 extern const u16 gBallPal_Poke[];
 extern const u32 gBallGfx_Great[];
 extern const u16 gBallPal_Great[];
@@ -260,7 +262,15 @@ extern const u32 gBattleEnvironmentTilemap_Building[];
 extern const u32 gBattleEnvironmentAnimTiles_Building[];
 extern const u32 gBattleEnvironmentAnimTilemap_Building[];
 extern const u16 gBattleEnvironmentPalette_Building[];
+// Own artwork rather than Building's, since the backgrounds patch draws
+// outdoor trainers, gym trainers and leaders as separate scenes.
+extern const u32 gBattleEnvironmentTiles_Plain[];
+extern const u32 gBattleEnvironmentTilemap_Plain[];
 extern const u16 gBattleEnvironmentPalette_Plain[];
+extern const u32 gBattleEnvironmentTiles_Gym[];
+extern const u32 gBattleEnvironmentTilemap_Gym[];
+extern const u32 gBattleEnvironmentTiles_Leader[];
+extern const u32 gBattleEnvironmentTilemap_Leader[];
 extern const u16 gBattleEnvironmentPalette_Frontier[];
 extern const u32 gBattleEnvironmentTiles_Stadium[];
 extern const u32 gBattleEnvironmentTilemap_Stadium[];
@@ -280,6 +290,11 @@ extern const u16 gBattleEnvironmentPalette_StadiumPhoebe[];
 extern const u16 gBattleEnvironmentPalette_StadiumGlacia[];
 extern const u16 gBattleEnvironmentPalette_StadiumDrake[];
 extern const u16 gBattleEnvironmentPalette_StadiumWallace[];
+extern const u32 gBattleEnvironmentTiles_Volcano[];
+extern const u32 gBattleEnvironmentTilemap_Volcano[];
+extern const u32 gBattleEnvironmentAnimTiles_Volcano[];
+extern const u32 gBattleEnvironmentAnimTilemap_Volcano[];
+extern const u16 gBattleEnvironmentPalette_Volcano[];
 
 // Pokédex
 extern const u32 gPokedexInterface_Gfx[];

@@ -149,172 +149,10 @@
 #define FLAG_HIDE_SAFFRON_CITY_POKECENTER_SABRINA_JOURNALS 0x0AE
 
 // Unused?
-#define FLAG_0x0AF               0x0AF
-#define FLAG_0x0B0               0x0B0
-#define FLAG_0x0B1               0x0B1
-#define FLAG_0x0B2               0x0B2
-#define FLAG_0x0B3               0x0B3
-#define FLAG_0x0B4               0x0B4
-#define FLAG_0x0B5               0x0B5
-#define FLAG_0x0B6               0x0B6
-#define FLAG_0x0B7               0x0B7
-#define FLAG_0x0B8               0x0B8
-#define FLAG_0x0B9               0x0B9
-#define FLAG_0x0BA               0x0BA
-#define FLAG_0x0BB               0x0BB
-#define FLAG_0x0BC               0x0BC
-#define FLAG_0x0BD               0x0BD
-#define FLAG_0x0BE               0x0BE
-#define FLAG_0x0BF               0x0BF
-#define FLAG_0x0C0               0x0C0
-#define FLAG_0x0C1               0x0C1
-#define FLAG_0x0C2               0x0C2
-#define FLAG_0x0C3               0x0C3
-#define FLAG_0x0C4               0x0C4
-#define FLAG_0x0C5               0x0C5
-#define FLAG_0x0C6               0x0C6
-#define FLAG_0x0C7               0x0C7
-#define FLAG_0x0C8               0x0C8
-#define FLAG_0x0C9               0x0C9
-#define FLAG_0x0CA               0x0CA
-#define FLAG_0x0CB               0x0CB
-#define FLAG_0x0CC               0x0CC
-#define FLAG_0x0CD               0x0CD
-#define FLAG_0x0CE               0x0CE
-#define FLAG_0x0CF               0x0CF
-#define FLAG_0x0D0               0x0D0
-#define FLAG_0x0D1               0x0D1
-#define FLAG_0x0D2               0x0D2
-#define FLAG_0x0D3               0x0D3
-#define FLAG_0x0D4               0x0D4
-#define FLAG_0x0D5               0x0D5
-#define FLAG_0x0D6               0x0D6
-#define FLAG_0x0D7               0x0D7
-#define FLAG_0x0D8               0x0D8
-#define FLAG_0x0D9               0x0D9
-#define FLAG_0x0DA               0x0DA
-#define FLAG_0x0DB               0x0DB
-#define FLAG_0x0DC               0x0DC
-#define FLAG_0x0DD               0x0DD
-#define FLAG_0x0DE               0x0DE
-#define FLAG_0x0DF               0x0DF
-#define FLAG_0x0E0               0x0E0
-#define FLAG_0x0E1               0x0E1
-#define FLAG_0x0E2               0x0E2
-#define FLAG_0x0E3               0x0E3
-#define FLAG_0x0E4               0x0E4
-#define FLAG_0x0E5               0x0E5
-#define FLAG_0x0E6               0x0E6
-#define FLAG_0x0E7               0x0E7
-#define FLAG_0x0E8               0x0E8
-#define FLAG_0x0E9               0x0E9
-#define FLAG_0x0EA               0x0EA
-#define FLAG_0x0EB               0x0EB
-#define FLAG_0x0EC               0x0EC
-#define FLAG_0x0ED               0x0ED
-#define FLAG_0x0EE               0x0EE
-#define FLAG_0x0EF               0x0EF
-#define FLAG_0x0F0               0x0F0
-#define FLAG_0x0F1               0x0F1
-#define FLAG_0x0F2               0x0F2
-#define FLAG_0x0F3               0x0F3
-#define FLAG_0x0F4               0x0F4
-#define FLAG_0x0F5               0x0F5
-#define FLAG_0x0F6               0x0F6
-#define FLAG_0x0F7               0x0F7
-#define FLAG_0x0F8               0x0F8
-#define FLAG_0x0F9               0x0F9
-#define FLAG_0x0FA               0x0FA
-#define FLAG_0x0FB               0x0FB
-#define FLAG_0x0FC               0x0FC
-#define FLAG_0x0FD               0x0FD
-#define FLAG_0x0FE               0x0FE
-#define FLAG_0x0FF               0x0FF
-#define FLAG_0x100               0x100
-#define FLAG_0x101               0x101
-#define FLAG_0x102               0x102
-#define FLAG_0x103               0x103
-#define FLAG_0x104               0x104
-#define FLAG_0x105               0x105
-#define FLAG_0x106               0x106
-#define FLAG_0x107               0x107
-#define FLAG_0x108               0x108
-#define FLAG_0x109               0x109
-#define FLAG_0x10A               0x10A
-#define FLAG_0x10B               0x10B
-#define FLAG_0x10C               0x10C
-#define FLAG_0x10D               0x10D
-#define FLAG_0x10E               0x10E
-#define FLAG_0x10F               0x10F
-#define FLAG_0x110               0x110
-#define FLAG_0x111               0x111
-#define FLAG_0x112               0x112
-#define FLAG_0x113               0x113
-#define FLAG_0x114               0x114
-#define FLAG_0x115               0x115
-#define FLAG_0x116               0x116
-#define FLAG_0x117               0x117
-#define FLAG_0x118               0x118
-#define FLAG_0x119               0x119
-#define FLAG_0x11A               0x11A
-#define FLAG_0x11B               0x11B
-#define FLAG_0x11C               0x11C
-#define FLAG_0x11D               0x11D
-#define FLAG_0x11E               0x11E
-#define FLAG_0x11F               0x11F
-#define FLAG_0x120               0x120
-#define FLAG_0x121               0x121
-#define FLAG_0x122               0x122
-#define FLAG_0x123               0x123
-#define FLAG_0x124               0x124
-#define FLAG_0x125               0x125
-#define FLAG_0x126               0x126
-#define FLAG_0x127               0x127
-#define FLAG_0x128               0x128
-#define FLAG_0x129               0x129
-#define FLAG_0x12A               0x12A
-#define FLAG_0x12B               0x12B
-#define FLAG_0x12C               0x12C
-#define FLAG_0x12D               0x12D
-#define FLAG_0x12E               0x12E
-#define FLAG_0x12F               0x12F
-#define FLAG_0x130               0x130
-#define FLAG_0x131               0x131
-#define FLAG_0x132               0x132
-#define FLAG_0x133               0x133
-#define FLAG_0x134               0x134
-#define FLAG_0x135               0x135
-#define FLAG_0x136               0x136
-#define FLAG_0x137               0x137
-#define FLAG_0x138               0x138
-#define FLAG_0x139               0x139
-#define FLAG_0x13A               0x13A
-#define FLAG_0x13B               0x13B
-#define FLAG_0x13C               0x13C
-#define FLAG_0x13D               0x13D
-#define FLAG_0x13E               0x13E
-#define FLAG_0x13F               0x13F
-#define FLAG_0x140               0x140
-#define FLAG_0x141               0x141
-#define FLAG_0x142               0x142
-#define FLAG_0x143               0x143
-#define FLAG_0x144               0x144
-#define FLAG_0x145               0x145
-#define FLAG_0x146               0x146
-#define FLAG_0x147               0x147
-#define FLAG_0x148               0x148
-#define FLAG_0x149               0x149
-#define FLAG_0x14A               0x14A
-#define FLAG_0x14B               0x14B
-#define FLAG_0x14C               0x14C
-#define FLAG_0x14D               0x14D
-#define FLAG_0x14E               0x14E
-#define FLAG_0x14F               0x14F
-#define FLAG_0x150               0x150
-#define FLAG_0x151               0x151
-#define FLAG_0x152               0x152
-#define FLAG_0x153               0x153
-
+#define FLAG_INTERSTELLAR_CHIMNEY_TAG_DONE        0x149 // Interstellar: crater tag battle beside FLANNERY resolved
+#define FLAG_INTERSTELLAR_HIDE_CHIMNEY_LEADERS    0x14A // Interstellar: MAXIE and ARCHIE, only while the rim gate is open
+#define FLAG_INTERSTELLAR_HIDE_CHIMNEY_PORTAL     0x14B // Interstellar: the rim gate on the scar's tile, open only during the crater scene
+#define FLAG_INTERSTELLAR_HIDE_CHIMNEY_SCAR       0x14C // Interstellar: the rim scar, hidden while the gate stands open
 // Item ball hide/show
 #define FLAG_HIDE_ROUTE2_ETHER                                  0x154
 #define FLAG_HIDE_ROUTE2_PARALYZE_HEAL                          0x155
@@ -489,11 +327,6 @@
 #define FLAG_HIDE_SILPH_CO_4F_TM41                              0x1FE
 
 // Unused?
-#define FLAG_0x1FF               0x1FF
-#define FLAG_0x200               0x200
-#define FLAG_0x201               0x201
-#define FLAG_0x202               0x202
-#define FLAG_0x203               0x203
 #define FLAG_0x204               0x204
 #define FLAG_0x205               0x205
 #define FLAG_0x206               0x206
@@ -753,17 +586,7 @@
 #define FLAG_OAKS_RATING_IS_VIA_PC                       0x2FF
 
 // Unused?
-#define FLAG_0x300               0x300
-#define FLAG_0x301               0x301
-#define FLAG_0x302               0x302
-#define FLAG_0x303               0x303
-#define FLAG_0x304               0x304
-#define FLAG_0x305               0x305
-#define FLAG_0x306               0x306
-#define FLAG_0x307               0x307
-#define FLAG_0x308               0x308
-#define FLAG_0x309               0x309
-#define FLAG_0x30A               0x30A
+#define FLAG_INTERSTELLAR_SMART_WILD 0x300 // set only while an anchor battle runs, see WE_SMART_WILD_AI_FLAG
 #define FLAG_0x30B               0x30B
 #define FLAG_0x30C               0x30C
 #define FLAG_0x30D               0x30D
@@ -1188,11 +1011,10 @@
 #define FLAG_HIDDEN_ITEM_SSANNE_EXTERIOR_LAVA_COOKIE                       (FLAG_HIDDEN_ITEMS_START + 190)
 
 // Interstellar Act 1 progression flags
-#define FLAG_INTERSTELLAR_MAY_VIRIDIAN_DONE    0x497
-#define FLAG_INTERSTELLAR_MAY_MT_MOON_DONE     0x498
-#define FLAG_INTERSTELLAR_MAY_PEWTER_DONE      0x499
-#define FLAG_INTERSTELLAR_GARY_MT_MOON_DONE    0x49A
-
+#define FLAG_INTERSTELLAR_MAY_VIRIDIAN_DONE                       0x0DD
+#define FLAG_INTERSTELLAR_MAY_MT_MOON_DONE                        0x0DE
+#define FLAG_INTERSTELLAR_MAY_ROUTE3_DONE                         0x0DF
+#define FLAG_INTERSTELLAR_GARY_MT_MOON_DONE                       0x0E0
 // Unused hidden item flags
 #define FLAG_UNUSED_0x4A7               0x4A7 // Unused Flag
 #define FLAG_UNUSED_0x4A8               0x4A8 // Unused Flag
@@ -1512,7 +1334,6 @@
 
 // emerald flags
 // Scripts
-#define FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA_STILL  0
 #define FLAG_RESCUED_BIRCH                       0
 #define FLAG_LEGENDARIES_IN_SOOTOPOLIS           0
 
@@ -1520,7 +1341,7 @@
 #define FLAG_MET_RIVAL_MOM                   0
 #define FLAG_BIRCH_AIDE_MET                  0
 #define FLAG_DECLINED_BIKE                   0
-#define FLAG_RECEIVED_BIKE                   0
+#define FLAG_RECEIVED_BIKE                           0x152 // Interstellar: was 0 (no-op); Mauville bike shop, one bike
 #define FLAG_WATTSON_REMATCH_AVAILABLE       0
 #define FLAG_COLLECTED_ALL_SILVER_SYMBOLS    0
 #define FLAG_GOOD_LUCK_SAFARI_ZONE           0 // Set after talking to NPC blocking Safari Zone entrance/exit once.
@@ -1529,7 +1350,7 @@
 #define FLAG_RECEIVED_SECRET_POWER           0
 #define FLAG_MET_TEAM_AQUA_HARBOR            0
 #define FLAG_TV_EXPLAINED                    0
-#define FLAG_MAUVILLE_GYM_BARRIERS_STATE     0
+#define FLAG_MAUVILLE_GYM_BARRIERS_STATE             0x150 // Interstellar: was 0 (no-op); Mauville gym barrier layout survives a reload
 #define FLAG_MOSSDEEP_GYM_SWITCH_1           0 // Leftover from the RS version of Mossdeep Gym, functionally unused
 #define FLAG_MOSSDEEP_GYM_SWITCH_2           0 //
 #define FLAG_MOSSDEEP_GYM_SWITCH_3           0 //
@@ -1537,7 +1358,7 @@
 
 #define FLAG_OCEANIC_MUSEUM_MET_REPORTER     0
 #define FLAG_RECEIVED_HM_STRENGTH            0
-#define FLAG_RECEIVED_HM_ROCK_SMASH          0
+#define FLAG_RECEIVED_HM_ROCK_SMASH          0x302 // was 0 = "no flag", so it never stuck
 #define FLAG_WHITEOUT_TO_LAVARIDGE           0 // Set after defeating Flannery, so the player can't white out from poison before receiving Go Goggles
 #define FLAG_RECEIVED_HM_FLASH               0
 #define FLAG_RECEIVED_HM_FLY                 0
@@ -1598,27 +1419,27 @@
 #define FLAG_TOUGH_PAINTING_MADE             0
 #define FLAG_RECEIVED_TM_ROCK_TOMB           0
 #define FLAG_RECEIVED_TM_BULK_UP             0
-#define FLAG_RECEIVED_TM_SHOCK_WAVE          0
-#define FLAG_RECEIVED_TM_OVERHEAT            0
+#define FLAG_RECEIVED_TM_SHOCK_WAVE                  0x14D // Interstellar: was 0 (no-op); WATTSON's TM, once
+#define FLAG_RECEIVED_TM_OVERHEAT                    0x14E // Interstellar: was 0 (no-op); FLANNERY's TM, once
 #define FLAG_RECEIVED_TM_FACADE              0
 #define FLAG_RECEIVED_TM_AERIAL_ACE          0
 #define FLAG_RECEIVED_TM_CALM_MIND           0
 #define FLAG_RECEIVED_TM_WATER_PULSE         0
 #define FLAG_HIDE_SECRET_BASE_TRAINER        0
-#define FLAG_DECORATION_1                    0
-#define FLAG_DECORATION_2                    0
-#define FLAG_DECORATION_3                    0
-#define FLAG_DECORATION_4                    0
-#define FLAG_DECORATION_5                    0
-#define FLAG_DECORATION_6                    0
-#define FLAG_DECORATION_7                    0
-#define FLAG_DECORATION_8                    0
-#define FLAG_DECORATION_9                    0
-#define FLAG_DECORATION_10                   0
-#define FLAG_DECORATION_11                   0
-#define FLAG_DECORATION_12                   0
-#define FLAG_DECORATION_13                   0
-#define FLAG_DECORATION_14                   0
+#define FLAG_DECORATION_1                                         0x0AF
+#define FLAG_DECORATION_2                                         0x0B0
+#define FLAG_DECORATION_3                                         0x0B1
+#define FLAG_DECORATION_4                                         0x0B2
+#define FLAG_DECORATION_5                                         0x0B3
+#define FLAG_DECORATION_6                                         0x0B4
+#define FLAG_DECORATION_7                                         0x0B5
+#define FLAG_DECORATION_8                                         0x0B6
+#define FLAG_DECORATION_9                                         0x0B7
+#define FLAG_DECORATION_10                                        0x0B8
+#define FLAG_DECORATION_11                                        0x0B9
+#define FLAG_DECORATION_12                                        0x0BA
+#define FLAG_DECORATION_13                                        0x0F1
+#define FLAG_DECORATION_14                                        0x0F2
 #define FLAG_RECEIVED_POKENAV                0
 #define FLAG_DELIVERED_STEVEN_LETTER         0
 #define FLAG_DEFEATED_WALLY_MAUVILLE         0
@@ -1631,11 +1452,11 @@
 #define FLAG_TRICK_HOUSE_PUZZLE_7_SWITCH_4   0 //
 #define FLAG_TRICK_HOUSE_PUZZLE_7_SWITCH_5   0 //
 #define FLAG_RUSTURF_TUNNEL_OPENED           0
-#define FLAG_RECEIVED_RED_SCARF              0
-#define FLAG_RECEIVED_BLUE_SCARF             0
-#define FLAG_RECEIVED_PINK_SCARF             0
-#define FLAG_RECEIVED_GREEN_SCARF            0
-#define FLAG_RECEIVED_YELLOW_SCARF           0
+#define FLAG_RECEIVED_RED_SCARF              0x305 // was 0 = "no flag", so it never stuck
+#define FLAG_RECEIVED_BLUE_SCARF             0x306 // was 0 = "no flag", so it never stuck
+#define FLAG_RECEIVED_PINK_SCARF             0x307 // was 0 = "no flag", so it never stuck
+#define FLAG_RECEIVED_GREEN_SCARF            0x308 // was 0 = "no flag", so it never stuck
+#define FLAG_RECEIVED_YELLOW_SCARF           0x309 // was 0 = "no flag", so it never stuck
 #define FLAG_INTERACTED_WITH_STEVEN_SPACE_CENTER    0
 #define FLAG_ENCOUNTERED_LATIAS_OR_LATIOS    0
 #define FLAG_MET_ARCHIE_METEOR_FALLS         0
@@ -1658,8 +1479,8 @@
 #define FLAG_WINGULL_SENT_ON_ERRAND          0
 #define FLAG_RECEIVED_MENTAL_HERB            0
 #define FLAG_WINGULL_DELIVERED_MAIL          0
-#define FLAG_RECEIVED_20_COINS               0
-#define FLAG_RECEIVED_STARTER_DOLL           0
+#define FLAG_RECEIVED_20_COINS               0x304 // was 0 = "no flag", so it never stuck
+#define FLAG_RECEIVED_STARTER_DOLL           0x303 // was 0 = "no flag", so it never stuck
 #define FLAG_RECEIVED_GOOD_ROD               0
 #define FLAG_REGI_DOORS_OPENED               0
 #define FLAG_RECEIVED_TM_RETURN              0
@@ -1687,19 +1508,19 @@
 #define FLAG_RECEIVED_DURIN_BERRY            0
 #define FLAG_RECEIVED_BELUE_BERRY            0
 #define FLAG_ENABLE_RIVAL_MATCH_CALL         0
-#define FLAG_RECEIVED_CHARCOAL               0
+#define FLAG_RECEIVED_CHARCOAL                       0x1FF // Interstellar: was 0 (no-op); Lavaridge herb shop
 #define FLAG_LATIOS_OR_LATIAS_ROAMING        0
 #define FLAG_RECEIVED_REPEAT_BALL            0
 #define FLAG_RECEIVED_OLD_ROD                0
-#define FLAG_RECEIVED_COIN_CASE              0
+#define FLAG_RECEIVED_COIN_CASE                      0x202 // Interstellar: was 0 (no-op); Mauville house
 #define FLAG_RETURNED_RED_OR_BLUE_ORB        0
 #define FLAG_RECEIVED_TM_SNATCH              0
 #define FLAG_RECEIVED_TM_DIG                 0
 #define FLAG_RECEIVED_TM_BULLET_SEED         0
 #define FLAG_ENTERED_ELITE_FOUR              0
 #define FLAG_RECEIVED_TM_HIDDEN_POWER        0
-#define FLAG_RECEIVED_TM_TORMENT             0
-#define FLAG_RECEIVED_LAVARIDGE_EGG          0
+#define FLAG_RECEIVED_TM_TORMENT                     0x201 // Interstellar: was 0 (no-op); Slateport Battle Tent
+#define FLAG_RECEIVED_LAVARIDGE_EGG                  0x153 // Interstellar: was 0 (no-op); Lavaridge egg, once
 #define FLAG_RECEIVED_REVIVED_FOSSIL_MON     0
 #define FLAG_SECRET_BASE_REGISTRY_ENABLED    0
 #define FLAG_RECEIVED_TM_THIEF               0
@@ -1711,7 +1532,7 @@
 #define FLAG_RECEIVED_QUICK_CLAW             0
 #define FLAG_RECEIVED_KINGS_ROCK             0
 #define FLAG_RECEIVED_MACHO_BRACE            0
-#define FLAG_RECEIVED_SOOTHE_BELL            0
+#define FLAG_RECEIVED_SOOTHE_BELL            0x301 // was 0 = "no flag", so it never stuck
 #define FLAG_RECEIVED_WHITE_HERB             0
 #define FLAG_RECEIVED_SOFT_SAND              0
 #define FLAG_ENABLE_PROF_BIRCH_MATCH_CALL    0
@@ -1751,14 +1572,14 @@
 #define FLAG_MIRAGE_TOWER_VISIBLE            0
 #define FLAG_CHOSE_ROOT_FOSSIL               0
 #define FLAG_CHOSE_CLAW_FOSSIL               0
-#define FLAG_RECEIVED_POWDER_JAR             0
+#define FLAG_RECEIVED_POWDER_JAR                     0x200 // Interstellar: was 0 (no-op); Slateport
 
 #define FLAG_CHOSEN_MULTI_BATTLE_NPC_PARTNER 0
 
 #define FLAG_MET_BATTLE_FRONTIER_BREEDER     0
 #define FLAG_MET_BATTLE_FRONTIER_MANIAC      0
 #define FLAG_ENTERED_CONTEST                 0
-#define FLAG_MET_SLATEPORT_FANCLUB_CHAIRMAN  0
+#define FLAG_MET_SLATEPORT_FANCLUB_CHAIRMAN  0x30A // was 0 = "no flag", so it never stuck
 #define FLAG_MET_BATTLE_FRONTIER_GAMBLER     0
 #define FLAG_ENABLE_MR_STONE_POKENAV         0
 #define FLAG_NURSE_MENTIONS_GOLD_CARD        0
@@ -1869,9 +1690,6 @@
 #define FLAG_DEFEATED_KYOGRE                 0
 #define FLAG_DEFEATED_GROUDON                0
 #define FLAG_DEFEATED_RAYQUAZA               0
-#define FLAG_DEFEATED_VOLTORB_1_NEW_MAUVILLE 0
-#define FLAG_DEFEATED_VOLTORB_2_NEW_MAUVILLE 0
-#define FLAG_DEFEATED_VOLTORB_3_NEW_MAUVILLE 0
 #define FLAG_DEFEATED_ELECTRODE_1_AQUA_HIDEOUT 0
 #define FLAG_DEFEATED_ELECTRODE_2_AQUA_HIDEOUT 0
 #define FLAG_DEFEATED_SUDOWOODO              0
@@ -2017,7 +1835,6 @@
 // Event Flags
 #define FLAG_HIDE_ROUTE_101_BIRCH_STARTERS_BAG                      0
 #define FLAG_HIDE_APPRENTICE                                        0
-#define FLAG_HIDE_POKEMON_CENTER_2F_MYSTERY_GIFT_MAN                0
 #define FLAG_HIDE_BATTLE_TOWER_MULTI_BATTLE_PARTNER_1               0
 #define FLAG_HIDE_BATTLE_TOWER_MULTI_BATTLE_PARTNER_2               0
 #define FLAG_HIDE_BATTLE_TOWER_MULTI_BATTLE_PARTNER_3               0
@@ -2028,8 +1845,8 @@
 #define FLAG_HIDE_MEW                                               0
 #define FLAG_HIDE_ROUTE_104_RIVAL                                   0
 #define FLAG_HIDE_ROUTE_101_BIRCH_ZIGZAGOON_BATTLE                  0
-#define FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_BIRCH                  0
-#define FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_RIVAL_BEDROOM          0
+#define FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_BIRCH                0x0BF
+#define FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_RIVAL_BEDROOM        0x0D5
 #define FLAG_HIDE_ROUTE_103_RIVAL                                   0
 #define FLAG_HIDE_PETALBURG_WOODS_DEVON_EMPLOYEE                    0
 #define FLAG_HIDE_PETALBURG_WOODS_AQUA_GRUNT                        0
@@ -2041,9 +1858,9 @@
 #define FLAG_HIDE_RUSTBORO_CITY_AQUA_GRUNT                          0
 #define FLAG_HIDE_RUSTBORO_CITY_DEVON_EMPLOYEE_1                    0
 #define FLAG_HIDE_SEAFLOOR_CAVERN_ROOM_9_KYOGRE_ASLEEP              0
-#define FLAG_HIDE_PLAYERS_HOUSE_DAD                                 0
-#define FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_RIVAL_SIBLING      0
-#define FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_RIVAL_SIBLING          0
+#define FLAG_HIDE_PLAYERS_HOUSE_DAD                               0x0C7
+#define FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_RIVAL_SIBLING    0x0C9
+#define FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_RIVAL_SIBLING        0x0D7
 #define FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_MAGMA_NOTE             0
 #define FLAG_HIDE_ROUTE_104_MR_BRINEY                               0
 #define FLAG_HIDE_BRINEYS_HOUSE_MR_BRINEY                           0
@@ -2052,34 +1869,28 @@
 #define FLAG_HIDE_ROUTE_104_MR_BRINEY_BOAT                          0
 #define FLAG_HIDE_MR_BRINEY_BOAT_DEWFORD_TOWN                       0
 #define FLAG_HIDE_ROUTE_109_MR_BRINEY_BOAT                          0
-#define FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_BRENDAN            0
-#define FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_MAY                    0
+#define FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_BRENDAN          0x0CA
+#define FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_MAY                  0x0D3
 #define FLAG_HIDE_SAFARI_ZONE_SOUTH_EAST_EXPANSION                  0
 #define FLAG_HIDE_LILYCOVE_HARBOR_EVENT_TICKET_TAKER                0
-#define FLAG_HIDE_SLATEPORT_CITY_SCOTT                              0
+#define FLAG_HIDE_SLATEPORT_CITY_SCOTT                            0x0DA
 #define FLAG_HIDE_ROUTE_101_ZIGZAGOON                               0
 #define FLAG_HIDE_VICTORY_ROAD_EXIT_WALLY                           0
-#define FLAG_HIDE_LITTLEROOT_TOWN_MOM_OUTSIDE                       0
+#define FLAG_HIDE_LITTLEROOT_TOWN_MOM_OUTSIDE                     0x0BE
 #define FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_1F_STEVEN              0
-#define FLAG_HIDE_LITTLEROOT_TOWN_PLAYERS_HOUSE_VIGOROTH_1          0
-#define FLAG_HIDE_LITTLEROOT_TOWN_PLAYERS_HOUSE_VIGOROTH_2          0
+#define FLAG_HIDE_LITTLEROOT_TOWN_PLAYERS_HOUSE_VIGOROTH_1        0x0C5
+#define FLAG_HIDE_LITTLEROOT_TOWN_PLAYERS_HOUSE_VIGOROTH_2        0x0C6
 #define FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_1F_TEAM_MAGMA          0
-#define FLAG_HIDE_LITTLEROOT_TOWN_PLAYERS_BEDROOM_MOM               0
-#define FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_MOM                0
-#define FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_MOM                    0
-#define FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_RIVAL_BEDROOM      0
-#define FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_TRUCK              0
-#define FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_TRUCK                  0
+#define FLAG_HIDE_LITTLEROOT_TOWN_PLAYERS_BEDROOM_MOM             0x0BB
+#define FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_MOM              0x0BD
+#define FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_MOM                  0x0D4
+#define FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_RIVAL_BEDROOM    0x0BC
+#define FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_TRUCK            0x0C0
+#define FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_TRUCK                0x0C1
 #define FLAG_HIDE_BIRTH_ISLAND_DEOXYS_TRIANGLE                      0
-#define FLAG_HIDE_MAUVILLE_CITY_SCOTT                               0
 #define FLAG_HIDE_VERDANTURF_TOWN_SCOTT                             0
 #define FLAG_HIDE_FALLARBOR_TOWN_BATTLE_TENT_SCOTT                  0
-#define FLAG_HIDE_ROUTE_111_VICTOR_WINSTRATE                        0
-#define FLAG_HIDE_ROUTE_111_VICTORIA_WINSTRATE                      0
-#define FLAG_HIDE_ROUTE_111_VIVI_WINSTRATE                          0
-#define FLAG_HIDE_ROUTE_111_VICKY_WINSTRATE                         0
 #define FLAG_HIDE_PETALBURG_GYM_NORMAN                              0
-#define FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA                           0
 #define FLAG_HIDE_LILYCOVE_CONTEST_HALL_CONTEST_ATTENDANT_1         0
 #define FLAG_HIDE_LILYCOVE_MUSEUM_CURATOR                           0
 #define FLAG_HIDE_LILYCOVE_MUSEUM_PATRON_1                          0
@@ -2090,8 +1901,8 @@
 #define FLAG_HIDE_PETALBURG_GYM_GREETER                             0
 #define FLAG_HIDE_MARINE_CAVE_KYOGRE                                0
 #define FLAG_HIDE_TERRA_CAVE_GROUDON                                0
-#define FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_RIVAL_MOM          0
-#define FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_RIVAL_MOM              0
+#define FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_RIVAL_MOM        0x0C8
+#define FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_RIVAL_MOM            0x0D6
 #define FLAG_HIDE_ROUTE_119_SCOTT                                   0
 #define FLAG_HIDE_LILYCOVE_MOTEL_SCOTT                              0
 #define FLAG_HIDE_MOSSDEEP_CITY_SCOTT                               0
@@ -2100,30 +1911,25 @@
 #define FLAG_HIDE_FANCLUB_LITTLE_BOY                                0
 #define FLAG_HIDE_FANCLUB_LADY                                      0
 #define FLAG_HIDE_EVER_GRANDE_POKEMON_CENTER_1F_SCOTT               0
-#define FLAG_HIDE_LITTLEROOT_TOWN_RIVAL                             0
-#define FLAG_HIDE_LITTLEROOT_TOWN_BIRCH                             0
-#define FLAG_HIDE_ROUTE_111_GABBY_AND_TY_1                          0
+#define FLAG_HIDE_LITTLEROOT_TOWN_RIVAL                           0x0C2
+#define FLAG_HIDE_LITTLEROOT_TOWN_BIRCH                           0x0C3
 #define FLAG_HIDE_ROUTE_118_GABBY_AND_TY_1                          0
 #define FLAG_HIDE_ROUTE_120_GABBY_AND_TY_1                          0
-#define FLAG_HIDE_ROUTE_111_GABBY_AND_TY_2                          0
 #define FLAG_HIDE_LILYCOVE_CONTEST_HALL_REPORTER                    0
 #define FLAG_HIDE_SLATEPORT_CITY_CONTEST_REPORTER                   0
-#define FLAG_HIDE_MAUVILLE_CITY_WALLY                               0
-#define FLAG_HIDE_MAUVILLE_CITY_WALLYS_UNCLE                        0
 #define FLAG_HIDE_VERDANTURF_TOWN_WANDAS_HOUSE_WALLY                0
 #define FLAG_HIDE_RUSTURF_TUNNEL_WANDAS_BOYFRIEND                   0
 #define FLAG_HIDE_VERDANTURF_TOWN_WANDAS_HOUSE_WANDAS_BOYFRIEND     0
 #define FLAG_HIDE_VERDANTURF_TOWN_WANDAS_HOUSE_WALLYS_UNCLE         0
 #define FLAG_HIDE_SS_TIDAL_CORRIDOR_SCOTT                           0
-#define FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_POKEBALL_CYNDAQUIL     0
-#define FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_POKEBALL_TOTODILE      0
+#define FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_POKEBALL_CYNDAQUIL   0x0CD
+#define FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_POKEBALL_TOTODILE    0x0CE
 #define FLAG_HIDE_ROUTE_116_DROPPED_GLASSES_MAN                     0
 #define FLAG_HIDE_RUSTBORO_CITY_RIVAL                               0
-#define FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F_SWABLU_DOLL     0
+#define FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F_SWABLU_DOLL   0x0D0
 #define FLAG_HIDE_SOOTOPOLIS_CITY_WALLACE                           0
-#define FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F_POKE_BALL       0
-#define FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_2F_POKE_BALL           0
-#define FLAG_HIDE_ROUTE_112_TEAM_MAGMA                              0
+#define FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F_POKE_BALL     0x0CB
+#define FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_2F_POKE_BALL         0x0D2
 #define FLAG_HIDE_CAVE_OF_ORIGIN_B1F_WALLACE                        0
 #define FLAG_HIDE_AQUA_HIDEOUT_1F_GRUNT_1_BLOCKING_ENTRANCE         0
 #define FLAG_HIDE_AQUA_HIDEOUT_1F_GRUNT_2_BLOCKING_ENTRANCE         0
@@ -2139,32 +1945,23 @@
 #define FLAG_HIDE_LILYCOVE_CONTEST_HALL_BLEND_MASTER                0
 #define FLAG_HIDE_GRANITE_CAVE_STEVEN                               0
 #define FLAG_HIDE_ROUTE_128_STEVEN                                  0
-#define FLAG_HIDE_SLATEPORT_CITY_GABBY_AND_TY                       0
+#define FLAG_HIDE_SLATEPORT_CITY_GABBY_AND_TY                     0x0D9
 #define FLAG_HIDE_BATTLE_FRONTIER_RECEPTION_GATE_SCOTT              0
-#define FLAG_HIDE_ROUTE_110_BIRCH                                   0
-#define FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_POKEBALL_CHIKORITA     0
+#define FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_POKEBALL_CHIKORITA   0x0CF
 #define FLAG_HIDE_SOOTOPOLIS_CITY_MAN_1                             0
-#define FLAG_HIDE_SLATEPORT_CITY_CAPTAIN_STERN                      0
-#define FLAG_HIDE_SLATEPORT_CITY_HARBOR_CAPTAIN_STERN               0
+#define FLAG_HIDE_SLATEPORT_CITY_CAPTAIN_STERN                    0x0D8
 #define FLAG_HIDE_BATTLE_FRONTIER_SUDOWOODO                         0
-#define FLAG_HIDE_ROUTE_111_ROCK_SMASH_TIP_GUY                      0
 #define FLAG_HIDE_RUSTBORO_CITY_SCIENTIST                           0
-#define FLAG_HIDE_SLATEPORT_CITY_HARBOR_AQUA_GRUNT                  0
-#define FLAG_HIDE_SLATEPORT_CITY_HARBOR_ARCHIE                      0
-#define FLAG_HIDE_JAGGED_PASS_MAGMA_GUARD                           0
-#define FLAG_HIDE_SLATEPORT_CITY_HARBOR_SUBMARINE_SHADOW            0
-#define FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_2F_PICHU_DOLL          0
+#define FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_2F_PICHU_DOLL        0x0D1
 #define FLAG_HIDE_MAGMA_HIDEOUT_4F_GROUDON_ASLEEP                   0
 #define FLAG_HIDE_ROUTE_119_RIVAL                                   0
 #define FLAG_HIDE_LILYCOVE_CITY_AQUA_GRUNTS                         0
 #define FLAG_HIDE_MAGMA_HIDEOUT_4F_GROUDON                          0
 #define FLAG_HIDE_SOOTOPOLIS_CITY_RESIDENTS                         0
-#define FLAG_HIDE_SKY_PILLAR_WALLACE                                0
 #define FLAG_HIDE_MT_PYRE_SUMMIT_MAXIE                              0
 #define FLAG_HIDE_MAGMA_HIDEOUT_GRUNTS                              0
 #define FLAG_HIDE_VICTORY_ROAD_ENTRANCE_WALLY                       0
 #define FLAG_HIDE_SEAFLOOR_CAVERN_ROOM_9_KYOGRE                     0
-#define FLAG_HIDE_SLATEPORT_CITY_HARBOR_SS_TIDAL                    0
 #define FLAG_HIDE_LILYCOVE_HARBOR_SSTIDAL                           0
 #define FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_2F_TEAM_MAGMA          0
 #define FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_2F_STEVEN              0
@@ -2172,28 +1969,20 @@
 #define FLAG_HIDE_BATTLE_TOWER_MULTI_BATTLE_PARTNER_ALT_2           0
 #define FLAG_HIDE_PETALBURG_GYM_WALLY                               0
 #define FLAG_UNKNOWN_0x363                                          0 // Set, however has no purpose.
-#define FLAG_HIDE_LITTLEROOT_TOWN_FAT_MAN                           0
-#define FLAG_HIDE_SLATEPORT_CITY_STERNS_SHIPYARD_MR_BRINEY          0
+#define FLAG_HIDE_LITTLEROOT_TOWN_FAT_MAN                         0x0C4
 #define FLAG_HIDE_LANETTES_HOUSE_LANETTE                            0
 #define FLAG_HIDE_FALLARBOR_POKEMON_CENTER_LANETTE                  0
 #define FLAG_HIDE_TRICK_HOUSE_ENTRANCE_MAN                          0
 #define FLAG_HIDE_LILYCOVE_CONTEST_HALL_BLEND_MASTER_REPLACEMENT    0
 #define FLAG_HIDE_DESERT_UNDERPASS_FOSSIL                           0
-#define FLAG_HIDE_ROUTE_111_PLAYER_DESCENT                          0
-#define FLAG_HIDE_ROUTE_111_DESERT_FOSSIL                           0
 #define FLAG_HIDE_MT_CHIMNEY_TRAINERS                               0
 #define FLAG_HIDE_RUSTURF_TUNNEL_AQUA_GRUNT                         0
 #define FLAG_HIDE_RUSTURF_TUNNEL_BRINEY                             0
 #define FLAG_HIDE_RUSTURF_TUNNEL_PEEKO                              0
 #define FLAG_HIDE_BRINEYS_HOUSE_PEEKO                               0
-#define FLAG_HIDE_SLATEPORT_CITY_TEAM_AQUA                          0
-#define FLAG_HIDE_SLATEPORT_CITY_OCEANIC_MUSEUM_AQUA_GRUNTS         0
-#define FLAG_HIDE_SLATEPORT_CITY_OCEANIC_MUSEUM_2F_AQUA_GRUNT_1     0
-#define FLAG_HIDE_SLATEPORT_CITY_OCEANIC_MUSEUM_2F_AQUA_GRUNT_2     0
-#define FLAG_HIDE_SLATEPORT_CITY_OCEANIC_MUSEUM_2F_ARCHIE           0
-#define FLAG_HIDE_SLATEPORT_CITY_OCEANIC_MUSEUM_2F_CAPTAIN_STERN    0
+#define FLAG_HIDE_SLATEPORT_CITY_TEAM_AQUA                        0x0DB
 #define FLAG_HIDE_BATTLE_TOWER_OPPONENT                             0
-#define FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_RIVAL                  0
+#define FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_RIVAL                0x0CC
 #define FLAG_HIDE_ROUTE_119_TEAM_AQUA                               0
 #define FLAG_HIDE_ROUTE_116_MR_BRINEY                               0
 #define FLAG_HIDE_WEATHER_INSTITUTE_1F_WORKERS                      0
@@ -2204,37 +1993,26 @@
 #define FLAG_HIDE_ROUTE_101_BIRCH                                   0
 #define FLAG_HIDE_ROUTE_103_BIRCH                                   0
 #define FLAG_HIDE_TRICK_HOUSE_END_MAN                               0
-#define FLAG_HIDE_ROUTE_110_TEAM_AQUA                               0
 #define FLAG_HIDE_ROUTE_118_GABBY_AND_TY_2                          0
 #define FLAG_HIDE_ROUTE_120_GABBY_AND_TY_2                          0
-#define FLAG_HIDE_ROUTE_111_GABBY_AND_TY_3                          0
 #define FLAG_HIDE_ROUTE_118_GABBY_AND_TY_3                          0
-#define FLAG_HIDE_SLATEPORT_CITY_HARBOR_PATRONS                     0
 #define FLAG_HIDE_ROUTE_104_WHITE_HERB_FLORIST                      0
 #define FLAG_HIDE_FALLARBOR_AZURILL                                 0
 #define FLAG_HIDE_LILYCOVE_HARBOR_FERRY_ATTENDANT                   0
 #define FLAG_HIDE_LILYCOVE_HARBOR_FERRY_SAILOR                      0
 #define FLAG_HIDE_SOUTHERN_ISLAND_EON_STONE                         0
 #define FLAG_HIDE_SOUTHERN_ISLAND_UNCHOSEN_EON_DUO_MON              0
-#define FLAG_HIDE_MAUVILLE_CITY_WATTSON                             0
-#define FLAG_HIDE_MAUVILLE_GYM_WATTSON                              0
 #define FLAG_HIDE_ROUTE_121_TEAM_AQUA_GRUNTS                        0
 #define FLAG_UNKNOWN_0x393                                          0 // Set, however has no purpose.
 #define FLAG_HIDE_MT_PYRE_SUMMIT_ARCHIE                             0
 #define FLAG_HIDE_MT_PYRE_SUMMIT_TEAM_AQUA                          0
 #define FLAG_HIDE_BATTLE_TOWER_REPORTER                             0
-#define FLAG_HIDE_ROUTE_110_RIVAL                                   0
 #define FLAG_HIDE_CHAMPIONS_ROOM_RIVAL                              0
 #define FLAG_HIDE_CHAMPIONS_ROOM_BIRCH                              0
-#define FLAG_HIDE_ROUTE_110_RIVAL_ON_BIKE                           0
 #define FLAG_HIDE_ROUTE_119_RIVAL_ON_BIKE                           0
 #define FLAG_HIDE_AQUA_HIDEOUT_GRUNTS                               0
 #define FLAG_HIDE_LILYCOVE_MOTEL_GAME_DESIGNERS                     0
-#define FLAG_HIDE_MT_CHIMNEY_TEAM_AQUA                              0
-#define FLAG_HIDE_MT_CHIMNEY_TEAM_MAGMA                             0
 #define FLAG_HIDE_FALLARBOR_HOUSE_PROF_COZMO                        0
-#define FLAG_HIDE_LAVARIDGE_TOWN_RIVAL                              0
-#define FLAG_HIDE_LAVARIDGE_TOWN_RIVAL_ON_BIKE                      0
 #define FLAG_HIDE_RUSTURF_TUNNEL_ROCK_1                             0
 #define FLAG_HIDE_RUSTURF_TUNNEL_ROCK_2                             0
 #define FLAG_HIDE_FORTREE_CITY_HOUSE_4_WINGULL                      0
@@ -2252,7 +2030,7 @@
 #define FLAG_HIDE_ROUTE_128_MAXIE                                   0
 #define FLAG_HIDE_SEAFLOOR_CAVERN_AQUA_GRUNTS                       0
 #define FLAG_HIDE_ROUTE_116_DEVON_EMPLOYEE                          0
-#define FLAG_HIDE_SLATEPORT_CITY_TM_SALESMAN                        0
+#define FLAG_HIDE_SLATEPORT_CITY_TM_SALESMAN                      0x0DC
 #define FLAG_HIDE_RUSTBORO_CITY_DEVON_CORP_3F_EMPLOYEE              0
 #define FLAG_HIDE_SS_TIDAL_CORRIDOR_MR_BRINEY                       0
 #define FLAG_HIDE_SS_TIDAL_ROOMS_SNATCH_GIVER                       0
@@ -2264,12 +2042,9 @@
 #define FLAG_RECEIVED_SHOAL_SHELL_2                                 0
 #define FLAG_RECEIVED_SHOAL_SHELL_3                                 0
 #define FLAG_RECEIVED_SHOAL_SHELL_4                                 0
-#define FLAG_HIDE_ROUTE_111_SECRET_POWER_MAN                        0
-#define FLAG_HIDE_SLATEPORT_MUSEUM_POPULATION                       0
 #define FLAG_HIDE_LILYCOVE_DEPARTMENT_STORE_ROOFTOP_SALE_WOMAN      0
 #define FLAG_HIDE_MIRAGE_TOWER_ROOT_FOSSIL                          0
 #define FLAG_HIDE_MIRAGE_TOWER_CLAW_FOSSIL                          0
-#define FLAG_HIDE_SLATEPORT_CITY_OCEANIC_MUSEUM_FAMILIAR_AQUA_GRUNT 0
 #define FLAG_HIDE_ROUTE_118_STEVEN                                  0
 #define FLAG_HIDE_MOSSDEEP_CITY_STEVENS_HOUSE_STEVEN                0
 #define FLAG_HIDE_MOSSDEEP_CITY_STEVENS_HOUSE_BELDUM_POKEBALL       0
@@ -2278,9 +2053,6 @@
 #define FLAG_HIDE_LILYCOVE_CITY_RIVAL                               0
 #define FLAG_HIDE_ROUTE_120_STEVEN                                  0
 #define FLAG_HIDE_SOOTOPOLIS_CITY_STEVEN                            0
-#define FLAG_HIDE_NEW_MAUVILLE_VOLTORB_1                            0
-#define FLAG_HIDE_NEW_MAUVILLE_VOLTORB_2                            0
-#define FLAG_HIDE_NEW_MAUVILLE_VOLTORB_3                            0
 #define FLAG_HIDE_AQUA_HIDEOUT_B1F_ELECTRODE_1                      0
 #define FLAG_HIDE_AQUA_HIDEOUT_B1F_ELECTRODE_2                      0
 #define FLAG_HIDE_OLDALE_TOWN_RIVAL                                 0
@@ -2298,7 +2070,6 @@
 #define FLAG_HIDE_ROUTE_101_BOY                                     0
 #define FLAG_HIDE_WEATHER_INSTITUTE_2F_AQUA_GRUNT_M                 0
 #define FLAG_HIDE_LILYCOVE_POKEMON_CENTER_CONTEST_LADY_MON          0
-#define FLAG_HIDE_MT_CHIMNEY_LAVA_COOKIE_LADY                       0
 #define FLAG_HIDE_PETALBURG_CITY_SCOTT                              0
 #define FLAG_HIDE_SOOTOPOLIS_CITY_RAYQUAZA                          0
 #define FLAG_HIDE_SOOTOPOLIS_CITY_KYOGRE                            0
@@ -2312,12 +2083,6 @@
 #define FLAG_ITEM_ROUTE_105_IRON                                    0
 #define FLAG_ITEM_ROUTE_106_PROTEIN                                 0
 #define FLAG_ITEM_ROUTE_109_PP_UP                                   0
-#define FLAG_ITEM_ROUTE_110_RARE_CANDY                              0
-#define FLAG_ITEM_ROUTE_110_DIRE_HIT                                0
-#define FLAG_ITEM_ROUTE_111_TM_SANDSTORM                            0
-#define FLAG_ITEM_ROUTE_111_STARDUST                                0
-#define FLAG_ITEM_ROUTE_111_HP_UP                                   0
-#define FLAG_ITEM_ROUTE_112_NUGGET                                  0
 #define FLAG_ITEM_ROUTE_113_MAX_ETHER                               0
 #define FLAG_ITEM_ROUTE_113_SUPER_REPEL                             0
 #define FLAG_ITEM_ROUTE_114_RARE_CANDY                              0
@@ -2376,13 +2141,10 @@
 #define FLAG_ITEM_TRICK_HOUSE_PUZZLE_6_GLITTER_MAIL                 0
 #define FLAG_ITEM_TRICK_HOUSE_PUZZLE_7_TROPIC_MAIL                  0
 #define FLAG_ITEM_TRICK_HOUSE_PUZZLE_8_BEAD_MAIL                    0
-#define FLAG_ITEM_JAGGED_PASS_BURN_HEAL                             0
 #define FLAG_ITEM_AQUA_HIDEOUT_B1F_MAX_ELIXIR                       0
 #define FLAG_ITEM_AQUA_HIDEOUT_B2F_NEST_BALL                        0
 #define FLAG_ITEM_MT_PYRE_EXTERIOR_MAX_POTION                       0
 #define FLAG_ITEM_MT_PYRE_EXTERIOR_TM_SKILL_SWAP                    0
-#define FLAG_ITEM_NEW_MAUVILLE_ULTRA_BALL                           0
-#define FLAG_ITEM_NEW_MAUVILLE_ESCAPE_ROPE                          0
 #define FLAG_ITEM_ABANDONED_SHIP_HIDDEN_FLOOR_ROOM_6_LUXURY_BALL    0
 #define FLAG_ITEM_ABANDONED_SHIP_HIDDEN_FLOOR_ROOM_2_SCANNER        0
 #define FLAG_ITEM_SCORCHED_SLAB_TM_SUNNY_DAY                        0
@@ -2397,7 +2159,6 @@
 #define FLAG_ITEM_VICTORY_ROAD_B2F_FULL_HEAL                        0
 #define FLAG_ITEM_MT_PYRE_6F_TM_SHADOW_BALL                         0
 #define FLAG_ITEM_SEAFLOOR_CAVERN_ROOM_9_TM_EARTHQUAKE              0
-#define FLAG_ITEM_FIERY_PATH_TM_TOXIC                               0
 #define FLAG_ITEM_ROUTE_124_RED_SHARD                               0
 #define FLAG_ITEM_ROUTE_124_BLUE_SHARD                              0
 #define FLAG_ITEM_SAFARI_ZONE_NORTH_WEST_TM_SOLAR_BEAM              0
@@ -2416,20 +2177,15 @@
 #define FLAG_ITEM_ROUTE_120_HYPER_POTION                            0
 #define FLAG_ITEM_ROUTE_120_NEST_BALL                               0
 #define FLAG_ITEM_ROUTE_123_ELIXIR                                  0
-#define FLAG_ITEM_NEW_MAUVILLE_THUNDER_STONE                        0
-#define FLAG_ITEM_FIERY_PATH_FIRE_STONE                             0
 #define FLAG_ITEM_SHOAL_CAVE_ICE_ROOM_TM_HAIL                       0
 #define FLAG_ITEM_SHOAL_CAVE_ICE_ROOM_NEVER_MELT_ICE                0
 #define FLAG_ITEM_ROUTE_103_GUARD_SPEC                              0
 #define FLAG_ITEM_ROUTE_104_X_ACCURACY                              0
-#define FLAG_ITEM_MAUVILLE_CITY_X_SPEED                             0
 #define FLAG_ITEM_PETALBURG_WOODS_PARALYZE_HEAL                     0
 #define FLAG_ITEM_ROUTE_115_GREAT_BALL                              0
 #define FLAG_ITEM_SAFARI_ZONE_NORTH_CALCIUM                         0
 #define FLAG_ITEM_MT_PYRE_3F_SUPER_REPEL                            0
 #define FLAG_ITEM_ROUTE_118_HYPER_POTION                            0
-#define FLAG_ITEM_NEW_MAUVILLE_FULL_HEAL                            0
-#define FLAG_ITEM_NEW_MAUVILLE_PARALYZE_HEAL                        0
 #define FLAG_ITEM_AQUA_HIDEOUT_B1F_MASTER_BALL                      0
 #define FLAG_ITEM_OLD_MAGMA_HIDEOUT_B1F_MASTER_BALL                 0 // Unused Flag, leftover from the Ruby Magma hideout
 #define FLAG_ITEM_OLD_MAGMA_HIDEOUT_B1F_MAX_ELIXIR                  0 // Unused Flag, leftover from the Ruby Magma hideout
@@ -2447,8 +2203,6 @@
 #define FLAG_UNUSED_0x472                                           0 // Unused Flag
 #define FLAG_ITEM_ROUTE_108_STAR_PIECE                              0
 #define FLAG_ITEM_ROUTE_109_POTION                                  0
-#define FLAG_ITEM_ROUTE_110_ELIXIR                                  0
-#define FLAG_ITEM_ROUTE_111_ELIXIR                                  0
 #define FLAG_ITEM_ROUTE_113_HYPER_POTION                            0
 #define FLAG_ITEM_ROUTE_115_HEAL_POWDER                             0
 #define FLAG_UNUSED_0x479                                           0 // Unused Flag
@@ -2480,8 +2234,8 @@
 
 #define FLAG_DEFEATED_RUSTBORO_GYM                                  0
 #define FLAG_DEFEATED_DEWFORD_GYM                                   0
-#define FLAG_DEFEATED_MAUVILLE_GYM                                  0
-#define FLAG_DEFEATED_LAVARIDGE_GYM                                 0
+#define FLAG_DEFEATED_MAUVILLE_GYM                   0x14F // Interstellar: was 0 (no-op); Mauville gym puzzle + guide after the badge
+#define FLAG_DEFEATED_LAVARIDGE_GYM                  0x151 // Interstellar: was 0 (no-op); Lavaridge gym guide after the badge
 #define FLAG_DEFEATED_PETALBURG_GYM                                 0
 #define FLAG_DEFEATED_FORTREE_GYM                                   0
 #define FLAG_DEFEATED_MOSSDEEP_GYM                                  0
@@ -2538,7 +2292,6 @@
 #define FLAG_LANDMARK_MR_BRINEY_HOUSE               0
 #define FLAG_LANDMARK_ABANDONED_SHIP                0
 #define FLAG_LANDMARK_SEASHORE_HOUSE                0
-#define FLAG_LANDMARK_NEW_MAUVILLE                  0
 #define FLAG_LANDMARK_OLD_LADY_REST_SHOP            0
 #define FLAG_LANDMARK_TRICK_HOUSE                   0
 #define FLAG_LANDMARK_WINSTRATE_FAMILY              0
@@ -2671,7 +2424,7 @@
 #define FLAG_UNUSED_0x929                           0
 #define FLAG_DAILY_PICKED_LOTO_TICKET               0
 #define FLAG_DAILY_ROUTE_114_RECEIVED_BERRY         0
-#define FLAG_DAILY_ROUTE_111_RECEIVED_BERRY         0
+#define FLAG_DAILY_ROUTE_111_RECEIVED_BERRY          0x203 // Interstellar: was 0 (no-op); Route 111 berry (one-time here, not daily)
 #define FLAG_DAILY_BERRY_MASTER_RECEIVED_BERRY      0
 #define FLAG_DAILY_ROUTE_120_RECEIVED_BERRY         0
 #define FLAG_DAILY_LILYCOVE_RECEIVED_BERRY          0
@@ -2705,14 +2458,107 @@
 #endif // GUARD_CONSTANTS_FLAGS_H
 
 // --- Pokémon Interstellar (addresses unused by both vanilla flag sets) ---
-#define FLAG_INTERSTELLAR_MEWTWO_CAUGHT                  0x468
-#define FLAG_INTERSTELLAR_RIVAL4_DONE                    0x470
-#define FLAG_INTERSTELLAR_AUTORUN                        0x472
-#define FLAG_INTERSTELLAR_EXPSHARE                       0x479
-#define FLAG_INTERSTELLAR_DEOXYS_CAUGHT                  0x493
-#define FLAG_INTERSTELLAR_KANTO_GATE_LOCKED               0x494
-#define FLAG_INTERSTELLAR_PHASE_WALK                       0x495
-#define FLAG_INTERSTELLAR_TEST_KIT_ISSUED                  0x496
-#define FLAG_INTERSTELLAR_RIFT_PORTAL_CLOSED               0x49B
-#define FLAG_INTERSTELLAR_SLATEPORT_RIFT_SCAR_HIDDEN       0x49C
-#define FLAG_INTERSTELLAR_INFINITE_REPEL                   0x49D
+#define FLAG_INTERSTELLAR_MEWTWO_CAUGHT                           0x0E1
+#define FLAG_INTERSTELLAR_RIVAL4_DONE                             0x0E2
+#define FLAG_INTERSTELLAR_AUTORUN                                 0x0E3
+#define FLAG_INTERSTELLAR_EXPSHARE                                0x0E4
+#define FLAG_INTERSTELLAR_DEOXYS_CAUGHT                           0x0E5
+#define FLAG_INTERSTELLAR_KANTO_GATE_LOCKED                       0x0E6
+#define FLAG_INTERSTELLAR_PHASE_WALK                              0x0E7
+#define FLAG_INTERSTELLAR_TEST_KIT_ISSUED                         0x0E8
+#define FLAG_INTERSTELLAR_RIFT_PORTAL_CLOSED                      0x0E9
+#define FLAG_INTERSTELLAR_SLATEPORT_RIFT_SCAR_HIDDEN              0x0EA
+#define FLAG_INTERSTELLAR_INFINITE_REPEL                          0x0EB
+#define FLAG_INTERSTELLAR_PALLET_PORTAL_CLOSED                    0x0EC
+#define FLAG_INTERSTELLAR_PALLET_SCAR_HIDDEN                      0x0ED
+#define FLAG_INTERSTELLAR_PALLET_ROAD_CLEARED                     0x0EE
+#define FLAG_INTERSTELLAR_GARY_PORTAL_HIDDEN                      0x0EF
+#define FLAG_INTERSTELLAR_GARY_SCAR_HIDDEN                        0x0F0
+#define FLAG_INTERSTELLAR_HIDE_ACT2_VANILLA_TRAINERS              0x0F3
+#define FLAG_ITEM_FIERY_PATH_TM_TOXIC                             0x0F4
+#define FLAG_ITEM_FIERY_PATH_FIRE_STONE                           0x0F5
+#define FLAG_ITEM_JAGGED_PASS_BURN_HEAL                           0x0F6
+#define FLAG_HIDE_JAGGED_PASS_MAGMA_GUARD                         0x0F7
+#define FLAG_HIDE_LAVARIDGE_TOWN_RIVAL_ON_BIKE                    0x0F8
+#define FLAG_HIDE_LAVARIDGE_TOWN_RIVAL                            0x0F9
+#define FLAG_HIDE_POKEMON_CENTER_2F_MYSTERY_GIFT_MAN              0x0FA
+#define FLAG_HIDE_MAUVILLE_CITY_WALLY                             0x0FB
+#define FLAG_HIDE_MAUVILLE_CITY_WALLYS_UNCLE                      0x0FC
+#define FLAG_HIDE_MAUVILLE_CITY_WATTSON                           0x0FD
+#define FLAG_ITEM_MAUVILLE_CITY_X_SPEED                           0x0FE
+#define FLAG_HIDE_MAUVILLE_CITY_SCOTT                             0x0FF
+#define FLAG_HIDE_MAUVILLE_GYM_WATTSON                            0x100
+#define FLAG_HIDE_MT_CHIMNEY_TEAM_AQUA                            0x101
+#define FLAG_HIDE_MT_CHIMNEY_TEAM_MAGMA                           0x102
+#define FLAG_HIDE_MT_CHIMNEY_LAVA_COOKIE_LADY                     0x103
+#define FLAG_ITEM_ROUTE_110_DIRE_HIT                              0x104
+#define FLAG_ITEM_ROUTE_110_RARE_CANDY                            0x105
+#define FLAG_HIDE_ROUTE_110_TEAM_AQUA                             0x106
+#define FLAG_HIDE_ROUTE_110_RIVAL                                 0x107
+#define FLAG_HIDE_ROUTE_110_RIVAL_ON_BIKE                         0x108
+#define FLAG_ITEM_ROUTE_110_ELIXIR                                0x109
+#define FLAG_HIDE_ROUTE_110_BIRCH                                 0x10A
+#define FLAG_HIDE_ROUTE_111_VICTOR_WINSTRATE                      0x10B
+#define FLAG_HIDE_ROUTE_111_VICTORIA_WINSTRATE                    0x10C
+#define FLAG_HIDE_ROUTE_111_VIVI_WINSTRATE                        0x10D
+#define FLAG_HIDE_ROUTE_111_VICKY_WINSTRATE                       0x10E
+#define FLAG_HIDE_ROUTE_111_GABBY_AND_TY_1                        0x10F
+#define FLAG_ITEM_ROUTE_111_TM_SANDSTORM                          0x110
+#define FLAG_HIDE_ROUTE_111_GABBY_AND_TY_2                        0x111
+#define FLAG_HIDE_ROUTE_111_GABBY_AND_TY_3                        0x112
+#define FLAG_ITEM_ROUTE_111_STARDUST                              0x113
+#define FLAG_ITEM_ROUTE_111_HP_UP                                 0x114
+#define FLAG_HIDE_ROUTE_111_SECRET_POWER_MAN                      0x115
+#define FLAG_ITEM_ROUTE_111_ELIXIR                                0x116
+#define FLAG_HIDE_ROUTE_111_DESERT_FOSSIL                         0x117
+#define FLAG_HIDE_ROUTE_111_PLAYER_DESCENT                        0x118
+#define FLAG_HIDE_ROUTE_111_ROCK_SMASH_TIP_GUY                    0x119
+#define FLAG_HIDE_ROUTE_112_TEAM_MAGMA                            0x11A
+#define FLAG_ITEM_ROUTE_112_NUGGET                                0x11B
+#define FLAG_HIDE_SLATEPORT_CITY_HARBOR_PATRONS                   0x11C
+#define FLAG_HIDE_SLATEPORT_CITY_HARBOR_CAPTAIN_STERN             0x11D
+#define FLAG_HIDE_SLATEPORT_CITY_HARBOR_SS_TIDAL                  0x11E
+#define FLAG_HIDE_SLATEPORT_CITY_HARBOR_AQUA_GRUNT                0x11F
+#define FLAG_HIDE_SLATEPORT_CITY_HARBOR_ARCHIE                    0x120
+#define FLAG_HIDE_SLATEPORT_CITY_HARBOR_SUBMARINE_SHADOW          0x121
+#define FLAG_HIDE_SLATEPORT_CITY_OCEANIC_MUSEUM_AQUA_GRUNTS       0x122
+#define FLAG_HIDE_SLATEPORT_MUSEUM_POPULATION                     0x123
+#define FLAG_HIDE_SLATEPORT_CITY_OCEANIC_MUSEUM_2F_CAPTAIN_STERN  0x125
+#define FLAG_HIDE_SLATEPORT_CITY_OCEANIC_MUSEUM_2F_ARCHIE         0x126
+#define FLAG_HIDE_SLATEPORT_CITY_OCEANIC_MUSEUM_2F_AQUA_GRUNT_1   0x127
+#define FLAG_HIDE_SLATEPORT_CITY_OCEANIC_MUSEUM_2F_AQUA_GRUNT_2   0x128
+#define FLAG_HIDE_SLATEPORT_CITY_STERNS_SHIPYARD_MR_BRINEY        0x129
+#define FLAG_HIDE_SLATEPORT_CITY_OCEANIC_MUSEUM_FAMILIAR_AQUA_GRUNT 0x124
+// --- Pokémon Interstellar, Act 2 (0x12A-0x13D freed by the Act 2 seal work;
+// 0x13E-0x142 taken from the FLAG_0x13E-0x153 unused run, placeholders retired) ---
+#define FLAG_INTERSTELLAR_RAYQUAZA_CAUGHT                         0x12A
+#define FLAG_INTERSTELLAR_SKYPILLAR_SCAR_HIDDEN                   0x12B
+#define FLAG_INTERSTELLAR_SKYPILLAR_PORTAL_CLOSED                 0x12C
+#define FLAG_INTERSTELLAR_WRONG_RIVAL_DONE                        0x12D
+#define FLAG_INTERSTELLAR_RIVAL_AFTERMATH_DONE                    0x12E
+#define FLAG_INTERSTELLAR_RIVAL_SKYPILLAR_DONE                    0x12F
+#define FLAG_INTERSTELLAR_FLANNERY_AWAY                           0x130
+#define FLAG_INTERSTELLAR_HIDE_CHIMNEY_FLANNERY                   0x131
+#define FLAG_INTERSTELLAR_HIDE_SKYPILLAR_STEVEN                   0x132
+#define FLAG_INTERSTELLAR_HIDE_WRONG_RIVAL                        0x133
+#define FLAG_INTERSTELLAR_HIDE_RIVAL_ROUTE112                     0x134
+#define FLAG_INTERSTELLAR_HIDE_RIVAL_SKYPILLAR                    0x135
+#define FLAG_INTERSTELLAR_HIDE_NEWMAUVILLE_WATTSON                0x136
+#define FLAG_HIDE_NEW_MAUVILLE_VOLTORB_1                          0x137
+#define FLAG_HIDE_NEW_MAUVILLE_VOLTORB_2                          0x138
+#define FLAG_HIDE_NEW_MAUVILLE_VOLTORB_3                          0x139
+#define FLAG_HIDE_SKY_PILLAR_WALLACE                              0x13A
+#define FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA                         0x13B
+#define FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA_STILL                   0x13C
+#define FLAG_ITEM_NEW_MAUVILLE_ULTRA_BALL                         0x13D
+#define FLAG_ITEM_NEW_MAUVILLE_ESCAPE_ROPE                        0x13E
+#define FLAG_ITEM_NEW_MAUVILLE_THUNDER_STONE                      0x13F
+#define FLAG_ITEM_NEW_MAUVILLE_FULL_HEAL                          0x140
+#define FLAG_ITEM_NEW_MAUVILLE_PARALYZE_HEAL                      0x141
+#define FLAG_INTERSTELLAR_ACT2_FLAGS_INIT                         0x142
+#define FLAG_INTERSTELLAR_NM_DOOR_OPENED                          0x143
+#define FLAG_INTERSTELLAR_NM_GENERATOR_OFF                        0x144
+#define FLAG_DEFEATED_VOLTORB_1_NEW_MAUVILLE                      0x145
+#define FLAG_DEFEATED_VOLTORB_2_NEW_MAUVILLE                      0x146
+#define FLAG_DEFEATED_VOLTORB_3_NEW_MAUVILLE                      0x147
+#define FLAG_LANDMARK_NEW_MAUVILLE                                0x148

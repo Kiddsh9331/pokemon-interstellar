@@ -459,11 +459,15 @@ static void BuildDoorTiles(u16 *tiles, u16 tileNum, const u8 *paletteNums)
         tile = *(paletteNums++) << 12;
         tiles[i] = tile;
     }
+
+    // paletteNums only covers two layers; the third one is empty
+    for (; i < NUM_TILES_PER_METATILE; i++)
+        tiles[i] = 0;
 }
 
 static void DrawCurrentDoorAnimFrameFrlg(const struct DoorGraphics *gfx, int x, int y, const u8 *paletteNums)
 {
-    u16 tiles[8];
+    u16 tiles[NUM_TILES_PER_METATILE];
     if (gfx->size == 1)
         BuildDoorTiles(tiles, DOOR_TILE_START_SIZE1, paletteNums);
 

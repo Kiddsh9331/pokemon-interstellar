@@ -456,11 +456,12 @@ CeruleanCity_Text_PokemonEncyclopediaAmusing::
 	.string "POKéMON? That sounds amusing.$"
 
 CeruleanCity_Text_PeopleHereWereRobbed::
-	.string "The people here were robbed.\p"
-	.string "It's obvious that TEAM ROCKET is\n"
-	.string "behind this most heinous crime!\p"
-	.string "Even our POLICE FORCE has\n"
-	.string "trouble with the ROCKETS!$"
+	.string "Everyone says the people here were\n"
+	.string "robbed.\p"
+	.string "Ten years on this beat, and I never\n"
+	.string "saw a thief cut a wall like glass.\p"
+	.string "I'm putting 'weather' in the\n"
+	.string "report.$"
 
 CeruleanCity_Text_SlowbroUseSonicboom::
 	.string "Okay! SLOWBRO!\n"
@@ -634,8 +635,8 @@ Interstellar_Cerulean_Text_StevenAnchor:
 	.string "wrapped around itself like a\l"
 	.string "fist around a wound.\p"
 	.string "Defeat it, and the rift lets go.\n"
-	.string "Catch it... and I believe the\l"
-	.string "POKé BALL itself will purge the\l"
+	.string "Catch it... and I believe an\l"
+	.string "AEON BALL will purge the\l"
 	.string "corruption as it seals.\p"
 	.string "Either way, it suffers less.\p"
 	.string "My SKARMORY will ferry you over.\n"

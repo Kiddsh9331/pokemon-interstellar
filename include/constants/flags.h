@@ -820,6 +820,9 @@
 #define FLAG_HIDE_ROUTE_111_VICTORIA_WINSTRATE                      0x301
 #define FLAG_HIDE_ROUTE_111_VIVI_WINSTRATE                          0x302
 #define FLAG_HIDE_ROUTE_111_VICKY_WINSTRATE                         0x303
+// Interstellar: real address only in the FireRed build; the reset script
+// that sets it is assembled by both targets, so the emerald side stubs it.
+#define FLAG_INTERSTELLAR_HIDE_ACT2_VANILLA_TRAINERS 0
 #define FLAG_HIDE_PETALBURG_GYM_NORMAN                              0x304
 #define FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA                           0x305
 #define FLAG_HIDE_LILYCOVE_CONTEST_HALL_CONTEST_ATTENDANT_1         0x306
@@ -1228,14 +1231,32 @@
 #define FLAG_INTERSTELLAR_TEST_KIT_ISSUED                           0x496 // Unused Flag
 #define FLAG_INTERSTELLAR_MAY_VIRIDIAN_DONE                         0x497 // Unused Flag
 #define FLAG_INTERSTELLAR_MAY_MT_MOON_DONE                          0x498 // Unused Flag
-#define FLAG_INTERSTELLAR_MAY_PEWTER_DONE                           0x499 // Unused Flag
+#define FLAG_INTERSTELLAR_MAY_ROUTE3_DONE                           0x499 // Unused Flag
 #define FLAG_INTERSTELLAR_GARY_MT_MOON_DONE                         0x49A // Unused Flag
 #define FLAG_INTERSTELLAR_RIFT_PORTAL_CLOSED                        0x49B // Unused Flag
 #define FLAG_INTERSTELLAR_SLATEPORT_RIFT_SCAR_HIDDEN                0x49C // Unused Flag
 #define FLAG_INTERSTELLAR_INFINITE_REPEL                            0x49D // Unused Flag
-#define FLAG_UNUSED_0x49E                                           0x49E // Unused Flag
-#define FLAG_UNUSED_0x49F                                           0x49F // Unused Flag
-#define FLAG_UNUSED_0x4A0                                           0x4A0 // Unused Flag
+#define FLAG_INTERSTELLAR_PALLET_PORTAL_CLOSED                      0x49E // Unused Flag
+#define FLAG_INTERSTELLAR_PALLET_SCAR_HIDDEN                        0x49F // Unused Flag
+#define FLAG_INTERSTELLAR_PALLET_ROAD_CLEARED                       0x4A0 // Unused Flag
+#define FLAG_INTERSTELLAR_GARY_PORTAL_HIDDEN                        0x4A1 // Unused Flag
+#define FLAG_INTERSTELLAR_GARY_SCAR_HIDDEN                          0x4A2 // Unused Flag
+#define FLAG_INTERSTELLAR_RAYQUAZA_CAUGHT                           0x4A3 // Unused Flag
+#define FLAG_INTERSTELLAR_SKYPILLAR_SCAR_HIDDEN                     0x4A4 // Unused Flag
+#define FLAG_INTERSTELLAR_SKYPILLAR_PORTAL_CLOSED                   0x4A5 // Unused Flag
+#define FLAG_INTERSTELLAR_WRONG_RIVAL_DONE                          0x4A6 // Unused Flag
+#define FLAG_INTERSTELLAR_RIVAL_AFTERMATH_DONE                      0x4A7 // Unused Flag
+#define FLAG_INTERSTELLAR_RIVAL_SKYPILLAR_DONE                      0x4A8 // Unused Flag
+#define FLAG_INTERSTELLAR_FLANNERY_AWAY                             0x4A9 // Unused Flag
+#define FLAG_INTERSTELLAR_HIDE_CHIMNEY_FLANNERY                     0x4AA // Unused Flag
+#define FLAG_INTERSTELLAR_HIDE_SKYPILLAR_STEVEN                     0x4AB // Unused Flag
+#define FLAG_INTERSTELLAR_HIDE_WRONG_RIVAL                          0x4AC // Unused Flag
+#define FLAG_INTERSTELLAR_HIDE_RIVAL_ROUTE112                       0x4AD // Unused Flag
+#define FLAG_INTERSTELLAR_HIDE_RIVAL_SKYPILLAR                      0x4AE // Unused Flag
+#define FLAG_INTERSTELLAR_HIDE_NEWMAUVILLE_WATTSON                  0x4AF // Unused Flag
+#define FLAG_INTERSTELLAR_ACT2_FLAGS_INIT                           0x4B0 // Unused Flag
+#define FLAG_INTERSTELLAR_NM_DOOR_OPENED                            0x4B1 // Unused Flag
+#define FLAG_INTERSTELLAR_NM_GENERATOR_OFF                          0x4B2 // Unused Flag
 #define FLAG_UNUSED_0x4A1                                           0x4A1 // Unused Flag
 #define FLAG_UNUSED_0x4A2                                           0x4A2 // Unused Flag
 #define FLAG_UNUSED_0x4A3                                           0x4A3 // Unused Flag
@@ -1254,11 +1275,11 @@
 #define FLAG_UNUSED_0x4B0                                           0x4B0 // Unused Flag
 #define FLAG_UNUSED_0x4B1                                           0x4B1 // Unused Flag
 #define FLAG_UNUSED_0x4B2                                           0x4B2 // Unused Flag
-#define FLAG_UNUSED_0x4B3                                           0x4B3 // Unused Flag
-#define FLAG_UNUSED_0x4B4                                           0x4B4 // Unused Flag
-#define FLAG_UNUSED_0x4B5                                           0x4B5 // Unused Flag
-#define FLAG_UNUSED_0x4B6                                           0x4B6 // Unused Flag
-#define FLAG_UNUSED_0x4B7                                           0x4B7 // Unused Flag
+#define FLAG_INTERSTELLAR_CHIMNEY_TAG_DONE                          0x4B3 // Interstellar mirror
+#define FLAG_INTERSTELLAR_HIDE_CHIMNEY_LEADERS                      0x4B4 // Interstellar mirror
+#define FLAG_INTERSTELLAR_HIDE_CHIMNEY_PORTAL                       0x4B5 // Interstellar mirror
+#define FLAG_INTERSTELLAR_HIDE_CHIMNEY_SCAR                         0x4B6 // Interstellar mirror
+#define FLAG_INTERSTELLAR_SMART_WILD                                0x4B7 // Interstellar mirror
 #define FLAG_UNUSED_0x4B8                                           0x4B8 // Unused Flag
 #define FLAG_UNUSED_0x4B9                                           0x4B9 // Unused Flag
 #define FLAG_UNUSED_0x4BA                                           0x4BA // Unused Flag

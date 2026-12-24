@@ -2522,12 +2522,43 @@ static const struct SpriteFrameImage sPicTable_InterstellarRiftGate[] = {
     overworld_frame(gObjectEventPic_InterstellarRiftGate, 4, 4, 0),
 };
 
+static const struct SpriteFrameImage sPicTable_InterstellarRiftScar[] = {
+    overworld_frame(gObjectEventPic_InterstellarRiftScar, 8, 8, 0),
+};
+
+static const struct SpriteFrameImage sPicTable_InterstellarRiftBlight[] = {
+    overworld_frame(gObjectEventPic_InterstellarRiftBlight, 2, 2, 0),
+};
+
+static const struct SpriteFrameImage sPicTable_InterstellarRiftScarMed[] = {
+    overworld_frame(gObjectEventPic_InterstellarRiftScarMed, 4, 4, 0),
+};
+static const struct SpriteFrameImage sPicTable_InterstellarRiftVeil[] = {
+    overworld_frame(gObjectEventPic_InterstellarRiftVeil, 4, 4, 0),
+};
+
 static const struct SpriteFrameImage sPicTable_GalacticGruntM[] = {
-    overworld_frame(gObjectEventPic_GalacticGruntM, 4, 4, 0),
+    overworld_frame(gObjectEventPic_GalacticGruntM, 2, 4, 0),
+    overworld_frame(gObjectEventPic_GalacticGruntM, 2, 4, 1),
+    overworld_frame(gObjectEventPic_GalacticGruntM, 2, 4, 2),
+    overworld_frame(gObjectEventPic_GalacticGruntM, 2, 4, 3),
+    overworld_frame(gObjectEventPic_GalacticGruntM, 2, 4, 4),
+    overworld_frame(gObjectEventPic_GalacticGruntM, 2, 4, 5),
+    overworld_frame(gObjectEventPic_GalacticGruntM, 2, 4, 6),
+    overworld_frame(gObjectEventPic_GalacticGruntM, 2, 4, 7),
+    overworld_frame(gObjectEventPic_GalacticGruntM, 2, 4, 8),
 };
 
 static const struct SpriteFrameImage sPicTable_GalacticGruntF[] = {
-    overworld_frame(gObjectEventPic_GalacticGruntF, 4, 4, 0),
+    overworld_frame(gObjectEventPic_GalacticGruntF, 2, 4, 0),
+    overworld_frame(gObjectEventPic_GalacticGruntF, 2, 4, 1),
+    overworld_frame(gObjectEventPic_GalacticGruntF, 2, 4, 2),
+    overworld_frame(gObjectEventPic_GalacticGruntF, 2, 4, 3),
+    overworld_frame(gObjectEventPic_GalacticGruntF, 2, 4, 4),
+    overworld_frame(gObjectEventPic_GalacticGruntF, 2, 4, 5),
+    overworld_frame(gObjectEventPic_GalacticGruntF, 2, 4, 6),
+    overworld_frame(gObjectEventPic_GalacticGruntF, 2, 4, 7),
+    overworld_frame(gObjectEventPic_GalacticGruntF, 2, 4, 8),
 };
 
 static const struct SpriteFrameImage sPicTable_LaprasDoll[] = {

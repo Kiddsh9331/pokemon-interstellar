@@ -469,21 +469,28 @@ string generate_groups_text(Json groups_data, vector<string> &invalid_maps) {
     vector<string> valid_groups;
     for (auto &key : groups_data["group_order"].array_items()) {
         string group = json_to_string(key);
-        vector<string> valid_maps;
         auto maps = groups_data[group].array_items();
+
+        // A map that belongs to the other game becomes NULL rather than being
+        // dropped, so it keeps its slot. The MAP_ constants are numbered from
+        // this same unfiltered list, so removing an entry instead would shift
+        // every map after it in the group and silently point its constant at a
+        // neighbour -- or, past the end, at whatever group follows in ROM.
+        ostringstream body;
+        int valid_count = 0;
         for (Json &map_name : maps) {
             string map_name_str = json_to_string(map_name);
             auto it = find(invalid_maps.begin(), invalid_maps.end(), map_name_str);
             if (it == invalid_maps.end()) {
-                valid_maps.push_back(map_name_str);
+                body << "\t.4byte " << map_name_str << "\n";
+                valid_count++;
+            } else {
+                body << "\t.4byte NULL\n";
             }
         }
 
-        if (valid_maps.size() > 0) {
-            text << group << "::\n";
-            for (string map : valid_maps)
-                text << "\t.4byte " << map << "\n";
-            text << "\n";
+        if (valid_count > 0) {
+            text << group << "::\n" << body.str() << "\n";
             valid_groups.push_back(group);
         }
     }
@@ -685,34 +692,6 @@ string generate_map_constants_text(string groups_filepath, Json groups_data, vec
     return text.str();
 }
 
-void clean_heal_locations(vector<string> &valid_map_ids)
-{
-    std::stringstream new_json;
-    std::ifstream infile("src/data/heal_locations.json");
-    bool deleted_flag = false;
-
-    std::regex map_regex("\"respawn_map\"\\s*:\\s*\"(MAP_\\w+)\"");
-    std::regex npc_regex("LOCALID_\\w+");
-    std::smatch map_match;
-    string line;
-    while (std::getline(infile, line))
-    {
-        if (std::regex_search(line, map_match, map_regex) && !deleted_flag) {
-            auto it = find(valid_map_ids.begin(), valid_map_ids.end(), map_match[1]);
-            if (it == valid_map_ids.end())
-                deleted_flag = true;
-        }
-        if (deleted_flag && std::regex_search(line, npc_regex)) {
-            deleted_flag = false;
-            new_json << std::regex_replace(line, npc_regex, "0") << "\n";
-        } else {
-            new_json << line << "\n";
-        }
-    }
-
-    write_text_file("src/data/heal_locations.json", new_json.str());
-}
-
 // Output paths are directories with trailing path separators
 void process_groups(string groups_filepath, vector<string> &map_filepaths, string output_asm, string output_c) {
     output_asm = strip_trailing_separator(output_asm); // Remove separator if existing.
@@ -755,7 +734,6 @@ void process_groups(string groups_filepath, vector<string> &map_filepaths, strin
     string events_text = generate_events_text(groups_data, invalid_maps, output_asm);
     string map_header_text = generate_map_constants_text(groups_filepath, groups_data, valid_map_ids);
 
-    clean_heal_locations(valid_map_ids);
     write_text_file(output_asm + sep + "groups.inc", groups_text);
     write_text_file(output_asm + sep + "connections.inc", connections_text);
     write_text_file(output_asm + sep + "headers.inc", headers_text);
@@ -798,7 +776,16 @@ string generate_layout_headers_text(Json layouts_data) {
              << "\t.4byte " << blockdata_label << "\n"
              << "\t.4byte " << json_to_string(layout, "primary_tileset") << "\n"
              << "\t.4byte " << json_to_string(layout, "secondary_tileset") << "\n";
-        if (layout_version == "frlg")
+        // Interstellar: isFrlg picks the tileset split used at runtime -- 640
+        // tiles and 7 primary palettes for FireRed, 512 and 6 for Emerald. A
+        // Hoenn map imported into the FireRed build must be emitted here
+        // (layout_version frlg) while still being read with the Emerald split,
+        // or its tiles and palettes land in the wrong slots and the map renders
+        // as garbage. "layout_format" separates those two decisions.
+        string layout_format = json_to_string(layout, "layout_format", true);
+        if (layout_format.empty())
+            layout_format = layout_version;
+        if (layout_format == "frlg")
             text << "\t.byte TRUE\n";
         else
             text << "\t.byte FALSE\n";

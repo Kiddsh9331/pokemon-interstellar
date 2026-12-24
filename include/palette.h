@@ -54,6 +54,15 @@ struct TimeBlendSettings
     u16 altWeight;
 };
 
+// values of gPaletteFade.mode
+enum
+{
+    NORMAL_FADE,
+    FAST_FADE,
+    HARDWARE_FADE,
+    TIME_OF_DAY_FADE,
+};
+
 struct PaletteFadeControl
 {
     u32 multipurpose1; // This field needs to exist or errors will occur

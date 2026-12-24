@@ -14,9 +14,9 @@ Interstellar_Prologue_EventScript_Begin::
 	waitmovement 0
 	msgbox Interstellar_Prologue_Text_BirchBigDay, MSGBOX_DEFAULT
 	closemessage
-	call Interstellar_EventScript_ChooseStarter
-	bufferleadmonspeciesname STR_VAR_1
-	msgbox Interstellar_Prologue_Text_BirchPerfect, MSGBOX_DEFAULT
+	@ He never gets the case open. The storm takes the moment off him, and the
+	@ choice waits until OAK finds all twelve gathered on the other side.
+	msgbox Interstellar_Prologue_Text_BirchReachesForCase, MSGBOX_DEFAULT
 	closemessage
 	delay 30
 	playse SE_THUNDER
@@ -67,6 +67,15 @@ Interstellar_Prologue_Text_BirchBigDay:
 	.string "Still... every journey needs a first\n"
 	.string "step. Today's the day.$"
 
+Interstellar_Prologue_Text_BirchReachesForCase:
+	.string "PROF. BIRCH: Go on, then. They're\n"
+	.string "in the case behind me-- pick the\l"
+	.string "one that looks back at you.\p"
+	.string "...Hm?\p"
+	.string "That sound is not wind.\n"
+	.string "Do you hear it?$"
+
+@ Unused: BIRCH never completes the handover.
 Interstellar_Prologue_Text_BirchPerfect:
 	.string "PROF. BIRCH: {STR_VAR_1}, is it?\n"
 	.string "A fine choice.\p"
@@ -87,7 +96,13 @@ Interstellar_Prologue_Text_BirchOutsideNow:
 
 @ ---------- 12-starter selection (all Gen 1-4 starters, era menu first) ----------
 Interstellar_EventScript_ChooseStarter::
-	msgbox Interstellar_Prologue_Text_BirchTwelve, MSGBOX_DEFAULT
+	@ OAK has already said his piece (OakTwelveGathered). The case hands over the mon and sets VAR_STARTER_MON
+	@ itself, so the rival's counter pick still reads the same variable.
+	special StartInterstellarStarterCase
+	waitstate
+	return
+
+@ The old era-and-trio menus, kept until the case has a socket for SINNOH.
 Interstellar_EventScript_EraMenu::
 	message Interstellar_Prologue_Text_WhichEra
 	waitmessage
@@ -259,15 +274,6 @@ Interstellar_EventScript_OfferPiplup::
 	setvar VAR_STARTER_MON, 2
 	return
 
-Interstellar_Prologue_Text_BirchTwelve:
-	.string "PROF. BIRCH: Colleagues from every\n"
-	.string "region sent partners over for my\l"
-	.string "field study-- OAK, ELM, ROWAN...\p"
-	.string "All TWELVE are here, from four\n"
-	.string "different eras of research.\p"
-	.string "Any era. Any partner.\n"
-	.string "The choice is yours!$"
-
 Interstellar_Prologue_Text_WhichEra:
 	.string "Which region's partner\n"
 	.string "calls to you?$"
@@ -325,3 +331,4 @@ Interstellar_Text_MonChimchar:
 
 Interstellar_Text_MonPiplup:
 	.string "PIPLUP$"
+

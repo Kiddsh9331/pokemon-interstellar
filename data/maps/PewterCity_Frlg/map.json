@@ -6,7 +6,7 @@
   "region": "REGION_KANTO",
   "region_map_section": "MAPSEC_PEWTER_CITY",
   "requires_flash": false,
-  "weather": "WEATHER_SHADE",
+  "weather": "WEATHER_SNOW",
   "map_type": "MAP_TYPE_TOWN",
   "allow_cycling": true,
   "allow_escaping": false,
@@ -88,16 +88,16 @@
       "local_id": "LOCALID_PEWTER_GYM_GUIDE",
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_BOY",
-      "x": 42,
-      "y": 20,
+      "x": 46,
+      "y": 21,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 1,
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "PewterCity_EventScript_GymGuide",
-      "flag": "FLAG_HIDE_PEWTER_CITY_GYM_GUIDE"
+      "script": "Interstellar_Pewter_EventScript_RoadGuard",
+      "flag": "FLAG_TEMP_11"
     },
     {
       "type": "object",
@@ -114,68 +114,38 @@
       "flag": "FLAG_TEMP_12"
     },
     {
-      "local_id": "LOCALID_PEWTER_AIDE",
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST",
-      "x": 46,
-      "y": 20,
+      "graphics_id": "OBJ_EVENT_GFX_INTERSTELLAR_RIFT_SCAR_MED",
+      "x": 29,
+      "y": 14,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 1,
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "PewterCity_EventScript_RunningShoesAide",
-      "flag": "FLAG_HIDE_PEWTER_CITY_RUNNING_SHOES_GUY"
+      "script": "Interstellar_EventScript_RiftBlight",
+      "flag": "0"
     },
     {
-      "local_id": "LOCALID_INTERSTELLAR_MAY_PEWTER",
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_MAY_NORMAL",
-      "x": 46,
-      "y": 20,
+      "graphics_id": "OBJ_EVENT_GFX_INTERSTELLAR_RIFT_SCAR_MED",
+      "x": 7,
+      "y": 19,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 1,
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "PewterCity_EventScript_MayMoonGuide",
-      "flag": "FLAG_INTERSTELLAR_MAY_PEWTER_DONE"
+      "script": "Interstellar_EventScript_RiftBlight",
+      "flag": "0"
     },
     {
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_INTERSTELLAR_RIFT_SCAR",
-      "x": 25,
-      "y": 21,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
-      "movement_range_x": 1,
-      "movement_range_y": 1,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "Interstellar_EventScript_RiftBlight",
-      "flag": "0"
-    },
-    {
-      "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_INTERSTELLAR_RIFT_BLIGHT",
-      "x": 24,
-      "y": 23,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
-      "movement_range_x": 1,
-      "movement_range_y": 1,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "Interstellar_EventScript_RiftBlight",
-      "flag": "0"
-    },
-    {
-      "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_INTERSTELLAR_RIFT_BLIGHT",
-      "x": 24,
-      "y": 24,
+      "x": 27,
+      "y": 32,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 1,
@@ -240,66 +210,30 @@
   "coord_events": [
     {
       "type": "trigger",
-      "x": 42,
-      "y": 21,
-      "elevation": 3,
-      "var": "VAR_MAP_SCENE_PEWTER_CITY",
-      "var_value": "0",
-      "script": "PewterCity_EventScript_GymGuideTriggerTop"
-    },
-    {
-      "type": "trigger",
-      "x": 42,
-      "y": 22,
-      "elevation": 3,
-      "var": "VAR_MAP_SCENE_PEWTER_CITY",
-      "var_value": "0",
-      "script": "PewterCity_EventScript_GymGuideTriggerMid"
-    },
-    {
-      "type": "trigger",
-      "x": 42,
-      "y": 23,
-      "elevation": 3,
-      "var": "VAR_MAP_SCENE_PEWTER_CITY",
-      "var_value": "0",
-      "script": "PewterCity_EventScript_GymGuideTriggerBottom"
-    },
-    {
-      "type": "trigger",
-      "x": 43,
-      "y": 23,
-      "elevation": 3,
-      "var": "VAR_MAP_SCENE_PEWTER_CITY",
-      "var_value": "0",
-      "script": "PewterCity_EventScript_GymGuideTriggerRight"
-    },
-    {
-      "type": "trigger",
       "x": 46,
-      "y": 21,
+      "y": 20,
       "elevation": 3,
-      "var": "VAR_MAP_SCENE_PEWTER_CITY",
-      "var_value": "1",
-      "script": "PewterCity_EventScript_RunningShoesAideTriggerTop"
+      "var": "VAR_TEMP_2",
+      "var_value": "0",
+      "script": "Interstellar_Pewter_EventScript_RoadGuardTrigger"
     },
     {
       "type": "trigger",
       "x": 46,
       "y": 22,
       "elevation": 3,
-      "var": "VAR_MAP_SCENE_PEWTER_CITY",
-      "var_value": "1",
-      "script": "PewterCity_EventScript_RunningShoesAideTriggerMid"
+      "var": "VAR_TEMP_2",
+      "var_value": "0",
+      "script": "Interstellar_Pewter_EventScript_RoadGuardTrigger"
     },
     {
       "type": "trigger",
       "x": 46,
       "y": 23,
       "elevation": 3,
-      "var": "VAR_MAP_SCENE_PEWTER_CITY",
-      "var_value": "1",
-      "script": "PewterCity_EventScript_RunningShoesAideTriggerBottom"
+      "var": "VAR_TEMP_2",
+      "var_value": "0",
+      "script": "Interstellar_Pewter_EventScript_RoadGuardTrigger"
     }
   ],
   "bg_events": [

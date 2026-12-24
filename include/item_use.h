@@ -39,6 +39,7 @@ void ItemUseOutOfBattle_Honey(u8 taskId);
 void ItemUseOutOfBattle_CannotUse(u8 taskId);
 void ItemUseOutOfBattle_ExpShare(u8 taskId);
 void ItemUseOutOfBattle_RiftTestKit(u8 taskId);
+void ItemUseOutOfBattle_RiftGauge(u8 taskId);
 void ItemUseOutOfBattle_PhaseModule(u8 taskId);
 void ItemUseOutOfBattle_RiftRepel(u8 taskId);
 void ItemUseInBattle_BagMenu(u8 taskId);

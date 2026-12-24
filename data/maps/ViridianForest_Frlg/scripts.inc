@@ -225,7 +225,7 @@ ViridianForest_Text_ColeIntro::
 
 ViridianForest_Text_ColeDefeat::
 	.string "Whoa!\n"
-	.string "That VENIPEDE means business!$"
+	.string "That VENONAT means business!$"
 
 ViridianForest_Text_ColePostBattle::
 	.string "It's not even scared of the scar\n"
@@ -238,7 +238,7 @@ ViridianForest_Text_TessIntro::
 	.string "Let's battle!$"
 
 ViridianForest_Text_TessDefeat::
-	.string "That GRUBBIN bit clean through my\n"
+	.string "That NINCADA dug clean through my\n"
 	.string "strategy!$"
 
 ViridianForest_Text_TessPostBattle::

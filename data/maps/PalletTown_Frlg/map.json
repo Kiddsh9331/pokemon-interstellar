@@ -19,11 +19,6 @@
       "map": "MAP_ROUTE1",
       "offset": 0,
       "direction": "up"
-    },
-    {
-      "map": "MAP_ROUTE21_NORTH",
-      "offset": 0,
-      "direction": "down"
     }
   ],
   "object_events": [
@@ -74,9 +69,9 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_INTERSTELLAR_RIFT_SCAR",
-      "x": 19,
-      "y": 18,
+      "graphics_id": "OBJ_EVENT_GFX_INTERSTELLAR_RIFT_BLIGHT",
+      "x": 12,
+      "y": 5,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -90,7 +85,21 @@
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_INTERSTELLAR_RIFT_SCAR",
       "x": 9,
-      "y": 15,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Interstellar_EventScript_RiftBlight",
+      "flag": "FLAG_INTERSTELLAR_PALLET_SCAR_HIDDEN"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_INTERSTELLAR_RIFT_SCAR_MED",
+      "x": 3,
+      "y": 3,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 1,
@@ -102,16 +111,57 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_INTERSTELLAR_RIFT_BLIGHT",
-      "x": 8,
-      "y": 15,
+      "graphics_id": "OBJ_EVENT_GFX_INTERSTELLAR_RIFT_GATE",
+      "x": 9,
+      "y": 13,
       "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_INTERSTELLAR_PALLET_PORTAL_CLOSED"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PUSHABLE_BOULDER_FRLG",
+      "x": 12,
+      "y": 1,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Interstellar_Pallet_EventScript_RoadRubble",
+      "flag": "FLAG_INTERSTELLAR_PALLET_ROAD_CLEARED"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PUSHABLE_BOULDER_FRLG",
+      "x": 13,
+      "y": 1,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Interstellar_Pallet_EventScript_RoadRubble",
+      "flag": "FLAG_INTERSTELLAR_PALLET_ROAD_CLEARED"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_INTERSTELLAR_RIFT_VEIL",
+      "x": 8,
+      "y": 18,
+      "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 1,
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Interstellar_EventScript_RiftBlight",
+      "script": "Interstellar_EventScript_VeilScar",
       "flag": "0"
     }
   ],
@@ -165,6 +215,42 @@
       "var": "VAR_TEMP_2",
       "var_value": "1",
       "script": "PalletTown_EventScript_SignLadyTrigger"
+    },
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 19,
+      "elevation": 0,
+      "var": "VAR_TEMP_D",
+      "var_value": "0",
+      "script": "Interstellar_EventScript_RiftVeilSouth"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 19,
+      "elevation": 0,
+      "var": "VAR_TEMP_D",
+      "var_value": "0",
+      "script": "Interstellar_EventScript_RiftVeilSouth"
+    },
+    {
+      "type": "trigger",
+      "x": 9,
+      "y": 19,
+      "elevation": 0,
+      "var": "VAR_TEMP_D",
+      "var_value": "0",
+      "script": "Interstellar_EventScript_RiftVeilSouth"
+    },
+    {
+      "type": "trigger",
+      "x": 10,
+      "y": 19,
+      "elevation": 0,
+      "var": "VAR_TEMP_D",
+      "var_value": "0",
+      "script": "Interstellar_EventScript_RiftVeilSouth"
     }
   ],
   "bg_events": [

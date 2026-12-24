@@ -3,9 +3,30 @@ Interstellar_RiftChamber_MapScripts::
 	.byte 0
 
 Interstellar_RiftChamber_OnTransition::
-	@ A full portal only exists during a crossing scene.
-	setflag FLAG_INTERSTELLAR_RIFT_PORTAL_CLOSED
+	@ While the anchor still holds the mega-rift, the tear behind it is a
+	@ live, open portal. Only after the anchor is resolved does it settle
+	@ into the crystallized scar the travel flow reopens on demand.
+	call Interstellar_RiftChamber_EventScript_SyncRift
+	@ The collapse tears are placed by the scene, never by the map. TEMP flags,
+	@ so if the player ever walks back in here the room is whole again.
+	setflag FLAG_TEMP_11
+	setflag FLAG_TEMP_12
+	setflag FLAG_TEMP_13
+	setflag FLAG_TEMP_14
 	end
+
+Interstellar_RiftChamber_EventScript_SyncRift::
+	@ The tear is a live, open portal until the crossing is complete (the
+	@ SLATEPORT arrival, state 9). Only then does it settle into the
+	@ crystallized scar the travel flow reopens on demand.
+	goto_if_le VAR_INTERSTELLAR_STATE, 8, Interstellar_RiftChamber_EventScript_SyncRiftLive
+	setflag FLAG_INTERSTELLAR_RIFT_PORTAL_CLOSED
+	return
+
+Interstellar_RiftChamber_EventScript_SyncRiftLive::
+	clearflag FLAG_INTERSTELLAR_RIFT_PORTAL_CLOSED
+	setflag FLAG_INTERSTELLAR_KANTO_GATE_LOCKED
+	return
 
 Interstellar_EventScript_CorruptedMewtwo::
 	lock
@@ -17,11 +38,15 @@ Interstellar_EventScript_CorruptedMewtwo::
 	delay 40
 	waitmoncry
 	settotemboost B_POSITION_OPPONENT_LEFT, 1, 0, 0, 1
+	@ setwildbattle clears the enemy party; createmon then gives the anchor its moves
 	setwildbattle SPECIES_MEWTWO, 26
+	createmon 1, 0, SPECIES_MEWTWO, 26, move1=MOVE_CONFUSION, move2=MOVE_SWIFT, move3=MOVE_ANCIENT_POWER, move4=MOVE_DISABLE
+	setflag FLAG_INTERSTELLAR_SMART_WILD
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 	special BattleSetup_StartLegendaryBattle
 	waitstate
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	clearflag FLAG_INTERSTELLAR_SMART_WILD
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, Interstellar_EventScript_MewtwoCaught
 	goto_if_eq VAR_RESULT, B_OUTCOME_WON, Interstellar_EventScript_MewtwoDefeated
@@ -40,35 +65,112 @@ Interstellar_EventScript_MewtwoCaught::
 	waitfanfare
 	waitmessage
 	closemessage
-	goto Interstellar_EventScript_RiftStabilizes
+	@ Cleansed and sealed. The chamber is empty from here on.
+	fadescreenswapbuffers FADE_TO_BLACK
+	removeobject VAR_LAST_TALKED
+	fadescreenswapbuffers FADE_FROM_BLACK
+	goto Interstellar_EventScript_RiftCollapse
 	end
 
 Interstellar_EventScript_MewtwoDefeated::
+	@ Beating an anchor frees it just as catching it does (docs/story.md). It
+	@ withdraws to heal. removeobject sets its hide flag, which is the CAUGHT
+	@ flag, so take that back: it is still out there to be caught one day.
 	msgbox Interstellar_Text_MewtwoCleansed, MSGBOX_DEFAULT
 	closemessage
 	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject VAR_LAST_TALKED
+	clearflag FLAG_INTERSTELLAR_MEWTWO_CAUGHT
 	fadescreenswapbuffers FADE_FROM_BLACK
-	goto Interstellar_EventScript_RiftStabilizes
+	goto Interstellar_EventScript_RiftCollapse
 	end
 
-Interstellar_EventScript_RiftStabilizes::
-	playse SE_THUNDER
-	setvar VAR_0x8004, 2
-	setvar VAR_0x8005, 2
-	setvar VAR_0x8006, 10
-	setvar VAR_0x8007, 4
+@ ---------------------------------------------------------------------------
+@ Whatever happened to the anchor, letting go of it costs the chamber. Tears
+@ open one after another, each nearer than the last, until one opens under the
+@ player and takes them across.
+@ ---------------------------------------------------------------------------
+Interstellar_EventScript_RiftCollapse::
+	@ STEVEN has been at the cave mouth the whole time. He never comes in;
+	@ there is no room for him in what happens next.
+	delay 30
+	msgbox Interstellar_Text_StevenItWorked, MSGBOX_DEFAULT
+	closemessage
+	delay 20
+	playse SE_M_EARTHQUAKE
+	call Interstellar_EventScript_CollapseRumble
+	msgbox Interstellar_Text_ChamberComesApart, MSGBOX_DEFAULT
+	closemessage
+
+	fadescreenspeed FADE_TO_WHITE, 5
+	clearflag FLAG_TEMP_11
+	addobject LOCALID_INTERSTELLAR_COLLAPSE_SCAR_1
+	fadescreenspeed FADE_FROM_WHITE, 5
+	call Interstellar_EventScript_CollapseRumble
+
+	fadescreenspeed FADE_TO_WHITE, 5
+	clearflag FLAG_TEMP_12
+	addobject LOCALID_INTERSTELLAR_COLLAPSE_SCAR_2
+	fadescreenspeed FADE_FROM_WHITE, 5
+	call Interstellar_EventScript_CollapseRumble
+
+	fadescreenspeed FADE_TO_WHITE, 4
+	clearflag FLAG_TEMP_13
+	addobject LOCALID_INTERSTELLAR_COLLAPSE_SCAR_3
+	fadescreenspeed FADE_FROM_WHITE, 4
+	call Interstellar_EventScript_CollapseRumble
+
+	fadescreenspeed FADE_TO_WHITE, 3
+	clearflag FLAG_TEMP_14
+	addobject LOCALID_INTERSTELLAR_COLLAPSE_SCAR_4
+	fadescreenspeed FADE_FROM_WHITE, 3
+	call Interstellar_EventScript_CollapseRumble
+
+	@ ...and then a whole one opens.
+	playse SE_M_TELEPORT
+	fadescreenspeed FADE_TO_WHITE, 2
+	clearflag FLAG_INTERSTELLAR_RIFT_PORTAL_CLOSED
+	addobject LOCALID_INTERSTELLAR_KANTO_RIFT_PORTAL
+	fadescreenspeed FADE_FROM_WHITE, 2
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	delay 20
+	msgbox Interstellar_Text_PulledThrough, MSGBOX_DEFAULT
+	closemessage
+	playse SE_M_TELEPORT
+	setvar VAR_0x8004, 3
+	setvar VAR_0x8005, 3
+	setvar VAR_0x8006, 14
+	setvar VAR_0x8007, 3
 	special ShakeCamera
 	waitstate
-	msgbox Interstellar_Text_RiftCrystallizes, MSGBOX_DEFAULT
-	closemessage
-	clearflag FLAG_INTERSTELLAR_KANTO_GATE_LOCKED
-	setvar VAR_INTERSTELLAR_STATE, 7
-	fadescreenspeed FADE_TO_WHITE, 2
-	warp MAP_CERULEAN_CITY, 9, 14
+	removeobject LOCALID_INTERSTELLAR_COLLAPSE_SCAR_1
+	removeobject LOCALID_INTERSTELLAR_COLLAPSE_SCAR_2
+	removeobject LOCALID_INTERSTELLAR_COLLAPSE_SCAR_3
+	removeobject LOCALID_INTERSTELLAR_COLLAPSE_SCAR_4
+	setflag FLAG_INTERSTELLAR_KANTO_GATE_LOCKED
+	call Interstellar_RiftChamber_EventScript_SetCrossed
+	fadescreenspeed FADE_TO_WHITE, 1
+	warp MAP_SLATEPORT_CITY, 18, 42
 	waitstate
 	releaseall
 	end
+
+@ Only ever forward: a later visit must not rewind ACT 2 to the arrival.
+Interstellar_RiftChamber_EventScript_SetCrossed::
+	goto_if_ge VAR_INTERSTELLAR_STATE, 8, Common_EventScript_NopReturn
+	setvar VAR_INTERSTELLAR_STATE, 8
+	return
+
+Interstellar_EventScript_CollapseRumble::
+	playse SE_MUD_BALL
+	setvar VAR_0x8004, 2
+	setvar VAR_0x8005, 2
+	setvar VAR_0x8006, 8
+	setvar VAR_0x8007, 3
+	special ShakeCamera
+	waitstate
+	return
 
 Interstellar_EventScript_KantoRiftScar::
 	lock
@@ -79,6 +181,28 @@ Interstellar_EventScript_KantoRiftScar::
 	clearflag FLAG_INTERSTELLAR_RIFT_PORTAL_CLOSED
 	removeobject LOCALID_INTERSTELLAR_KANTO_RIFT_SCAR
 	addobject LOCALID_INTERSTELLAR_KANTO_RIFT_PORTAL
+	goto Interstellar_EventScript_KantoCrossOut
+	end
+
+@ The open portal is touchable while the crossing is pending. Before the
+@ anchor is resolved it refuses passage; after, stepping through IS the
+@ crossing -- same staging as the reopened scar.
+Interstellar_EventScript_KantoRiftPortalTouch::
+	lock
+	goto_if_set FLAG_INTERSTELLAR_MEWTWO_CAUGHT, Interstellar_EventScript_KantoPortalOffer
+	goto_if_ge VAR_INTERSTELLAR_STATE, 7, Interstellar_EventScript_KantoPortalOffer
+	msgbox Interstellar_Text_PortalAnchorHolds, MSGBOX_DEFAULT
+	release
+	end
+
+Interstellar_EventScript_KantoPortalOffer::
+	msgbox Interstellar_Text_PortalStandsOpen, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Interstellar_EventScript_KantoRiftScarWait
+	closemessage
+	goto Interstellar_EventScript_KantoCrossOut
+	end
+
+Interstellar_EventScript_KantoCrossOut::
 	playse SE_THUNDER
 	setvar VAR_0x8004, 2
 	setvar VAR_0x8005, 2
@@ -88,8 +212,8 @@ Interstellar_EventScript_KantoRiftScar::
 	waitstate
 	delay 30
 	fadescreenspeed FADE_TO_WHITE, 2
-	setvar VAR_INTERSTELLAR_STATE, 8
-	warp MAP_SLATEPORT_CITY, 20, 42
+	call Interstellar_RiftChamber_EventScript_SetCrossed
+	warp MAP_SLATEPORT_CITY, 18, 42
 	waitstate
 	release
 	end
@@ -187,7 +311,7 @@ Interstellar_Text_VaultCustody:
 	.string "The cleansed anchor is beyond\n"
 	.string "exhaustion. Its power will not\l"
 	.string "wake until every rift is sealed.\p"
-	.string "MEWTWO's POKé BALL was entrusted\n"
+	.string "Its AEON BALL was entrusted\n"
 	.string "to the RIFT VAULT.$"
 
 Interstellar_Text_MewtwoCleansed:
@@ -201,6 +325,26 @@ Interstellar_Text_MewtwoCleansed:
 	.string "It is free.\n"
 	.string "Perhaps, someday, it will let\l"
 	.string "you prove yourself again.$"
+
+Interstellar_Text_StevenItWorked:
+	.string "A voice carries in from the cave\n"
+	.string "mouth, half swallowed by stone.\p"
+	.string "STEVEN: Ha ha! It WORKED!\p"
+	.string "The rain has stopped, {PLAYER}!\n"
+	.string "All over CERULEAN! It just--\p"
+	.string "...Wait. What is that sound?$"
+
+Interstellar_Text_ChamberComesApart:
+	.string "The floor answers with a sound\n"
+	.string "like a held breath letting go.\p"
+	.string "Something that was holding this\n"
+	.string "room together has stopped.$"
+
+Interstellar_Text_PulledThrough:
+	.string "The last tear opens wide enough\n"
+	.string "to walk through-- and does not\l"
+	.string "wait to be walked through.\p"
+	.string "{PLAYER} is pulled off their feet.$"
 
 Interstellar_Text_RiftStillPulses:
 	.string "The rift pulses on, unbroken.\n"
@@ -225,7 +369,7 @@ Interstellar_Text_KantoRiftScarWait:
 	.string "It will not open by itself.$"
 
 Interstellar_Text_ForestRiftScar:
-	.string "The fog bends toward a black\n"
+	.string "The rain bends toward a black\n"
 	.string "scar between the trees.\p"
 	.string "It is no gate--only the husk\n"
 	.string "of a wound that never quite\l"
@@ -263,3 +407,15 @@ Interstellar_Text_LeaveRift:
 	.string "The way back to CERULEAN shimmers\n"
 	.string "at the cave mouth.\p"
 	.string "Leave the rift chamber?$"
+
+Interstellar_Text_PortalAnchorHolds:
+	.string "The rift convulses around the\n"
+	.string "anchor's grip.\p"
+	.string "While it holds, nothing crosses\n"
+	.string "this and lives.$"
+
+Interstellar_Text_PortalStandsOpen:
+	.string "The rift stands open. Warm light\n"
+	.string "spills from the far side--\l"
+	.string "salt, sun, somewhere else.\p"
+	.string "Step through?$"

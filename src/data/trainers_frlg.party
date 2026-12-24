@@ -16,11 +16,11 @@ Double Battle: No
 AI: Check Bad Move
 
 Rattata
-Level: 16
+Level: 12
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Ekans
-Level: 16
+Level: 12
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_YOUNGSTER_CALVIN ===
@@ -33,7 +33,7 @@ Double Battle: No
 AI: Check Bad Move
 
 Spearow
-Level: 18
+Level: 13
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_YOUNGSTER_JOSH ===
@@ -46,15 +46,15 @@ Double Battle: No
 AI: Check Bad Move
 
 Rattata
-Level: 17
+Level: 16
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Rattata
-Level: 17
+Level: 16
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Zubat
-Level: 17
+Level: 16
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_YOUNGSTER_TIMMY ===
@@ -229,11 +229,11 @@ Double Battle: No
 AI: Check Bad Move
 
 Weedle
-Level: 5
+Level: 6
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Caterpie
-Level: 5
+Level: 6
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_BUG_CATCHER_DOUG ===
@@ -267,7 +267,7 @@ Double Battle: No
 AI: Check Bad Move
 
 Weedle
-Level: 10
+Level: 9
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_BUG_CATCHER_DEREK ===
@@ -280,10 +280,24 @@ Double Battle: No
 AI: Check Bad Move
 
 Kricketot
-Level: 9
+Level: 8
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Growl
 - Bide
+
+Burmy
+Level: 8
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- Tackle
+- Protect
+- Bug Bite
+
+Combee
+Level: 8
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- Sweet Scent
+- Gust
+- Bug Bite
 
 === TRAINER_LASS_PENNY_FOREST ===
 Name: PENNY
@@ -295,11 +309,25 @@ Double Battle: No
 AI: Check Bad Move
 
 Surskit
-Level: 10
+Level: 9
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Bubble
 - Quick Attack
 - Sweet Scent
+
+Wurmple
+Level: 8
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- Tackle
+- String Shot
+- Poison Sting
+
+Nincada
+Level: 8
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- Scratch
+- Harden
+- Leech Life
 
 === TRAINER_YOUNGSTER_COLE_FOREST ===
 Name: COLE
@@ -310,11 +338,29 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Venipede
-Level: 9
+Venonat
+Level: 8
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Tackle
+- Disable
+- Supersonic
+
+
+Paras
+Level: 8
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- Scratch
+- Stun Spore
+- Absorb
+
+
+Spinarak
+Level: 8
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - Poison Sting
-- Rollout
+- String Shot
+- Absorb
+
 
 === TRAINER_BUG_CATCHER_TESS ===
 Name: TESS
@@ -325,12 +371,27 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Grubbin
-Level: 10
+Ledyba
+Level: 9
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Tackle
-- String Shot
-- Bug Bite
+- Supersonic
+- Swift
+
+
+Nincada
+Level: 8
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- Scratch
+- Harden
+- Leech Life
+
+
+Silcoon
+Level: 8
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- Harden
+
 
 === TRAINER_BUG_CATCHER_COLTON ===
 Name: COLTON
@@ -342,15 +403,15 @@ Double Battle: No
 AI: Check Bad Move
 
 Caterpie
-Level: 16
+Level: 12
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Weedle
-Level: 16
+Level: 12
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Caterpie
-Level: 16
+Level: 12
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_BUG_CATCHER_GREG ===
@@ -363,19 +424,19 @@ Double Battle: No
 AI: Check Bad Move
 
 Weedle
-Level: 18
+Level: 13
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Kakuna
-Level: 18
+Level: 13
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Caterpie
-Level: 18
+Level: 13
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Metapod
-Level: 18
+Level: 13
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_BUG_CATCHER_JAMES ===
@@ -388,11 +449,11 @@ Double Battle: No
 AI: Check Bad Move
 
 Caterpie
-Level: 19
+Level: 14
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Metapod
-Level: 19
+Level: 14
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_BUG_CATCHER_KENT ===
@@ -405,11 +466,11 @@ Double Battle: No
 AI: Check Bad Move
 
 Weedle
-Level: 17
+Level: 16
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Kakuna
-Level: 17
+Level: 16
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_BUG_CATCHER_ROBBY ===
@@ -422,15 +483,15 @@ Double Battle: No
 AI: Check Bad Move
 
 Caterpie
-Level: 18
+Level: 17
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Metapod
-Level: 18
+Level: 17
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Caterpie
-Level: 18
+Level: 17
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_BUG_CATCHER_CALE ===
@@ -540,11 +601,11 @@ Double Battle: No
 AI: Check Bad Move
 
 Pidgey
-Level: 17
+Level: 12
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Pidgey
-Level: 17
+Level: 12
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_LASS_SALLY ===
@@ -557,11 +618,11 @@ Double Battle: No
 AI: Check Bad Move
 
 Rattata
-Level: 17
+Level: 12
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Nidoran F
-Level: 17
+Level: 12
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_LASS_ROBIN ===
@@ -574,7 +635,7 @@ Double Battle: No
 AI: Check Bad Move
 
 Jigglypuff
-Level: 20
+Level: 14
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_LASS_CRISSY ===
@@ -608,11 +669,11 @@ Double Battle: No
 AI: Check Bad Move
 
 Oddish
-Level: 18
+Level: 17
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Bellsprout
-Level: 18
+Level: 17
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_LASS_IRIS ===
@@ -625,7 +686,7 @@ Double Battle: No
 AI: Check Bad Move
 
 Clefairy
-Level: 18
+Level: 17
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_LASS_RELI ===
@@ -985,13 +1046,13 @@ Double Battle: No
 AI: Check Bad Move
 
 Geodude
-Level: 11
+Level: 10
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Tackle
 - Defense Curl
 
 Sandshrew
-Level: 12
+Level: 11
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Scratch
 - Defense Curl
@@ -1109,7 +1170,7 @@ Double Battle: No
 AI: Check Bad Move
 
 Goldeen
-Level: 20
+Level: 18
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_PICNICKER_NANCY ===
@@ -1456,11 +1517,11 @@ Double Battle: No
 AI: Check Bad Move
 
 Magnemite
-Level: 19
+Level: 17
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Voltorb
-Level: 19
+Level: 17
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_SUPER_NERD_MIGUEL ===
@@ -1473,15 +1534,15 @@ Double Battle: No
 AI: Check Bad Move
 
 Grimer
-Level: 20
+Level: 18
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Voltorb
-Level: 20
+Level: 18
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Koffing
-Level: 20
+Level: 18
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_SUPER_NERD_AIDAN ===
@@ -1649,15 +1710,15 @@ Double Battle: No
 AI: Check Bad Move
 
 Geodude
-Level: 20
+Level: 18
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Geodude
-Level: 20
+Level: 18
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Onix
-Level: 20
+Level: 18
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_HIKER_FRANKLIN ===
@@ -2749,11 +2810,11 @@ Double Battle: No
 AI: Check Bad Move
 
 Horsea
-Level: 19
+Level: 17
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Shellder
-Level: 20
+Level: 18
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_SWIMMER_MALE_RICHARD ===
@@ -4545,7 +4606,7 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Poochyena
-Level: 21
+Level: 17
 IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
 - Tackle
 - Sand Attack
@@ -4553,7 +4614,7 @@ IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
 - Bite
 
 Grovyle
-Level: 22
+Level: 19
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 - Quick Attack
 - Screech
@@ -4570,7 +4631,7 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Poochyena
-Level: 21
+Level: 17
 IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
 - Tackle
 - Sand Attack
@@ -4578,7 +4639,7 @@ IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
 - Bite
 
 Combusken
-Level: 22
+Level: 19
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 - Ember
 - Quick Attack
@@ -4595,7 +4656,7 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Poochyena
-Level: 21
+Level: 17
 IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
 - Tackle
 - Sand Attack
@@ -4603,7 +4664,7 @@ IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
 - Bite
 
 Marshtomp
-Level: 22
+Level: 19
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 - Water Gun
 - Bite
@@ -5156,11 +5217,11 @@ Double Battle: No
 AI: Check Bad Move
 
 Rattata
-Level: 18
+Level: 17
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Zubat
-Level: 18
+Level: 17
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_2 ===
@@ -5173,15 +5234,15 @@ Double Battle: No
 AI: Check Bad Move
 
 Sandshrew
-Level: 19
+Level: 17
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Rattata
-Level: 19
+Level: 17
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Zubat
-Level: 19
+Level: 17
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_3 ===
@@ -5194,11 +5255,11 @@ Double Battle: No
 AI: Check Bad Move
 
 Zubat
-Level: 19
+Level: 17
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Ekans
-Level: 19
+Level: 17
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_4 ===
@@ -5211,11 +5272,11 @@ Double Battle: No
 AI: Check Bad Move
 
 Rattata
-Level: 20
+Level: 18
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Sandshrew
-Level: 20
+Level: 18
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_5 ===
@@ -5228,11 +5289,11 @@ Double Battle: No
 AI: Check Bad Move
 
 Machop
-Level: 17
+Level: 16
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Drowzee
-Level: 17
+Level: 16
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_6 ===
@@ -5262,11 +5323,11 @@ Double Battle: No
 AI: Check Bad Move
 
 Raticate
-Level: 20
+Level: 18
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Zubat
-Level: 20
+Level: 18
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_8 ===
@@ -5279,11 +5340,11 @@ Double Battle: No
 AI: Check Bad Move
 
 Drowzee
-Level: 21
+Level: 18
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Machop
-Level: 21
+Level: 18
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_9 ===
@@ -5296,11 +5357,11 @@ Double Battle: No
 AI: Check Bad Move
 
 Raticate
-Level: 21
+Level: 18
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Raticate
-Level: 21
+Level: 18
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_10 ===
@@ -6284,7 +6345,7 @@ Persian
 Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Pay Day
-- Faint Attack
+- Sucker Punch
 - Screech
 - Bite
 
@@ -6634,7 +6695,7 @@ Persian
 Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Pay Day
-- Faint Attack
+- Sucker Punch
 - Bite
 - Screech
 
@@ -6719,7 +6780,7 @@ Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Fury Swipes
 - Screech
-- Faint Attack
+- Sucker Punch
 - Pay Day
 
 Ponyta
@@ -6870,7 +6931,7 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Fury Swipes
 - Bite
 - Screech
-- Faint Attack
+- Sucker Punch
 
 Ninetales
 Level: 42
@@ -7118,25 +7179,25 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Geodude
-Level: 12
+Level: 11
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Tackle
 - Defense Curl
 
 Larvitar
-Level: 13
+Level: 12
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 - Bite
 - Rock Throw
 
 Aron
-Level: 14
+Level: 13
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 - Headbutt
 - Rock Tomb
 
 Cranidos
-Level: 15
+Level: 14
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Tackle
 - Headbutt
@@ -7146,39 +7207,47 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Name: MISTY
 Class: Leader Frlg
 Pic: Leader Misty Frlg
-Gender: Male
+Gender: Female
 Music: Female
 Items: Super Potion
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Staryu
-Level: 21
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Level: 19
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 - Tackle
 - Harden
 - Recover
 - Water Pulse
 
+
 Wooper
-Level: 22
+Level: 20
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 - Water Gun
 - Mud Shot
+- Slam
+- Yawn
+
 
 Carvanha
-Level: 23
+Level: 21
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 - Bite
+- Aqua Jet
 - Water Pulse
+- Scary Face
 
-Piplup
-Level: 25
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+Prinplup @ Oran Berry
+Level: 22
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Bubble Beam
+- Metal Claw
 - Peck
 - Growl
-- Bubble
-- Water Pulse
+
 
 === TRAINER_LEADER_LT_SURGE ===
 Name: LT. SURGE
@@ -9228,7 +9297,7 @@ Double Battle: No
 AI: Check Bad Move
 
 Caterpie
-Level: 6
+Level: 7
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Caterpie
@@ -10659,7 +10728,7 @@ Ursaring
 Level: 50
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Slash
-- Faint Attack
+- Sucker Punch
 - Snore
 - Rest
 
@@ -10678,7 +10747,7 @@ Level: 47
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Slash
 - Screech
-- Faint Attack
+- Sucker Punch
 - Bite
 
 Dewgong
@@ -13174,7 +13243,7 @@ Ursaring
 Level: 55
 IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
 - Slash
-- Faint Attack
+- Sucker Punch
 - Snore
 - Rest
 
@@ -13193,7 +13262,7 @@ Level: 53
 IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
 - Slash
 - Screech
-- Faint Attack
+- Sucker Punch
 - Bite
 
 Dewgong
@@ -13776,18 +13845,18 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint
 
 Poochyena
-Level: 18
+Level: 17
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Tackle
 - Howl
 - Bite
 
 Carvanha
-Level: 18
+Level: 17
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Bite
 - Leer
-- Water Gun
+- Aqua Jet
 
 === TRAINER_INTERSTELLAR_AQUA_MTMOON_2 ===
 Name: GRUNT
@@ -13799,14 +13868,14 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint
 
 Zubat
-Level: 19
+Level: 17
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Leech Life
 - Supersonic
 - Bite
 
 Poochyena
-Level: 19
+Level: 17
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Tackle
 - Sand Attack
@@ -13822,11 +13891,11 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint
 
 Carvanha
-Level: 20
+Level: 18
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Bite
 - Leer
-- Water Gun
+- Aqua Jet
 - Screech
 
 === TRAINER_INTERSTELLAR_AQUA_MTMOON_4 ===
@@ -13839,7 +13908,7 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint
 
 Wailmer
-Level: 19
+Level: 17
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Water Gun
 - Rollout
@@ -13855,14 +13924,14 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint
 
 Numel
-Level: 18
+Level: 17
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Tackle
 - Growl
 - Ember
 
 Poochyena
-Level: 18
+Level: 17
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Tackle
 - Howl
@@ -13878,7 +13947,7 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint
 
 Baltoy
-Level: 19
+Level: 17
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Rock Tomb
 - Confusion
@@ -13894,14 +13963,14 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint
 
 Poochyena
-Level: 19
+Level: 17
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Tackle
 - Sand Attack
 - Bite
 
 Numel
-Level: 19
+Level: 17
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Tackle
 - Growl
@@ -13918,14 +13987,14 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint
 
 Baltoy
-Level: 20
+Level: 18
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Rock Tomb
 - Confusion
 - Harden
 
 Poochyena
-Level: 20
+Level: 18
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Tackle
 - Sand Attack
@@ -13942,7 +14011,7 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint
 
 Stunky
-Level: 19
+Level: 17
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Scratch
 - Poison Gas
@@ -13950,7 +14019,7 @@ IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Smokescreen
 
 Zubat
-Level: 18
+Level: 17
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Wing Attack
 - Supersonic
@@ -13966,7 +14035,7 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint
 
 Glameow
-Level: 19
+Level: 17
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Fake Out
 - Scratch
@@ -13974,7 +14043,7 @@ IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Feint Attack
 
 Croagunk
-Level: 18
+Level: 17
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Poison Sting
 - Pursuit
@@ -13990,14 +14059,14 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint
 
 Bronzor
-Level: 19
+Level: 17
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Confusion
 - Hypnosis
 - Imprison
 
 Croagunk
-Level: 18
+Level: 17
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Poison Sting
 - Mud-Slap
@@ -14013,16 +14082,1127 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint
 
 Zubat
-Level: 18
+Level: 17
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Wing Attack
 - Supersonic
 - Astonish
 
 Stunky
-Level: 20
+Level: 18
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Scratch
 - Poison Gas
 - Fury Swipes
 - Screech
+
+=== TRAINER_LEADER_WATTSON ===
+Name: WATTSON
+Class: Leader Frlg
+Pic: Leader Wattson
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+Items: Hyper Potion
+
+Magnemite
+Level: 30
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Thunder Wave
+- Spark
+- Supersonic
+- Mirror Shot
+
+
+Electrode
+Level: 30
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Spark
+- Screech
+- Rollout
+- Self-Destruct
+
+
+Manectric
+Level: 31
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Spark
+- Bite
+- Howl
+- Quick Attack
+
+
+Magneton @ Sitrus Berry
+Level: 32
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Thunderbolt
+- Thunder Wave
+- Flash Cannon
+- Supersonic
+
+
+=== TRAINER_LEADER_FLANNERY ===
+Name: FLANNERY
+Class: Leader Frlg
+Pic: Leader Flannery
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+Items: Hyper Potion / Hyper Potion
+
+Magcargo
+Level: 36
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Flamethrower
+- Rock Slide
+- Amnesia
+- Yawn
+
+
+Camerupt
+Level: 37
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Earth Power
+- Lava Plume
+- Rock Slide
+- Amnesia
+
+
+Vileplume
+Level: 37
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Giga Drain
+- Sleep Powder
+- Sludge Bomb
+- Moonlight
+
+
+Torkoal @ White Herb
+Level: 38
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Overheat
+- Body Slam
+- Curse
+- Yawn
+
+
+=== TRAINER_INTERSTELLAR_GYM_KIRK ===
+Name: KIRK
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Electrike
+Level: 27
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- Spark
+- Leer
+- Quick Attack
+
+Voltorb
+Level: 28
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- Spark
+- Screech
+- Rollout
+
+=== TRAINER_INTERSTELLAR_GYM_SHAWN ===
+Name: SHAWN
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Voltorb
+Level: 27
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- Spark
+- Screech
+
+Magnemite
+Level: 28
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- Spark
+- Thunder Wave
+- Sonic Boom
+
+=== TRAINER_INTERSTELLAR_GYM_BEN ===
+Name: BEN
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Zigzagoon
+Level: 26
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- Headbutt
+- Sand Attack
+
+Electrike
+Level: 28
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- Spark
+- Howl
+- Quick Attack
+
+=== TRAINER_INTERSTELLAR_GYM_VIVIAN ===
+Name: VIVIAN
+Class: Cooltrainer
+Pic: Cooltrainer F
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Meditite
+Level: 27
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- Confusion
+- Detect
+- Force Palm
+
+Electrike
+Level: 28
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- Spark
+- Quick Attack
+
+=== TRAINER_INTERSTELLAR_GYM_COLE ===
+Name: COLE
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Ponyta
+Level: 33
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Magcargo
+Level: 34
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+=== TRAINER_INTERSTELLAR_GYM_AXLE ===
+Name: AXLE
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Growlithe
+Level: 33
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Camerupt
+Level: 34
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+=== TRAINER_INTERSTELLAR_GYM_KEEGAN ===
+Name: KEEGAN
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Gloom
+Level: 33
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Slugma
+Level: 34
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+=== TRAINER_INTERSTELLAR_GYM_DANIELLE ===
+Name: DANIELLE
+Class: Cooltrainer
+Pic: Cooltrainer F
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Meditite
+Level: 33
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Houndour
+Level: 34
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+=== TRAINER_INTERSTELLAR_GYM_GERALD ===
+Name: GERALD
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Kecleon
+Level: 33
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Magmar
+Level: 34
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+=== TRAINER_INTERSTELLAR_GYM_JACE ===
+Name: JACE
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Vulpix
+Level: 33
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Torkoal
+Level: 34
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+=== TRAINER_INTERSTELLAR_GYM_JEFF ===
+Name: JEFF
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Houndour
+Level: 33
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Slugma
+Level: 34
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+=== TRAINER_INTERSTELLAR_GYM_ELI ===
+Name: ELI
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Pelipper
+Level: 33
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Camerupt
+Level: 34
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+=== TRAINER_INTERSTELLAR_GYM_ANGELO ===
+Name: ANGELO
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Plusle
+Level: 27
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- Spark
+- Helping Hand
+- Quick Attack
+
+Minun
+Level: 27
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- Spark
+- Charm
+- Quick Attack
+
+=== TRAINER_INTERSTELLAR_WRONGRIVAL ===
+Name: MAY
+Class: Rival
+Pic: May
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Feraligatr
+Level: 35
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Crunch
+- Aqua Tail
+- Ice Fang
+- Slash
+
+
+Ampharos
+Level: 35
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Thunderbolt
+- Cotton Spore
+- Take Down
+- Thunder Punch
+
+
+Gligar
+Level: 35
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Acrobatics
+- Dig
+- Quick Attack
+- Slash
+
+
+Typhlosion
+Level: 36
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Flame Wheel
+- Lava Plume
+- Swift
+- Smokescreen
+
+
+=== TRAINER_INTERSTELLAR_JP_BERN ===
+Name: BERN
+Class: Hiker
+Pic: Hiker
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Machoke
+Level: 33
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Karate Chop
+- Seismic Toss
+- Rock Slide
+- Bulk Up
+
+Graveler
+Level: 33
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Rock Slide
+- Magnitude
+- Defense Curl
+- Rollout
+
+Slugma
+Level: 33
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Flame Burst
+- Rock Throw
+- Harden
+- Amnesia
+
+=== TRAINER_INTERSTELLAR_JP_SUSIE ===
+Name: SUSIE
+Class: Picnicker
+Pic: Picnicker
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Gloom
+Level: 32
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Mega Drain
+- Acid
+- Sleep Powder
+- Moonlight
+
+Ambipom
+Level: 32
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Double Hit
+- Swift
+- Screech
+- Agility
+
+=== TRAINER_INTERSTELLAR_CHIMNEY_TODD ===
+Name: TODD
+Class: Camper
+Pic: Camper
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Heracross
+Level: 31
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Horn Attack
+- Brick Break
+- Endure
+- Leer
+
+Breloom
+Level: 31
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Mach Punch
+- Mega Drain
+- Headbutt
+- Leech Seed
+
+=== TRAINER_INTERSTELLAR_CHIMNEY_MIMI ===
+Name: MIMI
+Class: Lass
+Pic: Lass
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Roselia
+Level: 34
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Magical Leaf
+- Poison Sting
+- Stun Spore
+- Toxic Spikes
+
+Tropius
+Level: 34
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Razor Leaf
+- Air Slash
+- Stomp
+- Sweet Scent
+
+=== TRAINER_INTERSTELLAR_RIVAL_SP_BLAZIKEN ===
+Name: MAY
+Class: Rival
+Pic: May
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Mightyena
+Level: 39
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Crunch
+- Scary Face
+- Swagger
+- Thief
+
+
+Pelipper
+Level: 39
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Water Pulse
+- Wing Attack
+- Supersonic
+- Protect
+
+
+Swellow
+Level: 40
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Aerial Ace
+- Quick Attack
+- Endeavor
+- Wing Attack
+
+
+Breloom
+Level: 40
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Mach Punch
+- Seed Bomb
+- Headbutt
+- Stun Spore
+
+
+Blaziken @ Sitrus Berry
+Level: 42
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Blaze Kick
+- Double Kick
+- Aerial Ace
+- Bulk Up
+
+=== TRAINER_INTERSTELLAR_RIVAL_SP_SWAMPERT ===
+Name: MAY
+Class: Rival
+Pic: May
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Mightyena
+Level: 39
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Crunch
+- Scary Face
+- Swagger
+- Thief
+
+
+Pelipper
+Level: 39
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Water Pulse
+- Wing Attack
+- Supersonic
+- Protect
+
+
+Swellow
+Level: 40
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Aerial Ace
+- Quick Attack
+- Endeavor
+- Wing Attack
+
+
+Breloom
+Level: 40
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Mach Punch
+- Seed Bomb
+- Headbutt
+- Stun Spore
+
+
+Swampert @ Sitrus Berry
+Level: 42
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Muddy Water
+- Mud Shot
+- Rock Slide
+- Protect
+
+=== TRAINER_INTERSTELLAR_RIVAL_SP_SCEPTILE ===
+Name: MAY
+Class: Rival
+Pic: May
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Mightyena
+Level: 39
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Crunch
+- Scary Face
+- Swagger
+- Thief
+
+
+Pelipper
+Level: 39
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Water Pulse
+- Wing Attack
+- Supersonic
+- Protect
+
+
+Swellow
+Level: 40
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Aerial Ace
+- Quick Attack
+- Endeavor
+- Wing Attack
+
+
+Breloom
+Level: 40
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Mach Punch
+- Seed Bomb
+- Headbutt
+- Stun Spore
+
+
+Sceptile @ Sitrus Berry
+Level: 42
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Leaf Blade
+- Giga Drain
+- Quick Attack
+- X-Scissor
+
+=== TRAINER_INTERSTELLAR_JAGGED_ROCKET ===
+Name: GRUNT
+Class: Team Rocket Frlg
+Pic: Rocket Grunt M Frlg
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Arbok
+Level: 34
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Glare
+- Poison Fang
+- Bite
+- Screech
+
+Golbat
+Level: 33
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Wing Attack
+- Confuse Ray
+- Bite
+- Air Cutter
+
+=== TRAINER_INTERSTELLAR_JAGGED_GALACTIC ===
+Name: GRUNT
+Class: Team Galactic
+Pic: Galactic Grunt F
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Glameow
+Level: 33
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Fake Out
+- Slash
+- Charm
+- Fury Swipes
+
+Croagunk
+Level: 34
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Poison Jab
+- Revenge
+- Taunt
+- Sucker Punch
+
+=== TRAINER_INTERSTELLAR_CHIMNEY_AQUA ===
+Name: GRUNT
+Class: Team Aqua
+Pic: Aqua Grunt M
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Carvanha
+Level: 33
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Crunch
+- Aqua Jet
+- Screech
+- Focus Energy
+
+Wailmer
+Level: 34
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Water Pulse
+- Rollout
+- Astonish
+- Rest
+
+=== TRAINER_INTERSTELLAR_CHIMNEY_ROCKET ===
+Name: GRUNT
+Class: Team Rocket Frlg
+Pic: Rocket Grunt F Frlg
+Gender: Female
+Music: Aqua
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Houndour
+Level: 33
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Flamethrower
+- Bite
+- Odor Sleuth
+- Smog
+
+Murkrow
+Level: 34
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Wing Attack
+- Night Shade
+- Taunt
+- Haze
+
+=== TRAINER_INTERSTELLAR_CHIMNEY_MAXIE ===
+Name: MAXIE
+Class: Magma Leader
+Pic: Magma Leader Maxie
+Gender: Male
+Music: Magma
+Items: Hyper Potion
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Solrock
+Level: 36
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Rock Slide
+- Confusion
+- Cosmic Power
+- Fire Spin
+
+Houndoom
+Level: 36
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Fire Fang
+- Bite
+- Howl
+- Smog
+
+Camerupt
+Level: 38
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Lava Plume
+- Magnitude
+- Rock Slide
+- Amnesia
+
+=== TRAINER_INTERSTELLAR_CHIMNEY_ARCHIE ===
+Name: ARCHIE
+Class: Aqua Leader
+Pic: Aqua Leader Archie
+Gender: Male
+Music: Aqua
+Items: Hyper Potion
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Lunatone
+Level: 36
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Rock Slide
+- Confusion
+- Hypnosis
+- Cosmic Power
+
+Crawdaunt
+Level: 36
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Crabhammer
+- Knock Off
+- Leer
+- Protect
+
+Sharpedo
+Level: 38
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Crunch
+- Aqua Jet
+- Ice Fang
+- Screech
+
+=== TRAINER_INTERSTELLAR_R110_PSYCHIC ===
+Name: HOLLIS
+Class: Psychic
+Pic: Psychic M
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Kadabra
+Level: 28
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Psybeam
+- Reflect
+- Disable
+- Confusion
+
+Exeggcute
+Level: 27
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Confusion
+- Leech Seed
+- Hypnosis
+- Bullet Seed
+
+=== TRAINER_INTERSTELLAR_R110_FISHERMAN ===
+Name: BRANNIGAN
+Class: Fisherman
+Pic: Fisherman
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Chinchou
+Level: 27
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Spark
+- Water Gun
+- Confuse Ray
+- Flail
+
+Quagsire
+Level: 28
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Mud Shot
+- Water Gun
+- Slam
+- Yawn
+
+=== TRAINER_INTERSTELLAR_R110_LASS ===
+Name: MARLEY
+Class: Lass
+Pic: Lass
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Pachirisu
+Level: 27
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Spark
+- Quick Attack
+- Charm
+- Swift
+
+Buizel
+Level: 28
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Aqua Jet
+- Quick Attack
+- Swift
+- Pursuit
+
+=== TRAINER_INTERSTELLAR_R110_CAMPER ===
+Name: DILLON
+Class: Camper
+Pic: Camper
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Electrike
+Level: 28
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Spark
+- Quick Attack
+- Thunder Wave
+- Bite
+
+Vigoroth
+Level: 29
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Slash
+- Encore
+- Uproar
+- Fury Swipes
+
+=== TRAINER_INTERSTELLAR_R110_YOUNGSTER ===
+Name: COLE
+Class: Youngster
+Pic: Youngster
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Raticate
+Level: 27
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Hyper Fang
+- Quick Attack
+- Scary Face
+- Sucker Punch
+
+Voltorb
+Level: 28
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Spark
+- Rollout
+- Screech
+- Swift
+
+=== TRAINER_INTERSTELLAR_NM_GALACTIC_A ===
+Name: GRUNT
+Class: Team Galactic
+Pic: Galactic Grunt M
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Bronzor
+Level: 29
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Confusion
+- Iron Defense
+- Hypnosis
+- Extrasensory
+
+Stunky
+Level: 30
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Poison Gas
+- Bite
+- Fury Swipes
+- Smokescreen
+
+=== TRAINER_INTERSTELLAR_NM_GALACTIC_B ===
+Name: GRUNT
+Class: Team Galactic
+Pic: Galactic Grunt F
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Glameow
+Level: 29
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Fake Out
+- Slash
+- Charm
+- Fury Swipes
+
+Croagunk
+Level: 30
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Poison Jab
+- Revenge
+- Taunt
+- Sucker Punch
+
+=== TRAINER_INTERSTELLAR_SUMMIT_GALACTIC ===
+Name: GRUNT
+Class: Team Galactic
+Pic: Galactic Grunt M
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Bronzor
+Level: 35
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Confusion
+- Iron Defense
+- Hypnosis
+- Extrasensory
+
+Stunky
+Level: 35
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Bite
+- Poison Gas
+- Fury Swipes
+- Toxic
+
+Croagunk
+Level: 36
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Poison Jab
+- Sucker Punch
+- Revenge
+- Mud-Slap
+
+=== TRAINER_INTERSTELLAR_SUMMIT_MAGMA_F ===
+Name: GRUNT
+Class: Team Magma
+Pic: Magma Grunt F
+Gender: Female
+Music: Magma
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Numel
+Level: 35
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Lava Plume
+- Magnitude
+- Take Down
+- Amnesia
+
+Mightyena
+Level: 36
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Crunch
+- Swagger
+- Howl
+- Sand Attack
+
+=== TRAINER_INTERSTELLAR_SUMMIT_AQUA_F ===
+Name: GRUNT
+Class: Team Aqua
+Pic: Aqua Grunt F
+Gender: Female
+Music: Aqua
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Carvanha
+Level: 35
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Crunch
+- Aqua Jet
+- Screech
+- Scary Face
+
+Golbat
+Level: 36
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Wing Attack
+- Bite
+- Confuse Ray
+- Air Cutter
+
+=== TRAINER_INTERSTELLAR_SUMMIT_ROCKET ===
+Name: GRUNT
+Class: Team Rocket Frlg
+Pic: Rocket Grunt M Frlg
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Raticate
+Level: 35
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Hyper Fang
+- Quick Attack
+- Sucker Punch
+- Scary Face
+
+Koffing
+Level: 35
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Sludge
+- Smokescreen
+- Self-Destruct
+- Assurance
+
+Machoke
+Level: 36
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Karate Chop
+- Seismic Toss
+- Leer
+- Vital Throw

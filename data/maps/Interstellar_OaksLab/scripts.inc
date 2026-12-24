@@ -24,6 +24,14 @@ Interstellar_OaksLab_EventScript_Wake::
 	closemessage
 	msgbox Interstellar_OaksLab_Text_OakYouCrossed, MSGBOX_DEFAULT
 	closemessage
+	@ BIRCH never got the case open. OAK has twelve of them sitting in his lab
+	@ and no good explanation for why, which is explanation enough.
+	msgbox Interstellar_OaksLab_Text_OakTwelveGathered, MSGBOX_DEFAULT
+	closemessage
+	call Interstellar_EventScript_ChooseStarter
+	bufferleadmonspeciesname STR_VAR_1
+	msgbox Interstellar_OaksLab_Text_OakGoodChoice, MSGBOX_DEFAULT
+	closemessage
 	playfanfare MUS_OBTAIN_ITEM
 	message Interstellar_OaksLab_Text_ReceivedFieldKit
 	waitfanfare
@@ -31,22 +39,32 @@ Interstellar_OaksLab_EventScript_Wake::
 	giveitem ITEM_POKE_BALL, 5
 	giveitem ITEM_POTION, 3
 	giveitem ITEM_ANTIDOTE, 2
+	.if INTERSTELLAR_DEMO_TEST_KIT
 	giveitem ITEM_RARE_CANDY, 999
 	giveitem ITEM_MASTER_BALL, 999
 	giveitem ITEM_OLD_SEA_MAP
 	giveitem ITEM_AURORA_TICKET
 	giveitem ITEM_MYSTIC_TICKET
 	setflag FLAG_INTERSTELLAR_TEST_KIT_ISSUED
+	.endif
 	setflag FLAG_SYS_POKEDEX_GET
 	special EnableNationalPokedex
 	setflag FLAG_SYS_B_DASH
 	setflag FLAG_RECEIVED_RUNNING_SHOES
 	msgbox Interstellar_OaksLab_Text_OakRunningShoes, MSGBOX_DEFAULT
 	closemessage
+	giveitem ITEM_TOWN_MAP
 	giveitem ITEM_EXP_SHARE
+	setflag FLAG_INTERSTELLAR_EXPSHARE
 	msgbox Interstellar_OaksLab_Text_OakExpShare, MSGBOX_DEFAULT
 	closemessage
+	call Interstellar_EventScript_ReceiveRiftGauge
+	@ DAISY's TOWN MAP is already in the bag. Straight to 2: this var is also
+	@ VAR_SLATEPORT_CITY_STATE, where 1 would stage the STERN interview.
+	setvar VAR_MAP_SCENE_PALLET_TOWN_RIVALS_HOUSE, 2
+	setflag FLAG_HIDE_TOWN_MAP
 	setrespawn HEAL_LOCATION_PALLET_TOWN
+	setflag FLAG_INTERSTELLAR_PALLET_ROAD_CLEARED
 	setvar VAR_INTERSTELLAR_STATE, 6
 	@ Act 1 begins: painted KANTO arrival card
 	setvar VAR_0x8004, 0
@@ -57,7 +75,10 @@ Interstellar_OaksLab_EventScript_Wake::
 Interstellar_EventScript_Oak::
 	lock
 	faceplayer
+	call Interstellar_EventScript_ReceiveRiftGauge
+	.if INTERSTELLAR_DEMO_TEST_KIT
 	goto_if_unset FLAG_INTERSTELLAR_TEST_KIT_ISSUED, Interstellar_EventScript_OakIssueTestKit
+	.endif
 	goto_if_eq VAR_INTERSTELLAR_STATE, 7, Interstellar_EventScript_OakGateOpen
 	goto_if_eq VAR_INTERSTELLAR_STATE, 8, Interstellar_EventScript_OakGateOpen
 	msgbox Interstellar_OaksLab_Text_OakRestAMoment, MSGBOX_YESNO
@@ -65,6 +86,26 @@ Interstellar_EventScript_Oak::
 	call Interstellar_EventScript_OakHeal
 	goto Interstellar_EventScript_OakHint
 	end
+
+@ Check the bag itself so old saves receive the Gauge without a new flag.
+@ A full bag leaves the handout retryable on the next conversation.
+Interstellar_EventScript_ReceiveRiftGauge::
+	checkitem ITEM_RIFT_GAUGE
+	goto_if_eq VAR_RESULT, TRUE, Interstellar_EventScript_HasRiftGauge
+	giveitem ITEM_RIFT_GAUGE
+	checkitem ITEM_RIFT_GAUGE
+	goto_if_eq VAR_RESULT, FALSE, Interstellar_EventScript_HasRiftGauge
+	msgbox Interstellar_Text_RiftGaugeInstructions, MSGBOX_DEFAULT
+	closemessage
+Interstellar_EventScript_HasRiftGauge::
+	return
+
+Interstellar_Text_RiftGaugeInstructions:
+	.string "The RIFT GAUGE tracks your next\n"
+	.string "step through the broken regions.\p"
+	.string "Use it from KEY ITEMS whenever\n"
+	.string "you need your bearings. You can\l"
+	.string "register it for a quick reading.$"
 
 Interstellar_EventScript_OakIssueTestKit::
 	msgbox Interstellar_OaksLab_Text_OakTestKit, MSGBOX_DEFAULT
@@ -82,11 +123,9 @@ Interstellar_EventScript_OakIssueTestKit::
 	end
 
 Interstellar_EventScript_OakHeal::
-	fadescreen FADE_TO_BLACK
 	playfanfare MUS_HEAL
 	waitfanfare
 	special HealPlayerParty
-	fadescreen FADE_FROM_BLACK
 	msgbox Interstellar_OaksLab_Text_OakThereWeAre, MSGBOX_DEFAULT
 	return
 
@@ -126,10 +165,9 @@ Interstellar_OaksLab_Text_Wake:
 Interstellar_OaksLab_Text_OakEasyNow:
 	.string "OAK: Sit. Breathe.\p"
 	.string "I watched the sky tear open and\n"
-	.string "deliver you to my doorstep,\l"
-	.string "clutching that POKé BALL like\l"
-	.string "the last real thing in the world.\p"
-	.string "Perhaps it was.\p"
+	.string "deliver you to my doorstep.\p"
+	.string "Nothing in your hands. Nothing on\n"
+	.string "your belt. We'll see to that.\p"
 	.string "I am PROF. OAK. This is PALLET\n"
 	.string "TOWN... though I suspect that\l"
 	.string "name means nothing to you.\p"
@@ -156,6 +194,26 @@ Interstellar_OaksLab_Text_OakYouCrossed:
 	.string "That makes you, {PLAYER}, the most\n"
 	.string "important trainer in the world.$"
 
+Interstellar_OaksLab_Text_OakTwelveGathered:
+	.string "OAK: Now. Before anything else.\p"
+	.string "At first light my lab filled up\n"
+	.string "with POKéMON that are not from\l"
+	.string "this region, and in some cases\l"
+	.string "not from this century.\p"
+	.string "Twelve of them. Every one a first\n"
+	.string "partner, from four different eras,\l"
+	.string "sat in my entrance hall waiting.\p"
+	.string "I have no theory for it. But they\n"
+	.string "came with the dawn, and a few\l"
+	.string "hours later, so did you.\p"
+	.string "Go on. One of them is yours.$"
+
+Interstellar_OaksLab_Text_OakGoodChoice:
+	.string "OAK: {STR_VAR_1}.\p"
+	.string "It did not hesitate either. Take\n"
+	.string "care of each other-- the road out\l"
+	.string "there is not the one I mapped.$"
+
 Interstellar_OaksLab_Text_ReceivedFieldKit:
 	.string "OAK handed over his old field kit\n"
 	.string "and a POKéDEX!$"
@@ -167,9 +225,12 @@ Interstellar_OaksLab_Text_OakRunningShoes:
 	.string "Press L to toggle running on or\n"
 	.string "off. Hold B to reverse the choice\l"
 	.string "for a moment.\p"
-	.string "Go west, then north. PEWTER CITY\n"
-	.string "first-- BROCK is holding that\l"
-	.string "frontier together.\p"
+	.string "Head north, and keep heading\n"
+	.string "north. ROUTE 1 runs straight up\l"
+	.string "to VIRIDIAN, and the forest road\l"
+	.string "past it comes out at PEWTER.\p"
+	.string "PEWTER first-- BROCK is holding\n"
+	.string "that frontier together.\p"
 	.string "Earn his badge, and MISTY's in\n"
 	.string "CERULEAN. Then find STEVEN STONE\l"
 	.string "at the cave. He's expecting you.$"
@@ -212,10 +273,11 @@ Interstellar_OaksLab_Text_Aide2:
 Interstellar_OaksLab_Text_OakExpShare:
 	.string "OAK: And this-- an EXP. SHARE\n"
 	.string "unit from my aide's network.\p"
-	.string "Use it from the KEY ITEMS pocket\n"
-	.string "to switch it on or off. While it\l"
-	.string "runs, your whole party learns\l"
-	.string "from every battle.$"
+	.string "It is already running, so your\n"
+	.string "whole party learns from every\l"
+	.string "battle.\p"
+	.string "If you'd rather they didn't,\n"
+	.string "switch it off in KEY ITEMS.$"
 
 Interstellar_OaksLab_Text_OakTestKit:
 	.string "OAK: Before you go-- a few tools\n"

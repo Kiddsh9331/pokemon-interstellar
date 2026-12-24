@@ -9,6 +9,9 @@ Route110_OnResume:
 	end
 
 Route110_OnTransition:
+	@ Interstellar: the vanilla rival ambush at the cycling road pillar is not
+	@ this story's MAY -- retire it before its coord triggers can fire.
+	call_if_eq VAR_ROUTE110_STATE, 0, Interstellar_Route110_EventScript_RetireRivalScene
 	call Common_EventScript_SetupRivalGfxId
 	call Common_EventScript_SetupRivalOnBikeGfxId
 	call_if_eq VAR_CYCLING_CHALLENGE_STATE, 1, Route110_EventScript_SaveCyclingMusic
@@ -807,51 +810,47 @@ Route110_Text_BrendanExplainItemfinder:
 	.string "POKéMON.$"
 
 Route110_Text_RideBikeAtFullSpeed:
-	.string "Wouldn't it be great to ride a BIKE\n"
-	.string "at full speed on CYCLING ROAD?$"
+	.string "Wouldn't it be great to ride the\n"
+	.string "CYCLING ROAD at full speed?\p"
+	.string "Dad says not till the humming stops.\n"
+	.string "The humming isn't stopping.$"
 
 Route110_Text_HairStreamsBehindMe:
-	.string "How do you like the way my raven-\n"
-	.string "colored hair streams behind me?\p"
-	.string "I grew my hair out just for that.$"
+	.string "How do you like the way my hair\n"
+	.string "streams behind me?\p"
+	.string "On the high road it streams UP,\n"
+	.string "some days. I try not to think about\l"
+	.string "it.$"
 
 Route110_Text_YouGotBikeFromRydel:
-	.string "Oh, hey, you got that BIKE from RYDEL!\p"
-	.string "Oh, it's glaringly obvious.\n"
-	.string "It says right on your bike…\p"
-	.string "RYDEL, RYDEL, RYDEL, RYDEL, RYDEL,\n"
-	.string "RYDEL, RYDEL, RYDEL, RYDEL, RYDEL,\p"
-	.string "RYDEL, RYDEL, RYDEL, RYDEL, RYDEL,\n"
-	.string "RYDEL, RYDEL, RYDEL, RYDEL, RYDEL,\p"
-	.string "RYDEL, RYDEL, RYDEL, RYDEL, RYDEL,\n"
-	.string "RYDEL, RYDEL, RYDEL, RYDEL, RYDEL,\p"
-	.string "RYDEL, RYDEL, RYDEL, RYDEL, RYDEL,\n"
-	.string "RYDEL, RYDEL, RYDEL, RYDEL, RYDEL,\p"
-	.string "RYDEL, RYDEL, RYDEL, RYDEL, RYDEL…\n"
-	.string "That name's everywhere.\p"
-	.string "You should ride it around all over\n"
-	.string "the place--it's good advertising!$"
+	.string "A RYDEL bike! Say what you like,\n"
+	.string "the man still opens every morning.\p"
+	.string "RYDEL, RYDEL, RYDEL… the name is on\n"
+	.string "everything that still rolls.$"
 
 Route110_Text_TwoRoads:
-	.string "The two roads, one above, one below…\p"
-	.string "A road each for people and POKéMON.\n"
+	.string "Two roads, one above, one below.\p"
+	.string "The upper one hums with the rift.\n"
+	.string "The lower one floods.\p"
 	.string "Perhaps that is right and fair.$"
 
 Route110_Text_WalkOnTheLowRoad:
-	.string "I don't have a BIKE, so I'll take\n"
-	.string "a leisurely walk on the low road.$"
+	.string "No BIKE for me. The low road, on\n"
+	.string "foot, in the wet.\p"
+	.string "Forty years I've walked it. It has\n"
+	.string "never been this quiet.$"
 
 Route110_Text_BikeTechniques:
-	.string "Learning techniques will make BIKE\n"
-	.string "riding even more fun.\p"
-	.string "There are some places that you can\n"
-	.string "reach only by using a BIKE technique.$"
+	.string "BIKE techniques still matter.\p"
+	.string "The road up top skips now, like a\n"
+	.string "record. Little jumps under you.\p"
+	.string "Learn to hop or learn to fall.$"
 
 Route110_Text_WhichShouldIChoose:
-	.string "Which should I choose?\p"
-	.string "Make a beeline for MAUVILLE on\n"
-	.string "CYCLING ROAD, or take the low road\l"
-	.string "and look for POKéMON?$"
+	.string "Which should I take?\p"
+	.string "The CYCLING ROAD hums since the sky\n"
+	.string "broke. The low road just rains.\p"
+	.string "I'll take the rain.$"
 
 Route110_Text_CyclingChallengeResultSummary:
 	.string "Number of collisions:\n"
@@ -897,9 +896,11 @@ Route110_Text_RatedForNumberOfCollisions:
 	.string "and your total time.$"
 
 Route110_Text_AlwaysAimHigher:
-	.string "Regardless of the results, I count on\n"
-	.string "seeing more challenges from you.\l"
-	.string "Always aim higher!$"
+	.string "Whatever the sky does, a road is\n"
+	.string "still a road.\p"
+	.string "I'll be here timing runs when the\n"
+	.string "weather is a year again.\p"
+	.string "Aim higher!$"
 
 Route110_Text_AcroBikesDoNotQualify:
 	.string "On this CYCLING ROAD, those riding\n"
@@ -987,3 +988,115 @@ Route110_Text_KeepAnEyeOutForRival:
 	.string "Well, I had better get going.\n"
 	.string "See you again, {PLAYER}{KUN}!$"
 
+
+Interstellar_Route110_EventScript_RetireRivalScene::
+	setvar VAR_ROUTE110_STATE, 1
+	return
+
+Interstellar_Route110_EventScript_Psychic::
+	trainerbattle_single TRAINER_INTERSTELLAR_R110_PSYCHIC, Interstellar_Route110_Text_PsychicIntro, Interstellar_Route110_Text_PsychicDefeat
+	msgbox Interstellar_Route110_Text_PsychicPost, MSGBOX_AUTOCLOSE
+	end
+
+Interstellar_Route110_EventScript_Fisherman::
+	trainerbattle_single TRAINER_INTERSTELLAR_R110_FISHERMAN, Interstellar_Route110_Text_FishermanIntro, Interstellar_Route110_Text_FishermanDefeat
+	msgbox Interstellar_Route110_Text_FishermanPost, MSGBOX_AUTOCLOSE
+	end
+
+Interstellar_Route110_EventScript_Lass::
+	trainerbattle_single TRAINER_INTERSTELLAR_R110_LASS, Interstellar_Route110_Text_LassIntro, Interstellar_Route110_Text_LassDefeat
+	msgbox Interstellar_Route110_Text_LassPost, MSGBOX_AUTOCLOSE
+	end
+
+Interstellar_Route110_EventScript_Camper::
+	trainerbattle_single TRAINER_INTERSTELLAR_R110_CAMPER, Interstellar_Route110_Text_CamperIntro, Interstellar_Route110_Text_CamperDefeat
+	msgbox Interstellar_Route110_Text_CamperPost, MSGBOX_AUTOCLOSE
+	end
+
+Interstellar_Route110_EventScript_Youngster::
+	trainerbattle_single TRAINER_INTERSTELLAR_R110_YOUNGSTER, Interstellar_Route110_Text_YoungsterIntro, Interstellar_Route110_Text_YoungsterDefeat
+	msgbox Interstellar_Route110_Text_YoungsterPost, MSGBOX_AUTOCLOSE
+	end
+
+Interstellar_Route110_Text_PsychicIntro:
+	.string "In my year there was no tower of\n"
+	.string "roads over this route.\p"
+	.string "I sit under it and listen to it\n"
+	.string "hum. It hums in the wrong key.$"
+
+Interstellar_Route110_Text_PsychicDefeat:
+	.string "Even your POKéMON hums wrong.\n"
+	.string "Wonderful.$"
+
+Interstellar_Route110_Text_PsychicPost:
+	.string "SAFFRON is that way. Or it was.\n"
+	.string "Or it will be. Prepositions are\l"
+	.string "hard now.$"
+
+Interstellar_Route110_Text_FishermanIntro:
+	.string "The water here tastes like a\n"
+	.string "different year. The fish agree.\p"
+	.string "Half my catch hasn't been\n"
+	.string "discovered yet.$"
+
+Interstellar_Route110_Text_FishermanDefeat:
+	.string "Threw that one back too.$"
+
+Interstellar_Route110_Text_FishermanPost:
+	.string "I fished LAKE OF RAGE before the\n"
+	.string "sky broke. This beats it, and I\l"
+	.string "hate that it beats it.$"
+
+Interstellar_Route110_Text_LassIntro:
+	.string "My PACHIRISU keeps pointing at\n"
+	.string "the power lines like it's home.\p"
+	.string "We're from a while from now.\n"
+	.string "Don't ask how far.$"
+
+Interstellar_Route110_Text_LassDefeat:
+	.string "Okay, that settles the decade\n"
+	.string "argument.$"
+
+Interstellar_Route110_Text_LassPost:
+	.string "The rangers said stay put and\n"
+	.string "someone strong would come by.\p"
+	.string "I guess you're someone strong.$"
+
+Interstellar_Route110_Text_CamperIntro:
+	.string "I camped this route before the\n"
+	.string "sky broke, and I'm not leaving.\p"
+	.string "Somebody has to remember what\n"
+	.string "normal looked like.$"
+
+Interstellar_Route110_Text_CamperDefeat:
+	.string "Fine. New normal wins.$"
+
+Interstellar_Route110_Text_CamperPost:
+	.string "MAUVILLE still has lights.\n"
+	.string "WATTSON doesn't sleep, they say.\p"
+	.string "Go on. The road holds.$"
+
+Interstellar_Route110_Text_YoungsterIntro:
+	.string "I was walking to VERMILION and\n"
+	.string "then the ocean was on the wrong\l"
+	.string "side!\p"
+	.string "Fight me. It helps me not think\n"
+	.string "about it.$"
+
+Interstellar_Route110_Text_YoungsterDefeat:
+	.string "That helped a little.$"
+
+Interstellar_Route110_Text_YoungsterPost:
+	.string "A lady with huge hair told me the\n"
+	.string "mountain up north grows flowers\l"
+	.string "now. Mountains DO that here?$"
+
+Interstellar_Route110_EventScript_SandbarScar::
+	msgbox Interstellar_Route110_Text_SandbarScar, MSGBOX_SIGN
+	end
+
+Interstellar_Route110_Text_SandbarScar:
+	.string "The channel to the generator island\n"
+	.string "drained in a single night.\p"
+	.string "The tear that drank it still hangs\n"
+	.string "over the wet sand, humming.$"

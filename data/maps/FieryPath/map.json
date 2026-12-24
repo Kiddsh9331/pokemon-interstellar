@@ -3,7 +3,7 @@
   "name": "FieryPath",
   "layout": "LAYOUT_FIERY_PATH",
   "music": "MUS_PETALBURG_WOODS",
-  "region": "REGION_HOENN",
+  "region": "REGION_KANTO",
   "region_map_section": "MAPSEC_FIERY_PATH",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -126,14 +126,14 @@
       "y": 36,
       "elevation": 3,
       "dest_map": "MAP_ROUTE112",
-      "dest_warp_id": "4"
+      "dest_warp_id": "2"
     },
     {
       "x": 26,
       "y": 4,
       "elevation": 3,
       "dest_map": "MAP_ROUTE112",
-      "dest_warp_id": "5"
+      "dest_warp_id": "3"
     }
   ],
   "coord_events": [],

@@ -5,40 +5,71 @@ PewterCity_Frlg_MapScripts::
 PewterCity_OnTransition::
 	setworldmapflag FLAG_WORLD_MAP_PEWTER_CITY
 	setvar VAR_MAP_SCENE_PEWTER_CITY_MUSEUM_1F, 0
-	setflag FLAG_HIDE_PEWTER_CITY_RUNNING_SHOES_GUY
-	goto_if_unset FLAG_DEFEATED_BROCK, PewterCity_OnTransition_HideMay
-	goto_if_set FLAG_INTERSTELLAR_MAY_PEWTER_DONE, PewterCity_OnTransition_End
-	goto PewterCity_OnTransition_ShowMay
-
-PewterCity_OnTransition_HideMay::
-	setflag FLAG_INTERSTELLAR_MAY_PEWTER_DONE
-	goto PewterCity_OnTransition_End
-
-PewterCity_OnTransition_ShowMay::
-	clearflag FLAG_INTERSTELLAR_MAY_PEWTER_DONE
+	@ The running-shoes aide is gone from the map entirely; Oak hands the shoes
+	@ over in the prologue. May's Mt. Moon briefing moved to the start of ROUTE 3.
+	@ The vanilla "follow me to the GYM" escort is suppressed -- InitKantoState
+	@ pre-sets VAR_MAP_SCENE_PEWTER_CITY to 2, so its triggers can never fire.
+	@ That NPC now holds the ROUTE 3 gate instead of standing in the road with
+	@ nothing to do. TEMP flag, recomputed every load, so it cannot latch.
+	clearflag FLAG_TEMP_11
+	goto_if_unset FLAG_DEFEATED_BROCK, PewterCity_OnTransition_End
+	setflag FLAG_TEMP_11
 
 PewterCity_OnTransition_End::
 	end
 
-PewterCity_EventScript_MayMoonGuide::
+@ The gate out to ROUTE 3 is four tiles wide, so one body cannot plug it. The
+@ guard holds the middle and these triggers turn the player back on the rest.
+Interstellar_Pewter_EventScript_RoadGuardTrigger::
+	lockall
+	goto_if_set FLAG_DEFEATED_BROCK, Interstellar_Pewter_EventScript_RoadOpen
+	applymovement LOCALID_PEWTER_GYM_GUIDE, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox Interstellar_Pewter_Text_RoadGuard, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, Interstellar_Pewter_Movement_TurnBack
+	waitmovement 0
+	releaseall
+	end
+
+Interstellar_Pewter_EventScript_RoadOpen::
+	releaseall
+	end
+
+Interstellar_Pewter_EventScript_RoadGuard::
 	lock
 	faceplayer
-	msgbox PewterCity_Text_MayMoonGuide, MSGBOX_DEFAULT
-	closemessage
-	setflag FLAG_INTERSTELLAR_MAY_PEWTER_DONE
-	removeobject LOCALID_INTERSTELLAR_MAY_PEWTER
+	goto_if_set FLAG_DEFEATED_BROCK, Interstellar_Pewter_EventScript_GuardStandsDown
+	msgbox Interstellar_Pewter_Text_RoadGuard, MSGBOX_DEFAULT
 	release
 	end
 
-PewterCity_Text_MayMoonGuide::
-	.string "MAY: BROCK told me you held your\n"
-	.string "ground. Good--we need that.\p"
-	.string "ROUTE 3 is the only open way east,\n"
-	.string "and it leads straight to MT. MOON.\p"
-	.string "My dad's scanner caught the same\n"
-	.string "signal there that brought us here.\p"
-	.string "I'll scout ahead. If the cave starts\n"
-	.string "to change, follow the blue light.$"
+Interstellar_Pewter_EventScript_GuardStandsDown::
+	msgbox Interstellar_Pewter_Text_RoadGuardDone, MSGBOX_DEFAULT
+	release
+	end
+
+Interstellar_Pewter_Movement_TurnBack:
+	walk_left
+	step_end
+
+Interstellar_Pewter_Text_RoadGuard::
+	.string "Whoa. Not that way.\p"
+	.string "ROUTE 3 runs east to MT. MOON, and\n"
+	.string "MT. MOON runs on to the cave where\l"
+	.string "the ANCHOR sits.\p"
+	.string "That thing is holding every rift\n"
+	.string "in KANTO open. People have walked\l"
+	.string "in there and come back wrong.\p"
+	.string "BROCK is the wall this city has.\n"
+	.string "Beat him, and I'll believe you can\l"
+	.string "stand in front of it.\p"
+	.string "Until then, nobody goes past me.$"
+
+Interstellar_Pewter_Text_RoadGuardDone::
+	.string "BOULDERBADGE. All right.\p"
+	.string "Road's yours. Keep to the middle\n"
+	.string "and don't touch the black seams.$"
 
 @ Impossible to speak to this NPC from a facing dir != DIR_EAST normally, so they arent checked
 @ Additionally, no movement script exists for facing DIR_SOUTH, which would necessitate walking out of bounds
@@ -684,191 +715,6 @@ PewterCity_EventScript_CitySign::
 	msgbox PewterCity_Text_CitySign, MSGBOX_SIGN
 	end
 
-PewterCity_EventScript_RunningShoesAide::
-	lock
-	faceplayer
-	setvar VAR_TEMP_1, 0
-	call PewterCity_EventScript_AideGiveRunningShoes
-	release
-	end
-
-PewterCity_EventScript_RunningShoesAideTriggerTop::
-	lockall
-	setvar VAR_TEMP_1, 1
-	call PewterCity_EventScript_AideGiveRunningShoes
-	releaseall
-	end
-
-PewterCity_EventScript_RunningShoesAideTriggerMid::
-	lockall
-	setvar VAR_TEMP_1, 2
-	call PewterCity_EventScript_AideGiveRunningShoes
-	releaseall
-	end
-
-PewterCity_EventScript_RunningShoesAideTriggerBottom::
-	lockall
-	setvar VAR_TEMP_1, 3
-	call PewterCity_EventScript_AideGiveRunningShoes
-	releaseall
-	end
-
-PewterCity_EventScript_AideGiveRunningShoes::
-	textcolor NPC_TEXT_COLOR_MALE
-	call_if_eq VAR_TEMP_1, 1, PewterCity_EventScript_AideNoticePlayer
-	call_if_eq VAR_TEMP_1, 2, PewterCity_EventScript_AideNoticePlayer
-	call_if_eq VAR_TEMP_1, 3, PewterCity_EventScript_AideNoticePlayer
-	waitse
-	playse SE_PIN
-	applymovement LOCALID_PEWTER_AIDE, Common_Movement_ExclamationMark
-	waitmovement 0
-	applymovement LOCALID_PEWTER_AIDE, Common_Movement_Delay48
-	waitmovement 0
-	msgbox PewterCity_Text_OhPlayer
-	call_if_eq VAR_TEMP_1, 0, PewterCity_EventScript_AideApproachPlayer0
-	call_if_eq VAR_TEMP_1, 1, PewterCity_EventScript_AideApproachPlayer1
-	call_if_eq VAR_TEMP_1, 2, PewterCity_EventScript_AideApproachPlayer2
-	call_if_eq VAR_TEMP_1, 3, PewterCity_EventScript_AideApproachPlayer3
-	msgbox PewterCity_Text_AskedToDeliverThis
-	textcolor NPC_TEXT_COLOR_NEUTRAL
-	playfanfare MUS_RG_OBTAIN_KEY_ITEM
-	message PewterCity_Text_ReceivedRunningShoesFromAide
-	waitmessage
-	waitfanfare
-	msgbox PewterCity_Text_SwitchedShoesWithRunningShoes
-	special DisableMsgBoxWalkaway
-	signmsg
-	msgbox PewterCity_Text_ExplainRunningShoes
-	normalmsg
-	call EventScript_RestorePrevTextColor
-	msgbox PewterCity_Text_MustBeGoingBackToLab
-	closemessage
-	call_if_eq VAR_TEMP_1, 0, PewterCity_EventScript_AideExit0
-	call_if_eq VAR_TEMP_1, 1, PewterCity_EventScript_AideExit1
-	call_if_eq VAR_TEMP_1, 2, PewterCity_EventScript_AideExit2
-	call_if_eq VAR_TEMP_1, 3, PewterCity_EventScript_AideExit3
-	delay 30
-	textcolor NPC_TEXT_COLOR_NEUTRAL
-	msgbox PewterCity_Text_RunningShoesLetterFromMom
-	closemessage
-	removeobject LOCALID_PEWTER_AIDE
-	setflag FLAG_SYS_B_DASH
-	setvar VAR_MAP_SCENE_PEWTER_CITY, 2
-	return
-
-PewterCity_EventScript_AideNoticePlayer::
-	applymovement LOCALID_PEWTER_AIDE, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
-	return
-
-@ Aide already at player
-PewterCity_EventScript_AideApproachPlayer0::
-	closemessage
-	delay 20
-	return
-
-PewterCity_EventScript_AideApproachPlayer1::
-	closemessage
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
-	return
-
-PewterCity_EventScript_AideApproachPlayer2::
-	closemessage
-	applymovement LOCALID_PEWTER_AIDE, PewterCity_Movement_AideApproachPlayerMid
-	waitmovement 0
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
-	return
-
-PewterCity_EventScript_AideApproachPlayer3::
-	closemessage
-	applymovement LOCALID_PEWTER_AIDE, PewterCity_Movement_AideApproachPlayerBottom
-	waitmovement 0
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
-	return
-
-PewterCity_EventScript_AideExit0::
-	applymovement LOCALID_PEWTER_AIDE, PewterCity_Movement_AideExit0
-	waitmovement 0
-	return
-
-PewterCity_EventScript_AideExit1::
-	applymovement LOCALID_PEWTER_AIDE, PewterCity_Movement_AideExit1
-	waitmovement 0
-	return
-
-PewterCity_EventScript_AideExit2::
-	applymovement LOCALID_PEWTER_AIDE, PewterCity_Movement_AideExit2
-	waitmovement 0
-	return
-
-PewterCity_EventScript_AideExit3::
-	applymovement LOCALID_PEWTER_AIDE, PewterCity_Movement_AideExit3
-	waitmovement 0
-	return
-
-PewterCity_Movement_AideApproachPlayerMid::
-	delay_4
-	walk_down
-	step_end
-
-PewterCity_Movement_AideApproachPlayerBottom::
-	delay_4
-	walk_down
-	walk_down
-	step_end
-
-PewterCity_Movement_AideExit0::
-	walk_down
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	step_end
-
-PewterCity_Movement_AideExit1::
-	walk_left
-	walk_down
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	step_end
-
-PewterCity_Movement_AideExit2::
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	step_end
-
-PewterCity_Movement_AideExit3::
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	step_end
 
 @ Unused
 PewterCity_Movement_WalkInPlaceLeft::
@@ -955,10 +801,10 @@ PewterCity_Text_TrainerTipsEarningEXP::
 
 PewterCity_Text_CallPoliceIfInfoOnThieves::
 	.string "NOTICE!\p"
-	.string "Thieves have been stealing POKéMON\n"
-	.string "fossils from MT. MOON.\p"
-	.string "Please call the PEWTER POLICE if\n"
-	.string "you have any information.$"
+	.string "The MUSEUM's fossils are awake.\n"
+	.string "Please do not chase them.\p"
+	.string "Call the PEWTER POLICE if one\n"
+	.string "follows you home.$"
 
 PewterCity_Text_MuseumOfScience::
 	.string "PEWTER MUSEUM OF SCIENCE$"

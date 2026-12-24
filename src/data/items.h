@@ -194,12 +194,12 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_POKE_BALL] =
     {
-        .name = ITEM_NAME("Poké Ball"),
+        .name = ITEM_NAME("Aeon Ball"),
         .price = 200,
         .description = COMPOUND_STRING(
-            "A tool used for\n"
-            "catching wild\n"
-            "Pokémon."),
+            "Cleanses a caught\n"
+            "POKéMON of the\n"
+            "rift's residue."),
         .pocket = POCKET_POKE_BALLS,
         .type = ITEM_USE_BAG_MENU,
         .battleUsage = EFFECT_ITEM_THROW_BALL,
@@ -14163,6 +14163,22 @@ const struct ItemInfo gItemsInfo[] =
 
 // Story Key Items
 
+    [ITEM_RIFT_GAUGE] =
+    {
+        .name = ITEM_NAME("Rift Gauge"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Tracks rift signals\n"
+            "and reminds you\n"
+            "where to go next."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_RiftGauge,
+        .iconPic = gItemIcon_DevonScope,
+        .iconPalette = gItemIconPalette_DevonScope,
+    },
+
     [ITEM_SS_TICKET] =
     {
         .name = ITEM_NAME("S.S. Ticket"),
@@ -14217,9 +14233,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Phase Module"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "Toggle on or off to\n"
-            "walk through walls\n"
-            "during demo testing."),
+            "Toggles walking\n"
+            "through walls, for\n"
+            "demo testing."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
@@ -14233,9 +14249,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Rift Test Kit"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "Refills RARE CANDIES\n"
-            "and MASTER BALLS\n"
-            "for demo testing."),
+            "Refills Candies and\n"
+            "Master Balls, for\n"
+            "demo testing."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,

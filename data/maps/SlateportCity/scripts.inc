@@ -8,6 +8,8 @@ SlateportCity_OnTransition:
 	call SlateportCity_EventScript_EnterSlateport
 	call_if_eq VAR_SLATEPORT_CITY_STATE, 1, SlateportCity_EventScript_MovePeopleForSternInterview
 	call_if_eq VAR_SLATEPORT_OUTSIDE_MUSEUM_STATE, 1, SlateportCity_EventScript_SetReadyForScottScene
+	call_if_unset FLAG_INTERSTELLAR_ACT2_FLAGS_INIT, Interstellar_EventScript_InitAct2Flags
+	call_if_unset FLAG_INTERSTELLAR_TEST_KIT_ISSUED, Interstellar_EventScript_SlateportKitCatchUp
 	goto_if_eq VAR_INTERSTELLAR_STATE, 8, SlateportCity_OnTransition_KeepArrivalRift
 	setflag FLAG_INTERSTELLAR_RIFT_PORTAL_CLOSED
 	clearflag FLAG_INTERSTELLAR_SLATEPORT_RIFT_SCAR_HIDDEN
@@ -67,44 +69,132 @@ Interstellar_Slateport_EventScript_Arrival::
 	removeobject LOCALID_INTERSTELLAR_SLATEPORT_RIFT_PORTAL
 	setflag FLAG_INTERSTELLAR_RIFT_PORTAL_CLOSED
 	clearflag FLAG_INTERSTELLAR_KANTO_GATE_LOCKED
-	clearflag FLAG_INTERSTELLAR_SLATEPORT_RIFT_SCAR_HIDDEN
-	addobject LOCALID_INTERSTELLAR_SLATEPORT_RIFT_SCAR
 	setflag FLAG_HIDE_SLATEPORT_CITY_TEAM_AQUA
 	setflag FLAG_HIDE_SLATEPORT_CITY_SCOTT
 	@ Act 2 begins: painted HOENN arrival card
 	setvar VAR_0x8004, 1
 	special Interstellar_ShowSplashCard
+	turnobject LOCALID_INTERSTELLAR_SLATEPORT_BIRCH, DIR_EAST
 	msgbox Interstellar_Slateport_Text_Arrival, MSGBOX_DEFAULT
 	closemessage
+	applymovement LOCALID_INTERSTELLAR_SLATEPORT_BIRCH, Common_Movement_WalkInPlaceFasterRight
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
+	waitmovement 0
+	turnobject LOCALID_INTERSTELLAR_SLATEPORT_BIRCH, DIR_EAST
+	turnobject LOCALID_PLAYER, DIR_WEST
 	msgbox Interstellar_Slateport_Text_BirchReunion, MSGBOX_DEFAULT
+	closemessage
+	@ Mid-conversation, the tear behind you finally gives out and
+	@ crystallizes into the standing scar. Both of you turn at the sound.
+	turnobject LOCALID_PLAYER, DIR_SOUTH
+	turnobject LOCALID_INTERSTELLAR_SLATEPORT_BIRCH, DIR_SOUTH
+	delay 16
+	playse SE_M_TELEPORT
+	clearflag FLAG_INTERSTELLAR_SLATEPORT_RIFT_SCAR_HIDDEN
+	addobject LOCALID_INTERSTELLAR_SLATEPORT_RIFT_SCAR
+	delay 30
+	turnobject LOCALID_INTERSTELLAR_SLATEPORT_BIRCH, DIR_EAST
+	turnobject LOCALID_PLAYER, DIR_WEST
+	delay 10
+	msgbox Interstellar_Slateport_Text_BirchHome, MSGBOX_DEFAULT
+	closemessage
+	msgbox Interstellar_Slateport_Text_BirchAnchor, MSGBOX_DEFAULT
 	closemessage
 	setrespawn HEAL_LOCATION_SLATEPORT_CITY
 	setvar VAR_INTERSTELLAR_STATE, 9
+	.if IS_FRLG
+	call Interstellar_EventScript_ReceiveRiftGauge
+	.endif
 	releaseall
 	end
 
+@ Three steps up out of the tear: the scar sprite is 64px, so its arms reach
+@ a tile past their anchor -- two clear tiles keeps the art off the player
+@ from the rift. BIRCH waits beside that spot rather than on it.
 Interstellar_Slateport_Movement_ExitRift:
-	walk_down
+	walk_up
+	walk_up
+	walk_up
 	step_end
 
 Interstellar_EventScript_BirchSlateport::
 	lock
 	faceplayer
+	.if IS_FRLG
+	call Interstellar_EventScript_ReceiveRiftGauge
+	.endif
+	goto_if_ge VAR_INTERSTELLAR_STATE, 15, Interstellar_EventScript_BirchStormGone
+	goto_if_ge VAR_INTERSTELLAR_STATE, 14, Interstellar_EventScript_BirchStorm
 	msgbox Interstellar_Slateport_Text_BirchTalk, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, Interstellar_EventScript_BirchSlateportHint
-	fadescreen FADE_TO_BLACK
 	playfanfare MUS_HEAL
 	waitfanfare
 	special HealPlayerParty
-	fadescreen FADE_FROM_BLACK
 	msgbox Interstellar_Slateport_Text_BirchHealed, MSGBOX_DEFAULT
 	release
 	end
 
 Interstellar_EventScript_BirchSlateportHint::
+	goto_if_ge VAR_INTERSTELLAR_STATE, 12, Interstellar_EventScript_BirchHintLavaridge
 	msgbox Interstellar_Slateport_Text_BirchHint, MSGBOX_DEFAULT
 	release
 	end
+
+Interstellar_EventScript_BirchHintLavaridge::
+	msgbox Interstellar_Slateport_Text_BirchHintLavaridge, MSGBOX_DEFAULT
+	release
+	end
+
+@ The anchor is free and the sky is open. He stops sending the player there.
+Interstellar_EventScript_BirchStormGone::
+	msgbox Interstellar_Slateport_Text_BirchStormGone, MSGBOX_DEFAULT
+	closemessage
+	msgbox Interstellar_Slateport_Text_BirchRest, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Interstellar_EventScript_BirchStormGoneNoRest
+	playfanfare MUS_HEAL
+	waitfanfare
+	special HealPlayerParty
+	msgbox Interstellar_Slateport_Text_BirchHealed, MSGBOX_DEFAULT
+	release
+	end
+
+Interstellar_EventScript_BirchStormGoneNoRest::
+	msgbox Interstellar_Slateport_Text_BirchWestward, MSGBOX_DEFAULT
+	release
+	end
+
+Interstellar_EventScript_BirchStorm::
+	msgbox Interstellar_Slateport_Text_BirchStorm, MSGBOX_DEFAULT
+	closemessage
+	msgbox Interstellar_Slateport_Text_BirchRest, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Interstellar_EventScript_BirchStormNoRest
+	playfanfare MUS_HEAL
+	waitfanfare
+	special HealPlayerParty
+	msgbox Interstellar_Slateport_Text_BirchHealed, MSGBOX_DEFAULT
+	release
+	end
+
+Interstellar_EventScript_BirchStormNoRest::
+	msgbox Interstellar_Slateport_Text_BirchGoodLuck, MSGBOX_DEFAULT
+	release
+	end
+
+Interstellar_Slateport_Text_BirchStormGone:
+	.string "PROF. BIRCH: Look at that horizon.\n"
+	.string "Go on, look at it.\p"
+	.string "That storm has been on my charts\n"
+	.string "since the sky broke. This morning\l"
+	.string "I had to rub it out.\p"
+	.string "HOENN can breathe again. That was\n"
+	.string "you, {PLAYER}.$"
+
+Interstellar_Slateport_Text_BirchWestward:
+	.string "PROF. BIRCH: The readings keep\n"
+	.string "drifting westward. Old wood and\l"
+	.string "incense, STEVEN says.\p"
+	.string "It isn't ready to open. Neither\n"
+	.string "are you. Enjoy the sunshine.$"
 
 Interstellar_Slateport_Text_Arrival:
 	.string "The rift releases you onto warm\n"
@@ -116,11 +206,32 @@ Interstellar_Slateport_Text_Arrival:
 Interstellar_Slateport_Text_BirchReunion:
 	.string "BIRCH: {PLAYER}?\p"
 	.string "...{PLAYER}!\p"
-	.string "I knew the readings were yours.\n"
+	.string "Here. Up you get-- slowly, I have\n"
+	.string "got you.\p"
+	.string "I knew those readings were yours.\n"
 	.string "I just didn't know if I was brave\l"
-	.string "enough to trust them.\p"
-	.string "You're alive.\n"
-	.string "That's the whole experiment, then.$"
+	.string "enough to trust them.$"
+
+Interstellar_Slateport_Text_BirchHome:
+	.string "BIRCH: Now listen, because this is\n"
+	.string "the part that matters.\p"
+	.string "This is HOENN. Ours. The gauge\n"
+	.string "reads flat to the horizon and the\l"
+	.string "date on my notes is the right one.\p"
+	.string "You are not somewhere that looks\n"
+	.string "like home, {PLAYER}.\p"
+	.string "You are home.$"
+
+Interstellar_Slateport_Text_BirchAnchor:
+	.string "BIRCH: Which is the good news.\p"
+	.string "The gauge has been reading an\n"
+	.string "anchor since the sky tore open.\l"
+	.string "Not KANTO. Here.\p"
+	.string "Four badges first. WATTSON, then\n"
+	.string "FLANNERY. Then we talk about it.\p"
+	.string "I have seen what one of these does\n"
+	.string "to a region. You go at it ready,\l"
+	.string "or you do not go.$"
 
 Interstellar_Slateport_Text_BirchTalk:
 	.string "BIRCH: You've crossed a region\n"
@@ -134,9 +245,50 @@ Interstellar_Slateport_Text_BirchHealed:
 Interstellar_Slateport_Text_BirchHint:
 	.string "BIRCH: The RIFT GAUGE points north,\n"
 	.string "toward MAUVILLE.\p"
-	.string "The road is not safe yet. I'm\n"
-	.string "charting the stable path through\l"
-	.string "the changed coast. Stay close.$"
+	.string "ROUTE 110 held together better\n"
+	.string "than most. WATTSON is keeping the\l"
+	.string "lights on at the end of it.\p"
+	.string "Go see him. Badge three.$"
+
+Interstellar_Slateport_Text_BirchHintLavaridge:
+	.string "BIRCH: Badge three already?\n"
+	.string "Ha! I knew those readings\l"
+	.string "were yours.\p"
+	.string "West now. Up ROUTE 112, over the\n"
+	.string "pass, to LAVARIDGE.\p"
+	.string "FLANNERY holds badge four.\p"
+	.string "…And {PLAYER}. What the rift did\n"
+	.string "to her mountain, it did gently.\l"
+	.string "It is not always so.$"
+
+Interstellar_Slateport_Text_BirchStorm:
+	.string "BIRCH: Four badges.\p"
+	.string "So it's time I kept my word.\p"
+	.string "The anchor reads from the storm\n"
+	.string "over the open sea. RAYQUAZA's\l"
+	.string "pillar.\p"
+	.string "The sky's own guardian, pinned\n"
+	.string "inside the wound it died trying\l"
+	.string "to close.\p"
+	.string "A ranger launch is waiting at the\n"
+	.string "harbor. The storm parts for\l"
+	.string "nothing bigger than a rowboat--\p"
+	.string "and maybe, the readings say,\n"
+	.string "for you.\p"
+	.string "STEVEN is already circling the\n"
+	.string "stormline. You won't be alone\l"
+	.string "up there for long.\p"
+	.string "And {PLAYER}. It fought for the\n"
+	.string "whole sky once. Alone.\p"
+	.string "Whatever you find in that tower…\n"
+	.string "it was the good guy.$"
+
+Interstellar_Slateport_Text_BirchRest:
+	.string "BIRCH: Rest first?$"
+
+Interstellar_Slateport_Text_BirchGoodLuck:
+	.string "BIRCH: The harbor, then.\p"
+	.string "Bring the sky its guardian back.$"
 
 SlateportCity_EventScript_ScottScene::
 	lockall
@@ -1035,29 +1187,30 @@ SlateportCity_Text_EffortRibbonLooksGoodOnIt:
 	.string "RIBBON looks good on it!$"
 
 SlateportCity_Text_WonderIfLighthouseStartlesPokemon:
-	.string "The light of the lighthouse reaches\n"
-	.string "dozens of miles away.\p"
-	.string "I wonder if it doesn't startle POKéMON\n"
-	.string "in the sea.$"
+	.string "The lighthouse still turns.\p"
+	.string "Some nights the beam hits something\n"
+	.string "past the reef and doesn't come back.\p"
+	.string "The keeper stopped mentioning it.$"
 
 SlateportCity_Text_SeaweedFullOfLife:
-	.string "Ooh, look at this!\p"
-	.string "The seaweed you can get around these\n"
-	.string "parts is fresh and full of life.\p"
-	.string "Why, it looks like it can even rear up\n"
-	.string "and attack!$"
+	.string "Ooh, look at this seaweed!\p"
+	.string "It came in on the tide from… I don't\n"
+	.string "know where. It isn't from any coast\l"
+	.string "I know.\p"
+	.string "Tastes fine, though.$"
 
 SlateportCity_Text_HowTownIsBornAndGrows:
 	.string "Where the water is clean, the fruits\n"
-	.string "of bountiful harvest gather.\p"
-	.string "And where people gather, a market\n"
-	.string "soon starts.\p"
-	.string "That is how a town is born and grows.$"
+	.string "of harvest gather.\p"
+	.string "Where people gather, a market starts.\p"
+	.string "And when the sky breaks, the market\n"
+	.string "stays. That is how a town survives.$"
 
 SlateportCity_Text_SlateportWonderfulPlace:
-	.string "Shopping where you can breathe the\n"
-	.string "scent of the ocean…\p"
-	.string "SLATEPORT is such a wonderful place!$"
+	.string "Shopping with the scent of the ocean…\p"
+	.string "It smells different since the sky\n"
+	.string "broke. Older. Like a photograph.\p"
+	.string "Still wonderful, though.$"
 
 SlateportCity_Text_BuyBricksSoDecorWontGetDirty:
 	.string "If you put DOLLS or CUSHIONS on\n"
@@ -1067,27 +1220,29 @@ SlateportCity_Text_BuyBricksSoDecorWontGetDirty:
 	.string "when I leave them out.$"
 
 SlateportCity_Text_GoingToCompeteInBattleTent:
-	.string "Wroooar! I'm going to compete in\n"
-	.string "the BATTLE TENT, too!\p"
-	.string "But before that, I need to catch\n"
-	.string "some POKéMON!$"
+	.string "Wroooar! The BATTLE TENT still runs!\n"
+	.string "On a generator, but it runs!\p"
+	.string "I'm going to compete. You need\n"
+	.string "somewhere to put the feeling.$"
 
 SlateportCity_Text_BushedHikingFromMauville:
-	.string "Whew… I'm just bushed…\p"
-	.string "I hiked over from MAUVILLE CITY.\n"
-	.string "But, boy, this city's huge.\p"
-	.string "If I'd known this, I would've ridden\n"
-	.string "my BIKE here.$"
+	.string "Whew… I walked down from MAUVILLE.\p"
+	.string "Half the lights up there are out.\n"
+	.string "Down here the market never stopped.\p"
+	.string "People are like that. The sky breaks,\n"
+	.string "and we shop.$"
 
 SlateportCity_Text_EveryoneCallsHimCaptStern:
-	.string "STERN, the fellow who built the\n"
-	.string "MUSEUM, also happens to be the leader\l"
-	.string "of an undersea exploration team.\p"
-	.string "So, everyone calls him CAPT. STERN.$"
+	.string "CAPT. STERN built the MUSEUM and ran\n"
+	.string "the undersea expeditions.\p"
+	.string "Now he charts the tears in the sea.\n"
+	.string "Same job, he says. Deeper water.$"
 
 SlateportCity_Text_WhatsLongLineOverThere:
-	.string "What is that over there?\n"
-	.string "That long line…$"
+	.string "See that line?\p"
+	.string "The rangers post the rift readings\n"
+	.string "every morning.\p"
+	.string "Everybody checks. Nobody says why.$"
 
 SlateportCity_Text_VisitedMuseumOften:
 	.string "When I was a child, I visited\n"
@@ -1159,38 +1314,42 @@ SlateportCity_Text_HotSpringsAfterOperation:
 	.string "I can't wait!$"
 
 SlateportCity_Text_SeaIsSoWet:
-	.string "The sea is just so vast…\p"
-	.string "Could the sea have been made by\n"
-	.string "the tears shed by POKéMON?$"
+	.string "The sea is so vast…\p"
+	.string "And now there are places in it you\n"
+	.string "can't sail. The water just… stops\l"
+	.string "being water.\p"
+	.string "The rangers mark them with buoys.$"
 
 SlateportCity_Text_SinkOldBoats:
-	.string "Do you know what they do with old\n"
-	.string "ships that become too creaky to sail?\p"
-	.string "They sink them in the sea so they\n"
-	.string "become habitats for POKéMON.$"
+	.string "We used to sink old ships so POKéMON\n"
+	.string "could live in them.\p"
+	.string "A ship came UP last week.\n"
+	.string "Nobody sank it. Nobody built it yet.$"
 
 SlateportCity_Text_BuyTooMuch:
-	.string "Whenever I visit here, I get carried\n"
-	.string "away and buy too much.$"
+	.string "Whenever I visit, I buy too much.\p"
+	.string "The tears took the road east, so\n"
+	.string "what I buy here, stays here.$"
 
 SlateportCity_Text_GetNameRaterToHelpYou:
-	.string "If you want to change your POKéMON's\n"
-	.string "nickname, you'll have to get the NAME\l"
-	.string "RATER to help you.$"
+	.string "Want to change a nickname? The NAME\n"
+	.string "RATER is still in business.\p"
+	.string "Names are the one thing the rifts\n"
+	.string "haven't touched, he says.$"
 
 SlateportCity_Text_CantChangeTradeMonName:
-	.string "Any POKéMON you get in a trade,\n"
-	.string "you can't change its nickname.\p"
-	.string "The original TRAINER's love for that\n"
-	.string "POKéMON is in the nickname.$"
+	.string "A traded POKéMON keeps its nickname.\p"
+	.string "The old TRAINER's love is in it.\p"
+	.string "Some of those TRAINERS aren't in\n"
+	.string "this year anymore. The name is.$"
 
 SlateportCity_Text_BattleTentBuiltRecently:
-	.string "Recently, a BATTLE TENT was built\n"
-	.string "in SLATEPORT.\p"
-	.string "GYMS are fun, but the BATTLE TENT's\n"
-	.string "awesome in its own way.\p"
-	.string "You should go find tough POKéMON\n"
-	.string "for the BATTLE TENT!$"
+	.string "The BATTLE TENT was built just before\n"
+	.string "the sky broke.\p"
+	.string "Funny. It's the busiest place in\n"
+	.string "town now.\p"
+	.string "GYMS are for later. The TENT is for\n"
+	.string "tonight.$"
 
 SlateportCity_Text_CaptSternBeingInterviewed:
 	.string "I was hoping that it was a famous star\n"
@@ -1326,8 +1485,8 @@ SlateportCity_Text_HarborFerryUnderConstruction:
 	.string "SLATEPORT HARBOR\p"
 	.string "“The ferry S.S. TIDAL is under\n"
 	.string "construction in the SHIPYARD.\p"
-	.string "“Service is scheduled to begin\n"
-	.string "shortly.”$"
+	.string "“No ferry service until further\n"
+	.string "notice.”$"
 
 SlateportCity_Text_HarborSign:
 	.string "SLATEPORT HARBOR\p"
@@ -1438,3 +1597,19 @@ SlateportCity_Text_TakingBattleTentChallenge:
 	.string "After all, a tough TRAINER is\n"
 	.string "the perfect fit for the BATTLE TENT!\p"
 	.string "Give it your best effort!$"
+
+@ Old saves from before the flag remap arrive without the ACT 1 field kit
+@ (the flag moved out from under them). Quietly restock it on arrival: the
+@ running shoes, and in a test build the key items and testing stacks. additem is silent, so this is safe in ON_TRANSITION.
+Interstellar_EventScript_SlateportKitCatchUp::
+	.if INTERSTELLAR_DEMO_TEST_KIT
+	additem ITEM_OLD_SEA_MAP
+	additem ITEM_AURORA_TICKET
+	additem ITEM_MYSTIC_TICKET
+	additem ITEM_RARE_CANDY, 999
+	additem ITEM_MASTER_BALL, 999
+	setflag FLAG_INTERSTELLAR_TEST_KIT_ISSUED
+	.endif
+	setflag FLAG_SYS_B_DASH
+	setflag FLAG_RECEIVED_RUNNING_SHOES
+	return

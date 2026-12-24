@@ -646,11 +646,61 @@
 #define TRAINER_INTERSTELLAR_GALACTIC_MTMOON_3      638
 #define TRAINER_INTERSTELLAR_GALACTIC_MTMOON_4      639
 
+// Act 2 gym leaders. The vanilla WATTSON/FLANNERY ids live in opponents.h
+// and are already initialised there, so the hack gets its own, the way
+// BROCK and MISTY do.
+#define TRAINER_LEADER_WATTSON                     640
+#define TRAINER_LEADER_FLANNERY                    641
+#define TRAINER_INTERSTELLAR_GYM_KIRK                  642
+#define TRAINER_INTERSTELLAR_GYM_SHAWN                 643
+#define TRAINER_INTERSTELLAR_GYM_BEN                   644
+#define TRAINER_INTERSTELLAR_GYM_VIVIAN                645
+#define TRAINER_INTERSTELLAR_GYM_COLE                  646
+#define TRAINER_INTERSTELLAR_GYM_AXLE                  647
+#define TRAINER_INTERSTELLAR_GYM_KEEGAN                648
+#define TRAINER_INTERSTELLAR_GYM_DANIELLE              649
+#define TRAINER_INTERSTELLAR_GYM_GERALD                650
+#define TRAINER_INTERSTELLAR_GYM_JACE                  651
+#define TRAINER_INTERSTELLAR_GYM_JEFF                  652
+#define TRAINER_INTERSTELLAR_GYM_ELI                   653
+#define TRAINER_INTERSTELLAR_GYM_ANGELO                654
+
+// Act 2 story battles.
+#define TRAINER_INTERSTELLAR_WRONGRIVAL                655
+#define TRAINER_INTERSTELLAR_JP_BERN                   656
+#define TRAINER_INTERSTELLAR_JP_SUSIE                  657
+#define TRAINER_INTERSTELLAR_CHIMNEY_TODD              658
+#define TRAINER_INTERSTELLAR_CHIMNEY_MIMI              659
+#define TRAINER_INTERSTELLAR_RIVAL_SP_BLAZIKEN         660
+#define TRAINER_INTERSTELLAR_RIVAL_SP_SWAMPERT         661
+#define TRAINER_INTERSTELLAR_RIVAL_SP_SCEPTILE         662
+#define TRAINER_INTERSTELLAR_JAGGED_ROCKET             663
+#define TRAINER_INTERSTELLAR_JAGGED_GALACTIC           664
+#define TRAINER_INTERSTELLAR_CHIMNEY_AQUA              665
+#define TRAINER_INTERSTELLAR_CHIMNEY_ROCKET            666
+#define TRAINER_INTERSTELLAR_CHIMNEY_MAXIE             667
+#define TRAINER_INTERSTELLAR_CHIMNEY_ARCHIE            668
+#define TRAINER_INTERSTELLAR_R110_PSYCHIC              669
+#define TRAINER_INTERSTELLAR_R110_FISHERMAN            670
+#define TRAINER_INTERSTELLAR_R110_LASS                 671
+#define TRAINER_INTERSTELLAR_R110_CAMPER               672
+#define TRAINER_INTERSTELLAR_R110_YOUNGSTER            673
+#define TRAINER_INTERSTELLAR_NM_GALACTIC_A             674
+#define TRAINER_INTERSTELLAR_NM_GALACTIC_B             675
+#define TRAINER_INTERSTELLAR_SUMMIT_GALACTIC           676
+#define TRAINER_INTERSTELLAR_SUMMIT_MAGMA_F            677
+#define TRAINER_INTERSTELLAR_SUMMIT_AQUA_F             678
+#define TRAINER_INTERSTELLAR_SUMMIT_ROCKET             679
+#define TRAINER_INTERSTELLAR_SUMMIT_GALACTIC           676
+#define TRAINER_INTERSTELLAR_SUMMIT_MAGMA_F            677
+#define TRAINER_INTERSTELLAR_SUMMIT_AQUA_F             678
+#define TRAINER_INTERSTELLAR_SUMMIT_ROCKET             679
+
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is
 //       only space for 25 additional trainers before trainer flag space overflows.
 //       MAX_TRAINERS_COUNT_FRLG can be increased but will take up additional saveblock space
 
-#define TRAINERS_COUNT_FRLG                      640
+#define TRAINERS_COUNT_FRLG                      680
 #define MAX_TRAINERS_COUNT_FRLG                  768
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_FRLG_H

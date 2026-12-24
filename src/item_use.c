@@ -1,5 +1,6 @@
 #include "global.h"
 #include "item_use.h"
+#include "interstellar_gauge.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_stat_change.h"
@@ -88,8 +89,8 @@ static const u8 sText_ItemFinderOnTop[] = _("Oh!\nThe ITEMFINDER's shaking wildl
 static const u8 sText_ItemFinderNothing[] = _("… … … …Nope!\nThere's no response.{PAUSE_UNTIL_PRESS}");
 static const u8 sText_CoinCase[] = _("Your COINS:\n{STR_VAR_1}{PAUSE_UNTIL_PRESS}");
 static const u8 sText_PowderQty[] = _("POWDER QTY: {STR_VAR_1}{PAUSE_UNTIL_PRESS}");
-static const u8 sText_RiftTestKitRefilled[] = _("The RIFT TEST KIT restored\nRARE CANDIES and MASTER BALLS\nto 999!{PAUSE_UNTIL_PRESS}");
-static const u8 sText_PhaseModuleEnabled[] = _("PHASE MODULE online.\nYou can now walk through walls.\nUse it again to switch it off.{PAUSE_UNTIL_PRESS}");
+static const u8 sText_RiftTestKitRefilled[] = _("The RIFT TEST KIT restored\nRARE CANDIES and MASTER BALLS\pto 999!{PAUSE_UNTIL_PRESS}");
+static const u8 sText_PhaseModuleEnabled[] = _("PHASE MODULE online.\nYou can now walk through walls.\pUse it again to switch it off.{PAUSE_UNTIL_PRESS}");
 static const u8 sText_PhaseModuleDisabled[] = _("PHASE MODULE offline.\nNormal collision restored.{PAUSE_UNTIL_PRESS}");
 static const u8 sText_BootedUpTM[] = _("Booted up a TM.");
 static const u8 sText_BootedUpHM[] = _("Booted up an HM.");
@@ -792,6 +793,17 @@ static void RefillDemoBagItem(enum Item itemId)
     }
 
     AddBagItem(itemId, MAX_BAG_ITEM_CAPACITY);
+}
+
+void ItemUseOutOfBattle_RiftGauge(u8 taskId)
+{
+    const u8 *text = Interstellar_GetRiftGaugeHint();
+
+    PlaySE(SE_SELECT);
+    if (!gTasks[taskId].tUsingRegisteredKeyItem)
+        DisplayItemMessage(taskId, FONT_NORMAL, text, CloseItemMessage);
+    else
+        DisplayItemMessageOnField(taskId, text, Task_CloseCantUseKeyItemMessage);
 }
 
 void ItemUseOutOfBattle_RiftTestKit(u8 taskId)

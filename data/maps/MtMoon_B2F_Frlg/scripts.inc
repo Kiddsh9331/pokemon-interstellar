@@ -4,7 +4,17 @@ MtMoon_B2F_Frlg_MapScripts::
 
 MtMoon_B2F_OnTransition::
 	setworldmapflag FLAG_WORLD_MAP_MT_MOON_1F
+	@ GARY is not standing in the cave waiting -- he arrives through the tear.
+	@ A TEMP flag, so it is recomputed on every load and can never latch.
+	setflag FLAG_TEMP_11
+	@ Neither is the tear. A lost battle can also leave it standing open.
+	call_if_unset FLAG_INTERSTELLAR_GARY_MT_MOON_DONE, MtMoon_B2F_EventScript_HideGaryTear
 	end
+
+MtMoon_B2F_EventScript_HideGaryTear::
+	setflag FLAG_INTERSTELLAR_GARY_PORTAL_HIDDEN
+	setflag FLAG_INTERSTELLAR_GARY_SCAR_HIDDEN
+	return
 
 MtMoon_B2F_EventScript_ShowFossils::
 	clearflag FLAG_HIDE_DOME_FOSSIL
@@ -14,14 +24,37 @@ MtMoon_B2F_EventScript_ShowFossils::
 MtMoon_B2F_EventScript_GaryRiftTrigger::
 	lockall
 	goto_if_set FLAG_INTERSTELLAR_GARY_MT_MOON_DONE, MtMoon_B2F_EventScript_GaryRiftDone
-	applymovement LOCALID_INTERSTELLAR_GARY_MT_MOON, MtMoon_B2F_Movement_GaryFallFromRift
+	@ The rift tears open in the rock above the gate...
+	playse SE_M_TELEPORT
+	clearflag FLAG_INTERSTELLAR_GARY_PORTAL_HIDDEN
+	addobject LOCALID_INTERSTELLAR_GARY_PORTAL
+	delay 40
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
 	waitmovement 0
+	delay 20
+	@ ...and puts him on the ground. He walks out of it toward the player; if
+	@ they are stood right below the gate he simply stops a tile short.
+	addobject LOCALID_INTERSTELLAR_GARY_MT_MOON
+	delay 12
+	applymovement LOCALID_INTERSTELLAR_GARY_MT_MOON, MtMoon_B2F_Movement_GaryStepOutOfRift
+	waitmovement 0
+	waitse
+	playse SE_PIN
+	applymovement LOCALID_INTERSTELLAR_GARY_MT_MOON, Common_Movement_ExclamationMark
+	waitmovement 0
+	@ ...then it snaps shut, leaving a scar in the rock.
+	playse SE_M_TELEPORT
+	removeobject LOCALID_INTERSTELLAR_GARY_PORTAL
+	setflag FLAG_INTERSTELLAR_GARY_PORTAL_HIDDEN
+	clearflag FLAG_INTERSTELLAR_GARY_SCAR_HIDDEN
+	addobject LOCALID_INTERSTELLAR_GARY_SCAR
+	delay 30
 	msgbox MtMoon_B2F_Text_GaryFallFromRift, MSGBOX_DEFAULT
 	closemessage
 	switch VAR_STARTER_MON
 	case 0, MtMoon_B2F_EventScript_GaryBattleCharmander
 	case 1, MtMoon_B2F_EventScript_GaryBattleSquirtle
-	case 2, MtMoon_B2F_EventScript_GaryBattleBulbasaur
+	goto MtMoon_B2F_EventScript_GaryBattleBulbasaur
 	end
 
 MtMoon_B2F_EventScript_GaryBattleCharmander::
@@ -39,23 +72,63 @@ MtMoon_B2F_EventScript_GaryBattleBulbasaur::
 MtMoon_B2F_EventScript_GaryAfterBattle::
 	msgbox MtMoon_B2F_Text_GaryAfterBattle, MSGBOX_DEFAULT
 	closemessage
+	@ He does not get to leave on his own -- the scar tears back open and takes
+	@ him before he can finish the sentence.
+	playse SE_M_TELEPORT
+	removeobject LOCALID_INTERSTELLAR_GARY_SCAR
+	setflag FLAG_INTERSTELLAR_GARY_SCAR_HIDDEN
+	clearflag FLAG_INTERSTELLAR_GARY_PORTAL_HIDDEN
+	addobject LOCALID_INTERSTELLAR_GARY_PORTAL
+	delay 30
+	waitse
+	playse SE_PIN
+	applymovement LOCALID_INTERSTELLAR_GARY_MT_MOON, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox MtMoon_B2F_Text_GaryPulledBack, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_INTERSTELLAR_GARY_MT_MOON, MtMoon_B2F_Movement_GaryPulledIntoRift
+	waitmovement 0
+	playse SE_M_TELEPORT
+	removeobject LOCALID_INTERSTELLAR_GARY_MT_MOON
+	delay 30
+	@ ...and then it closes for good, leaving the scar behind.
+	removeobject LOCALID_INTERSTELLAR_GARY_PORTAL
+	setflag FLAG_INTERSTELLAR_GARY_PORTAL_HIDDEN
+	clearflag FLAG_INTERSTELLAR_GARY_SCAR_HIDDEN
+	addobject LOCALID_INTERSTELLAR_GARY_SCAR
+	delay 30
 	setflag FLAG_INTERSTELLAR_GARY_MT_MOON_DONE
 	setvar VAR_INTERSTELLAR_MT_MOON_GARY_SCENE, 1
 	setvar VAR_MAP_SCENE_MT_MOON_B2F, 1
-	removeobject LOCALID_INTERSTELLAR_GARY_MT_MOON
 	releaseall
 	end
 
 MtMoon_B2F_EventScript_GaryRiftDone::
+	setflag FLAG_INTERSTELLAR_GARY_PORTAL_HIDDEN
+	clearflag FLAG_INTERSTELLAR_GARY_SCAR_HIDDEN
 	setvar VAR_INTERSTELLAR_MT_MOON_GARY_SCENE, 1
 	releaseall
 	end
 
-MtMoon_B2F_Movement_GaryFallFromRift:
+@ (13,6) is the tear itself. He comes down column 13 until something stops him
+@ -- the player, if they are stood in his way, which reads as pulling up short
+@ in front of them, otherwise the far side of the chamber at (13,10). The
+@ trigger only covers x12-15, so he always ends up within a tile or two.
+MtMoon_B2F_Movement_GaryStepOutOfRift:
+	walk_slow_down
 	walk_down
 	walk_down
 	walk_down
-	face_right
+	step_end
+
+@ The tear takes him back. Four steps north from anywhere on column 13 lands
+@ him at (13,7); the portal object itself blocks (13,6) and stops him dead
+@ under it, however far down the chamber he had got.
+MtMoon_B2F_Movement_GaryPulledIntoRift:
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
 	step_end
 
 MtMoon_B2F_Text_GaryFallFromRift:
@@ -77,6 +150,13 @@ MtMoon_B2F_Text_GaryAfterBattle:
 	.string "I'm finding PROFESSOR OAK. If he\n"
 	.string "knows why the sky broke, he'll know\l"
 	.string "how to send me home.$"
+
+MtMoon_B2F_Text_GaryPulledBack:
+	.string "GARY: --no. No, it's opening\n"
+	.string "again.\p"
+	.string "I'm not finished! I have to reach\n"
+	.string "GRAMPS, I have to--\p"
+	.string "Tell him I was HERE!$"
 
 MtMoon_B2F_EventScript_Miguel::
 	lock

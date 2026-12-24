@@ -5,7 +5,6 @@ JaggedPass_MapScripts::
 	.byte 0
 
 JaggedPass_OnResume:
-	setstepcallback STEP_CB_ASH
 	call_if_eq VAR_JAGGED_PASS_STATE, 0, JaggedPass_EventScript_CheckHasMagmaEmblem
 	end
 
@@ -19,6 +18,7 @@ JaggedPass_EventScript_SetReadyToOpenHideout::
 	return
 
 JaggedPass_OnTransition:
+	call Interstellar_JaggedPass_EventScript_SyncMay
 	call_if_eq VAR_JAGGED_PASS_ASH_WEATHER, 1, JaggedPass_EventScript_SetWeatherAsh
 	end
 
@@ -264,3 +264,158 @@ JaggedPass_Text_AutumnPostBattle:
 	.string "What is that odd rock protrusion\n"
 	.string "a little up the hill from here?$"
 
+
+@ ---------------------------------------------------------------------------
+@ Interstellar: the real MAY, an hour behind her own face. She catches the
+@ player on ROUTE 112 and then works the lower pass, until badge four sends
+@ everyone to the SKY PILLAR (state 14). Saves from before the ROUTE 112
+@ scene existed get the whole conversation here instead.
+@ ---------------------------------------------------------------------------
+Interstellar_JaggedPass_EventScript_SyncMay::
+	setflag FLAG_TEMP_11
+	goto_if_unset FLAG_INTERSTELLAR_WRONG_RIVAL_DONE, Interstellar_JaggedPass_EventScript_SyncMayDone
+	goto_if_ge VAR_INTERSTELLAR_STATE, 14, Interstellar_JaggedPass_EventScript_SyncMayDone
+	clearflag FLAG_TEMP_11
+Interstellar_JaggedPass_EventScript_SyncMayDone::
+	return
+
+Interstellar_EventScript_RivalAftermath::
+	lock
+	faceplayer
+	goto_if_set FLAG_INTERSTELLAR_RIVAL_AFTERMATH_DONE, Interstellar_JaggedPass_EventScript_MayShort
+	msgbox Interstellar_Text_MayRattled, MSGBOX_DEFAULT
+	call Interstellar_EventScript_MayWhereFlannery
+	msgbox Interstellar_Text_MayBadgeCase, MSGBOX_DEFAULT
+	setflag FLAG_INTERSTELLAR_RIVAL_AFTERMATH_DONE
+	release
+	end
+
+Interstellar_JaggedPass_EventScript_MayShort::
+	msgbox Interstellar_JaggedPass_Text_MayCounting, MSGBOX_DEFAULT
+	release
+	end
+
+@ Shared with ROUTE 112. FLANNERY is on the rim until the crater scene, and
+@ back in her gym after it.
+Interstellar_EventScript_MayWhereFlannery::
+	goto_if_ge VAR_INTERSTELLAR_STATE, 13, Interstellar_EventScript_MayFlanneryHome
+	msgbox Interstellar_Text_MayFlanneryOnRim, MSGBOX_DEFAULT
+	return
+
+Interstellar_EventScript_MayFlanneryHome::
+	msgbox Interstellar_Text_MayFlanneryHome, MSGBOX_DEFAULT
+	return
+
+Interstellar_Text_MayRattled:
+	.string "MAY: {PLAYER}!\p"
+	.string "Tell me you saw her too.\p"
+	.string "She walked right past me an hour\n"
+	.string "ago, wearing my jacket and my\l"
+	.string "scanner, and she looked at ME\l"
+	.string "like I was the ghost.\p"
+	.string "A JOHTO badge case, {PLAYER}.\n"
+	.string "Five badges. I have never set\l"
+	.string "foot in JOHTO.\p"
+	.string "DAD's scanner says this mountain\n"
+	.string "is carrying twice the people it\l"
+	.string "holds. Whole camps that fell in\l"
+	.string "from somebody else's weather.\p"
+	.string "...I am fine. I am counting\n"
+	.string "rifts, not faces.$"
+
+Interstellar_Text_MayFlanneryOnRim:
+	.string "MAY: FLANNERY is still up on the\n"
+	.string "rim. If you find her, tell her\l"
+	.string "the hot springs are the least\l"
+	.string "of it.$"
+
+Interstellar_Text_MayFlanneryHome:
+	.string "MAY: LAVARIDGE is just west of\n"
+	.string "the steps. Tell FLANNERY the hot\l"
+	.string "springs are the least of it.$"
+
+Interstellar_Text_MayBadgeCase:
+	.string "MAY: And {PLAYER}? If you meet me\n"
+	.string "again somewhere out there...\p"
+	.string "Check the badge case before you\n"
+	.string "trust her.$"
+
+Interstellar_JaggedPass_Text_MayCounting:
+	.string "MAY: Counting rifts.\n"
+	.string "Not faces.$"
+
+Interstellar_JaggedPass_EventScript_Bern::
+	trainerbattle_single TRAINER_INTERSTELLAR_JP_BERN, Interstellar_JaggedPass_Text_BernIntro, Interstellar_JaggedPass_Text_BernDefeat
+	msgbox Interstellar_JaggedPass_Text_BernPost, MSGBOX_AUTOCLOSE
+	end
+
+Interstellar_JaggedPass_EventScript_Susie::
+	trainerbattle_single TRAINER_INTERSTELLAR_JP_SUSIE, Interstellar_JaggedPass_Text_SusieIntro, Interstellar_JaggedPass_Text_SusieDefeat
+	msgbox Interstellar_JaggedPass_Text_SusiePost, MSGBOX_AUTOCLOSE
+	end
+
+Interstellar_JaggedPass_Text_BernIntro:
+	.string "This mountain is SUPPOSED to be\n"
+	.string "on fire!\p"
+	.string "I have climbed it for forty\n"
+	.string "years! I would know!$"
+
+Interstellar_JaggedPass_Text_BernDefeat:
+	.string "Hmph. The jungle fights back.$"
+
+Interstellar_JaggedPass_Text_BernPost:
+	.string "Fine. FINE.\p"
+	.string "The moss is... soft.\p"
+	.string "I am not saying it twice.$"
+
+Interstellar_JaggedPass_Text_SusieIntro:
+	.string "The tour bus dropped us off and\n"
+	.string "the whole trail was ash!\p"
+	.string "That was... what year is it?\n"
+	.string "Where did all this GREEN come from?$"
+
+Interstellar_JaggedPass_Text_SusieDefeat:
+	.string "Even my sandwiches are confused.$"
+
+Interstellar_JaggedPass_Text_SusiePost:
+	.string "If you meet a tour guide up\n"
+	.string "there, tell him the picnic is\l"
+	.string "still ON.$"
+
+Interstellar_JaggedPass_EventScript_RocketGrunt::
+	trainerbattle_single TRAINER_INTERSTELLAR_JAGGED_ROCKET, Interstellar_JaggedPass_Text_RocketIntro, Interstellar_JaggedPass_Text_RocketDefeat
+	msgbox Interstellar_JaggedPass_Text_RocketPost, MSGBOX_AUTOCLOSE
+	end
+
+Interstellar_JaggedPass_EventScript_GalacticGrunt::
+	trainerbattle_single TRAINER_INTERSTELLAR_JAGGED_GALACTIC, Interstellar_JaggedPass_Text_GalacticIntro, Interstellar_JaggedPass_Text_GalacticDefeat
+	msgbox Interstellar_JaggedPass_Text_GalacticPost, MSGBOX_AUTOCLOSE
+	end
+
+Interstellar_JaggedPass_Text_RocketIntro:
+	.string "The boss said dig under MT. MOON.\p"
+	.string "One wrong tunnel, and the rock\n"
+	.string "let go of me.$"
+
+Interstellar_JaggedPass_Text_RocketDefeat:
+	.string "The sky here is the wrong kind\n"
+	.string "of dark.$"
+
+Interstellar_JaggedPass_Text_RocketPost:
+	.string "No ROCKET post reports back from…\n"
+	.string "whenever this is.\p"
+	.string "Maybe that means I'm off shift.$"
+
+Interstellar_JaggedPass_Text_GalacticIntro:
+	.string "We were promised a new world.\p"
+	.string "Cleaner. Quieter. Empty of all\n"
+	.string "this… mess.$"
+
+Interstellar_JaggedPass_Text_GalacticDefeat:
+	.string "…This broken one looks just like\n"
+	.string "the blueprints.$"
+
+Interstellar_JaggedPass_Text_GalacticPost:
+	.string "I keep waiting to feel glad.\p"
+	.string "I'm going to sit by the waterfall\n"
+	.string "for a while instead.$"
