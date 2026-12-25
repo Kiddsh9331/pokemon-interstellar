@@ -2986,6 +2986,13 @@ static void SpawnLightSprite(s16 x, s16 y, s16 camX, s16 camY, u32 lightType)
         sprite->oam.affineMode = ST_OAM_AFFINE_NORMAL;
         sprite->x += 8;
         sprite->y += 22 + sprite->centerToCornerVecY;
+        // A see-through sprite only blends with the map, never with a person: one that
+        // is drawn first makes whoever stands in the light vanish. So people come first.
+        if (lightType == LIGHT_TYPE_BACKUP_LAMP)
+        {
+            sprite->oam.priority = 2;
+            sprite->subpriority = 0xFF;
+        }
         break;
     case LIGHT_TYPE_PKMN_CENTER_SIGN:
     case LIGHT_TYPE_POKE_MART_SIGN:
