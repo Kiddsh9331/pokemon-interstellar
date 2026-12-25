@@ -627,7 +627,7 @@ Interstellar_Cerulean_Text_StevenIntro:
 	.string "The cave across this water holds\n"
 	.string "the anchor that keeps every rift\l"
 	.string "in KANTO torn open.\p"
-	.string "Earn BROCK's badge, then MISTY's.\n"
+	.string "BROCK's badge, I see. Now MISTY's.\n"
 	.string "Then we'll talk about the cave.$"
 
 Interstellar_Cerulean_Text_StevenAnchor:
