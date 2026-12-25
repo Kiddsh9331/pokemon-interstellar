@@ -6,6 +6,9 @@ Route112_OnTransition:
 	clearflag FLAG_FORCE_MIRAGE_TOWER_VISIBLE
 	setvar VAR_JAGGED_PASS_ASH_WEATHER, 0
 	call Interstellar_Route112_EventScript_SyncPassScene
+.if IS_FRLG
+	call Interstellar_Route112_EventScript_SyncAsh	@ data/scripts/interstellar_ash.inc
+.endif
 	end
 
 @ Interstellar: two MAYs meet the player at the JAGGED PASS steps, and neither
