@@ -86,7 +86,8 @@ CeruleanCity_Gym_Movement_MistyTurnsToPool:
 
 CeruleanCity_Gym_Movement_LaprasReady:
 	emote_exclamation_mark
-	jump_in_place_right
+	jump_in_place_left
+	jump_in_place_left
 	step_end
 
 CeruleanCity_Gym_EventScript_MistyDefeated::
@@ -426,7 +427,7 @@ CeruleanCity_Gym_Text_LittleGirl::
 	.string "It's a very good tail.$"
 
 CeruleanCity_Gym_Text_Poliwhirl::
-	.string "POLIWHIRL: Ribbit!\p"
+	.string "POLIWHIRL: Rrroli!\p"
 	.string "It's counting the blankets. It\n"
 	.string "gets to ten and looks at its\l"
 	.string "hands.$"
