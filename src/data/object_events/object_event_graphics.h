@@ -607,6 +607,7 @@ const u32 gObjectEventPic_InterstellarGateKanto[] = INCGFX_U32("graphics/object_
 const u16 gObjectEventPal_InterstellarGateJohto[] = INCGFX_U16("graphics/object_events/palettes/interstellar_rift_gate_johto.pal", ".gbapal");
 const u32 gObjectEventPic_InterstellarGateJohto[] = INCGFX_U32("graphics/object_events/pics/misc/interstellar_rift_gate_johto.png", ".4bpp", "-mwidth 8 -mheight 8");
 const u16 gObjectEventPal_InterstellarGateStorm[] = INCGFX_U16("graphics/object_events/palettes/interstellar_rift_gate_storm.pal", ".gbapal");
+const u16 gObjectEventPal_InterstellarGateGray[] = INCGFX_U16("graphics/object_events/palettes/interstellar_rift_gate_gray.pal", ".gbapal");
 const u16 gObjectEventPal_InterstellarAsh[] = INCGFX_U16("graphics/object_events/palettes/interstellar_ash.pal", ".gbapal");
 const u16 gObjectEventPic_InterstellarAsh[] = INCGFX_U16("graphics/object_events/pics/people/interstellar_ash.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_InterstellarMewtwo[] = INCGFX_U16("graphics/object_events/palettes/interstellar_mewtwo.pal", ".gbapal");
