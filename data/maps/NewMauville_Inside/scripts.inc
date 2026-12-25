@@ -2,11 +2,17 @@ NewMauville_Inside_MapScripts::
 	map_script MAP_SCRIPT_ON_RESUME, NewMauville_Inside_OnResume
 	map_script MAP_SCRIPT_ON_TRANSITION, NewMauville_Inside_OnTransition
 	map_script MAP_SCRIPT_ON_LOAD, NewMauville_Inside_OnLoad
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, NewMauville_Inside_OnFrame
 	.byte 0
 
+@ Interstellar: badge three. The service lift sets the player down in the
+@ middle of the map; one fat cable runs from the lift to the generator. Every
+@ electric door stands open for good except the green one across the cable,
+@ which opens once with the green button in the side room (PIKACHU stands next
+@ to it). Behind it: the campfire scene, the tag battle with ASH, and WATTSON.
+@ The old door on ROUTE 110 stays a way in (from state 10) and out.
+
 NewMauville_Inside_OnResume:
-	call_if_eq VAR_TEMP_1, 1, NewMauville_Inside_EventScript_SetBarrierStateBlueButton
-	call_if_eq VAR_TEMP_2, 1, NewMauville_Inside_EventScript_SetBarrierStateGreenButton
 	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, NewMauville_Inside_EventScript_TryRemoveVoltorb
 	end
 
@@ -17,163 +23,861 @@ NewMauville_Inside_EventScript_TryRemoveVoltorb::
 	return
 
 NewMauville_Inside_OnTransition:
-	setvar VAR_TEMP_1, 0
-	setvar VAR_TEMP_2, 0
+	setvar VAR_TEMP_B, 1
+	setvar VAR_TEMP_5, 1
+	call Interstellar_Mauville_EventScript_SyncPower
+	@ The door upstairs never shuts on someone who is already down here.
+	setflag FLAG_INTERSTELLAR_NM_DOOR_OPENED
 	call_if_unset FLAG_DEFEATED_VOLTORB_1_NEW_MAUVILLE, NewMauville_Inside_EventScript_ShowVoltorb1
 	call_if_unset FLAG_DEFEATED_VOLTORB_2_NEW_MAUVILLE, NewMauville_Inside_EventScript_ShowVoltorb2
 	call_if_unset FLAG_DEFEATED_VOLTORB_3_NEW_MAUVILLE, NewMauville_Inside_EventScript_ShowVoltorb3
-	call_if_set FLAG_INTERSTELLAR_NM_GENERATOR_OFF, NewMauville_Inside_EventScript_DisarmRedButton
-	call_if_set FLAG_BADGE03_GET, NewMauville_Inside_EventScript_WattsonGoneHome
+	goto_if_ge VAR_INTERSTELLAR_STATE, 12, Interstellar_NewMauville_EventScript_NightShiftOnly
+	setweather WEATHER_SHADE
+	clearflag FLAG_INTERSTELLAR_HIDE_NEWMAUVILLE_WATTSON
+	clearflag FLAG_INTERSTELLAR_HIDE_ASH_NM
+	call_if_set FLAG_INTERSTELLAR_ASH_NM_DONE, Interstellar_NewMauville_EventScript_AshIsGone
+	goto_if_eq VAR_INTERSTELLAR_MAUVILLE_SCENE, 11, Interstellar_NewMauville_EventScript_PlaceWattsonOnLift
+	goto_if_set FLAG_INTERSTELLAR_NM_TAG_WON, Interstellar_NewMauville_EventScript_PlaceForGymBattle
+	goto_if_set FLAG_INTERSTELLAR_NM_GREEN_DOOR_OPEN, Interstellar_NewMauville_EventScript_PlaceForCampfire
+	setobjectxyperm 9, 36, 4
+	call_if_set FLAG_INTERSTELLAR_NM_ASH_MET, Interstellar_NewMauville_EventScript_PlaceAtGreenDoor
+	call_if_unset FLAG_INTERSTELLAR_NM_ASH_MET, Interstellar_NewMauville_EventScript_ArmMeetAsh
+	setvar VAR_TEMP_7, 1
 	end
 
-@ He stays by the generator for as long as the player is down here with him,
-@ and is back in his gym the next time.
-NewMauville_Inside_EventScript_WattsonGoneHome::
+@ WATTSON back in his gym, ASH gone north, the two squatters on the dials.
+Interstellar_NewMauville_EventScript_NightShiftOnly::
 	setflag FLAG_INTERSTELLAR_HIDE_NEWMAUVILLE_WATTSON
+	call Interstellar_NewMauville_EventScript_AshIsGone
+	call Interstellar_NewMauville_EventScript_PlaceNightShift
+	end
+
+Interstellar_NewMauville_EventScript_AshIsGone::
+	setflag FLAG_INTERSTELLAR_HIDE_ASH_NM
 	return
 
-NewMauville_Inside_EventScript_DisarmRedButton::
-	setvar VAR_TEMP_4, 1
+Interstellar_NewMauville_EventScript_PlaceNightShift::
+	setobjectxyperm 10, 34, 5
+	setobjectxyperm 11, 35, 7
+	setobjectmovementtype 11, MOVEMENT_TYPE_FACE_LEFT
 	return
 
-NewMauville_Inside_EventScript_ShowVoltorb1::
-	clearflag FLAG_HIDE_NEW_MAUVILLE_VOLTORB_1
+Interstellar_NewMauville_EventScript_PlaceWattsonOnLift::
+	setobjectxyperm 9, 23, 26
+	setobjectmovementtype 9, MOVEMENT_TYPE_FACE_LEFT
+	call_if_unset FLAG_INTERSTELLAR_NM_ASH_MET, Interstellar_NewMauville_EventScript_ArmMeetAsh
+	setvar VAR_TEMP_7, 1
+	end
+
+Interstellar_NewMauville_EventScript_ArmMeetAsh::
+	setvar VAR_TEMP_6, 1
 	return
 
-NewMauville_Inside_EventScript_ShowVoltorb2::
-	clearflag FLAG_HIDE_NEW_MAUVILLE_VOLTORB_2
+Interstellar_NewMauville_EventScript_PlaceAtGreenDoor::
+	setobjectxyperm LOCALID_NEW_MAUVILLE_PIKACHU, 17, 9
+	setobjectmovementtype LOCALID_NEW_MAUVILLE_PIKACHU, MOVEMENT_TYPE_FACE_DOWN
+	setvar VAR_TEMP_8, 1
 	return
 
-NewMauville_Inside_EventScript_ShowVoltorb3::
-	clearflag FLAG_HIDE_NEW_MAUVILLE_VOLTORB_3
+Interstellar_NewMauville_EventScript_PlaceForCampfire::
+	setobjectxyperm 9, 36, 4
+	call Interstellar_NewMauville_EventScript_PutAshInGeneratorRoom
+	setvar VAR_TEMP_7, 1
+	end
+
+Interstellar_NewMauville_EventScript_PutAshInGeneratorRoom::
+	setobjectxyperm LOCALID_NEW_MAUVILLE_ASH, 30, 7
+	setobjectxyperm LOCALID_NEW_MAUVILLE_PIKACHU, 31, 7
+	setobjectmovementtype LOCALID_NEW_MAUVILLE_ASH, MOVEMENT_TYPE_FACE_RIGHT
+	setobjectmovementtype LOCALID_NEW_MAUVILLE_PIKACHU, MOVEMENT_TYPE_FACE_RIGHT
 	return
+
+@ The two are beaten, WATTSON is not.
+Interstellar_NewMauville_EventScript_PlaceForGymBattle::
+	setobjectxyperm 9, 31, 5
+	setobjectxyperm LOCALID_NEW_MAUVILLE_ASH, 29, 6
+	setobjectxyperm LOCALID_NEW_MAUVILLE_PIKACHU, 29, 7
+	setobjectmovementtype LOCALID_NEW_MAUVILLE_PIKACHU, MOVEMENT_TYPE_FACE_RIGHT
+	call Interstellar_NewMauville_EventScript_PlaceNightShift
+	end
 
 NewMauville_Inside_OnLoad:
+	call_if_unset FLAG_INTERSTELLAR_NM_GREEN_DOOR_OPEN, Interstellar_NewMauville_EventScript_ShutGreenDoor
 	call_if_set FLAG_INTERSTELLAR_NM_GENERATOR_OFF, NewMauville_Inside_EventScript_SetGeneratorOffMetatiles
 	end
 
-NewMauville_Inside_EventScript_BlueButton::
-	lockall
-	setvar VAR_TEMP_1, 1
-	setvar VAR_TEMP_2, 0
-	playse SE_PIN
-	call NewMauville_Inside_EventScript_SetBarrierStateBlueButton
-	special DrawWholeMapView
-	releaseall
-	end
-
-NewMauville_Inside_EventScript_GreenButton::
-	lockall
-	setvar VAR_TEMP_1, 0
-	setvar VAR_TEMP_2, 1
-	playse SE_PIN
-	call NewMauville_Inside_EventScript_SetBarrierStateGreenButton
-	special DrawWholeMapView
-	releaseall
-	end
-
-NewMauville_Inside_EventScript_SetBarrierStateBlueButton::
-	setmetatile 23, 34, METATILE_BikeShop_Barrier_Hidden_Top, TRUE
-	setmetatile 23, 35, METATILE_BikeShop_Barrier_Hidden_Bottom, TRUE
-	setmetatile 23, 36, METATILE_BikeShop_Floor_Shadow_Top, FALSE
-	setmetatile 23, 37, METATILE_BikeShop_Wall_Edge_Top, FALSE
-	setmetatile 10, 16, METATILE_BikeShop_Barrier_Hidden_Top, TRUE
-	setmetatile 10, 17, METATILE_BikeShop_Barrier_Hidden_Bottom, TRUE
-	setmetatile 10, 18, METATILE_BikeShop_Floor_Shadow_Top, FALSE
-	setmetatile 10, 19, METATILE_BikeShop_Wall_Edge_Top, FALSE
-	setmetatile 10, 0, METATILE_BikeShop_Barrier_Hidden_Top, TRUE
-	setmetatile 10, 1, METATILE_BikeShop_Barrier_Hidden_Bottom, TRUE
-	setmetatile 10, 2, METATILE_BikeShop_Floor_Shadow_Top, FALSE
-	setmetatile 10, 3, METATILE_BikeShop_Wall_Edge_Top, FALSE
-	setmetatile 37, 33, METATILE_BikeShop_Barrier_Green_Top, TRUE
-	setmetatile 37, 34, METATILE_BikeShop_Barrier_Green_TopMid, TRUE
-	setmetatile 37, 35, METATILE_BikeShop_Barrier_Green_BottomMid, TRUE
-	setmetatile 37, 36, METATILE_BikeShop_Barrier_Green_Bottom, TRUE
-	setmetatile 28, 22, METATILE_BikeShop_Barrier_Green_Top, TRUE
-	setmetatile 28, 23, METATILE_BikeShop_Barrier_Green_TopMid, TRUE
-	setmetatile 28, 24, METATILE_BikeShop_Barrier_Green_BottomMid, TRUE
-	setmetatile 28, 25, METATILE_BikeShop_Barrier_Green_Bottom, TRUE
-	setmetatile 10, 24, METATILE_BikeShop_Barrier_Green_Top, TRUE
-	setmetatile 10, 25, METATILE_BikeShop_Barrier_Green_TopMid, TRUE
-	setmetatile 10, 26, METATILE_BikeShop_Barrier_Green_BottomMid, TRUE
-	setmetatile 10, 27, METATILE_BikeShop_Barrier_Green_Bottom, TRUE
+@ The map is stored with the door open.
+Interstellar_NewMauville_EventScript_ShutGreenDoor::
+	goto_if_ge VAR_INTERSTELLAR_STATE, 12, Common_EventScript_NopReturn
 	setmetatile 21, 2, METATILE_BikeShop_Barrier_Green_Top, TRUE
 	setmetatile 21, 3, METATILE_BikeShop_Barrier_Green_TopMid, TRUE
-	setmetatile 21, 4, METATILE_BikeShop_Barrier_Green_BottomMid, TRUE
+	setmetatile 21, 4, METATILE_BikeShop_Barrier_Green_BottomMid_Cable, TRUE
 	setmetatile 21, 5, METATILE_BikeShop_Barrier_Green_Bottom, TRUE
-	setmetatile 6, 11, METATILE_BikeShop_Button_Pressed, FALSE
-	setmetatile 13, 10, METATILE_BikeShop_Button_Pressed, FALSE
-	setmetatile 16, 22, METATILE_BikeShop_Button_Pressed, FALSE
-	setmetatile 4, 26, METATILE_BikeShop_Button_Pressed, FALSE
-	setmetatile 30, 38, METATILE_BikeShop_Button_Pressed, FALSE
-	setmetatile 2, 11, METATILE_BikeShop_Button_Green, FALSE
-	setmetatile 17, 10, METATILE_BikeShop_Button_Green, FALSE
-	setmetatile 25, 18, METATILE_BikeShop_Button_Green, FALSE
-	setmetatile 18, 36, METATILE_BikeShop_Button_Green, FALSE
 	return
 
-NewMauville_Inside_EventScript_SetBarrierStateGreenButton::
-	setmetatile 23, 34, METATILE_BikeShop_Barrier_Blue_Top, TRUE
-	setmetatile 23, 35, METATILE_BikeShop_Barrier_Blue_TopMid, TRUE
-	setmetatile 23, 36, METATILE_BikeShop_Barrier_Blue_BottomMid, TRUE
-	setmetatile 23, 37, METATILE_BikeShop_Barrier_Blue_Bottom, TRUE
-	setmetatile 10, 16, METATILE_BikeShop_Barrier_Blue_Top, TRUE
-	setmetatile 10, 17, METATILE_BikeShop_Barrier_Blue_TopMid, TRUE
-	setmetatile 10, 18, METATILE_BikeShop_Barrier_Blue_BottomMid, TRUE
-	setmetatile 10, 19, METATILE_BikeShop_Barrier_Blue_Bottom, TRUE
-	setmetatile 10, 0, METATILE_BikeShop_Barrier_Blue_Top, TRUE
-	setmetatile 10, 1, METATILE_BikeShop_Barrier_Blue_TopMid, TRUE
-	setmetatile 10, 2, METATILE_BikeShop_Barrier_Blue_BottomMid, TRUE
-	setmetatile 10, 3, METATILE_BikeShop_Barrier_Blue_Bottom, TRUE
-	setmetatile 37, 33, METATILE_BikeShop_Barrier_Hidden_Top, TRUE
-	setmetatile 37, 34, METATILE_BikeShop_Barrier_Hidden_Bottom, TRUE
-	setmetatile 37, 35, METATILE_BikeShop_Floor_Shadow_Top, FALSE
-	setmetatile 37, 36, METATILE_BikeShop_Wall_Edge_Top, FALSE
-	setmetatile 28, 22, METATILE_BikeShop_Barrier_Hidden_Top, TRUE
-	setmetatile 28, 23, METATILE_BikeShop_Barrier_Hidden_Bottom, TRUE
-	setmetatile 28, 24, METATILE_BikeShop_Floor_Shadow_Top, FALSE
-	setmetatile 28, 25, METATILE_BikeShop_Wall_Edge_Top, FALSE
-	setmetatile 10, 24, METATILE_BikeShop_Barrier_Hidden_Top, TRUE
-	setmetatile 10, 25, METATILE_BikeShop_Barrier_Hidden_Bottom, TRUE
-	setmetatile 10, 26, METATILE_BikeShop_Floor_Shadow_Top, FALSE
-	setmetatile 10, 27, METATILE_BikeShop_Wall_Edge_Top, FALSE
+NewMauville_Inside_OnFrame:
+	map_script_2 VAR_TEMP_B, 0, Interstellar_NewMauville_EventScript_Reload
+	map_script_2 VAR_INTERSTELLAR_MAUVILLE_SCENE, 11, Interstellar_NewMauville_EventScript_ArriveWithWattson
+	.2byte 0
+
+@ See Interstellar_Mauville_EventScript_ReloadCity. Someone who saved behind
+@ the green door finds it open.
+Interstellar_NewMauville_EventScript_Reload::
+	lockall
+	getplayerxy VAR_0x8004, VAR_0x8005
+	call_if_ge VAR_0x8004, 22, Interstellar_NewMauville_EventScript_ReloadEastSide
+	warpsilent MAP_NEW_MAUVILLE_INSIDE, VAR_0x8004, VAR_0x8005
+	waitstate
+	releaseall
+	end
+
+Interstellar_NewMauville_EventScript_ReloadEastSide::
+	goto_if_gt VAR_0x8005, 8, Common_EventScript_NopReturn
+	setflag FLAG_INTERSTELLAR_NM_ASH_MET
+	setflag FLAG_INTERSTELLAR_NM_GREEN_DOOR_OPEN
+	return
+
+@ ---------------------------------------------------------------------------
+@ The lift
+@ ---------------------------------------------------------------------------
+Interstellar_NewMauville_EventScript_ArriveWithWattson::
+	lockall
+	setvar VAR_INTERSTELLAR_MAUVILLE_SCENE, 0
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
+	waitmovement 0
+	msgbox Interstellar_NewMauville_Text_WattsonEndOfLine, MSGBOX_DEFAULT
+	closemessage
+	applymovement 9, Interstellar_NewMauville_Movement_WattsonTakesCrawlway
+	waitmovement 0
+	removeobject 9
+	setobjectxyperm 9, 36, 4
+	clearflag FLAG_INTERSTELLAR_HIDE_NEWMAUVILLE_WATTSON
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	releaseall
+	end
+
+Interstellar_NewMauville_Movement_WattsonTakesCrawlway:
+	walk_fast_right
+	walk_fast_right
+	walk_fast_up
+	walk_fast_up
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	step_end
+
+Interstellar_NewMauville_EventScript_LiftPlate::
+	lockall
+	msgbox Interstellar_NewMauville_Text_RideUp, MSGBOX_YESNO
+	closemessage
+	goto_if_eq VAR_RESULT, YES, Interstellar_NewMauville_EventScript_RideUpAlone
+	releaseall
+	end
+
+Interstellar_NewMauville_EventScript_RideUpAlone::
+	setvar VAR_INTERSTELLAR_MAUVILLE_SCENE, 4
+	goto Interstellar_NewMauville_EventScript_LiftRises
+
+Interstellar_NewMauville_EventScript_LiftRises::
+	playse SE_SWITCH
+	delay 20
+	setvar VAR_0x8004, 2
+	setvar VAR_0x8005, 0
+	setvar VAR_0x8006, 6
+	setvar VAR_0x8007, 4
+	playse SE_ELEVATOR
+	special ShakeCamera
+	waitstate
+	warpsilent MAP_INTERSTELLAR_MAUVILLE_LIFT, 6, 5
+	waitstate
+	releaseall
+	end
+
+@ ---------------------------------------------------------------------------
+@ ASH, a wild PIKACHU, and the green door
+@ ---------------------------------------------------------------------------
+Interstellar_NewMauville_EventScript_MeetAsh::
+	lockall
+	setvar VAR_TEMP_6, 0
+	setflag FLAG_INTERSTELLAR_NM_ASH_MET
+	playmoncry SPECIES_PIKACHU, CRY_MODE_NORMAL
+	applymovement LOCALID_NEW_MAUVILLE_PIKACHU, Interstellar_NewMauville_Movement_PikachuNotices
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
+	waitmovement 0
+	waitmoncry
+	applymovement LOCALID_NEW_MAUVILLE_ASH, Common_Movement_WalkInPlaceFasterLeft
+	waitmovement 0
+	msgbox Interstellar_NewMauville_Text_AshGoodTiming, MSGBOX_DEFAULT
+	closemessage
+	special SpawnCameraObject
+	applymovement LOCALID_CAMERA, Interstellar_NewMauville_Movement_CameraToDoor
+	applymovement LOCALID_NEW_MAUVILLE_ASH, Common_Movement_WalkInPlaceFasterRight
+	waitmovement 0
+	msgbox Interstellar_NewMauville_Text_AshNoHandle, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_CAMERA, Interstellar_NewMauville_Movement_CameraFromDoor
+	waitmovement 0
+	special RemoveCameraObject
+	playmoncry SPECIES_PIKACHU, CRY_MODE_NORMAL
+	applymovement LOCALID_NEW_MAUVILLE_PIKACHU, Interstellar_NewMauville_Movement_PikachuRunsToButton
+	applymovement LOCALID_NEW_MAUVILLE_ASH, Interstellar_NewMauville_Movement_AshWatchesPikachu
+	waitmovement 0
+	setobjectxyperm LOCALID_NEW_MAUVILLE_PIKACHU, 17, 9
+	setobjectmovementtype LOCALID_NEW_MAUVILLE_PIKACHU, MOVEMENT_TYPE_FACE_DOWN
+	msgbox Interstellar_NewMauville_Text_AshItsPikachu, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_NEW_MAUVILLE_ASH, Common_Movement_WalkInPlaceFasterRight
+	waitmovement 0
+	setvar VAR_TEMP_8, 1
+	releaseall
+	end
+
+Interstellar_NewMauville_Movement_PikachuNotices:
+	walk_in_place_faster_left
+	emote_exclamation_mark
+	jump_in_place_left
+	step_end
+
+Interstellar_NewMauville_Movement_CameraToDoor:
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	step_end
+
+Interstellar_NewMauville_Movement_CameraFromDoor:
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	step_end
+
+Interstellar_NewMauville_Movement_PikachuRunsToButton:
+	jump_in_place_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_in_place_faster_down
+	step_end
+
+Interstellar_NewMauville_Movement_AshWatchesPikachu:
+	delay_16
+	walk_in_place_faster_left
+	delay_16
+	delay_16
+	walk_in_place_faster_down
+	step_end
+
+Interstellar_NewMauville_EventScript_GreenDoor::
+	goto_if_set FLAG_INTERSTELLAR_NM_GREEN_DOOR_OPEN, NewMauville_Inside_EventScript_Nothing
+	goto_if_ge VAR_INTERSTELLAR_STATE, 12, NewMauville_Inside_EventScript_Nothing
+	msgbox Interstellar_NewMauville_Text_GreenDoor, MSGBOX_SIGN
+	end
+
+NewMauville_Inside_EventScript_Nothing::
+	end
+
+@ The one button left. Opens the green door for good.
+NewMauville_Inside_EventScript_GreenButton::
+	lockall
+	setvar VAR_TEMP_8, 0
+	setflag FLAG_INTERSTELLAR_NM_GREEN_DOOR_OPEN
+	playse SE_PIN
+	delay 20
+	special SpawnCameraObject
+	applymovement LOCALID_CAMERA, Interstellar_NewMauville_Movement_CameraUpToDoor
+	waitmovement 0
+	delay 16
 	setmetatile 21, 2, METATILE_BikeShop_Barrier_Hidden_Top, TRUE
 	setmetatile 21, 3, METATILE_BikeShop_Barrier_Hidden_Bottom, TRUE
-	setmetatile 21, 4, METATILE_BikeShop_Floor_Shadow_Top, FALSE
+	setmetatile 21, 4, METATILE_BikeShop_Floor_Shadow_Top_Cable, FALSE
 	setmetatile 21, 5, METATILE_BikeShop_Wall_Edge_Top, FALSE
-	setmetatile 2, 11, METATILE_BikeShop_Button_Pressed, FALSE
-	setmetatile 17, 10, METATILE_BikeShop_Button_Pressed, FALSE
-	setmetatile 25, 18, METATILE_BikeShop_Button_Pressed, FALSE
-	setmetatile 18, 36, METATILE_BikeShop_Button_Pressed, FALSE
-	setmetatile 6, 11, METATILE_BikeShop_Button_Blue, FALSE
-	setmetatile 13, 10, METATILE_BikeShop_Button_Blue, FALSE
-	setmetatile 16, 22, METATILE_BikeShop_Button_Blue, FALSE
-	setmetatile 4, 26, METATILE_BikeShop_Button_Blue, FALSE
-	setmetatile 30, 38, METATILE_BikeShop_Button_Blue, FALSE
+	special DrawWholeMapView
+	playse SE_BANG
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, 0
+	setvar VAR_0x8006, 4
+	setvar VAR_0x8007, 3
+	special ShakeCamera
+	waitstate
+	applymovement LOCALID_NEW_MAUVILLE_ASH, Interstellar_NewMauville_Movement_AshSeesDoorOpen
+	waitmovement 0
+	msgbox Interstellar_NewMauville_Text_AshThanksPikachu, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_NEW_MAUVILLE_ASH, Interstellar_NewMauville_Movement_AshRunsIn
+	applymovement LOCALID_NEW_MAUVILLE_PIKACHU, Interstellar_NewMauville_Movement_PikachuRunsAfter
+	waitmovement 0
+	removeobject LOCALID_NEW_MAUVILLE_ASH
+	removeobject LOCALID_NEW_MAUVILLE_PIKACHU
+	call Interstellar_NewMauville_EventScript_PutAshInGeneratorRoom
+	clearflag FLAG_INTERSTELLAR_HIDE_ASH_NM
+	applymovement LOCALID_CAMERA, Interstellar_NewMauville_Movement_CameraDownFromDoor
+	waitmovement 0
+	special RemoveCameraObject
+	releaseall
+	end
+
+Interstellar_NewMauville_Movement_CameraUpToDoor:
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+Interstellar_NewMauville_Movement_CameraDownFromDoor:
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	step_end
+
+Interstellar_NewMauville_Movement_AshSeesDoorOpen:
+	emote_exclamation_mark
+	jump_in_place_right
+	step_end
+
+Interstellar_NewMauville_Movement_AshRunsIn:
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	step_end
+
+Interstellar_NewMauville_Movement_PikachuRunsAfter:
+	jump_in_place_up
+	walk_faster_left
+	walk_faster_left
+	walk_faster_left
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_right
+	walk_faster_right
+	walk_faster_right
+	walk_faster_right
+	walk_faster_right
+	walk_faster_right
+	walk_faster_right
+	walk_faster_right
+	walk_faster_right
+	walk_faster_right
+	step_end
+
+Interstellar_NewMauville_EventScript_Pikachu::
+	lock
+	faceplayer
+	playmoncry SPECIES_PIKACHU, CRY_MODE_NORMAL
+	goto_if_set FLAG_INTERSTELLAR_NM_GREEN_DOOR_OPEN, Interstellar_NewMauville_EventScript_PikachuSparks
+	msgbox Interstellar_NewMauville_Text_PikachuAtButton, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+Interstellar_NewMauville_EventScript_PikachuSparks::
+	msgbox Interstellar_NewMauville_Text_PikachuSparks, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+Interstellar_NewMauville_EventScript_Ash::
+	lock
+	faceplayer
+	goto_if_unset FLAG_INTERSTELLAR_NM_GREEN_DOOR_OPEN, Interstellar_NewMauville_EventScript_AshAtDoor
+	goto_if_unset FLAG_INTERSTELLAR_NM_TAG_WON, Interstellar_NewMauville_EventScript_TagPrompt
+	msgbox Interstellar_NewMauville_Text_AshGoOn, MSGBOX_DEFAULT
+	release
+	end
+
+Interstellar_NewMauville_EventScript_AshAtDoor::
+	msgbox Interstellar_NewMauville_Text_AshWaitsAtDoor, MSGBOX_DEFAULT
+	release
+	end
+
+@ ---------------------------------------------------------------------------
+@ The campfire: a tag battle, then WATTSON. Column 28 is the only way across
+@ the room, so the scene cannot be walked round.
+@ ---------------------------------------------------------------------------
+Interstellar_NewMauville_EventScript_Campfire::
+	lockall
+	setvar VAR_TEMP_7, 0
+	hidefollower
+	getplayerxy VAR_0x8004, VAR_0x8005
+	switch VAR_0x8005
+	case 4, Interstellar_NewMauville_EventScript_StepUpFrom4
+	case 5, Interstellar_NewMauville_EventScript_StepUpFrom5
+	case 6, Interstellar_NewMauville_EventScript_StepUpFrom6
+	case 7, Interstellar_NewMauville_EventScript_StepUpFrom7
+	case 8, Interstellar_NewMauville_EventScript_StepUpFrom8
+	goto Interstellar_NewMauville_EventScript_CampfireStart
+
+Interstellar_NewMauville_EventScript_StepUpFrom4::
+	applymovement LOCALID_PLAYER, Interstellar_NewMauville_Movement_StepUpFrom4
+	goto Interstellar_NewMauville_EventScript_CampfireStart
+
+Interstellar_NewMauville_EventScript_StepUpFrom5::
+	applymovement LOCALID_PLAYER, Interstellar_NewMauville_Movement_StepUpFrom5
+	goto Interstellar_NewMauville_EventScript_CampfireStart
+
+Interstellar_NewMauville_EventScript_StepUpFrom6::
+	applymovement LOCALID_PLAYER, Interstellar_NewMauville_Movement_StepUpFrom6
+	goto Interstellar_NewMauville_EventScript_CampfireStart
+
+Interstellar_NewMauville_EventScript_StepUpFrom7::
+	applymovement LOCALID_PLAYER, Interstellar_NewMauville_Movement_StepUpFrom7
+	goto Interstellar_NewMauville_EventScript_CampfireStart
+
+Interstellar_NewMauville_EventScript_StepUpFrom8::
+	applymovement LOCALID_PLAYER, Interstellar_NewMauville_Movement_StepUpFrom8
+	goto Interstellar_NewMauville_EventScript_CampfireStart
+
+Interstellar_NewMauville_Movement_StepUpFrom8:
+	walk_up
+Interstellar_NewMauville_Movement_StepUpFrom7:
+	walk_up
+Interstellar_NewMauville_Movement_StepUpFrom6:
+	walk_up
+Interstellar_NewMauville_Movement_StepUpFrom5:
+	walk_right
+	step_end
+
+Interstellar_NewMauville_Movement_StepUpFrom4:
+	walk_down
+	walk_right
+	step_end
+
+Interstellar_NewMauville_EventScript_CampfireStart::
+	waitmovement 0
+	applymovement LOCALID_NEW_MAUVILLE_ASH, Interstellar_NewMauville_Movement_AshJoins
+	applymovement LOCALID_NEW_MAUVILLE_PIKACHU, Interstellar_NewMauville_Movement_PikachuJoins
+	waitmovement 0
+	msgbox Interstellar_NewMauville_Text_AshWhisper, MSGBOX_DEFAULT
+	msgbox Interstellar_NewMauville_Text_CampfireTalk, MSGBOX_DEFAULT
+	closemessage
+	playse SE_PIN
+	applymovement 9, Interstellar_NewMauville_Movement_WattsonShouts
+	waitmovement 0
+	msgbox Interstellar_NewMauville_Text_WattsonHandsFull, MSGBOX_DEFAULT
+	closemessage
+	playse SE_PIN
+	applymovement 10, Interstellar_NewMauville_Movement_GruntsNotice
+	applymovement 11, Interstellar_NewMauville_Movement_GruntsNotice
+	waitmovement 0
+	playbgm MUS_ENCOUNTER_AQUA, FALSE
+	applymovement 10, Interstellar_NewMauville_Movement_GruntMStepsUp
+	applymovement 11, Interstellar_NewMauville_Movement_GruntFStepsUp
+	waitmovement 0
+	msgbox Interstellar_NewMauville_Text_GruntsKeepWarm, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_NEW_MAUVILLE_ASH, Common_Movement_WalkInPlaceFasterUp
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	msgbox Interstellar_NewMauville_Text_AshTwoAndTwo, MSGBOX_DEFAULT
+Interstellar_NewMauville_EventScript_TagPrompt::
+	msgbox Interstellar_NewMauville_Text_AshPickThree, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Interstellar_NewMauville_EventScript_TagChooseParty
+	msgbox Interstellar_NewMauville_Text_AshTakeYourTime, MSGBOX_DEFAULT
+	closemessage
+	fadedefaultbgm
+	releaseall
+	end
+
+Interstellar_NewMauville_EventScript_TagChooseParty::
+	closemessage
+	special SavePlayerParty
+	fadescreen FADE_TO_BLACK
+	special ChooseHalfPartyForBattle
+	goto_if_ne VAR_RESULT, 0, Interstellar_NewMauville_EventScript_TagBattle
+	special LoadPlayerParty
+	goto Interstellar_NewMauville_EventScript_TagPrompt
+
+Interstellar_NewMauville_EventScript_TagBattle::
+	multi_2_vs_2 TRAINER_INTERSTELLAR_NM_TAG_A, Interstellar_NewMauville_Text_GruntMLose, TRAINER_INTERSTELLAR_NM_TAG_B, Interstellar_NewMauville_Text_GruntFLose, PARTNER_ASH
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, Interstellar_NewMauville_EventScript_TagWon
+	@ Beaten by two people who are cold. Nobody carries you out: ASH patches
+	@ you up beside the fire, and you try again when you like.
+	special HealPlayerParty
+	msgbox Interstellar_NewMauville_Text_TagLost, MSGBOX_DEFAULT
+	goto Interstellar_NewMauville_EventScript_TagPrompt
+
+Interstellar_NewMauville_EventScript_TagWon::
+	setflag FLAG_INTERSTELLAR_NM_TAG_WON
+	msgbox Interstellar_NewMauville_Text_GruntsAfter, MSGBOX_DEFAULT
+	closemessage
+	applymovement 10, Interstellar_NewMauville_Movement_GruntMSteps_Back
+	applymovement 11, Interstellar_NewMauville_Movement_GruntFSteps_Back
+	waitmovement 0
+	call Interstellar_NewMauville_EventScript_PlaceNightShift
+	@ Nobody sits at the fire now, and the machine runs away with itself.
+	setvar VAR_0x8004, 3
+	special Interstellar_PowerFx
+	setvar VAR_0x8004, 2
+	setvar VAR_0x8005, 2
+	setvar VAR_0x8006, 12
+	setvar VAR_0x8007, 3
+	playse SE_M_THUNDERBOLT2
+	special ShakeCamera
+	waitstate
+	applymovement 9, Interstellar_NewMauville_Movement_WattsonComesOver
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
+	applymovement LOCALID_NEW_MAUVILLE_ASH, Common_Movement_WalkInPlaceFasterRight
+	waitmovement 0
+	setobjectxyperm 9, 31, 5
+	msgbox Interstellar_NewMauville_Text_WattsonSheRunsWild, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_NEW_MAUVILLE_ASH, Common_Movement_WalkInPlaceFasterUp
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	msgbox Interstellar_NewMauville_Text_AshHeals, MSGBOX_DEFAULT
+	closemessage
+	playse SE_USE_ITEM
+	special HealPlayerParty
+	delay 40
+	applymovement LOCALID_NEW_MAUVILLE_ASH, Common_Movement_WalkInPlaceFasterRight
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
+	waitmovement 0
+	goto Interstellar_NewMauville_EventScript_WattsonPrompt
+
+Interstellar_NewMauville_Movement_AshJoins:
+	walk_left
+	walk_up
+	walk_in_place_faster_right
+	step_end
+
+Interstellar_NewMauville_Movement_PikachuJoins:
+	walk_left
+	walk_left
+	walk_in_place_faster_right
+	step_end
+
+Interstellar_NewMauville_Movement_WattsonShouts:
+	jump_in_place_left
+	delay_4
+	jump_in_place_left
+	step_end
+
+Interstellar_NewMauville_Movement_GruntsNotice:
+	walk_in_place_faster_left
+	emote_exclamation_mark
+	step_end
+
+Interstellar_NewMauville_Movement_GruntMStepsUp:
+	walk_left
+	walk_left
+	step_end
+
+Interstellar_NewMauville_Movement_GruntFStepsUp:
+	walk_down
+	walk_left
+	walk_left
+	walk_left
+	step_end
+
+Interstellar_NewMauville_Movement_GruntMSteps_Back:
+	walk_right
+	walk_right
+	walk_right
+	walk_in_place_faster_up
+	step_end
+
+Interstellar_NewMauville_Movement_GruntFSteps_Back:
+	walk_down
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_in_place_faster_left
+	step_end
+
+Interstellar_NewMauville_Movement_WattsonComesOver:
+	walk_fast_down
+	walk_fast_down
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_up
+	walk_in_place_faster_left
+	step_end
+
+@ ---------------------------------------------------------------------------
+@ The gym battle that calms the generator
+@ ---------------------------------------------------------------------------
+Interstellar_EventScript_WattsonNewMauville::
+	lock
+	faceplayer
+	goto_if_ge VAR_INTERSTELLAR_STATE, 12, Interstellar_NewMauville_EventScript_WattsonLiftPrompt
+	goto_if_set FLAG_INTERSTELLAR_NM_TAG_WON, Interstellar_NewMauville_EventScript_WattsonPrompt
+	msgbox Interstellar_NewMauville_Text_WattsonThemFirst, MSGBOX_DEFAULT
+	release
+	end
+
+Interstellar_NewMauville_EventScript_WattsonPrompt::
+	msgbox Interstellar_NewMauville_Text_WattsonReadyToLoad, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Interstellar_NewMauville_EventScript_WattsonBattle
+	msgbox Interstellar_NewMauville_Text_WattsonHurry, MSGBOX_DEFAULT
+	closemessage
+	releaseall
+	end
+
+Interstellar_NewMauville_EventScript_WattsonBattle::
+	msgbox Interstellar_NewMauville_Text_WattsonGo, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_LEADER_WATTSON, Interstellar_NewMauville_Text_WattsonDefeat
+	lockall
+	msgbox Interstellar_NewMauville_Text_WattsonNowSwitch, MSGBOX_DEFAULT
+	closemessage
+	fadeoutbgm 1
+	@ He takes the short way round the player.
+	getplayerxy VAR_0x8004, VAR_0x8005
+	setvar VAR_0x8006, 0
+	call_if_ge VAR_0x8004, 32, Interstellar_NewMauville_EventScript_PlayerEastOfWattson
+	call_if_eq VAR_0x8006, 0, Interstellar_NewMauville_EventScript_WattsonToSwitch
+	call_if_eq VAR_0x8006, 1, Interstellar_NewMauville_EventScript_WattsonToSwitchLow
+	playse SE_CLICK
+	setflag FLAG_INTERSTELLAR_NM_GENERATOR_OFF
+	setvar VAR_0x8004, 4
+	special Interstellar_PowerFx
+	call NewMauville_Inside_EventScript_SetGeneratorOffMetatiles
+	setweather WEATHER_NONE
+	doweather
+	delay 60
+	msgbox Interstellar_NewMauville_Text_Quiet, MSGBOX_DEFAULT
+	closemessage
+	delay 20
+	call_if_eq VAR_0x8006, 0, Interstellar_NewMauville_EventScript_WattsonFromSwitch
+	call_if_eq VAR_0x8006, 1, Interstellar_NewMauville_EventScript_WattsonFromSwitchLow
+	msgbox Interstellar_NewMauville_Text_WattsonSleepWell, MSGBOX_DEFAULT
+	message MauvilleCity_Gym_Text_ReceivedDynamoBadge
+	waitmessage
+	call Common_EventScript_PlayGymBadgeFanfare
+	msgbox Interstellar_NewMauville_Text_WattsonBadge, MSGBOX_DEFAULT
+	setflag FLAG_DEFEATED_MAUVILLE_GYM
+	setflag FLAG_BADGE03_GET
+	setvar VAR_0x8008, 3
+	call Common_EventScript_SetGymTrainers
+	setvar VAR_INTERSTELLAR_STATE, 12
+	setflag FLAG_INTERSTELLAR_ASH_NM_DONE
+	special HealPlayerParty
+	call MauvilleCity_Gym_EventScript_GiveShockWave
+	fadedefaultbgm
+	msgbox Interstellar_NewMauville_Text_NightShift, MSGBOX_DEFAULT
+	closemessage
+	delay 20
+	call Interstellar_NewMauville_EventScript_AshQuietMoment
+	goto Interstellar_NewMauville_EventScript_WattsonLiftPrompt
+
+Interstellar_NewMauville_EventScript_PlayerEastOfWattson::
+	setvar VAR_0x8006, 1
 	return
 
-@ Interstellar: the switch answers to the story, not the BASEMENT KEY quest.
-@ Before the badge WATTSON stops you; after it, stamping the switch is his
-@ reward for the whole region.
-NewMauville_Inside_EventScript_RedButton::
+Interstellar_NewMauville_EventScript_WattsonToSwitch::
+	applymovement 9, Interstellar_NewMauville_Movement_WattsonToSwitch
+	waitmovement 0
+	return
+
+Interstellar_NewMauville_EventScript_WattsonToSwitchLow::
+	applymovement 9, Interstellar_NewMauville_Movement_WattsonToSwitchLow
+	waitmovement 0
+	return
+
+Interstellar_NewMauville_EventScript_WattsonFromSwitch::
+	applymovement 9, Interstellar_NewMauville_Movement_WattsonFromSwitch
+	waitmovement 0
+	return
+
+Interstellar_NewMauville_EventScript_WattsonFromSwitchLow::
+	applymovement 9, Interstellar_NewMauville_Movement_WattsonFromSwitchLow
+	waitmovement 0
+	return
+
+Interstellar_NewMauville_Movement_WattsonToSwitch:
+	walk_fast_right
+	walk_fast_right
+	walk_in_place_faster_down
+	delay_8
+	jump_down
+	jump_in_place_down
+	step_end
+
+Interstellar_NewMauville_Movement_WattsonToSwitchLow:
+	walk_fast_down
+	walk_fast_right
+	jump_right
+	jump_in_place_down
+	step_end
+
+Interstellar_NewMauville_Movement_WattsonFromSwitch:
+	walk_up
+	walk_left
+	walk_left
+	step_end
+
+Interstellar_NewMauville_Movement_WattsonFromSwitchLow:
+	walk_left
+	walk_left
+	walk_up
+	walk_in_place_faster_right
+	step_end
+
+@ ASH and the PIKACHU. He does not know why it makes him quiet.
+Interstellar_NewMauville_EventScript_AshQuietMoment::
+	applymovement LOCALID_NEW_MAUVILLE_PIKACHU, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	playmoncry SPECIES_PIKACHU, CRY_MODE_NORMAL
+	applymovement LOCALID_NEW_MAUVILLE_ASH, Interstellar_NewMauville_Movement_AshLooksDown
+	applymovement LOCALID_PLAYER, Interstellar_NewMauville_Movement_PlayerLooksAtAsh
+	waitmovement 0
+	waitmoncry
+	msgbox Interstellar_NewMauville_Text_AshLookingAtMe, MSGBOX_DEFAULT
+	closemessage
+	delay 50
+	msgbox Interstellar_NewMauville_Text_AshOneInTheLab, MSGBOX_DEFAULT
+	closemessage
+	delay 40
+	applymovement LOCALID_NEW_MAUVILLE_ASH, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	msgbox Interstellar_NewMauville_Text_AshGoesNorth, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_NEW_MAUVILLE_ASH, Interstellar_NewMauville_Movement_AshLeaves
+	applymovement LOCALID_NEW_MAUVILLE_PIKACHU, Interstellar_NewMauville_Movement_PikachuFollowsAsh
+	applymovement LOCALID_PLAYER, Interstellar_NewMauville_Movement_PlayerWatchesAshGo
+	waitmovement 0
+	removeobject LOCALID_NEW_MAUVILLE_ASH
+	removeobject LOCALID_NEW_MAUVILLE_PIKACHU
+	setflag FLAG_INTERSTELLAR_HIDE_ASH_NM
+	return
+
+Interstellar_NewMauville_Movement_AshLooksDown:
+	delay_16
+	walk_in_place_faster_down
+	delay_16
+	delay_16
+	step_end
+
+Interstellar_NewMauville_Movement_PlayerLooksAtAsh:
+	delay_16
+	walk_in_place_faster_down
+	step_end
+
+Interstellar_NewMauville_Movement_AshLeaves:
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_up
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	step_end
+
+Interstellar_NewMauville_Movement_PikachuFollowsAsh:
+	delay_16
+	delay_16
+	jump_in_place_left
+	walk_fast_up
+	walk_fast_left
+	walk_fast_left
+	walk_left
+	walk_left
+	walk_up
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	step_end
+
+Interstellar_NewMauville_Movement_PlayerWatchesAshGo:
+	delay_16
+	delay_16
+	walk_in_place_faster_left
+	step_end
+
+Interstellar_NewMauville_EventScript_WattsonLiftPrompt::
+	applymovement LOCALID_PLAYER, Interstellar_NewMauville_Movement_Beat
+	applymovement 9, Common_Movement_FacePlayer
+	waitmovement 0
+	msgbox Interstellar_NewMauville_Text_WattsonRideUp, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Interstellar_NewMauville_EventScript_RideUpWithWattson
+	msgbox Interstellar_NewMauville_Text_WattsonStays, MSGBOX_DEFAULT
+	closemessage
+	releaseall
+	end
+
+Interstellar_NewMauville_EventScript_RideUpWithWattson::
+	closemessage
+	setvar VAR_INTERSTELLAR_MAUVILLE_SCENE, 3
+	goto Interstellar_NewMauville_EventScript_LiftRises
+
+Interstellar_NewMauville_Movement_Beat:
+	delay_16
+	step_end
+
+@ ---------------------------------------------------------------------------
+@ The generator, the two on the night shift, the VOLTORB
+@ ---------------------------------------------------------------------------
+Interstellar_NewMauville_EventScript_GalacticA::
+	lock
+	faceplayer
+	goto_if_ge VAR_INTERSTELLAR_STATE, 12, Interstellar_NewMauville_EventScript_GalacticANight
+	goto_if_unset FLAG_INTERSTELLAR_NM_TAG_WON, Interstellar_NewMauville_EventScript_TagPrompt
+	msgbox Interstellar_NewMauville_Text_GalacticABeaten, MSGBOX_DEFAULT
+	release
+	end
+
+Interstellar_NewMauville_EventScript_GalacticANight::
+	msgbox Interstellar_NewMauville_Text_GalacticANight, MSGBOX_DEFAULT
+	release
+	end
+
+Interstellar_NewMauville_EventScript_GalacticB::
+	lock
+	faceplayer
+	goto_if_ge VAR_INTERSTELLAR_STATE, 12, Interstellar_NewMauville_EventScript_GalacticBNight
+	goto_if_unset FLAG_INTERSTELLAR_NM_TAG_WON, Interstellar_NewMauville_EventScript_TagPrompt
+	msgbox Interstellar_NewMauville_Text_GalacticBBeaten, MSGBOX_DEFAULT
+	release
+	end
+
+Interstellar_NewMauville_EventScript_GalacticBNight::
+	msgbox Interstellar_NewMauville_Text_GalacticBNight, MSGBOX_DEFAULT
+	release
+	end
+
+NewMauville_Inside_EventScript_Generator::
 	lockall
-	goto_if_unset FLAG_BADGE03_GET, NewMauville_Inside_EventScript_RedButtonNotYet
-	msgbox NewMauville_Inside_Text_SteppedOnSwitchGeneratorStopped, MSGBOX_DEFAULT
-	call NewMauville_Inside_EventScript_SetGeneratorOffMetatiles
-	setflag FLAG_INTERSTELLAR_NM_GENERATOR_OFF
-	setvar VAR_TEMP_4, 1
-	goto_if_eq VAR_TEMP_5, 1, NewMauville_Inside_EventScript_WattsonSwitchPraise
+	goto_if_set FLAG_INTERSTELLAR_NM_GENERATOR_OFF, NewMauville_Inside_EventScript_GeneratorOff
+	msgbox Interstellar_NewMauville_Text_GeneratorHowls, MSGBOX_DEFAULT
 	releaseall
 	end
 
-NewMauville_Inside_EventScript_WattsonSwitchPraise::
-	msgbox Interstellar_NewMauville_Text_WattsonSwitchDone, MSGBOX_DEFAULT
-	releaseall
-	end
-
-NewMauville_Inside_EventScript_RedButtonNotYet::
-	msgbox Interstellar_NewMauville_Text_WattsonNotThatSwitch, MSGBOX_DEFAULT
-	setvar VAR_TEMP_4, 1
+NewMauville_Inside_EventScript_GeneratorOff::
+	msgbox Interstellar_NewMauville_Text_GeneratorRests, MSGBOX_DEFAULT
 	releaseall
 	end
 
@@ -190,17 +894,17 @@ NewMauville_Inside_EventScript_SetGeneratorOffMetatiles::
 	special DrawWholeMapView
 	return
 
-NewMauville_Inside_EventScript_Generator::
-	lockall
-	goto_if_set FLAG_INTERSTELLAR_NM_GENERATOR_OFF, NewMauville_Inside_EventScript_GeneratorOff
-	msgbox Interstellar_NewMauville_Text_GeneratorHowls, MSGBOX_DEFAULT
-	releaseall
-	end
+NewMauville_Inside_EventScript_ShowVoltorb1::
+	clearflag FLAG_HIDE_NEW_MAUVILLE_VOLTORB_1
+	return
 
-NewMauville_Inside_EventScript_GeneratorOff::
-	msgbox NewMauville_Inside_Text_GeneratorQuietedDown, MSGBOX_DEFAULT
-	releaseall
-	end
+NewMauville_Inside_EventScript_ShowVoltorb2::
+	clearflag FLAG_HIDE_NEW_MAUVILLE_VOLTORB_2
+	return
+
+NewMauville_Inside_EventScript_ShowVoltorb3::
+	clearflag FLAG_HIDE_NEW_MAUVILLE_VOLTORB_3
+	return
 
 NewMauville_Inside_EventScript_Voltorb1::
 	lock
@@ -274,177 +978,241 @@ NewMauville_Inside_EventScript_DefeatedVoltorb3::
 	goto Common_EventScript_RemoveStaticPokemon
 	end
 
-NewMauville_Inside_Text_GeneratorRadiatingHeat:
-	.string "The generator is radiating heat that\n"
-	.string "can be felt even at a distance.\p"
-	.string "It looks like it should be turned off\n"
-	.string "as soon as possible.$"
+Interstellar_NewMauville_Text_WattsonEndOfLine:
+	.string "WATTSON: End of the line! NEW\n"
+	.string "MAUVILLE!\p"
+	.string "I dug a whole second city down here.\n"
+	.string "Shops, homes, a park. Nobody moved in\l"
+	.string "but her.\p"
+	.string "See the fat cable? Follow it. It ends\n"
+	.string "at the generator, and that's where the\l"
+	.string "visitors are.\p"
+	.string "I'm for the crawlway. Somebody has to\n"
+	.string "stand on the breakers till you get\l"
+	.string "there.\p"
+	.string "Need a nurse? The lift's yours. Just\n"
+	.string "step on the yellow plate.$"
 
-NewMauville_Inside_Text_GeneratorQuietedDown:
-	.string "The generator quieted down.$"
+Interstellar_NewMauville_Text_RideUp:
+	.string "The lift hums under your feet.\p"
+	.string "Ride up to MAUVILLE GYM?$"
 
-NewMauville_Inside_Text_SteppedOnSwitchGeneratorStopped:
-	.string "{PLAYER} stepped on the switch.\p"
-	.string "Click…\p"
-	.string "… … … … … … … …\n"
-	.string "… … … … … … … …\p"
-	.string "The generator appears to have\n"
-	.string "stopped…$"
+Interstellar_NewMauville_Text_AshGoodTiming:
+	.string "ASH: {PLAYER}! Good timing.\p"
+	.string "There are two of them behind this door,\n"
+	.string "sitting round the generator. I counted\l"
+	.string "mugs.$"
 
-@ ---------------------------------------------------------------------------
-@ Interstellar: the DYNAMO BADGE battle happens down here, in the humming
-@ dark, with the surging generator for a crowd. WATTSON appears at state 10
-@ (sent from his gym) and goes home once the badge changes hands.
-@ ---------------------------------------------------------------------------
-Interstellar_EventScript_WattsonNewMauville::
-	lock
-	faceplayer
-	goto_if_set FLAG_BADGE03_GET, Interstellar_NewMauville_EventScript_WattsonPostBadge
-	msgbox Interstellar_NewMauville_Text_WattsonScene, MSGBOX_DEFAULT
-	closemessage
-	trainerbattle_no_intro TRAINER_LEADER_WATTSON, Interstellar_NewMauville_Text_WattsonDefeat
-	message MauvilleCity_Gym_Text_ReceivedDynamoBadge
-	waitmessage
-	call Common_EventScript_PlayGymBadgeFanfare
-	msgbox Interstellar_NewMauville_Text_WattsonBadge, MSGBOX_DEFAULT
-	setflag FLAG_DEFEATED_MAUVILLE_GYM
-	setflag FLAG_BADGE03_GET
-	setvar VAR_0x8008, 3
-	call Common_EventScript_SetGymTrainers
-	call MauvilleCity_Gym_EventScript_GiveShockWave
-	msgbox Interstellar_NewMauville_Text_WattsonAfter, MSGBOX_DEFAULT
-	setvar VAR_INTERSTELLAR_STATE, 12
-	clearflag FLAG_HIDE_MAUVILLE_GYM_WATTSON
-	@ Rearm the red switch in case the player already tried it, and note that
-	@ he is still in the room to see it stamped.
-	setvar VAR_TEMP_4, 0
-	setvar VAR_TEMP_5, 1
-	release
-	end
+Interstellar_NewMauville_Text_AshNoHandle:
+	.string "ASH: But it's got no handle. I've won a\n"
+	.string "lot of things. I've never beaten a door.$"
 
-Interstellar_NewMauville_EventScript_WattsonPostBadge::
-	goto_if_set FLAG_INTERSTELLAR_NM_GENERATOR_OFF, Interstellar_NewMauville_EventScript_WattsonQuietNow
-	msgbox Interstellar_NewMauville_Text_WattsonTheSwitch, MSGBOX_DEFAULT
-	release
-	end
+Interstellar_NewMauville_Text_AshItsPikachu:
+	.string "ASH: …That one isn't mine. It lives down\n"
+	.string "here. It eats what the generator\l"
+	.string "drops.\p"
+	.string "It's been at my heels since the stairs.\n"
+	.string "I told it I'm full up. It doesn't listen.\p"
+	.string "It knows the place, though. Go and see\n"
+	.string "what it's looking at. I'll watch the\l"
+	.string "door.$"
 
-Interstellar_NewMauville_EventScript_WattsonQuietNow::
-	msgbox Interstellar_NewMauville_Text_WattsonListening, MSGBOX_DEFAULT
-	release
-	end
+Interstellar_NewMauville_Text_GreenDoor:
+	.string "An electric door. A green light burns\n"
+	.string "over it.\p"
+	.string "The cable runs straight on,\n"
+	.string "underneath.$"
 
-Interstellar_NewMauville_Text_WattsonScene:
-	.string "WATTSON: Hear it, kid? Forty years\n"
-	.string "I have kept this old girl running,\l"
-	.string "and she never sang THAT note.\p"
-	.string "Rift static, pouring in faster\n"
-	.string "than I can bleed it off.\p"
-	.string "Every light left in MAUVILLE\n"
-	.string "hangs on this room.\p"
-	.string "So! Your gym battle.\p"
-	.string "No floor puzzle. No spectators.\n"
-	.string "Just two trainers and a machine\l"
-	.string "that wants to be a thunderstorm.\p"
-	.string "The DYNAMO BADGE, winner keeps it!\p"
-	.string "WAHAHAHA! Show me you can stand\n"
-	.string "in the noise!$"
+Interstellar_NewMauville_Text_AshThanksPikachu:
+	.string "ASH: Ha! A button! Of course there's a\n"
+	.string "button.\p"
+	.string "Come on, {PLAYER}. I'll go in quiet. Meet\n"
+	.string "me by the crates.$"
+
+Interstellar_NewMauville_Text_PikachuAtButton:
+	.string "The wild PIKACHU looks at the green\n"
+	.string "button.\p"
+	.string "It looks at you. It looks at the\n"
+	.string "button.$"
+
+Interstellar_NewMauville_Text_PikachuSparks:
+	.string "The wild PIKACHU sparks a little.\p"
+	.string "It never looks away from ASH for long.$"
+
+Interstellar_NewMauville_Text_AshWaitsAtDoor:
+	.string "ASH: It went down to the side room. It\n"
+	.string "keeps looking back, like I'm slow.$"
+
+Interstellar_NewMauville_Text_AshWhisper:
+	.string "ASH: Shh. Look at them.$"
+
+Interstellar_NewMauville_Text_CampfireTalk:
+	.string "GRUNT: It isn't even a fire.\p"
+	.string "GRUNT: It's warm. It hums. You can sit\n"
+	.string "round it. It's a fire.\p"
+	.string "GRUNT: …Pass the soup.$"
+
+Interstellar_NewMauville_Text_WattsonHandsFull:
+	.string "WATTSON: KID! Over here! I'd wave, but\n"
+	.string "if I let go, the CENTER goes dark!$"
+
+Interstellar_NewMauville_Text_GruntsKeepWarm:
+	.string "GRUNT: Don't you put it out! It's the\n"
+	.string "only thing that's been warm since we\l"
+	.string "fell!\p"
+	.string "GRUNT: We don't know the year. We don't\n"
+	.string "know the sky. We've got ONE fire. Go\l"
+	.string "find your own!$"
+
+Interstellar_NewMauville_Text_AshTwoAndTwo:
+	.string "ASH: They're not bad. They're cold.\p"
+	.string "They won't move for asking, though. Two\n"
+	.string "of them, two of us. I always win those.$"
+
+Interstellar_NewMauville_Text_AshPickThree:
+	.string "ASH: Bring three. I'll bring three.\n"
+	.string "Ready?$"
+
+Interstellar_NewMauville_Text_AshTakeYourTime:
+	.string "ASH: Take your time. I'm early anyway.\n"
+	.string "I'm always early.$"
+
+Interstellar_NewMauville_Text_GruntMLose:
+	.string "It's getting colder already…$"
+
+Interstellar_NewMauville_Text_GruntFLose:
+	.string "We only wanted to sit down.$"
+
+Interstellar_NewMauville_Text_TagLost:
+	.string "GRUNT: …Are you two all right? Sit down\n"
+	.string "a minute. It's warm.\p"
+	.string "ASH: We're fine. I'm fine. Hold still,\n"
+	.string "yours need a POTION.$"
+
+Interstellar_NewMauville_Text_GruntsAfter:
+	.string "GRUNT: A CENTER? There's sick POKéMON\n"
+	.string "on this thing?\p"
+	.string "GRUNT: Nobody SAID. We'd have sat\n"
+	.string "further back.$"
+
+Interstellar_NewMauville_Text_WattsonSheRunsWild:
+	.string "WATTSON: That's not them! That's HER!\p"
+	.string "The rift's in the windings! It was going\n"
+	.string "into those two as heat. Now it's got\l"
+	.string "nowhere to go!\p"
+	.string "One way to calm her, kid. Load her to\n"
+	.string "the limit, every volt, through POKéMON\l"
+	.string "that can take it.\p"
+	.string "You know what we call that upstairs? A\n"
+	.string "GYM BATTLE!$"
+
+Interstellar_NewMauville_Text_AshHeals:
+	.string "ASH: Hold still. I pack for a whole\n"
+	.string "league. I never need it.$"
+
+Interstellar_NewMauville_Text_WattsonReadyToLoad:
+	.string "WATTSON: The DYNAMO BADGE, right here,\n"
+	.string "right now. Ready?$"
+
+Interstellar_NewMauville_Text_WattsonHurry:
+	.string "WATTSON: Then be quick! I can hear her\n"
+	.string "counting!$"
+
+Interstellar_NewMauville_Text_WattsonGo:
+	.string "WATTSON: Don't hold back! Hold back and\n"
+	.string "MAUVILLE stays dark!\p"
+	.string "WAHAHAHA! Give me EVERYTHING!$"
 
 Interstellar_NewMauville_Text_WattsonDefeat:
-	.string "WAHAHAHA!\n"
-	.string "Louder than the generator!$"
+	.string "WAHAHAHA! That's the limit! That's IT!$"
+
+Interstellar_NewMauville_Text_WattsonNowSwitch:
+	.string "WATTSON: She's empty! NOW!$"
+
+Interstellar_NewMauville_Text_Quiet:
+	.string "The hum stops.\p"
+	.string "Somewhere far off, water drips. It has\n"
+	.string "been dripping all along.$"
+
+Interstellar_NewMauville_Text_WattsonSleepWell:
+	.string "WATTSON: Forty years. She never once\n"
+	.string "sat down.\p"
+	.string "Sleep, old girl. The grid can carry it,\n"
+	.string "now that nobody's drinking from it.\p"
+	.string "And you, kid. That wasn't a gym battle\n"
+	.string "for show. That one lit a city.$"
 
 Interstellar_NewMauville_Text_WattsonBadge:
-	.string "WATTSON: The DYNAMO BADGE, kid.\p"
-	.string "Earned in the dark, where volts\n"
-	.string "mean something.$"
+	.string "WATTSON: The DYNAMO BADGE! Won in the\n"
+	.string "dark, where volts mean something.$"
 
-Interstellar_NewMauville_Text_WattsonAfter:
-	.string "WATTSON: Now. The red switch,\n"
-	.string "behind me. Stamp it good.\p"
-	.string "She has earned her rest, and the\n"
-	.string "grid can carry us from here.\p"
-	.string "Then get up the mountain. The rift\n"
-	.string "took FLANNERY's volcano and left\l"
-	.string "her a garden.\p"
-	.string "She will pretend she is not glad\n"
-	.string "of a challenger. She is.\p"
-	.string "And those two in the odd uniforms?\n"
-	.string "The sky has been dropping people\l"
-	.string "all over the region.\p"
-	.string "If they are down here, they are\n"
-	.string "on the mountain too.\p"
-	.string "FLANNERY should hear it from you.\p"
-	.string "LAVARIDGE. West, up ROUTE 112.\p"
-	.string "The cable car runs on my grid now.\n"
-	.string "It holds. Mostly. Ride it up, and\l"
-	.string "walk down the far side.\p"
-	.string "Me? One more night down here.\n"
-	.string "Somebody has to sing to her.$"
+Interstellar_NewMauville_Text_WattsonThemFirst:
+	.string "WATTSON: Them first, kid! My hands are\n"
+	.string "full of breakers!$"
 
-Interstellar_NewMauville_Text_WattsonTheSwitch:
-	.string "WATTSON: The switch, kid!\n"
-	.string "The big red one! Stamp it!$"
+Interstellar_NewMauville_Text_NightShift:
+	.string "WATTSON: You two! Can you read a dial?\p"
+	.string "GRUNT: …He's read nothing else for a\n"
+	.string "week.\p"
+	.string "WATTSON: Then the night shift's yours.\n"
+	.string "It's heated, and it comes with soup.$"
 
-Interstellar_NewMauville_Text_WattsonListening:
-	.string "WATTSON: Listen to that.\p"
-	.string "Rain on the rock, and an old\n"
-	.string "machine cooling down.\p"
-	.string "Best sound in HOENN.\p"
-	.string "LAVARIDGE, kid. Over the mountain.$"
+Interstellar_NewMauville_Text_AshLookingAtMe:
+	.string "ASH: It's looking at me again.$"
 
-Interstellar_NewMauville_Text_WattsonSwitchDone:
-	.string "WATTSON: HA! Good stamp!\p"
-	.string "Forty years of service. Sleep\n"
-	.string "well, old girl.$"
+Interstellar_NewMauville_Text_AshOneInTheLab:
+	.string "ASH: There was one like it in the lab,\n"
+	.string "back home. It shocked everybody.\p"
+	.string "I was early. I had my pick. I left that\n"
+	.string "one on the table for whoever came late.\p"
+	.string "… … …\p"
+	.string "Funny. PIKACHU always make me go\n"
+	.string "quiet. I couldn't tell you why.$"
 
-Interstellar_NewMauville_Text_WattsonNotThatSwitch:
-	.string "WATTSON: NOT that switch! Not yet!\p"
-	.string "Kill the flow mid-surge and the\n"
-	.string "backwash eats MAUVILLE whole.\p"
-	.string "Me first, kid!$"
+Interstellar_NewMauville_Text_AshGoesNorth:
+	.string "ASH: Anyway! North for me. There's a\n"
+	.string "mountain with a cable car.\p"
+	.string "And it is NOT following me. We just\n"
+	.string "happen to be going the same way.$"
+
+Interstellar_NewMauville_Text_AshGoOn:
+	.string "ASH: This one's yours. I'll keep the\n"
+	.string "PIKACHU off the wires.$"
+
+Interstellar_NewMauville_Text_WattsonRideUp:
+	.string "WATTSON: The lift's still warm. Shall we\n"
+	.string "go up and see?$"
+
+Interstellar_NewMauville_Text_WattsonStays:
+	.string "WATTSON: Look around, then! I'll be\n"
+	.string "listening to nothing. It's lovely.$"
+
+Interstellar_NewMauville_Text_GalacticABeaten:
+	.string "GRUNT: The needle's in the red. It was\n"
+	.string "never in the red with us here.$"
+
+Interstellar_NewMauville_Text_GalacticBBeaten:
+	.string "GRUNT: We sat round it a whole week. We\n"
+	.string "thought it LIKED us.$"
+
+Interstellar_NewMauville_Text_GalacticANight:
+	.string "GRUNT: Night shift. Every hour I write\n"
+	.string "“quiet”.\p"
+	.string "It's the best job I've had in any year.$"
+
+Interstellar_NewMauville_Text_GalacticBNight:
+	.string "GRUNT: There were more of us when we\n"
+	.string "fell. They went for the mountain. They\l"
+	.string "said it looked like home was burning.\p"
+	.string "If you see them, tell them there's\n"
+	.string "soup.$"
 
 Interstellar_NewMauville_Text_GeneratorHowls:
 	.string "The generator howls and swallows.\p"
-	.string "The dials read a number that has\n"
-	.string "no name on this side of the sky.$"
+	.string "The dials read a number that has no\n"
+	.string "name on this side of the sky.$"
 
-Interstellar_NewMauville_EventScript_GalacticA::
-	trainerbattle_single TRAINER_INTERSTELLAR_NM_GALACTIC_A, Interstellar_NewMauville_Text_GalacticAIntro, Interstellar_NewMauville_Text_GalacticADefeat
-	msgbox Interstellar_NewMauville_Text_GalacticAPost, MSGBOX_AUTOCLOSE
-	end
-
-Interstellar_NewMauville_EventScript_GalacticB::
-	trainerbattle_single TRAINER_INTERSTELLAR_NM_GALACTIC_B, Interstellar_NewMauville_Text_GalacticBIntro, Interstellar_NewMauville_Text_GalacticBDefeat
-	msgbox Interstellar_NewMauville_Text_GalacticBPost, MSGBOX_AUTOCLOSE
-	end
-
-Interstellar_NewMauville_Text_GalacticAIntro:
-	.string "This machine drinks the sky.\p"
-	.string "The boss promised us a new world\n"
-	.string "with power like this in it.\p"
-	.string "Nobody said it would HUM.$"
-
-Interstellar_NewMauville_Text_GalacticADefeat:
-	.string "It hums in my teeth now.$"
-
-Interstellar_NewMauville_Text_GalacticAPost:
-	.string "We fell in from… later.\n"
-	.string "A lot later.\p"
-	.string "I keep waiting for orders. The\n"
-	.string "radio only gets weather.$"
-
-Interstellar_NewMauville_Text_GalacticBIntro:
-	.string "Don't touch the dials! He has been\n"
-	.string "reading them like scripture since\l"
-	.string "we landed.\p"
-	.string "If you want past us, prove the new\n"
-	.string "world has room for you.$"
-
-Interstellar_NewMauville_Text_GalacticBDefeat:
-	.string "…Fine. It has room.$"
-
-Interstellar_NewMauville_Text_GalacticBPost:
-	.string "There were others when we fell.\p"
-	.string "They went for the mountain. Said\n"
-	.string "it looked like home was burning.\p"
-	.string "It is not burning. I checked.$"
+Interstellar_NewMauville_Text_GeneratorRests:
+	.string "The generator is cooling down. It\n"
+	.string "ticks, like something settling to\l"
+	.string "sleep.$"

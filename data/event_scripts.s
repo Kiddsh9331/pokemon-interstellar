@@ -804,6 +804,7 @@ gStdScripts_End::
 	.include "data/maps/Interstellar_Bedroom/scripts.inc"
 	.include "data/maps/Interstellar_House1F/scripts.inc"
 	.include "data/maps/Interstellar_PrologueTown/scripts.inc"
+	.include "data/maps/Interstellar_MauvilleLift/scripts.inc"
 	.include "data/maps/ViridianCity_Frlg/scripts.inc"
 	.include "data/maps/PewterCity_Frlg/scripts.inc"
 	.include "data/maps/CeruleanCity_Frlg/scripts.inc"

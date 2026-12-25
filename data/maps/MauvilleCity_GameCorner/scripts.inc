@@ -1,5 +1,10 @@
 MauvilleCity_GameCorner_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, MauvilleCity_GameCorner_OnTransition
 	.byte 0
+
+MauvilleCity_GameCorner_OnTransition:
+	call Interstellar_Mauville_EventScript_IndoorPower
+	end
 
 	@ Game Corner prices
 	.set TM_DOUBLE_TEAM_COINS, 1500
@@ -13,6 +18,7 @@ MauvilleCity_GameCorner_MapScripts::
 	.set COINS_PRICE_500, 10000
 
 MauvilleCity_GameCorner_EventScript_CoinsClerk::
+	goto_if_set FLAG_INTERSTELLAR_MAUVILLE_DARK, MauvilleCity_GameCorner_EventScript_CoinsClerk_Dark
 	lock
 	faceplayer
 	msgbox MauvilleCity_GameCorner_Text_ThisIsMauvilleGameCorner, MSGBOX_DEFAULT
@@ -100,6 +106,7 @@ MauvilleCity_GameCorner_EventScript_NoRoomForCoins::
 	end
 
 MauvilleCity_GameCorner_EventScript_PrizeCornerDolls::
+	goto_if_set FLAG_INTERSTELLAR_MAUVILLE_DARK, MauvilleCity_GameCorner_EventScript_PrizeCornerDolls_Dark
 	lock
 	faceplayer
 	msgbox MauvilleCity_GameCorner_Text_ExchangeCoinsForPrizes, MSGBOX_DEFAULT
@@ -213,6 +220,7 @@ MauvilleCity_GameCorner_EventScript_CancelDollSelect::
 	end
 
 MauvilleCity_GameCorner_EventScript_PrizeCornerTMs::
+	goto_if_set FLAG_INTERSTELLAR_MAUVILLE_DARK, MauvilleCity_GameCorner_EventScript_PrizeCornerTMs_Dark
 	lock
 	faceplayer
 	msgbox MauvilleCity_GameCorner_Text_ExchangeCoinsForPrizes, MSGBOX_DEFAULT
@@ -369,14 +377,17 @@ MauvilleCity_GameCorner_EventScript_CancelTMSelect::
 	end
 
 MauvilleCity_GameCorner_EventScript_Woman2::
+	goto_if_set FLAG_INTERSTELLAR_MAUVILLE_DARK, MauvilleCity_GameCorner_EventScript_Woman2_Dark
 	msgbox MauvilleCity_GameCorner_Text_CoinsAreNeededToPlay, MSGBOX_NPC
 	end
 
 MauvilleCity_GameCorner_EventScript_Gentleman::
+	goto_if_set FLAG_INTERSTELLAR_MAUVILLE_DARK, MauvilleCity_GameCorner_EventScript_Gentleman_Dark
 	msgbox MauvilleCity_GameCorner_Text_RouletteOnlyLuck, MSGBOX_NPC
 	end
 
 MauvilleCity_GameCorner_EventScript_Girl::
+	goto_if_set FLAG_INTERSTELLAR_MAUVILLE_DARK, MauvilleCity_GameCorner_EventScript_Girl_Dark
 	lock
 	faceplayer
 	goto_if_set FLAG_RECEIVED_STARTER_DOLL, MauvilleCity_GameCorner_EventScript_ReceivedStarterDoll
@@ -435,6 +446,7 @@ MauvilleCity_GameCorner_EventScript_ReceivedStarterDoll::
 	end
 
 MauvilleCity_GameCorner_EventScript_PokefanM::
+	goto_if_set FLAG_INTERSTELLAR_MAUVILLE_DARK, MauvilleCity_GameCorner_EventScript_PokefanM_Dark
 	lock
 	faceplayer
 	checkitem ITEM_COIN_CASE
@@ -460,6 +472,7 @@ MauvilleCity_GameCorner_EventScript_PokefanMNormal::
 	end
 
 MauvilleCity_GameCorner_EventScript_OldMan::
+	goto_if_set FLAG_INTERSTELLAR_MAUVILLE_DARK, MauvilleCity_GameCorner_EventScript_OldMan_Dark
 	lock
 	faceplayer
 	msgbox MauvilleCity_GameCorner_Text_RouletteTablesDifferentRates, MSGBOX_DEFAULT
@@ -467,6 +480,7 @@ MauvilleCity_GameCorner_EventScript_OldMan::
 	end
 
 MauvilleCity_GameCorner_EventScript_Cook::
+	goto_if_set FLAG_INTERSTELLAR_MAUVILLE_DARK, MauvilleCity_GameCorner_EventScript_Cook_Dark
 	lock
 	faceplayer
 	msgbox MauvilleCity_GameCorner_Text_EasyToLoseTrackOfTime, MSGBOX_DEFAULT
@@ -474,6 +488,7 @@ MauvilleCity_GameCorner_EventScript_Cook::
 	end
 
 MauvilleCity_GameCorner_EventScript_Man::
+	goto_if_set FLAG_INTERSTELLAR_MAUVILLE_DARK, MauvilleCity_GameCorner_EventScript_Man_Dark
 	lock
 	faceplayer
 	msgbox MauvilleCity_GameCorner_Text_UpTo3CoinsCanBeUsed, MSGBOX_DEFAULT
@@ -488,6 +503,7 @@ MauvilleCity_GameCorner_EventScript_NPCReturnToSlots::
 	end
 
 MauvilleCity_GameCorner_EventScript_Maniac::
+	goto_if_set FLAG_INTERSTELLAR_MAUVILLE_DARK, MauvilleCity_GameCorner_EventScript_Maniac_Dark
 	lock
 	faceplayer
 	msgbox MauvilleCity_GameCorner_Text_DifficultToStopOn7, MSGBOX_DEFAULT
@@ -495,6 +511,7 @@ MauvilleCity_GameCorner_EventScript_Maniac::
 	end
 
 MauvilleCity_GameCorner_EventScript_Woman::
+	goto_if_set FLAG_INTERSTELLAR_MAUVILLE_DARK, MauvilleCity_GameCorner_EventScript_Woman_Dark
 	lock
 	faceplayer
 	msgbox MauvilleCity_GameCorner_Text_HeresSomeSlotsInfo, MSGBOX_DEFAULT
@@ -502,6 +519,7 @@ MauvilleCity_GameCorner_EventScript_Woman::
 	end
 
 MauvilleCity_GameCorner_EventScript_SlotMachine0::
+	goto_if_set FLAG_INTERSTELLAR_MAUVILLE_DARK, MauvilleCity_GameCorner_EventScript_NoPower
 	lockall
 	checkitem ITEM_COIN_CASE
 	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoCoinCase
@@ -512,6 +530,7 @@ MauvilleCity_GameCorner_EventScript_SlotMachine0::
 	end
 
 MauvilleCity_GameCorner_EventScript_SlotMachine1::
+	goto_if_set FLAG_INTERSTELLAR_MAUVILLE_DARK, MauvilleCity_GameCorner_EventScript_NoPower
 	lockall
 	checkitem ITEM_COIN_CASE
 	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoCoinCase
@@ -522,6 +541,7 @@ MauvilleCity_GameCorner_EventScript_SlotMachine1::
 	end
 
 MauvilleCity_GameCorner_EventScript_SlotMachine2::
+	goto_if_set FLAG_INTERSTELLAR_MAUVILLE_DARK, MauvilleCity_GameCorner_EventScript_NoPower
 	lockall
 	checkitem ITEM_COIN_CASE
 	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoCoinCase
@@ -532,6 +552,7 @@ MauvilleCity_GameCorner_EventScript_SlotMachine2::
 	end
 
 MauvilleCity_GameCorner_EventScript_SlotMachine3::
+	goto_if_set FLAG_INTERSTELLAR_MAUVILLE_DARK, MauvilleCity_GameCorner_EventScript_NoPower
 	lockall
 	checkitem ITEM_COIN_CASE
 	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoCoinCase
@@ -542,6 +563,7 @@ MauvilleCity_GameCorner_EventScript_SlotMachine3::
 	end
 
 MauvilleCity_GameCorner_EventScript_SlotMachine4::
+	goto_if_set FLAG_INTERSTELLAR_MAUVILLE_DARK, MauvilleCity_GameCorner_EventScript_NoPower
 	lockall
 	checkitem ITEM_COIN_CASE
 	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoCoinCase
@@ -552,6 +574,7 @@ MauvilleCity_GameCorner_EventScript_SlotMachine4::
 	end
 
 MauvilleCity_GameCorner_EventScript_SlotMachine5::
+	goto_if_set FLAG_INTERSTELLAR_MAUVILLE_DARK, MauvilleCity_GameCorner_EventScript_NoPower
 	lockall
 	checkitem ITEM_COIN_CASE
 	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoCoinCase
@@ -562,6 +585,7 @@ MauvilleCity_GameCorner_EventScript_SlotMachine5::
 	end
 
 MauvilleCity_GameCorner_EventScript_SlotMachine6::
+	goto_if_set FLAG_INTERSTELLAR_MAUVILLE_DARK, MauvilleCity_GameCorner_EventScript_NoPower
 	lockall
 	checkitem ITEM_COIN_CASE
 	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoCoinCase
@@ -572,6 +596,7 @@ MauvilleCity_GameCorner_EventScript_SlotMachine6::
 	end
 
 MauvilleCity_GameCorner_EventScript_SlotMachine7::
+	goto_if_set FLAG_INTERSTELLAR_MAUVILLE_DARK, MauvilleCity_GameCorner_EventScript_NoPower
 	lockall
 	checkitem ITEM_COIN_CASE
 	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoCoinCase
@@ -582,6 +607,7 @@ MauvilleCity_GameCorner_EventScript_SlotMachine7::
 	end
 
 MauvilleCity_GameCorner_EventScript_SlotMachine8::
+	goto_if_set FLAG_INTERSTELLAR_MAUVILLE_DARK, MauvilleCity_GameCorner_EventScript_NoPower
 	lockall
 	checkitem ITEM_COIN_CASE
 	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoCoinCase
@@ -592,6 +618,7 @@ MauvilleCity_GameCorner_EventScript_SlotMachine8::
 	end
 
 MauvilleCity_GameCorner_EventScript_SlotMachine9::
+	goto_if_set FLAG_INTERSTELLAR_MAUVILLE_DARK, MauvilleCity_GameCorner_EventScript_NoPower
 	lockall
 	checkitem ITEM_COIN_CASE
 	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoCoinCase
@@ -602,6 +629,7 @@ MauvilleCity_GameCorner_EventScript_SlotMachine9::
 	end
 
 MauvilleCity_GameCorner_EventScript_SlotMachine10::
+	goto_if_set FLAG_INTERSTELLAR_MAUVILLE_DARK, MauvilleCity_GameCorner_EventScript_NoPower
 	lockall
 	checkitem ITEM_COIN_CASE
 	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoCoinCase
@@ -612,6 +640,7 @@ MauvilleCity_GameCorner_EventScript_SlotMachine10::
 	end
 
 MauvilleCity_GameCorner_EventScript_SlotMachine11::
+	goto_if_set FLAG_INTERSTELLAR_MAUVILLE_DARK, MauvilleCity_GameCorner_EventScript_NoPower
 	lockall
 	checkitem ITEM_COIN_CASE
 	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoCoinCase
@@ -777,3 +806,110 @@ MauvilleCity_GameCorner_Text_CantPlayWithNoCoinCase:
 	.string "You can't play if you don't have\n"
 	.string "a COIN CASE.$"
 
+MauvilleCity_GameCorner_EventScript_Woman2_Dark::
+	msgbox MauvilleCity_GameCorner_EventScript_Woman2_DarkText, MSGBOX_NPC
+	end
+
+MauvilleCity_GameCorner_EventScript_Woman2_DarkText:
+	.string "The reels stopped halfway. Two sevens\n"
+	.string "and half a cherry.\p"
+	.string "I'm not leaving till I know.$"
+
+MauvilleCity_GameCorner_EventScript_Gentleman_Dark::
+	msgbox MauvilleCity_GameCorner_EventScript_Gentleman_DarkText, MSGBOX_NPC
+	end
+
+MauvilleCity_GameCorner_EventScript_Gentleman_DarkText:
+	.string "The ball is still rolling. I can hear it.\p"
+	.string "I bet on black. Naturally.$"
+
+MauvilleCity_GameCorner_EventScript_CoinsClerk_Dark::
+	msgbox MauvilleCity_GameCorner_EventScript_CoinsClerk_DarkText, MSGBOX_NPC
+	end
+
+MauvilleCity_GameCorner_EventScript_CoinsClerk_DarkText:
+	.string "Sorry, no coins and no prizes till the\n"
+	.string "lamps come back.\p"
+	.string "The machines eat what WATTSON makes.\n"
+	.string "Tonight they go hungry.$"
+
+MauvilleCity_GameCorner_EventScript_PrizeCornerDolls_Dark::
+	msgbox MauvilleCity_GameCorner_EventScript_PrizeCornerDolls_DarkText, MSGBOX_NPC
+	end
+
+MauvilleCity_GameCorner_EventScript_PrizeCornerDolls_DarkText:
+	.string "The prize counter is closed. I can't\n"
+	.string "tell the dolls apart in the dark.$"
+
+MauvilleCity_GameCorner_EventScript_Girl_Dark::
+	msgbox MauvilleCity_GameCorner_EventScript_Girl_DarkText, MSGBOX_NPC
+	end
+
+MauvilleCity_GameCorner_EventScript_Girl_DarkText:
+	.string "All the dolls are looking at me.$"
+
+MauvilleCity_GameCorner_EventScript_PokefanM_Dark::
+	msgbox MauvilleCity_GameCorner_EventScript_PokefanM_DarkText, MSGBOX_NPC
+	end
+
+MauvilleCity_GameCorner_EventScript_PokefanM_DarkText:
+	.string "It's so quiet. I never knew this room\n"
+	.string "had a clock.$"
+
+MauvilleCity_GameCorner_EventScript_OldMan_Dark::
+	msgbox MauvilleCity_GameCorner_EventScript_OldMan_DarkText, MSGBOX_NPC
+	end
+
+MauvilleCity_GameCorner_EventScript_OldMan_DarkText:
+	.string "Sixty years I've waited for this place\n"
+	.string "to be quiet.\p"
+	.string "…I don't care for it.$"
+
+MauvilleCity_GameCorner_EventScript_Cook_Dark::
+	msgbox MauvilleCity_GameCorner_EventScript_Cook_DarkText, MSGBOX_NPC
+	end
+
+MauvilleCity_GameCorner_EventScript_Cook_DarkText:
+	.string "The kitchen's cold. I'm making\n"
+	.string "sandwiches for the GYM. They crank, I\l"
+	.string "butter.$"
+
+MauvilleCity_GameCorner_EventScript_PrizeCornerTMs_Dark::
+	msgbox MauvilleCity_GameCorner_EventScript_PrizeCornerTMs_DarkText, MSGBOX_NPC
+	end
+
+MauvilleCity_GameCorner_EventScript_PrizeCornerTMs_DarkText:
+	.string "The prize counter is closed. The TMs\n"
+	.string "would read themselves out loud, the\l"
+	.string "way the power's been.$"
+
+MauvilleCity_GameCorner_EventScript_Man_Dark::
+	msgbox MauvilleCity_GameCorner_EventScript_Man_DarkText, MSGBOX_NPC
+	end
+
+MauvilleCity_GameCorner_EventScript_Man_DarkText:
+	.string "I was ONE cherry away.$"
+
+MauvilleCity_GameCorner_EventScript_Maniac_Dark::
+	msgbox MauvilleCity_GameCorner_EventScript_Maniac_DarkText, MSGBOX_NPC
+	end
+
+MauvilleCity_GameCorner_EventScript_Maniac_DarkText:
+	.string "The machine owes me. It KNOWS it owes\n"
+	.string "me.$"
+
+MauvilleCity_GameCorner_EventScript_Woman_Dark::
+	msgbox MauvilleCity_GameCorner_EventScript_Woman_DarkText, MSGBOX_NPC
+	end
+
+MauvilleCity_GameCorner_EventScript_Woman_DarkText:
+	.string "I came in for five minutes. It was still\n"
+	.string "light.$"
+
+MauvilleCity_GameCorner_EventScript_NoPower::
+	msgbox MauvilleCity_GameCorner_Text_NoPower, MSGBOX_SIGN
+	end
+
+MauvilleCity_GameCorner_Text_NoPower:
+	.string "No power. The machine sits there with\n"
+	.string "its mouth open.$"

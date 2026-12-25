@@ -129,7 +129,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "MauvilleCity_EventScript_Wattson",
+      "script": "0x0",
       "flag": "FLAG_HIDE_MAUVILLE_CITY_WATTSON"
     },
     {
@@ -222,6 +222,58 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Interstellar_EventScript_SceneryMon",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_LIGHT_SPRITE",
+      "x": 22,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "0x0",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_LIGHT_SPRITE",
+      "x": 23,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "0x0",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_LIGHT_SPRITE",
+      "x": 20,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "5",
+      "script": "0x0",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_LIGHT_SPRITE",
+      "x": 37,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "5",
+      "script": "0x0",
       "flag": "0"
     }
   ],
@@ -339,6 +391,87 @@
       "var": "VAR_TEMP_D",
       "var_value": "0",
       "script": "Interstellar_EventScript_RiftVeilEast"
+    },
+    {
+      "type": "trigger",
+      "x": 15,
+      "y": 17,
+      "elevation": 3,
+      "var": "VAR_TEMP_E",
+      "var_value": "1",
+      "script": "Interstellar_Mauville_EventScript_LightsDip"
+    },
+    {
+      "type": "trigger",
+      "x": 16,
+      "y": 17,
+      "elevation": 3,
+      "var": "VAR_TEMP_E",
+      "var_value": "1",
+      "script": "Interstellar_Mauville_EventScript_LightsDip"
+    },
+    {
+      "type": "trigger",
+      "x": 17,
+      "y": 17,
+      "elevation": 3,
+      "var": "VAR_TEMP_E",
+      "var_value": "1",
+      "script": "Interstellar_Mauville_EventScript_LightsDip"
+    },
+    {
+      "type": "trigger",
+      "x": 18,
+      "y": 17,
+      "elevation": 3,
+      "var": "VAR_TEMP_E",
+      "var_value": "1",
+      "script": "Interstellar_Mauville_EventScript_LightsDip"
+    },
+    {
+      "type": "trigger",
+      "x": 26,
+      "y": 11,
+      "elevation": 3,
+      "var": "VAR_TEMP_A",
+      "var_value": "2",
+      "script": "Interstellar_Mauville_EventScript_PowerFails"
+    },
+    {
+      "type": "trigger",
+      "x": 27,
+      "y": 11,
+      "elevation": 3,
+      "var": "VAR_TEMP_A",
+      "var_value": "2",
+      "script": "Interstellar_Mauville_EventScript_PowerFails"
+    },
+    {
+      "type": "trigger",
+      "x": 28,
+      "y": 11,
+      "elevation": 3,
+      "var": "VAR_TEMP_A",
+      "var_value": "2",
+      "script": "Interstellar_Mauville_EventScript_PowerFails"
+    },
+    {
+      "type": "trigger",
+      "x": 29,
+      "y": 11,
+      "elevation": 3,
+      "var": "VAR_TEMP_A",
+      "var_value": "2",
+      "script": "Interstellar_Mauville_EventScript_PowerFails"
+    },
+    {
+      "type": "trigger",
+      "x": 30,
+      "y": 11,
+      "elevation": 3,
+      "var": "VAR_TEMP_A",
+      "var_value": "2",
+      "script": "Interstellar_Mauville_EventScript_PowerFails"
     }
   ],
   "bg_events": [

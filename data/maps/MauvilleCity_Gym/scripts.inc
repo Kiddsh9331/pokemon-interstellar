@@ -1,152 +1,253 @@
 MauvilleCity_Gym_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, MauvilleCity_Gym_OnTransition
 	map_script MAP_SCRIPT_ON_LOAD, MauvilleCity_Gym_OnLoad
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, MauvilleCity_Gym_OnFrame
 	.byte 0
 
+@ Interstellar: during the blackout (state 9) nobody battles for a badge here.
+@ The gym's trainers are the city's battery: three of them crank dynamos, two
+@ check whoever wants to go down, and WATTSON waits on the service lift. The
+@ DYNAMO BADGE is won at the generator in NEW MAUVILLE. The electric barriers
+@ are gone from the layout for good.
+MauvilleCity_Gym_OnTransition:
+	setvar VAR_TEMP_B, 1
+	setvar VAR_TEMP_A, 0
+	call_if_eq VAR_INTERSTELLAR_STATE, 9, Interstellar_MauvilleGym_EventScript_DarkIfUnseen
+	call Interstellar_Mauville_EventScript_IndoorPower
+	call_if_lt VAR_INTERSTELLAR_STATE, 12, Interstellar_MauvilleGym_EventScript_ArmLift
+	clearflag FLAG_HIDE_MAUVILLE_GYM_WATTSON
+	call_if_eq VAR_INTERSTELLAR_STATE, 10, Interstellar_MauvilleGym_EventScript_WattsonIsBelow
+	call_if_eq VAR_INTERSTELLAR_STATE, 11, Interstellar_MauvilleGym_EventScript_WattsonIsBelow
+	call_if_ge VAR_INTERSTELLAR_STATE, 12, Interstellar_MauvilleGym_EventScript_CrewAtRest
+	call_if_eq VAR_INTERSTELLAR_MAUVILLE_SCENE, 13, Interstellar_MauvilleGym_EventScript_CrewComesRunning
+	end
+
+@ The lift is coming up: the crew waits just out of sight, below the platform.
+Interstellar_MauvilleGym_EventScript_CrewComesRunning::
+	setobjectxyperm 2, 5, 9
+	setobjectxyperm 3, 4, 9
+	setobjectxyperm 5, 4, 10
+	setobjectxyperm 7, 5, 10
+	setobjectmovementtype 2, MOVEMENT_TYPE_FACE_UP
+	setobjectmovementtype 3, MOVEMENT_TYPE_FACE_UP
+	setobjectmovementtype 5, MOVEMENT_TYPE_FACE_UP
+	setobjectmovementtype 7, MOVEMENT_TYPE_FACE_UP
+	return
+
+@ Someone who slipped past the scene in the street, or an older save.
+Interstellar_MauvilleGym_EventScript_DarkIfUnseen::
+	setflag FLAG_INTERSTELLAR_MAUVILLE_BLACKOUT_SEEN
+	setflag FLAG_INTERSTELLAR_MAUVILLE_DARK
+	return
+
+Interstellar_MauvilleGym_EventScript_ArmLift::
+	setvar VAR_TEMP_A, 1
+	return
+
+Interstellar_MauvilleGym_EventScript_WattsonIsBelow::
+	setflag FLAG_HIDE_MAUVILLE_GYM_WATTSON
+	return
+
+Interstellar_MauvilleGym_EventScript_CrewAtRest::
+	setweather WEATHER_NONE
+	setobjectmovementtype 3, MOVEMENT_TYPE_LOOK_AROUND
+	setobjectmovementtype 5, MOVEMENT_TYPE_LOOK_AROUND
+	setobjectmovementtype 7, MOVEMENT_TYPE_LOOK_AROUND
+	return
+
 MauvilleCity_Gym_OnLoad:
-	goto_if_set FLAG_DEFEATED_MAUVILLE_GYM, MauvilleCity_Gym_EventScript_DeactivatePuzzle
-	switch VAR_MAUVILLE_GYM_STATE
-	case 0, MauvilleCity_Gym_EventScript_UpdateBarriers
-	case 1, MauvilleCity_Gym_EventScript_Switch1Pressed
-	case 2, MauvilleCity_Gym_EventScript_Switch2Pressed
-	case 3, MauvilleCity_Gym_EventScript_Switch3Pressed
-	case 4, MauvilleCity_Gym_EventScript_Switch4Pressed
+	call_if_lt VAR_INTERSTELLAR_STATE, 12, Interstellar_Mauville_EventScript_LayCable
 	end
 
-MauvilleCity_Gym_EventScript_UpdateBarriers::
-	goto_if_set FLAG_MAUVILLE_GYM_BARRIERS_STATE, MauvilleCity_Gym_EventScript_SetAltBarriers
+MauvilleCity_Gym_OnFrame:
+	map_script_2 VAR_TEMP_B, 0, Interstellar_MauvilleGym_EventScript_Reload
+	map_script_2 VAR_INTERSTELLAR_MAUVILLE_SCENE, 13, Interstellar_MauvilleGym_EventScript_BackUp
+	.2byte 0
+
+@ See Interstellar_Mauville_EventScript_ReloadCity.
+Interstellar_MauvilleGym_EventScript_Reload::
+	lockall
+	getplayerxy VAR_0x8004, VAR_0x8005
+	warpsilent MAP_MAUVILLE_CITY_GYM, VAR_0x8004, VAR_0x8005
+	waitstate
+	releaseall
 	end
 
-MauvilleCity_Gym_EventScript_SetAltBarriers::
-	setmetatile 3, 11, METATILE_MauvilleGym_RedBeamV1_On, TRUE
-	setmetatile 3, 12, METATILE_MauvilleGym_RedBeamV2_On, TRUE
-	setmetatile 3, 13, METATILE_MauvilleGym_PoleTop_On, TRUE
-	setmetatile 4, 10, METATILE_MauvilleGym_RedBeamH1_On, FALSE
-	setmetatile 5, 10, METATILE_MauvilleGym_RedBeamH2_On, FALSE
-	setmetatile 4, 11, METATILE_MauvilleGym_RedBeamH3_On, TRUE
-	setmetatile 5, 11, METATILE_MauvilleGym_RedBeamH4_On, TRUE
-	setmetatile 7, 10, METATILE_MauvilleGym_RedBeamH1_On, FALSE
-	setmetatile 8, 10, METATILE_MauvilleGym_RedBeamH2_On, FALSE
-	setmetatile 7, 11, METATILE_MauvilleGym_RedBeamH3_On, TRUE
-	setmetatile 8, 11, METATILE_MauvilleGym_RedBeamH4_On, TRUE
-	setmetatile 4, 13, METATILE_MauvilleGym_GreenBeamH1_Off, FALSE
-	setmetatile 5, 13, METATILE_MauvilleGym_GreenBeamH2_Off, FALSE
-	setmetatile 4, 14, METATILE_MauvilleGym_GreenBeamH3_Off, FALSE
-	setmetatile 5, 14, METATILE_MauvilleGym_GreenBeamH4_Off, FALSE
-	setmetatile 1, 10, METATILE_MauvilleGym_GreenBeamH1_Off, FALSE
-	setmetatile 2, 10, METATILE_MauvilleGym_GreenBeamH2_Off, FALSE
-	setmetatile 1, 11, METATILE_MauvilleGym_GreenBeamH3_Off, FALSE
-	setmetatile 2, 11, METATILE_MauvilleGym_GreenBeamH4_Off, FALSE
-	setmetatile 6, 8, METATILE_MauvilleGym_PoleBottom_On, TRUE
-	setmetatile 6, 9, METATILE_MauvilleGym_FloorTile, FALSE
-	setmetatile 6, 10, METATILE_MauvilleGym_PoleTop_Off, FALSE
-	setmetatile 4, 6, METATILE_MauvilleGym_GreenBeamH1_Off, FALSE
-	setmetatile 5, 6, METATILE_MauvilleGym_GreenBeamH2_Off, FALSE
-	setmetatile 4, 7, METATILE_MauvilleGym_GreenBeamH3_Off, FALSE
-	setmetatile 5, 7, METATILE_MauvilleGym_GreenBeamH4_Off, FALSE
+@ WATTSON's platform is the service lift.
+Interstellar_MauvilleGym_EventScript_LiftPlate::
+	lockall
+	goto_if_ge VAR_INTERSTELLAR_STATE, 10, Interstellar_MauvilleGym_EventScript_RideAlone
+	goto Interstellar_MauvilleGym_EventScript_WattsonReady
+
+Interstellar_MauvilleGym_EventScript_WattsonReady::
+	applymovement 1, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	call_if_unset FLAG_INTERSTELLAR_MAUVILLE_LIFT_OPEN, Interstellar_MauvilleGym_EventScript_WattsonExplains
+	msgbox Interstellar_MauvilleGym_Text_Ready, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Interstellar_MauvilleGym_EventScript_RideWithWattson
+	msgbox Interstellar_MauvilleGym_Text_NotReady, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, Common_Movement_WalkDown
+	waitmovement 0
+	releaseall
 	end
 
-MauvilleCity_Gym_EventScript_Switch1Pressed::
-	setvar VAR_0x8004, 0
-	special MauvilleGymPressSwitch
-	goto MauvilleCity_Gym_EventScript_UpdateBarriers
+Interstellar_MauvilleGym_EventScript_WattsonExplains::
+	msgbox Interstellar_MauvilleGym_Text_WattsonExplains, MSGBOX_DEFAULT
+	setflag FLAG_INTERSTELLAR_MAUVILLE_LIFT_OPEN
+	return
+
+Interstellar_MauvilleGym_EventScript_RideWithWattson::
+	msgbox Interstellar_MauvilleGym_Text_HoldOn, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_INTERSTELLAR_STATE, 10
+	setvar VAR_INTERSTELLAR_MAUVILLE_SCENE, 1
+	goto Interstellar_MauvilleGym_EventScript_LiftDrops
+
+Interstellar_MauvilleGym_EventScript_RideAlone::
+	msgbox Interstellar_MauvilleGym_Text_RideDown, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Interstellar_MauvilleGym_EventScript_RideAloneNow
+	closemessage
+	releaseall
 	end
 
-MauvilleCity_Gym_EventScript_Switch2Pressed::
-	setvar VAR_0x8004, 1
-	special MauvilleGymPressSwitch
-	goto MauvilleCity_Gym_EventScript_UpdateBarriers
-	end
+Interstellar_MauvilleGym_EventScript_RideAloneNow::
+	closemessage
+	setvar VAR_INTERSTELLAR_MAUVILLE_SCENE, 2
+	goto Interstellar_MauvilleGym_EventScript_LiftDrops
 
-MauvilleCity_Gym_EventScript_Switch3Pressed::
+Interstellar_MauvilleGym_EventScript_LiftDrops::
+	playse SE_SWITCH
+	delay 20
 	setvar VAR_0x8004, 2
-	special MauvilleGymPressSwitch
-	goto MauvilleCity_Gym_EventScript_UpdateBarriers
+	setvar VAR_0x8005, 0
+	setvar VAR_0x8006, 6
+	setvar VAR_0x8007, 4
+	playse SE_ELEVATOR
+	special ShakeCamera
+	waitstate
+	warpsilent MAP_INTERSTELLAR_MAUVILLE_LIFT, 6, 5
+	waitstate
+	releaseall
 	end
 
-MauvilleCity_Gym_EventScript_Switch4Pressed::
-	setvar VAR_0x8004, 3
-	special MauvilleGymPressSwitch
-	goto MauvilleCity_Gym_EventScript_UpdateBarriers
+@ Back up with the badge.
+Interstellar_MauvilleGym_EventScript_BackUp::
+	lockall
+	setvar VAR_INTERSTELLAR_MAUVILLE_SCENE, 0
+	delay 20
+	special SpawnCameraObject
+	applymovement LOCALID_CAMERA, Interstellar_MauvilleGym_Movement_CameraToCrew
+	applymovement 2, Interstellar_MauvilleGym_Movement_ShawnRunsUp
+	applymovement 3, Interstellar_MauvilleGym_Movement_VivianRunsUp
+	applymovement 5, Interstellar_MauvilleGym_Movement_KirkRunsUp
+	applymovement 7, Interstellar_MauvilleGym_Movement_AngeloRunsUp
+	waitmovement 0
+	playse SE_APPLAUSE
+	applymovement 2, Interstellar_Mauville_Movement_Cheer
+	applymovement 3, Interstellar_Mauville_Movement_Cheer
+	applymovement 5, Interstellar_Mauville_Movement_Cheer
+	applymovement 7, Interstellar_Mauville_Movement_Cheer
+	waitmovement 0
+	msgbox Interstellar_MauvilleGym_Text_CrewCheers, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_CAMERA, Interstellar_MauvilleGym_Movement_CameraBack
+	applymovement 5, Interstellar_MauvilleGym_Movement_KirkGoes
+	applymovement 7, Interstellar_MauvilleGym_Movement_AngeloGoes
+	waitmovement 0
+	special RemoveCameraObject
+	applymovement 1, Common_Movement_WalkInPlaceFasterLeft
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
+	waitmovement 0
+	msgbox Interstellar_MauvilleGym_Text_WattsonOnToFlannery, MSGBOX_DEFAULT
+	closemessage
+	releaseall
 	end
 
-MauvilleCity_Gym_EventScript_DeactivatePuzzle::
-	special MauvilleGymDeactivatePuzzle
-	end
+Interstellar_MauvilleGym_Movement_CameraToCrew:
+	walk_slow_down
+	walk_slow_down
+	step_end
 
-@ Interstellar: the DYNAMO BADGE is not won on this floor. WATTSON sends the
-@ challenger down into NEW MAUVILLE and takes the battle there; the gym keeps
-@ its trainers, its puzzle, and (afterwards) the vanilla rematch flow.
+Interstellar_MauvilleGym_Movement_CameraBack:
+	walk_up
+	walk_up
+	step_end
+
+Interstellar_MauvilleGym_Movement_ShawnRunsUp:
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_right
+	walk_in_place_faster_up
+	step_end
+
+Interstellar_MauvilleGym_Movement_VivianRunsUp:
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_left
+	walk_in_place_faster_up
+	step_end
+
+Interstellar_MauvilleGym_Movement_KirkRunsUp:
+	delay_16
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+Interstellar_MauvilleGym_Movement_AngeloRunsUp:
+	delay_16
+	delay_8
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+@ Out of the aisle again, it is only two tiles wide.
+Interstellar_MauvilleGym_Movement_KirkGoes:
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_left
+	walk_left
+	walk_in_place_faster_right
+	step_end
+
+Interstellar_MauvilleGym_Movement_AngeloGoes:
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_right
+	walk_right
+	walk_in_place_faster_left
+	step_end
+
 MauvilleCity_Gym_EventScript_Wattson::
-	goto_if_unset FLAG_BADGE03_GET, Interstellar_MauvilleGym_EventScript_WattsonSendOff
-	trainerbattle_single TRAINER_LEADER_WATTSON, MauvilleCity_Gym_Text_WattsonIntro, MauvilleCity_Gym_Text_WattsonDefeat, MauvilleCity_Gym_EventScript_WattsonDefeated, NO_MUSIC
+	lock
+	faceplayer
+	goto_if_lt VAR_INTERSTELLAR_STATE, 12, Interstellar_MauvilleGym_EventScript_WattsonReady
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, MauvilleCity_Gym_EventScript_WattsonRematch
 	goto_if_unset FLAG_RECEIVED_TM_SHOCK_WAVE, MauvilleCity_Gym_EventScript_GiveShockWave2
-	goto_if_set FLAG_INTERSTELLAR_NM_GENERATOR_OFF, MauvilleCity_Gym_EventScript_CompletedNewMauville
+	goto_if_unset FLAG_BADGE04_GET, Interstellar_MauvilleGym_EventScript_WattsonPointsOn
 	msgbox MauvilleCity_Gym_Text_WattsonPostBattle, MSGBOX_DEFAULT
 	release
 	end
 
-Interstellar_MauvilleGym_EventScript_WattsonSendOff::
-	lock
-	faceplayer
-	msgbox Interstellar_MauvilleGym_Text_WattsonSendOff, MSGBOX_DEFAULT
-	closemessage
-	setvar VAR_INTERSTELLAR_STATE, 10
-	clearflag FLAG_INTERSTELLAR_HIDE_NEWMAUVILLE_WATTSON
-	setflag FLAG_HIDE_MAUVILLE_GYM_WATTSON
-	playse SE_EXIT
-	fadescreenswapbuffers FADE_TO_BLACK
-	removeobject VAR_LAST_TALKED
-	fadescreenswapbuffers FADE_FROM_BLACK
-	msgbox Interstellar_MauvilleGym_Text_WattsonAlreadyGone, MSGBOX_DEFAULT
-	release
-	end
-
-Interstellar_MauvilleGym_Text_WattsonSendOff:
-	.string "WATTSON: WAHAHAHA! A challenger!\p"
-	.string "Half of HOENN sits in the dark,\n"
-	.string "and someone walks in asking for\l"
-	.string "MY badge!\p"
-	.string "I like it. But listen, kid.\p"
-	.string "NEW MAUVILLE is drinking the rift\n"
-	.string "like it is free electricity.\p"
-	.string "The old generator howls all night.\n"
-	.string "My grid is one surge from black.\p"
-	.string "And I have SQUATTERS. Two of them,\n"
-	.string "in uniforms I do not know, camped\l"
-	.string "on my generator like a campfire.\p"
-	.string "They say they fell out of the sky.\n"
-	.string "Maybe they did.\p"
-	.string "The DYNAMO BADGE is not on this\n"
-	.string "floor today. It is down THERE.\p"
-	.string "ROUTE 110, the rock island off the\n"
-	.string "east shore, at its north end.\p"
-	.string "Go under the CYCLING ROAD and up\n"
-	.string "that side.\p"
-	.string "The channel to it drained the night\n"
-	.string "the sky broke. Walk the sand.\p"
-	.string "I will tell the door to expect you.\p"
-	.string "Meet me in the humming dark!$"
-
-Interstellar_MauvilleGym_Text_WattsonAlreadyGone:
-	.string "The gym hums along without him.\p"
-	.string "On the floor: a coffee mug,\n"
-	.string "still warm.$"
-
-MauvilleCity_Gym_EventScript_WattsonDefeated::
-	message MauvilleCity_Gym_Text_ReceivedDynamoBadge
-	waitmessage
-	call Common_EventScript_PlayGymBadgeFanfare
-	msgbox MauvilleCity_Gym_Text_ExplainDynamoBadgeTakeThis, MSGBOX_DEFAULT
-	setflag FLAG_DEFEATED_MAUVILLE_GYM
-	setflag FLAG_BADGE03_GET
-	setvar VAR_0x8008, 3
-	call Common_EventScript_SetGymTrainers
-	special MauvilleGymDeactivatePuzzle
-	special DrawWholeMapView
-	playse SE_UNLOCK
-	call MauvilleCity_Gym_EventScript_GiveShockWave
+Interstellar_MauvilleGym_EventScript_WattsonPointsOn::
+	msgbox Interstellar_MauvilleGym_Text_WattsonPointsOn, MSGBOX_DEFAULT
 	release
 	end
 
@@ -165,112 +266,9 @@ MauvilleCity_Gym_EventScript_GiveShockWave::
 	setflag FLAG_RECEIVED_TM_SHOCK_WAVE
 	return
 
-MauvilleCity_Gym_EventScript_CompletedNewMauville::
-	msgbox MauvilleCity_Gym_Text_WattsonGoForthAndEndeavor, MSGBOX_DEFAULT
-	release
-	end
-
 MauvilleCity_Gym_EventScript_WattsonRematch::
 	trainerbattle_rematch_double TRAINER_LEADER_WATTSON, MauvilleCity_Gym_Text_WattsonPreRematch, MauvilleCity_Gym_Text_WattsonRematchDefeat, MauvilleCity_Gym_Text_WattsonRematchNeedTwoMons
 	msgbox MauvilleCity_Gym_Text_WattsonPostRematch, MSGBOX_AUTOCLOSE
-	end
-
-MauvilleCity_Gym_EventScript_Switch1::
-	lockall
-	goto_if_set FLAG_DEFEATED_MAUVILLE_GYM, MauvilleCity_Gym_EventScript_SwitchDoNothing
-	goto_if_eq VAR_MAUVILLE_GYM_STATE, 1, MauvilleCity_Gym_EventScript_SwitchDoNothing
-	setvar VAR_MAUVILLE_GYM_STATE, 1
-	setvar VAR_0x8004, 0
-	goto MauvilleCity_Gym_EventScript_PressFloorSwitch
-	end
-
-MauvilleCity_Gym_EventScript_Switch2::
-	lockall
-	goto_if_set FLAG_DEFEATED_MAUVILLE_GYM, MauvilleCity_Gym_EventScript_SwitchDoNothing
-	goto_if_eq VAR_MAUVILLE_GYM_STATE, 2, MauvilleCity_Gym_EventScript_SwitchDoNothing
-	setvar VAR_MAUVILLE_GYM_STATE, 2
-	setvar VAR_0x8004, 1
-	goto MauvilleCity_Gym_EventScript_PressFloorSwitch
-	end
-
-MauvilleCity_Gym_EventScript_Switch3::
-	lockall
-	goto_if_set FLAG_DEFEATED_MAUVILLE_GYM, MauvilleCity_Gym_EventScript_SwitchDoNothing
-	goto_if_eq VAR_MAUVILLE_GYM_STATE, 3, MauvilleCity_Gym_EventScript_SwitchDoNothing
-	setvar VAR_MAUVILLE_GYM_STATE, 3
-	setvar VAR_0x8004, 2
-	goto MauvilleCity_Gym_EventScript_PressFloorSwitch
-	end
-
-MauvilleCity_Gym_EventScript_Switch4::
-	lockall
-	goto_if_set FLAG_DEFEATED_MAUVILLE_GYM, MauvilleCity_Gym_EventScript_SwitchDoNothing
-	goto_if_eq VAR_MAUVILLE_GYM_STATE, 4, MauvilleCity_Gym_EventScript_SwitchDoNothing
-	setvar VAR_MAUVILLE_GYM_STATE, 4
-	setvar VAR_0x8004, 3
-	goto MauvilleCity_Gym_EventScript_PressFloorSwitch
-	end
-
-MauvilleCity_Gym_EventScript_PressFloorSwitch::
-	special MauvilleGymSetDefaultBarriers
-	special MauvilleGymPressSwitch
-	special DrawWholeMapView
-	playse SE_UNLOCK
-	goto_if_set FLAG_MAUVILLE_GYM_BARRIERS_STATE, MauvilleCity_Gym_EventScript_ClearBarriersAltState
-	goto_if_unset FLAG_MAUVILLE_GYM_BARRIERS_STATE, MauvilleCity_Gym_EventScript_SetBarriersAltState
-	releaseall
-	end
-
-MauvilleCity_Gym_EventScript_SwitchDoNothing::
-	releaseall
-	end
-
-MauvilleCity_Gym_EventScript_SetBarriersAltState::
-	setflag FLAG_MAUVILLE_GYM_BARRIERS_STATE
-	releaseall
-	end
-
-MauvilleCity_Gym_EventScript_ClearBarriersAltState::
-	clearflag FLAG_MAUVILLE_GYM_BARRIERS_STATE
-	releaseall
-	end
-
-MauvilleCity_Gym_EventScript_Kirk::
-	trainerbattle_single TRAINER_INTERSTELLAR_GYM_KIRK, MauvilleCity_Gym_Text_KirkIntro, MauvilleCity_Gym_Text_KirkDefeat
-	msgbox MauvilleCity_Gym_Text_KirkPostBattle, MSGBOX_AUTOCLOSE
-	end
-
-MauvilleCity_Gym_EventScript_Shawn::
-	trainerbattle_single TRAINER_INTERSTELLAR_GYM_SHAWN, MauvilleCity_Gym_Text_ShawnIntro, MauvilleCity_Gym_Text_ShawnDefeat
-	msgbox MauvilleCity_Gym_Text_ShawnPostBattle, MSGBOX_AUTOCLOSE
-	end
-
-MauvilleCity_Gym_EventScript_Ben::
-	trainerbattle_single TRAINER_INTERSTELLAR_GYM_BEN, MauvilleCity_Gym_Text_BenIntro, MauvilleCity_Gym_Text_BenDefeat
-	msgbox MauvilleCity_Gym_Text_BenPostBattle, MSGBOX_AUTOCLOSE
-	end
-
-MauvilleCity_Gym_EventScript_Vivian::
-	trainerbattle_single TRAINER_INTERSTELLAR_GYM_VIVIAN, MauvilleCity_Gym_Text_VivianIntro, MauvilleCity_Gym_Text_VivianDefeat
-	msgbox MauvilleCity_Gym_Text_VivianPostBattle, MSGBOX_AUTOCLOSE
-	end
-
-MauvilleCity_Gym_EventScript_Angelo::
-	trainerbattle_single TRAINER_INTERSTELLAR_GYM_ANGELO, MauvilleCity_Gym_Text_AngeloIntro, MauvilleCity_Gym_Text_AngeloDefeat
-	msgbox MauvilleCity_Gym_Text_AngeloPostBattle, MSGBOX_AUTOCLOSE
-	end
-
-MauvilleCity_Gym_EventScript_GymGuide::
-	lock
-	faceplayer
-	goto_if_set FLAG_DEFEATED_MAUVILLE_GYM, MauvilleCity_Gym_EventScript_GymGuidePostVictory
-	msgbox MauvilleCity_Gym_Text_GymGuideAdvice, MSGBOX_DEFAULT
-	release
-	end
-
-MauvilleCity_Gym_EventScript_GymGuidePostVictory::
-	msgbox MauvilleCity_Gym_Text_GymGuidePostVictory, MSGBOX_DEFAULT
-	release
 	end
 
 MauvilleCity_Gym_EventScript_LeftGymStatue::
@@ -295,98 +293,239 @@ MauvilleCity_Gym_EventScript_GymStatue::
 	releaseall
 	end
 
-MauvilleCity_Gym_Text_GymGuideAdvice:
-	.string "Hey, how's it going, CHAMPION-\n"
-	.string "bound {PLAYER}?\p"
-	.string "WATTSON keeps half of HOENN lit from\n"
-	.string "this grid, and he STILL runs the gym.\p"
-	.string "ELECTRIC types. Switch doors.\n"
-	.string "GROUND types laugh at him.\p"
-	.string "Hey, go for it!$"
+MauvilleCity_Gym_EventScript_Ben::
+	trainerbattle_single TRAINER_INTERSTELLAR_GYM_BEN, MauvilleCity_Gym_Text_BenIntro, MauvilleCity_Gym_Text_BenDefeat
+	msgbox MauvilleCity_Gym_Text_BenPostBattle, MSGBOX_AUTOCLOSE
+	end
 
-MauvilleCity_Gym_Text_GymGuidePostVictory:
-	.string "Whoa, you're electrifying!\n"
-	.string "You've powered the door open!$"
+MauvilleCity_Gym_EventScript_Shawn::
+	trainerbattle_single TRAINER_INTERSTELLAR_GYM_SHAWN, MauvilleCity_Gym_Text_ShawnIntro, MauvilleCity_Gym_Text_ShawnDefeat
+	msgbox MauvilleCity_Gym_Text_ShawnPostBattle, MSGBOX_AUTOCLOSE
+	end
 
-MauvilleCity_Gym_Text_KirkIntro:
-	.string "My electric soul, it'll shatter your\n"
-	.string "dreams whole, whoa-yeahah!$"
+MauvilleCity_Gym_EventScript_Kirk::
+	goto_if_lt VAR_INTERSTELLAR_STATE, 12, MauvilleCity_Gym_EventScript_KirkCranking
+	trainerbattle_single TRAINER_INTERSTELLAR_GYM_KIRK, MauvilleCity_Gym_Text_KirkIntro, MauvilleCity_Gym_Text_KirkDefeat
+	msgbox MauvilleCity_Gym_Text_KirkPostBattle, MSGBOX_AUTOCLOSE
+	end
 
-MauvilleCity_Gym_Text_KirkDefeat:
-	.string "That was plugged in, amped up,\n"
-	.string "over-driven electric, man!$"
+MauvilleCity_Gym_EventScript_KirkCranking::
+	msgbox MauvilleCity_Gym_Text_KirkCranking, MSGBOX_NPC
+	end
 
-MauvilleCity_Gym_Text_KirkPostBattle:
-	.string "POKéMON and rock, it's all about heart,\n"
-	.string "whoa-yeah!$"
+MauvilleCity_Gym_EventScript_Vivian::
+	goto_if_lt VAR_INTERSTELLAR_STATE, 12, MauvilleCity_Gym_EventScript_VivianCranking
+	trainerbattle_single TRAINER_INTERSTELLAR_GYM_VIVIAN, MauvilleCity_Gym_Text_VivianIntro, MauvilleCity_Gym_Text_VivianDefeat
+	msgbox MauvilleCity_Gym_Text_VivianPostBattle, MSGBOX_AUTOCLOSE
+	end
 
-MauvilleCity_Gym_Text_ShawnIntro:
-	.string "I trained under WATTSON!\n"
-	.string "There ain't no way I'll lose easily!$"
+MauvilleCity_Gym_EventScript_VivianCranking::
+	msgbox MauvilleCity_Gym_Text_VivianCranking, MSGBOX_NPC
+	end
 
-MauvilleCity_Gym_Text_ShawnDefeat:
-	.string "Unplugged and turned off…$"
+MauvilleCity_Gym_EventScript_Angelo::
+	goto_if_lt VAR_INTERSTELLAR_STATE, 12, MauvilleCity_Gym_EventScript_AngeloCranking
+	trainerbattle_single TRAINER_INTERSTELLAR_GYM_ANGELO, MauvilleCity_Gym_Text_AngeloIntro, MauvilleCity_Gym_Text_AngeloDefeat
+	msgbox MauvilleCity_Gym_Text_AngeloPostBattle, MSGBOX_AUTOCLOSE
+	end
 
-MauvilleCity_Gym_Text_ShawnPostBattle:
-	.string "WATTSON, our GYM LEADER, has been\n"
-	.string "around for a long, long time.\p"
-	.string "He was battling even before your\n"
-	.string "daddy was born, that tough coot.$"
+MauvilleCity_Gym_EventScript_AngeloCranking::
+	msgbox MauvilleCity_Gym_Text_AngeloCranking, MSGBOX_NPC
+	end
+
+Interstellar_MauvilleGym_EventScript_Magnemite::
+	lock
+	faceplayer
+	playmoncry SPECIES_MAGNEMITE, CRY_MODE_NORMAL
+	goto_if_ge VAR_INTERSTELLAR_STATE, 12, Interstellar_MauvilleGym_EventScript_MagnemiteRests
+	msgbox Interstellar_MauvilleGym_Text_MagnemiteWorks, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+Interstellar_MauvilleGym_EventScript_MagnemiteRests::
+	msgbox Interstellar_MauvilleGym_Text_MagnemiteRests, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+MauvilleCity_Gym_EventScript_GymGuide::
+	lock
+	faceplayer
+	goto_if_ge VAR_INTERSTELLAR_STATE, 12, MauvilleCity_Gym_EventScript_GymGuidePostVictory
+	msgbox MauvilleCity_Gym_Text_GymGuideAdvice, MSGBOX_DEFAULT
+	release
+	end
+
+MauvilleCity_Gym_EventScript_GymGuidePostVictory::
+	msgbox MauvilleCity_Gym_Text_GymGuidePostVictory, MSGBOX_DEFAULT
+	release
+	end
 
 MauvilleCity_Gym_Text_BenIntro:
-	.string "This GYM's got puzzles!\n"
-	.string "Isn't it fun?$"
+	.string "Stop there! Two went down already and\n"
+	.string "came back up on their hands!\p"
+	.string "WATTSON says nobody rides the lift who\n"
+	.string "can't stand up to ME first!$"
 
 MauvilleCity_Gym_Text_BenDefeat:
-	.string "It's no fun to lose…$"
+	.string "You can stand. You can really stand!$"
 
 MauvilleCity_Gym_Text_BenPostBattle:
-	.string "WATTSON says he likes setting up\n"
-	.string "little traps with switches.$"
+	.string "The two we sent down? They're fine.\n"
+	.string "Their POKéMON were asleep before they\l"
+	.string "threw the first ball.\p"
+	.string "Something down there bites back.$"
+
+MauvilleCity_Gym_Text_ShawnIntro:
+	.string "Last check, and it's a real one.\p"
+	.string "I hold this cable up. If you can knock\n"
+	.string "me down, you can go down. Fair?$"
+
+MauvilleCity_Gym_Text_ShawnDefeat:
+	.string "Down I go. Down YOU go.$"
+
+MauvilleCity_Gym_Text_ShawnPostBattle:
+	.string "The lift's right behind me. The old\n"
+	.string "man's been at the lever for ten\l"
+	.string "minutes.\p"
+	.string "He laughs louder when he's worried.\n"
+	.string "You'll hear.$"
+
+MauvilleCity_Gym_Text_KirkIntro:
+	.string "No more cranking! My arms want a\n"
+	.string "different kind of electric!$"
+
+MauvilleCity_Gym_Text_KirkDefeat:
+	.string "Plugged in, amped up, over-driven! And\n"
+	.string "out!$"
+
+MauvilleCity_Gym_Text_KirkPostBattle:
+	.string "I wrote it on the crank. It has one\n"
+	.string "verse. It goes round and round.$"
+
+MauvilleCity_Gym_Text_KirkCranking:
+	.string "Round and round! That's the CENTER's\n"
+	.string "incubator I'm holding up, whoa-yeah!\p"
+	.string "If I stop, the nurse shouts across the\n"
+	.string "street. If she shouts, I crank.$"
 
 MauvilleCity_Gym_Text_VivianIntro:
-	.string "With my charm and my POKéMON's moves,\n"
-	.string "you'll be shocked!$"
+	.string "Now that my hands are free, how about\n"
+	.string "a proper gym battle?$"
 
 MauvilleCity_Gym_Text_VivianDefeat:
-	.string "I'm shocked by your power!$"
+	.string "Shocking. In a good way.$"
 
 MauvilleCity_Gym_Text_VivianPostBattle:
-	.string "I've heard that MAUVILLE was founded\n"
-	.string "by WATTSON.\p"
-	.string "He was a TRAINER long before we\n"
-	.string "became TRAINERS.\l"
-	.string "He must know all sorts of things!$"
+	.string "My arms still go round when I sleep.\n"
+	.string "MAGNEMITE thinks it's a game.$"
+
+MauvilleCity_Gym_Text_VivianCranking:
+	.string "This one is the healing machine. That's\n"
+	.string "why it's me. I don't stop.\p"
+	.string "We're the gym's trainers. Tonight we're\n"
+	.string "its battery.$"
 
 MauvilleCity_Gym_Text_AngeloIntro:
-	.string "I love shiny things!$"
+	.string "The lights are back, and I LOVE shiny\n"
+	.string "things! Battle me!$"
 
 MauvilleCity_Gym_Text_AngeloDefeat:
-	.string "Oh…\n"
-	.string "My eyes are frazzled…$"
+	.string "Oh… My eyes are frazzled…$"
 
 MauvilleCity_Gym_Text_AngeloPostBattle:
-	.string "MAUVILLE GYM's WATTSON has a shiny\n"
-	.string "forehead. It makes me happy!$"
+	.string "WATTSON's forehead shines again. All is\n"
+	.string "right in MAUVILLE.$"
 
-MauvilleCity_Gym_Text_WattsonIntro:
-	.string "I've given up on my plans to convert\n"
-	.string "the city, I have.\p"
-	.string "And so, I put my time into making\n"
-	.string "door traps in my GYM.\p"
-	.string "Oh? Now, what are you doing here?\p"
-	.string "What's that? You say you've gotten\n"
-	.string "past all my rigged doors?\p"
-	.string "Wahahahah!\n"
-	.string "Now, that is amusing!\p"
-	.string "Then, I, WATTSON, the LEADER of\n"
-	.string "MAUVILLE GYM, shall electrify you!$"
+MauvilleCity_Gym_Text_AngeloCranking:
+	.string "I crank, and somewhere a lamp gets\n"
+	.string "shiny. I can't see it from here.\p"
+	.string "People tell me it's nice.$"
 
-MauvilleCity_Gym_Text_WattsonDefeat:
-	.string "Wahahahah!\n"
-	.string "Fine, I lost!\p"
-	.string "You ended up giving me a thrill!\n"
-	.string "Take this BADGE!$"
+MauvilleCity_Gym_Text_GymGuideAdvice:
+	.string "Hey, how's it going, CHAMPION-bound\n"
+	.string "{PLAYER}?\p"
+	.string "No gym battle tonight. No traps, no\n"
+	.string "beams. Every spark in the house goes\l"
+	.string "down this cable to the CENTER.\p"
+	.string "WATTSON's on his platform at the back.\n"
+	.string "It's the service lift. It always was.\p"
+	.string "ELECTRIC types bite. GROUND types\n"
+	.string "laugh. That still holds, wherever he\l"
+	.string "fights you.$"
+
+MauvilleCity_Gym_Text_GymGuidePostVictory:
+	.string "Whoa, you're electrifying!\p"
+	.string "You went down for a badge and came up\n"
+	.string "with a city!$"
+
+Interstellar_MauvilleGym_Text_WattsonExplains:
+	.string "WATTSON: There you are! See my crew?\n"
+	.string "Those are gym trainers. Tonight\l"
+	.string "they're a battery.\p"
+	.string "That buys the CENTER its lamps. For an\n"
+	.string "hour. Maybe two, KIRK has good arms.\p"
+	.string "The generator's straight below us, in\n"
+	.string "NEW MAUVILLE. Something from the rift\l"
+	.string "has its straw in her.\p"
+	.string "I can hold the breakers, or I can deal\n"
+	.string "with visitors. I can't do both. That's\l"
+	.string "the pair of hands.$"
+
+Interstellar_MauvilleGym_Text_Ready:
+	.string "WATTSON: One lift, one way down. Ready,\n"
+	.string "kid?$"
+
+Interstellar_MauvilleGym_Text_NotReady:
+	.string "WATTSON: Then the CENTER first! It's\n"
+	.string "at the other end of the cable! I'll keep\l"
+	.string "my hand on the lever.$"
+
+Interstellar_MauvilleGym_Text_HoldOn:
+	.string "WATTSON: WAHAHAHA! Hold on to your\n"
+	.string "hat!$"
+
+Interstellar_MauvilleGym_Text_RideDown:
+	.string "The lift hums under your feet.\p"
+	.string "Ride down to NEW MAUVILLE?$"
+
+Interstellar_MauvilleGym_Text_CrewCheers:
+	.string "SHAWN: It's holding! Nobody's cranking,\n"
+	.string "and it's HOLDING!\p"
+	.string "VIVIAN: I can't feel my arms! It's\n"
+	.string "wonderful!\p"
+	.string "KIRK: Nine hours, one song. Tonight I\n"
+	.string "finally get to stop singing it.$"
+
+Interstellar_MauvilleGym_Text_WattsonOnToFlannery:
+	.string "WATTSON: Lamps come back in blocks.\n"
+	.string "The gym first, the streets last.\p"
+	.string "So go out the front. Best seat in the\n"
+	.string "house, and you paid for it.\p"
+	.string "And then get up that mountain, kid.\n"
+	.string "FLANNERY's in LAVARIDGE. The rift took\l"
+	.string "her volcano and left her a garden.\p"
+	.string "North out of town, up ROUTE 111. Then\n"
+	.string "west, ROUTE 112, to the cable car.\p"
+	.string "It runs on my grid. So as of tonight, it\n"
+	.string "runs!$"
+
+Interstellar_MauvilleGym_Text_WattsonPointsOn:
+	.string "WATTSON: Wahahahah! Still here,\n"
+	.string "youngster?\p"
+	.string "North up ROUTE 111, then west on ROUTE\n"
+	.string "112. Ride the cable car over the\l"
+	.string "mountain.\p"
+	.string "FLANNERY will pretend she isn't glad of\n"
+	.string "a challenger. She is.$"
+
+Interstellar_MauvilleGym_Text_MagnemiteWorks:
+	.string "MAGNEMITE pushes a little lightning\n"
+	.string "into the cable. Then a little more.$"
+
+Interstellar_MauvilleGym_Text_MagnemiteRests:
+	.string "MAGNEMITE hums. It is off duty.$"
 
 MauvilleCity_Gym_Text_ReceivedDynamoBadge:
 	.string "{PLAYER} received the DYNAMO BADGE\n"
@@ -406,17 +545,9 @@ MauvilleCity_Gym_Text_ExplainShockWave:
 	.string "misses! You can count on it!\p"
 	.string "… … … … … …$"
 
-MauvilleCity_Gym_Text_RegisteredWattson:
-	.string "Registered GYM LEADER WATTSON\n"
-	.string "in the POKéNAV.$"
-
 MauvilleCity_Gym_Text_WattsonPostBattle:
 	.string "I swell with optimism, seeing a promising\n"
 	.string "young TRAINER like you!$"
-
-MauvilleCity_Gym_Text_WattsonGoForthAndEndeavor:
-	.string "Wahahahah!\n"
-	.string "Go forth and endeavor, youngster!$"
 
 MauvilleCity_Gym_Text_GymStatue:
 	.string "MAUVILLE CITY POKéMON GYM$"
@@ -455,4 +586,3 @@ MauvilleCity_Gym_Text_WattsonRematchNeedTwoMons:
 	.string "You've only one POKéMON with you!\p"
 	.string "Come see me with two or more\n"
 	.string "POKéMON, all right?$"
-
