@@ -1382,6 +1382,51 @@ const struct Tileset gTileset_PewterGym =
     .callback = NULL,
 };
 
+// Interstellar: the two Kanto gyms have tilesets of their own (docs/visuals/build-scripts/gyms)
+const struct Tileset gTileset_InterstellarPewterGymBase =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_InterstellarPewterGymBase,
+    .palettes = gTilesetPalettes_InterstellarPewterGymBase,
+    .metatiles = gMetatiles_InterstellarPewterGymBase,
+    .metatileAttributes = gMetatileAttributes_InterstellarPewterGymBase,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_InterstellarPewterGym =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_InterstellarPewterGym,
+    .palettes = gTilesetPalettes_InterstellarPewterGym,
+    .metatiles = gMetatiles_InterstellarPewterGym,
+    .metatileAttributes = gMetatileAttributes_InterstellarPewterGym,
+    .callback = InitTilesetAnim_InterstellarPewterGym,
+};
+
+const struct Tileset gTileset_InterstellarCeruleanGymBase =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_InterstellarCeruleanGymBase,
+    .palettes = gTilesetPalettes_InterstellarCeruleanGymBase,
+    .metatiles = gMetatiles_InterstellarCeruleanGymBase,
+    .metatileAttributes = gMetatileAttributes_InterstellarCeruleanGymBase,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_InterstellarCeruleanGym =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_InterstellarCeruleanGym,
+    .palettes = gTilesetPalettes_InterstellarCeruleanGym,
+    .metatiles = gMetatiles_InterstellarCeruleanGym,
+    .metatileAttributes = gMetatileAttributes_InterstellarCeruleanGym,
+    .callback = InitTilesetAnim_InterstellarCeruleanGym,
+};
+
 const struct Tileset gTileset_CeruleanGym =
 {
     .isCompressed = TRUE,

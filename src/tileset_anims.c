@@ -1510,6 +1510,81 @@ void InitTilesetAnim_VermilionGym(void)
     sSecondaryTilesetAnimCallback = TilesetAnim_VermilionGym;
 }
 
+// Interstellar: the two Kanto gyms. Frames made by docs/visuals/build-scripts/gyms; the moving tiles stand first in the secondary tileset.
+static const u16 sTilesetAnims_InterstellarPewterGym_Pool_Frame0[] = INCGFX_U16("data/tilesets/secondary/interstellar_pewter_gym/anim/pool/0.png", ".4bpp", "-num_tiles 32 -Wnum_tiles");
+static const u16 sTilesetAnims_InterstellarPewterGym_Pool_Frame1[] = INCGFX_U16("data/tilesets/secondary/interstellar_pewter_gym/anim/pool/1.png", ".4bpp", "-num_tiles 32 -Wnum_tiles");
+static const u16 sTilesetAnims_InterstellarPewterGym_Pool_Frame2[] = INCGFX_U16("data/tilesets/secondary/interstellar_pewter_gym/anim/pool/2.png", ".4bpp", "-num_tiles 32 -Wnum_tiles");
+static const u16 sTilesetAnims_InterstellarPewterGym_Pool_Frame3[] = INCGFX_U16("data/tilesets/secondary/interstellar_pewter_gym/anim/pool/3.png", ".4bpp", "-num_tiles 32 -Wnum_tiles");
+static const u16 *const sTilesetAnims_InterstellarPewterGym_Pool[] = {
+    sTilesetAnims_InterstellarPewterGym_Pool_Frame0,
+    sTilesetAnims_InterstellarPewterGym_Pool_Frame1,
+    sTilesetAnims_InterstellarPewterGym_Pool_Frame2,
+    sTilesetAnims_InterstellarPewterGym_Pool_Frame3,
+};
+
+static const u16 sTilesetAnims_InterstellarPewterGym_Fire_Frame0[] = INCGFX_U16("data/tilesets/secondary/interstellar_pewter_gym/anim/fire/0.png", ".4bpp", "-num_tiles 6 -Wnum_tiles");
+static const u16 sTilesetAnims_InterstellarPewterGym_Fire_Frame1[] = INCGFX_U16("data/tilesets/secondary/interstellar_pewter_gym/anim/fire/1.png", ".4bpp", "-num_tiles 6 -Wnum_tiles");
+static const u16 sTilesetAnims_InterstellarPewterGym_Fire_Frame2[] = INCGFX_U16("data/tilesets/secondary/interstellar_pewter_gym/anim/fire/2.png", ".4bpp", "-num_tiles 6 -Wnum_tiles");
+static const u16 sTilesetAnims_InterstellarPewterGym_Fire_Frame3[] = INCGFX_U16("data/tilesets/secondary/interstellar_pewter_gym/anim/fire/3.png", ".4bpp", "-num_tiles 6 -Wnum_tiles");
+static const u16 *const sTilesetAnims_InterstellarPewterGym_Fire[] = {
+    sTilesetAnims_InterstellarPewterGym_Fire_Frame0,
+    sTilesetAnims_InterstellarPewterGym_Fire_Frame1,
+    sTilesetAnims_InterstellarPewterGym_Fire_Frame2,
+    sTilesetAnims_InterstellarPewterGym_Fire_Frame3,
+};
+
+static void TilesetAnim_InterstellarPewterGym(u16 timer)
+{
+    if (timer % 24 == 0)
+        AppendTilesetAnimToBuffer(sTilesetAnims_InterstellarPewterGym_Pool[(timer / 24) % ARRAY_COUNT(sTilesetAnims_InterstellarPewterGym_Pool)], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY_FRLG + 0)), sizeof(sTilesetAnims_InterstellarPewterGym_Pool_Frame0));
+    if (timer % 8 == 3)
+        AppendTilesetAnimToBuffer(sTilesetAnims_InterstellarPewterGym_Fire[(timer / 8) % ARRAY_COUNT(sTilesetAnims_InterstellarPewterGym_Fire)], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY_FRLG + 32)), sizeof(sTilesetAnims_InterstellarPewterGym_Fire_Frame0));
+}
+
+void InitTilesetAnim_InterstellarPewterGym(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = 384;
+    sSecondaryTilesetAnimCallback = TilesetAnim_InterstellarPewterGym;
+}
+
+static const u16 sTilesetAnims_InterstellarCeruleanGym_Water_Frame0[] = INCGFX_U16("data/tilesets/secondary/interstellar_cerulean_gym/anim/water/0.png", ".4bpp", "-num_tiles 102 -Wnum_tiles");
+static const u16 sTilesetAnims_InterstellarCeruleanGym_Water_Frame1[] = INCGFX_U16("data/tilesets/secondary/interstellar_cerulean_gym/anim/water/1.png", ".4bpp", "-num_tiles 102 -Wnum_tiles");
+static const u16 sTilesetAnims_InterstellarCeruleanGym_Water_Frame2[] = INCGFX_U16("data/tilesets/secondary/interstellar_cerulean_gym/anim/water/2.png", ".4bpp", "-num_tiles 102 -Wnum_tiles");
+static const u16 sTilesetAnims_InterstellarCeruleanGym_Water_Frame3[] = INCGFX_U16("data/tilesets/secondary/interstellar_cerulean_gym/anim/water/3.png", ".4bpp", "-num_tiles 102 -Wnum_tiles");
+static const u16 *const sTilesetAnims_InterstellarCeruleanGym_Water[] = {
+    sTilesetAnims_InterstellarCeruleanGym_Water_Frame0,
+    sTilesetAnims_InterstellarCeruleanGym_Water_Frame1,
+    sTilesetAnims_InterstellarCeruleanGym_Water_Frame2,
+    sTilesetAnims_InterstellarCeruleanGym_Water_Frame3,
+};
+
+static const u16 sTilesetAnims_InterstellarCeruleanGym_Drip_Frame0[] = INCGFX_U16("data/tilesets/secondary/interstellar_cerulean_gym/anim/drip/0.png", ".4bpp", "-num_tiles 10 -Wnum_tiles");
+static const u16 sTilesetAnims_InterstellarCeruleanGym_Drip_Frame1[] = INCGFX_U16("data/tilesets/secondary/interstellar_cerulean_gym/anim/drip/1.png", ".4bpp", "-num_tiles 10 -Wnum_tiles");
+static const u16 sTilesetAnims_InterstellarCeruleanGym_Drip_Frame2[] = INCGFX_U16("data/tilesets/secondary/interstellar_cerulean_gym/anim/drip/2.png", ".4bpp", "-num_tiles 10 -Wnum_tiles");
+static const u16 sTilesetAnims_InterstellarCeruleanGym_Drip_Frame3[] = INCGFX_U16("data/tilesets/secondary/interstellar_cerulean_gym/anim/drip/3.png", ".4bpp", "-num_tiles 10 -Wnum_tiles");
+static const u16 *const sTilesetAnims_InterstellarCeruleanGym_Drip[] = {
+    sTilesetAnims_InterstellarCeruleanGym_Drip_Frame0,
+    sTilesetAnims_InterstellarCeruleanGym_Drip_Frame1,
+    sTilesetAnims_InterstellarCeruleanGym_Drip_Frame2,
+    sTilesetAnims_InterstellarCeruleanGym_Drip_Frame3,
+};
+
+static void TilesetAnim_InterstellarCeruleanGym(u16 timer)
+{
+    if (timer % 24 == 0)
+        AppendTilesetAnimToBuffer(sTilesetAnims_InterstellarCeruleanGym_Water[(timer / 24) % ARRAY_COUNT(sTilesetAnims_InterstellarCeruleanGym_Water)], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY_FRLG + 0)), sizeof(sTilesetAnims_InterstellarCeruleanGym_Water_Frame0));
+    if (timer % 12 == 3)
+        AppendTilesetAnimToBuffer(sTilesetAnims_InterstellarCeruleanGym_Drip[(timer / 12) % ARRAY_COUNT(sTilesetAnims_InterstellarCeruleanGym_Drip)], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY_FRLG + 102)), sizeof(sTilesetAnims_InterstellarCeruleanGym_Drip_Frame0));
+}
+
+void InitTilesetAnim_InterstellarCeruleanGym(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = 384;
+    sSecondaryTilesetAnimCallback = TilesetAnim_InterstellarCeruleanGym;
+}
+
 static void QueueAnimTiles_CeladonGym_Flowers(u16 timer)
 {
     u16 i = timer % ARRAY_COUNT(sTilesetAnims_CeladonGym_Flowers);

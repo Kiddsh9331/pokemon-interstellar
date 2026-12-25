@@ -318,6 +318,16 @@ const u16 gMetatileAttributes_SaffronCity[] = INCBIN_U16("data/tilesets/secondar
 const u16 gMetatiles_PewterGym[] = INCBIN_U16("data/tilesets/secondary/pewter_gym_frlg/metatiles.bin");
 const u16 gMetatileAttributes_PewterGym[] = INCBIN_U16("data/tilesets/secondary/pewter_gym_frlg/metatile_attributes.bin");
 
+// Interstellar: the two Kanto gyms have tilesets of their own (docs/visuals/build-scripts/gyms)
+const u16 gMetatiles_InterstellarPewterGymBase[] = INCBIN_U16("data/tilesets/primary/interstellar_pewter_gym/metatiles.bin");
+const u16 gMetatileAttributes_InterstellarPewterGymBase[] = INCBIN_U16("data/tilesets/primary/interstellar_pewter_gym/metatile_attributes.bin");
+const u16 gMetatiles_InterstellarPewterGym[] = INCBIN_U16("data/tilesets/secondary/interstellar_pewter_gym/metatiles.bin");
+const u16 gMetatileAttributes_InterstellarPewterGym[] = INCBIN_U16("data/tilesets/secondary/interstellar_pewter_gym/metatile_attributes.bin");
+const u16 gMetatiles_InterstellarCeruleanGymBase[] = INCBIN_U16("data/tilesets/primary/interstellar_cerulean_gym/metatiles.bin");
+const u16 gMetatileAttributes_InterstellarCeruleanGymBase[] = INCBIN_U16("data/tilesets/primary/interstellar_cerulean_gym/metatile_attributes.bin");
+const u16 gMetatiles_InterstellarCeruleanGym[] = INCBIN_U16("data/tilesets/secondary/interstellar_cerulean_gym/metatiles.bin");
+const u16 gMetatileAttributes_InterstellarCeruleanGym[] = INCBIN_U16("data/tilesets/secondary/interstellar_cerulean_gym/metatile_attributes.bin");
+
 const u16 gMetatiles_CeruleanGym[] = INCBIN_U16("data/tilesets/secondary/cerulean_gym_frlg/metatiles.bin");
 const u16 gMetatileAttributes_CeruleanGym[] = INCBIN_U16("data/tilesets/secondary/cerulean_gym_frlg/metatile_attributes.bin");
 
