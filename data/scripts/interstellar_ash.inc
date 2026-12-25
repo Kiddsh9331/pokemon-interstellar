@@ -940,7 +940,7 @@ Interstellar_Route112_Text_AshVictory:
 	.string "…That was close. It was.$"
 
 Interstellar_Route112_Text_AshBeaten:
-	.string "ASH: …I lost again.\p"
+	.string "ASH: …I lost.\p"
 	.string "It's better with somebody there.$"
 
 Interstellar_Route112_Text_AshWon:
