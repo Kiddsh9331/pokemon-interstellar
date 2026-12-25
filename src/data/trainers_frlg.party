@@ -15041,6 +15041,96 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Screech
 - Swift
 
+=== TRAINER_INTERSTELLAR_ASH_ROUTE110 ===
+Name: ASH
+Class: Rival
+Pic: Interstellar Ash
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Pidgeotto
+Level: 27
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Wing Attack
+- Quick Attack
+- Sand Attack
+- Twister
+
+Dartrix
+Level: 28
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Razor Leaf
+- Pluck
+- Quick Attack
+- Synthesis
+
+Frogadier
+Level: 28
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Water Pulse
+- Quick Attack
+- Smokescreen
+- Lick
+
+Charmeleon
+Level: 30
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Fire Fang
+- Dragon Breath
+- Slash
+- Smokescreen
+
+=== TRAINER_INTERSTELLAR_ASH_ROUTE112 ===
+Name: ASH
+Class: Rival
+Pic: Interstellar Ash
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Pidgeotto
+Level: 33
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Wing Attack
+- Quick Attack
+- Twister
+- Roost
+
+Frogadier
+Level: 34
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Water Pulse
+- Aerial Ace
+- Smokescreen
+- Quick Attack
+
+Decidueye
+Level: 34
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Leaf Blade
+- Shadow Claw
+- Pluck
+- Synthesis
+
+Charmeleon
+Level: 35
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Flamethrower
+- Dragon Breath
+- Slash
+- Smokescreen
+
+Pikachu @ Light Ball
+Level: 35
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Thunderbolt
+- Quick Attack
+- Iron Tail
+- Thunder Wave
+
 === TRAINER_INTERSTELLAR_NM_GALACTIC_A ===
 Name: GRUNT
 Class: Team Galactic
