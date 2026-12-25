@@ -48,11 +48,17 @@ Interstellar_Mauville_EventScript_ArmPowerFails::
 	goto_if_ne VAR_INTERSTELLAR_STATE, 9, Common_EventScript_NopReturn
 	setvar VAR_TEMP_A, 2
 	setvar VAR_TEMP_E, 1
+	@ Nobody the scenes move may wander: lockall can freeze a walker between
+	@ two tiles, and then the scene waits for it for ever.
+	setobjectmovementtype 2, MOVEMENT_TYPE_FACE_LEFT
 	return
 
 Interstellar_Mauville_EventScript_DarkStreets::
 	setweather WEATHER_SHADE
 	goto_if_lt VAR_INTERSTELLAR_STATE, 12, Common_EventScript_NopReturn
+	setobjectmovementtype 2, MOVEMENT_TYPE_FACE_LEFT
+	setobjectmovementtype 14, MOVEMENT_TYPE_FACE_DOWN
+	setobjectmovementtype 15, MOVEMENT_TYPE_FACE_DOWN
 	setvar VAR_TEMP_C, 1
 	return
 
@@ -124,7 +130,9 @@ Interstellar_Mauville_EventScript_PowerFails::
 	waitmovement 0
 	msgbox Interstellar_Mauville_Text_StreetGoesDark, MSGBOX_DEFAULT
 	closemessage
-	fadedefaultbgm
+	@ Not fadedefaultbgm: after fadeoutbgm that waits for a paused song, and so does
+	@ the next warp, for ever.
+	playbgm MUS_MT_PYRE, FALSE
 	applymovement LOCALID_CAMERA, Interstellar_Mauville_Movement_CameraBack
 	waitmovement 0
 	special RemoveCameraObject
@@ -225,7 +233,9 @@ Interstellar_Mauville_EventScript_PowerReturns::
 	delay 30
 	setvar VAR_0x8004, 2
 	special Interstellar_PowerFx
-	fadedefaultbgm
+	@ Not fadedefaultbgm: after fadeoutbgm that waits for a paused song, and so does
+	@ the next warp, for ever.
+	playbgm MUS_RUSTBORO, FALSE
 	playse SE_APPLAUSE
 	applymovement 2, Interstellar_Mauville_Movement_Cheer
 	applymovement 3, Interstellar_Mauville_Movement_Cheer
@@ -305,8 +315,9 @@ Interstellar_Mauville_Text_Laugh:
 
 Interstellar_Mauville_Text_WattsonHandsNow:
 	.string "WATTSON: You! I know that face!\p"
-	.string "PROF. BIRCH's kid! You were on the\n"
-	.string "news, back when the news worked!\p"
+	.string "One of the two from LITTLEROOT! PROF.\n"
+	.string "BIRCH had you on the news, back when\l"
+	.string "the news worked!\p"
 	.string "I'm WATTSON. That was my city going\n"
 	.string "out. I need a pair of hands, and I need\l"
 	.string "them NOW.\p"

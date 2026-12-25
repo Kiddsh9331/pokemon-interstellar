@@ -684,7 +684,9 @@ Interstellar_NewMauville_EventScript_WattsonBattle::
 	setflag FLAG_INTERSTELLAR_ASH_NM_DONE
 	special HealPlayerParty
 	call MauvilleCity_Gym_EventScript_GiveShockWave
-	fadedefaultbgm
+	@ Not fadedefaultbgm: after fadeoutbgm that waits for a paused song, and so does
+	@ the next warp, for ever.
+	playbgm MUS_MT_PYRE, FALSE
 	msgbox Interstellar_NewMauville_Text_NightShift, MSGBOX_DEFAULT
 	closemessage
 	delay 20
