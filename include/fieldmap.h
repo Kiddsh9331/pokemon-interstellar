@@ -52,6 +52,7 @@ u8 MapGridGetMetatileLayerTypeAt(int x, int y);
 u8 MapGridGetElevationAt(int x, int y);
 bool8 CameraMove(int x, int y);
 void SaveMapView(void);
+s32 Interstellar_GetDoorForSaveInRedrawnRoom(void);
 void SetCameraFocusCoords(u16 x, u16 y);
 void InitMap(void);
 void InitMapFromSavedGame(void);

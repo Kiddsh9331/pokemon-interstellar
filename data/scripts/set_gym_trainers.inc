@@ -107,11 +107,13 @@ SootopolisCity_Gym_SetGymTrainers::
 
 EventScript_SetPewterGymTrainers::
 	settrainerflag TRAINER_CAMPER_LIAM
+	settrainerflag TRAINER_INTERSTELLAR_PEWTER_GYM_2
 	return
 
 EventScript_SetCeruleanGymTrainers::
 	settrainerflag TRAINER_PICNICKER_DIANA
 	settrainerflag TRAINER_SWIMMER_MALE_LUIS
+	settrainerflag TRAINER_INTERSTELLAR_CERULEAN_GYM_2
 	return
 
 EventScript_SetVermilionGymTrainers::

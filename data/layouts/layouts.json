@@ -5146,8 +5146,8 @@
       "height": 20,
       "border_width": 2,
       "border_height": 2,
-      "primary_tileset": "gTileset_BuildingFrlg",
-      "secondary_tileset": "gTileset_CeruleanGym",
+      "primary_tileset": "gTileset_InterstellarCeruleanGymBase",
+      "secondary_tileset": "gTileset_InterstellarCeruleanGym",
       "border_filepath": "data/layouts/CeruleanCity_Gym_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/CeruleanCity_Gym_Frlg/map.bin",
       "layout_version": "frlg"
@@ -5276,8 +5276,8 @@
       "height": 16,
       "border_width": 2,
       "border_height": 2,
-      "primary_tileset": "gTileset_BuildingFrlg",
-      "secondary_tileset": "gTileset_PewterGym",
+      "primary_tileset": "gTileset_InterstellarPewterGymBase",
+      "secondary_tileset": "gTileset_InterstellarPewterGym",
       "border_filepath": "data/layouts/PewterCity_Gym_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/PewterCity_Gym_Frlg/map.bin",
       "layout_version": "frlg"

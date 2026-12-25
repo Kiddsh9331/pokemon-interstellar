@@ -2253,6 +2253,95 @@ const u16 gTilesetPalettes_PewterGym[][16] =
     INCGFX_U16("data/tilesets/secondary/pewter_gym_frlg/palettes/15.pal", ".gbapal"),
 };
 
+// Interstellar: the two Kanto gyms have tilesets of their own (docs/visuals/build-scripts/gyms)
+const u32 gTilesetTiles_InterstellarPewterGymBase[] = INCGFX_U32("data/tilesets/primary/interstellar_pewter_gym/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_InterstellarPewterGymBase[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/interstellar_pewter_gym/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/interstellar_pewter_gym/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/interstellar_pewter_gym/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/interstellar_pewter_gym/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/interstellar_pewter_gym/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/interstellar_pewter_gym/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/interstellar_pewter_gym/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/interstellar_pewter_gym/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/interstellar_pewter_gym/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/interstellar_pewter_gym/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/interstellar_pewter_gym/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/interstellar_pewter_gym/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/interstellar_pewter_gym/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/interstellar_pewter_gym/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/interstellar_pewter_gym/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/interstellar_pewter_gym/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_InterstellarPewterGym[] = INCGFX_U32("data/tilesets/secondary/interstellar_pewter_gym/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_InterstellarPewterGym[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/interstellar_pewter_gym/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_pewter_gym/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_pewter_gym/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_pewter_gym/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_pewter_gym/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_pewter_gym/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_pewter_gym/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_pewter_gym/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_pewter_gym/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_pewter_gym/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_pewter_gym/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_pewter_gym/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_pewter_gym/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_pewter_gym/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_pewter_gym/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_pewter_gym/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_InterstellarCeruleanGymBase[] = INCGFX_U32("data/tilesets/primary/interstellar_cerulean_gym/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_InterstellarCeruleanGymBase[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/interstellar_cerulean_gym/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/interstellar_cerulean_gym/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/interstellar_cerulean_gym/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/interstellar_cerulean_gym/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/interstellar_cerulean_gym/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/interstellar_cerulean_gym/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/interstellar_cerulean_gym/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/interstellar_cerulean_gym/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/interstellar_cerulean_gym/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/interstellar_cerulean_gym/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/interstellar_cerulean_gym/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/interstellar_cerulean_gym/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/interstellar_cerulean_gym/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/interstellar_cerulean_gym/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/interstellar_cerulean_gym/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/interstellar_cerulean_gym/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_InterstellarCeruleanGym[] = INCGFX_U32("data/tilesets/secondary/interstellar_cerulean_gym/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_InterstellarCeruleanGym[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/interstellar_cerulean_gym/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_cerulean_gym/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_cerulean_gym/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_cerulean_gym/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_cerulean_gym/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_cerulean_gym/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_cerulean_gym/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_cerulean_gym/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_cerulean_gym/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_cerulean_gym/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_cerulean_gym/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_cerulean_gym/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_cerulean_gym/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_cerulean_gym/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_cerulean_gym/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_cerulean_gym/palettes/15.pal", ".gbapal"),
+};
+
 const u32 gTilesetTiles_CeruleanGym[] = INCGFX_U32("data/tilesets/secondary/cerulean_gym_frlg/tiles.png", ".4bpp.fastSmol");
 
 const u16 gTilesetPalettes_CeruleanGym[][16] =
