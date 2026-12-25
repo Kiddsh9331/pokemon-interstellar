@@ -388,6 +388,8 @@ Interstellar_NewMauville_EventScript_PikachuSparks::
 Interstellar_NewMauville_EventScript_Ash::
 	lock
 	faceplayer
+	@ Only a save from before he was here comes to him from behind.
+	goto_if_unset FLAG_INTERSTELLAR_NM_ASH_MET, Interstellar_NewMauville_EventScript_MeetAsh
 	goto_if_unset FLAG_INTERSTELLAR_NM_GREEN_DOOR_OPEN, Interstellar_NewMauville_EventScript_AshAtDoor
 	goto_if_unset FLAG_INTERSTELLAR_NM_TAG_WON, Interstellar_NewMauville_EventScript_TagPrompt
 	msgbox Interstellar_NewMauville_Text_AshGoOn, MSGBOX_DEFAULT
