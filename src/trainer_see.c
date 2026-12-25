@@ -556,6 +556,30 @@ bool8 CheckForTrainersWantingBattle(void)
     }
 }
 
+// A wandering Pokemon walks in place while it waits for its next step, which counts as
+// moving, so the script's lock would let it take that step first. The distance measured
+// here would then be off by one, and it would charge onto the player's own tile.
+// One that stands on its tile stops at once; one between two tiles still arrives.
+static void StopWandererOnItsTile(struct ObjectEvent *objectEvent)
+{
+    switch (objectEvent->movementType)
+    {
+    case MOVEMENT_TYPE_WANDER_AROUND:
+    case MOVEMENT_TYPE_WANDER_UP_AND_DOWN:
+    case MOVEMENT_TYPE_WANDER_DOWN_AND_UP:
+    case MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT:
+    case MOVEMENT_TYPE_WANDER_RIGHT_AND_LEFT:
+    case MOVEMENT_TYPE_WANDER_AROUND_SLOWER:
+        if (objectEvent->currentCoords.x == objectEvent->previousCoords.x
+         && objectEvent->currentCoords.y == objectEvent->previousCoords.y)
+        {
+            objectEvent->singleMovementActive = FALSE;
+            FreezeObjectEvent(objectEvent);
+        }
+        break;
+    }
+}
+
 static u8 CheckTrainer(u8 objectEventId)
 {
     const u8 *trainerBattlePtr;
@@ -635,6 +659,7 @@ static u8 CheckTrainer(u8 objectEventId)
     gApproachingTrainers[gNoOfApproachingTrainers].trainerScriptPtr = trainerBattlePtr;
     gApproachingTrainers[gNoOfApproachingTrainers].radius = approachDistance;
     InitTrainerApproachTask(&gObjectEvents[objectEventId], approachDistance - 1);
+    StopWandererOnItsTile(&gObjectEvents[objectEventId]);
     gNoOfApproachingTrainers++;
 
     return numTrainers;
