@@ -194,6 +194,7 @@ Interstellar_NewMauville_EventScript_MeetAsh::
 	waitmoncry
 	applymovement LOCALID_NEW_MAUVILLE_ASH, Common_Movement_WalkInPlaceFasterLeft
 	waitmovement 0
+	call_if_eq VAR_INTERSTELLAR_ASH_SCENE, 0, Interstellar_NewMauville_EventScript_AshNewHere
 	msgbox Interstellar_NewMauville_Text_AshGoodTiming, MSGBOX_DEFAULT
 	closemessage
 	special SpawnCameraObject
@@ -221,6 +222,11 @@ Interstellar_NewMauville_EventScript_MeetAsh::
 	setvar VAR_TEMP_8, 1
 	releaseall
 	end
+
+@ Only a save from before he fell onto ROUTE 110 has not met him yet.
+Interstellar_NewMauville_EventScript_AshNewHere::
+	msgbox Interstellar_NewMauville_Text_AshNewHere, MSGBOX_DEFAULT
+	return
 
 Interstellar_NewMauville_Movement_PikachuNotices:
 	walk_in_place_faster_left
@@ -987,25 +993,31 @@ Interstellar_NewMauville_Text_RideUp:
 	.string "The lift hums under your feet.\p"
 	.string "Ride up to MAUVILLE GYM?$"
 
+Interstellar_NewMauville_Text_AshNewHere:
+	.string "???: …ASH. From PALLET.\p"
+	.string "A boy, small and a little flat,\n"
+	.string "like a picture from an old book.\p"
+	.string "You tell him your name. He nods.$"
+
 Interstellar_NewMauville_Text_AshGoodTiming:
-	.string "ASH: {PLAYER}! Good timing.\p"
-	.string "There are two of them behind this door,\n"
-	.string "sitting round the generator. I counted\l"
-	.string "sneezes.$"
+	.string "ASH: …{PLAYER}.\p"
+	.string "He points at the door. He holds up\n"
+	.string "two fingers. He pretends to sneeze.\p"
+	.string "Two of them, then. With a cold.$"
 
 Interstellar_NewMauville_Text_AshNoHandle:
-	.string "ASH: But it's got no handle. I've won a\n"
-	.string "lot of things. I've never beaten a door.$"
+	.string "ASH: …No handle.\p"
+	.string "He has won every league there is.\n"
+	.string "He has never beaten a door.$"
 
 Interstellar_NewMauville_Text_AshItsPikachu:
-	.string "ASH: …That one isn't mine. It lives down\n"
-	.string "here. It eats what the generator\l"
-	.string "drops.\p"
-	.string "It's been at my heels since the stairs.\n"
-	.string "I told it I'm full up. It doesn't listen.\p"
-	.string "It knows the place, though. Go and see\n"
-	.string "what it's looking at. I'll watch the\l"
-	.string "door.$"
+	.string "ASH: …That's not mine.\p"
+	.string "It lives down here, on whatever the\n"
+	.string "generator drops. It has been at his\l"
+	.string "heels since the stairs.\p"
+	.string "ASH: I said no. It doesn't listen.\p"
+	.string "He nods after it. You go and look.\n"
+	.string "He'll watch the door.$"
 
 Interstellar_NewMauville_Text_GreenDoor:
 	.string "An electric door. A green light burns\n"
@@ -1014,10 +1026,11 @@ Interstellar_NewMauville_Text_GreenDoor:
 	.string "underneath.$"
 
 Interstellar_NewMauville_Text_AshThanksPikachu:
-	.string "ASH: Ha! A button! Of course there's a\n"
-	.string "button.\p"
-	.string "Come on, {PLAYER}. I'll go in quiet. Meet\n"
-	.string "me by the crates.$"
+	.string "ASH: …A button.\p"
+	.string "He looks at the PIKACHU for a\n"
+	.string "moment longer than he has to.\p"
+	.string "Then he puts a finger to his lips\n"
+	.string "and goes in first.$"
 
 Interstellar_NewMauville_Text_PikachuAtButton:
 	.string "The wild PIKACHU looks at the green\n"
@@ -1030,11 +1043,13 @@ Interstellar_NewMauville_Text_PikachuSparks:
 	.string "It never looks away from ASH for long.$"
 
 Interstellar_NewMauville_Text_AshWaitsAtDoor:
-	.string "ASH: It went down to the side room. It\n"
-	.string "keeps looking back, like I'm slow.$"
+	.string "ASH: …\p"
+	.string "He tips his head at the side room.\n"
+	.string "The PIKACHU keeps looking back at\l"
+	.string "him, as if he were slow.$"
 
 Interstellar_NewMauville_Text_AshWhisper:
-	.string "ASH: Shh. Look at them.$"
+	.string "ASH: Shh.$"
 
 Interstellar_NewMauville_Text_CampfireTalk:
 	.string "GRUNT: It isn't even a fire.\p"
@@ -1056,16 +1071,17 @@ Interstellar_NewMauville_Text_GruntsKeepWarm:
 
 Interstellar_NewMauville_Text_AshTwoAndTwo:
 	.string "ASH: They're not bad. They're cold.\p"
-	.string "They won't move for asking, though. Two\n"
-	.string "of them, two of us. I always win those.$"
+	.string "He counts them. Two. He looks at\n"
+	.string "you, and counts again.\p"
+	.string "ASH: …Two.$"
 
 Interstellar_NewMauville_Text_AshPickThree:
-	.string "ASH: Bring three. I'll bring three.\n"
+	.string "ASH: Three each.\n"
 	.string "Ready?$"
 
 Interstellar_NewMauville_Text_AshTakeYourTime:
-	.string "ASH: Take your time. I'm early anyway.\n"
-	.string "I'm always early.$"
+	.string "He nods. He can wait.\n"
+	.string "He was early anyway.$"
 
 Interstellar_NewMauville_Text_GruntMLose:
 	.string "It's getting colder already…$"
@@ -1076,8 +1092,9 @@ Interstellar_NewMauville_Text_GruntFLose:
 Interstellar_NewMauville_Text_TagLost:
 	.string "GRUNT: …Are you two all right? Sit down\n"
 	.string "a minute. It's warm.\p"
-	.string "ASH: We're fine. I'm fine. Hold still,\n"
-	.string "yours need a POTION.$"
+	.string "ASH: …We're fine.\p"
+	.string "He sees to your POKéMON first. His\n"
+	.string "hands shake a little.$"
 
 Interstellar_NewMauville_Text_GruntsAfter:
 	.string "GRUNT: A CENTER? There's sick POKéMON\n"
@@ -1097,8 +1114,9 @@ Interstellar_NewMauville_Text_WattsonSheRunsWild:
 	.string "GYM BATTLE!$"
 
 Interstellar_NewMauville_Text_AshHeals:
-	.string "ASH: Hold still. I pack for a whole\n"
-	.string "league. I never need it.$"
+	.string "He turns out his pockets. He packs\n"
+	.string "for a whole league, every time.\p"
+	.string "ASH: …Hold still.$"
 
 Interstellar_NewMauville_Text_WattsonReadyToLoad:
 	.string "WATTSON: The DYNAMO BADGE, right here,\n"
@@ -1148,26 +1166,29 @@ Interstellar_NewMauville_Text_NightShift:
 	.string "It's heated, and it comes with soup.$"
 
 Interstellar_NewMauville_Text_AshLookingAtMe:
-	.string "ASH: It's looking at me again.$"
+	.string "ASH: …It's looking at me.$"
 
 Interstellar_NewMauville_Text_AshOneInTheLab:
-	.string "ASH: The one on OAK's table looked at\n"
-	.string "people like that. The angry one.\p"
-	.string "I was early. I had my pick. I walked\n"
-	.string "right past it.\p"
+	.string "ASH: The one on OAK's table looked\n"
+	.string "at people like that.\p"
+	.string "I walked right past it.\p"
 	.string "… … …\p"
-	.string "Funny. PIKACHU always make me go\n"
-	.string "quiet. I couldn't tell you why.$"
+	.string "PIKACHU make me go quiet.\n"
+	.string "I don't know why.\p"
+	.string "You listen for the difference.\n"
+	.string "There isn't one.$"
 
 Interstellar_NewMauville_Text_AshGoesNorth:
-	.string "ASH: Anyway! North for me. There's a\n"
-	.string "mountain with a cable car.\p"
-	.string "And it is NOT following me. We just\n"
-	.string "happen to be going the same way.$"
+	.string "ASH: …North. There's a mountain.\p"
+	.string "There's always a mountain.\p"
+	.string "He looks at the PIKACHU.\p"
+	.string "ASH: It's not following me.\p"
+	.string "It is.$"
 
 Interstellar_NewMauville_Text_AshGoOn:
-	.string "ASH: This one's yours. I'll keep the\n"
-	.string "PIKACHU off the wires.$"
+	.string "ASH: …This one's yours.\p"
+	.string "He keeps one foot between the\n"
+	.string "PIKACHU and the wires.$"
 
 Interstellar_NewMauville_Text_WattsonRideUp:
 	.string "WATTSON: The lift's still warm. Shall we\n"

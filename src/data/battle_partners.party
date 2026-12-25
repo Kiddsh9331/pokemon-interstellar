@@ -85,25 +85,25 @@ Gender: Male
 Music: Male
 AI: Basic Trainer
 
-Pidgeotto
+Espeon
 Level: 29
-IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
-- Wing Attack
-- Quick Attack
-- Twister
-- Sand Attack
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- Confusion
+- Swift
+- Mud-Slap
+- Reflect
 
-Frogadier
+Wartortle
 Level: 30
-IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Water Pulse
-- Aerial Ace
-- Smokescreen
-- Quick Attack
+- Bite
+- Rapid Spin
+- Withdraw
 
 Charmeleon
 Level: 31
-IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 - Fire Fang
 - Dragon Breath
 - Slash

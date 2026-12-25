@@ -15498,29 +15498,29 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Pidgeotto
+Espeon
 Level: 27
-IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
-- Wing Attack
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Confusion
 - Quick Attack
-- Sand Attack
-- Twister
+- Mud-Slap
+- Reflect
 
-Dartrix
+Ivysaur
 Level: 28
-IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 - Razor Leaf
-- Pluck
-- Quick Attack
+- Take Down
+- Leech Seed
 - Synthesis
 
-Frogadier
+Wartortle
 Level: 28
-IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 - Water Pulse
-- Quick Attack
-- Smokescreen
-- Lick
+- Bite
+- Rapid Spin
+- Withdraw
 
 Charmeleon
 Level: 30
@@ -15537,43 +15537,52 @@ Pic: Interstellar Ash
 Gender: Male
 Music: Male
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Check Bad Move / Try To Faint / Check Viability / Ace Pokemon
 
-Pidgeotto
+Espeon
 Level: 33
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-- Wing Attack
-- Quick Attack
-- Twister
-- Roost
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Confusion
+- Swift
+- Mud-Slap
+- Reflect
 
-Frogadier
-Level: 34
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-- Water Pulse
-- Aerial Ace
-- Smokescreen
-- Quick Attack
+Snorlax
+Modest Nature
+Level: 32
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Headbutt
+- Amnesia
+- Rest
+- Snore
 
-Decidueye
-Level: 34
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-- Leaf Blade
-- Shadow Claw
-- Pluck
+Venusaur
+Level: 32
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Giga Drain
+- Razor Leaf
+- Leech Seed
 - Synthesis
 
+Wartortle
+Level: 34
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Water Pulse
+- Bite
+- Rapid Spin
+- Rain Dance
+
 Charmeleon
-Level: 35
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-- Flamethrower
+Level: 34
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Fire Fang
 - Dragon Breath
 - Slash
 - Smokescreen
 
 Pikachu @ Light Ball
 Level: 35
-IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - Thunderbolt
 - Quick Attack
 - Iron Tail
