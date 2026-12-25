@@ -132,12 +132,12 @@ Interstellar_Mauville_EventScript_PowerFails::
 	addobject 8
 	applymovement 8, Interstellar_Mauville_Movement_WattsonRunsIn
 	applymovement LOCALID_PLAYER, Interstellar_Mauville_Movement_PlayerSeesWattson
-	waitmovement 0
+	waitmovement 8
 	msgbox Interstellar_Mauville_Text_WattsonHandsNow, MSGBOX_DEFAULT
 	closemessage
 	applymovement 8, Interstellar_Mauville_Movement_WattsonRunsOff
 	applymovement LOCALID_PLAYER, Interstellar_Mauville_Movement_PlayerWatchesHimGo
-	waitmovement 0
+	waitmovement 8
 	removeobject 8
 	setflag FLAG_HIDE_MAUVILLE_CITY_WATTSON
 	releaseall
