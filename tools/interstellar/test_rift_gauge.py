@@ -91,10 +91,10 @@ int main(void)
         flags[FLAG_INTERSTELLAR_MEWTWO_CAUGHT] = caught;
         Check(7, "passage to HOENN is open");
         Check(8, "PROF. BIRCH");
-        Check(9, "MAUVILLE GYM");
+        Check(9, "Find WATTSON");
     }
 
-    Check(10, "TRICK HOUSE");
+    Check(10, "Lift in MAUVILLE GYM");
     Check(11, "NEW MAUVILLE");
     Check(12, "CABLE CAR up");
     flags[FLAG_INTERSTELLAR_WRONG_RIVAL_DONE] = TRUE;

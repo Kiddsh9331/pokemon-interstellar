@@ -1,4 +1,5 @@
 #include "global.h"
+#include "interstellar_mauville.h"
 #include "malloc.h"
 #include "battle_anim.h"
 #include "battle_pyramid.h"
@@ -593,6 +594,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPaletteLight2,             OBJ_EVENT_PAL_TAG_LIGHT_2},
     {gObjectEventPaletteEmotes,             OBJ_EVENT_PAL_TAG_EMOTES},
     {gObjectEventPaletteNeonLight,          OBJ_EVENT_PAL_TAG_NEON_LIGHT},
+    {gObjectEventPal_InterstellarBackup,    OBJ_EVENT_PAL_TAG_INTERSTELLAR_BACKUP},
 #ifdef BUGFIX
     {NULL,                                  OBJ_EVENT_PAL_TAG_NONE},
 #else
@@ -2912,13 +2914,13 @@ void UpdateLightSprite(struct Sprite *sprite)
         return;
     }
 
-    if (gTimeOfDay != TIME_NIGHT)
+    if (sprite->sLightType >= LIGHT_TYPE_BACKUP_CENTER ? !Interstellar_BackupLightsOn() : gTimeOfDay != TIME_NIGHT)
     {
         sprite->invisible = TRUE;
         return;
     }
 
-    if (sprite->sLightType == LIGHT_TYPE_BALL)
+    if (sprite->sLightType == LIGHT_TYPE_BALL || sprite->sLightType == LIGHT_TYPE_BACKUP_LAMP)
     {
         if (gPaletteFade.active) // if palette fade is active, don't flicker since the timer won't be updated
         {
@@ -2959,7 +2961,7 @@ static void SpawnLightSprite(s16 x, s16 y, s16 camX, s16 camY, u32 lightType)
     template = gFieldEffectLightTemplates[lightType];
     LoadSpriteSheetByTemplate(template, 0, 0);
     sprite = &gSprites[CreateSprite(template, 0, 0, 0)];
-    if (lightType == 0 && (i = IndexOfSpritePaletteTag(template->paletteTag + 1)) < 16)
+    if (template->tileTag == OBJ_EVENT_PAL_TAG_LIGHT && (i = IndexOfSpritePaletteTag(template->paletteTag + 1)) < 16)
         sprite->oam.paletteNum = i;
     else
         UpdateSpritePaletteByTemplate(template, sprite);
@@ -2974,6 +2976,7 @@ static void SpawnLightSprite(s16 x, s16 y, s16 camX, s16 camY, u32 lightType)
     {
     default:
     case LIGHT_TYPE_BALL:
+    case LIGHT_TYPE_BACKUP_LAMP:
         sprite->centerToCornerVecX = -(32 >> 1);
         sprite->centerToCornerVecY = -(32 >> 1);
         sprite->oam.priority = 1;
@@ -2989,6 +2992,20 @@ static void SpawnLightSprite(s16 x, s16 y, s16 camX, s16 camY, u32 lightType)
         sprite->oam.priority = 2;
         sprite->subpriority = 0xFF;
         sprite->oam.objMode = ST_OAM_OBJ_BLEND;
+        break;
+    // Drawn over the building itself; the object stands on the door tile.
+    case LIGHT_TYPE_BACKUP_CENTER:
+    case LIGHT_TYPE_BACKUP_MART:
+        sprite->centerToCornerVecX = -16;
+        sprite->centerToCornerVecY = -48;
+        sprite->oam.priority = 2;
+        sprite->subpriority = 0xFF;
+        break;
+    case LIGHT_TYPE_BACKUP_WINDOW:
+        sprite->centerToCornerVecX = 0;
+        sprite->centerToCornerVecY = -7;
+        sprite->oam.priority = 2;
+        sprite->subpriority = 0xFF;
         break;
     }
 }

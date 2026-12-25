@@ -646,3 +646,7 @@ gSpecials::
 	def_special Interstellar_IsMonKeptAway
 	def_special Interstellar_StartAggressiveMonBattle
 	def_special Interstellar_PullIntoRift, waitstate=1
+	def_special Interstellar_PowerFx, waitstate=1
+	def_special Interstellar_LayPowerCable
+	def_special Interstellar_LiftStart
+	def_special Interstellar_LiftStop, waitstate=1

@@ -1292,10 +1292,10 @@
 #define FLAG_INTERSTELLAR_MAUVILLE_BLACKOUT_SEEN                        0x4C1 // Interstellar mirror
 #define FLAG_INTERSTELLAR_HIDE_MAUVILLE_OUTSIDE_WATTSON                 0x4C2 // Interstellar mirror
 #define FLAG_INTERSTELLAR_MAUVILLE_LIFT_OPEN                            0x4C3 // Interstellar mirror
-#define FLAG_INTERSTELLAR_MAUVILLE_EVENT_A                              0x4C4 // Interstellar mirror
-#define FLAG_INTERSTELLAR_MAUVILLE_EVENT_B                              0x4C5 // Interstellar mirror
-#define FLAG_INTERSTELLAR_MAUVILLE_EVENT_C                              0x4C6 // Interstellar mirror
-#define FLAG_INTERSTELLAR_MAUVILLE_EVENT_D                              0x4C7 // Interstellar mirror
+#define FLAG_INTERSTELLAR_MAUVILLE_DARK                                 0x4C4 // Interstellar mirror
+#define FLAG_INTERSTELLAR_NM_GREEN_DOOR_OPEN                              0x4C5 // Interstellar mirror
+#define FLAG_INTERSTELLAR_NM_ASH_MET                                    0x4C6 // Interstellar mirror
+#define FLAG_INTERSTELLAR_NM_TAG_WON                                   0x4C7 // Interstellar mirror
 #define FLAG_INTERSTELLAR_CHIMNEY_EVENT_A                               0x4C8 // Interstellar mirror
 #define FLAG_INTERSTELLAR_CHIMNEY_EVENT_B                               0x4C9 // Interstellar mirror
 #define FLAG_INTERSTELLAR_CHIMNEY_EVENT_C                               0x4CA // Interstellar mirror
