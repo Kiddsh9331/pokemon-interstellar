@@ -9480,6 +9480,20 @@
       "border_filepath": "data/layouts/OneIsland_KindleRoad_EmberSpa_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/OneIsland_KindleRoad_EmberSpa_Frlg/map.bin",
       "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_INTERSTELLAR_MAUVILLE_LIFT",
+      "name": "Interstellar_MauvilleLift_Layout",
+      "width": 15,
+      "height": 12,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_MauvilleGym",
+      "border_filepath": "data/layouts/Interstellar_MauvilleLift/border.bin",
+      "blockdata_filepath": "data/layouts/Interstellar_MauvilleLift/map.bin",
+      "layout_version": "frlg",
+      "layout_format": "emerald",
+      "border_width": 2,
+      "border_height": 2
     }
   ]
 }

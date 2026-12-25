@@ -84,6 +84,8 @@
 #define METATILE_BikeShop_Barrier_Blue_TopMid      0x2BF
 #define METATILE_BikeShop_Barrier_Green_Bottom     0x2CE
 #define METATILE_BikeShop_Barrier_Green_BottomMid  0x2C6
+#define METATILE_BikeShop_Barrier_Green_BottomMid_Cable 0x315
+#define METATILE_BikeShop_Floor_Shadow_Top_Cable   0x30B
 #define METATILE_BikeShop_Barrier_Green_Top        0x2B6
 #define METATILE_BikeShop_Barrier_Green_TopMid     0x2BE
 #define METATILE_BikeShop_Barrier_Hidden_Bottom    0x271

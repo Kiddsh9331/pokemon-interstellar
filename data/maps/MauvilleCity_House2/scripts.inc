@@ -1,5 +1,10 @@
 MauvilleCity_House2_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, MauvilleCity_House2_OnTransition
 	.byte 0
+
+MauvilleCity_House2_OnTransition:
+	call Interstellar_Mauville_EventScript_IndoorPower
+	end
 
 MauvilleCity_House2_EventScript_Woman::
 	lock
@@ -32,6 +37,7 @@ MauvilleCity_House2_EventScript_AcceptTrade::
 	end
 
 MauvilleCity_House2_EventScript_ReceivedCoinCase::
+	goto_if_set FLAG_INTERSTELLAR_MAUVILLE_DARK, MauvilleCity_House2_EventScript_ReceivedCoinCase_Dark
 	msgbox MauvilleCity_House2_Text_UseCoinCaseAtGameCorner, MSGBOX_DEFAULT
 	release
 	end
@@ -65,3 +71,11 @@ MauvilleCity_House2_Text_ThatsDisappointing:
 	.string "A COIN CASE is needed for the\n"
 	.string "GAME CORNER.$"
 
+MauvilleCity_House2_EventScript_ReceivedCoinCase_Dark::
+	msgbox MauvilleCity_House2_EventScript_ReceivedCoinCase_DarkText, MSGBOX_NPC
+	end
+
+MauvilleCity_House2_EventScript_ReceivedCoinCase_DarkText:
+	.string "The GAME CORNER is dark. The fridge is\n"
+	.string "dark. I'm playing cards with a candle.\p"
+	.string "The candle is winning.$"

@@ -1,5 +1,10 @@
 MauvilleCity_BikeShop_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, MauvilleCity_BikeShop_OnTransition
 	.byte 0
+
+MauvilleCity_BikeShop_OnTransition:
+	call Interstellar_Mauville_EventScript_IndoorPower
+	end
 
 MauvilleCity_BikeShop_EventScript_Rydel::
 	lock
@@ -97,6 +102,8 @@ MauvilleCity_BikeShop_EventScript_SwitchMachForAcro::
 	end
 
 MauvilleCity_BikeShop_EventScript_Assistant::
+	goto_if_set FLAG_INTERSTELLAR_MAUVILLE_DARK, MauvilleCity_BikeShop_EventScript_Assistant_Dark
+	goto_if_ge VAR_INTERSTELLAR_STATE, 12, MauvilleCity_BikeShop_EventScript_Assistant_Relit
 	msgbox MauvilleCity_BikeShop_Text_HandbooksAreInBack, MSGBOX_NPC
 	end
 
@@ -319,3 +326,22 @@ MauvilleCity_BikeShop_Text_Jumps:
 	.string "change directions while jumping.\p"
 	.string "Want to read a different page?$"
 
+MauvilleCity_BikeShop_EventScript_Assistant_Dark::
+	msgbox MauvilleCity_BikeShop_EventScript_Assistant_DarkText, MSGBOX_NPC
+	end
+
+MauvilleCity_BikeShop_EventScript_Assistant_DarkText:
+	.string "RYDEL put a dynamo on every BIKE in\n"
+	.string "the shop. We pedalled the MART's sign\l"
+	.string "for an hour.\p"
+	.string "My legs work the same in every year.\n"
+	.string "Badly.$"
+
+MauvilleCity_BikeShop_EventScript_Assistant_Relit::
+	msgbox MauvilleCity_BikeShop_EventScript_Assistant_RelitText, MSGBOX_NPC
+	end
+
+MauvilleCity_BikeShop_EventScript_Assistant_RelitText:
+	.string "The lamps are back! I'm never pedalling\n"
+	.string "again.\p"
+	.string "…RYDEL says I start at eight.$"

@@ -20,6 +20,7 @@
 #include "gpu_regs.h"
 #include "field_camera.h"
 #include "overworld.h"
+#include "interstellar_mauville.h"
 
 #define DROUGHT_COLOR_INDEX(color) ((((color) >> 1) & 0xF) | (((color) >> 2) & 0xF0) | (((color) >> 3) & 0xF00))
 
@@ -310,6 +311,7 @@ static void Task_WeatherMain(u8 taskId)
     }
 
     gWeatherPalStateFuncs[gWeatherPtr->palProcessingState]();
+    Interstellar_UpdateBlackout();
 }
 
 static void None_Init(void)
@@ -453,6 +455,8 @@ static bool32 IsSpritePalTagBlendImmune(u32 palIndex)
 
 static void ApplyColorMap(u8 startPalIndex, u8 numPalettes, s8 colorMapIndex)
 {
+    u32 firstPalIndex = startPalIndex;
+    u32 palCount = numPalettes;
     u16 curPalIndex;
     u16 palOffset;
     const u8 *colorMap;
@@ -551,6 +555,7 @@ static void ApplyColorMap(u8 startPalIndex, u8 numPalettes, s8 colorMapIndex)
             CpuFastCopy(&gPlttBufferUnfaded[PLTT_ID(startPalIndex)], &gPlttBufferFaded[PLTT_ID(startPalIndex)], numPalettes * PLTT_SIZE_4BPP);
         }
     }
+    Interstellar_TintPalettes(firstPalIndex, palCount);
 }
 
 static void ApplyColorMapWithBlend(u8 startPalIndex, u8 numPalettes, s8 colorMapIndex, u8 blendCoeff, u32 blendColor)
@@ -595,11 +600,21 @@ static void ApplyColorMapWithBlend(u8 startPalIndex, u8 numPalettes, s8 colorMap
                 u8 g = colorMap[baseColor.g];
                 u8 b = colorMap[baseColor.b];
 
-                // Apply color map and target blend color to the original color.
+                gPlttBufferFaded[palOffset++] = RGB2(r, g, b);
+            }
+            Interstellar_TintPalettes(curPalIndex, 1);
+            // Blend toward the target color of the screen fade.
+            for (i = palOffset - 16; i < palOffset; i++)
+            {
+                struct RGBColor baseColor = *(struct RGBColor *)&gPlttBufferFaded[i];
+                u8 r = baseColor.r;
+                u8 g = baseColor.g;
+                u8 b = baseColor.b;
+
                 r += ((rBlend - r) * blendCoeff) >> 4;
                 g += ((gBlend - g) * blendCoeff) >> 4;
                 b += ((bBlend - b) * blendCoeff) >> 4;
-                gPlttBufferFaded[palOffset++] = RGB2(r, g, b);
+                gPlttBufferFaded[i] = RGB2(r, g, b);
             }
         }
 
@@ -795,6 +810,7 @@ void FadeSelectedPals(u8 mode, s8 delay, u32 selectedPalettes)
     {
         gWeatherPtr->fadeDestColor = fadeColor;
         UpdateTimeOfDay(TRUE);
+        Interstellar_SnapBlackout();
         if (useWeatherPal)
         {
             gWeatherPtr->fadeScreenCounter = 0; // Triggers gamma-shift-based fade-in

@@ -1,5 +1,10 @@
 MauvilleCity_House1_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, MauvilleCity_House1_OnTransition
 	.byte 0
+
+MauvilleCity_House1_OnTransition:
+	call Interstellar_Mauville_EventScript_IndoorPower
+	end
 
 MauvilleCity_House1_EventScript_RockSmashDude::
 	lock
@@ -14,6 +19,7 @@ MauvilleCity_House1_EventScript_RockSmashDude::
 	end
 
 MauvilleCity_House1_EventScript_ReceivedRockSmash::
+	goto_if_set FLAG_INTERSTELLAR_MAUVILLE_DARK, MauvilleCity_House1_EventScript_ReceivedRockSmash_Dark
 	msgbox MauvilleCity_House1_Text_MonCanFlyOutOfSmashedRock, MSGBOX_DEFAULT
 	release
 	end
@@ -44,3 +50,11 @@ MauvilleCity_House1_Text_MonCanFlyOutOfSmashedRock:
 	.string "could come flying out of hiding.\p"
 	.string "Woohoo!$"
 
+MauvilleCity_House1_EventScript_ReceivedRockSmash_Dark::
+	msgbox MauvilleCity_House1_EventScript_ReceivedRockSmash_DarkText, MSGBOX_NPC
+	end
+
+MauvilleCity_House1_EventScript_ReceivedRockSmash_DarkText:
+	.string "Woohoo… I smashed the table. I\n"
+	.string "thought it was a rock.\p"
+	.string "It is VERY dark in here.$"

@@ -1,9 +1,15 @@
 MauvilleCity_Mart_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, MauvilleCity_Mart_OnTransition
 	.byte 0
+
+MauvilleCity_Mart_OnTransition:
+	call Interstellar_Mauville_EventScript_IndoorPower
+	end
 
 MauvilleCity_Mart_EventScript_Clerk::
 	lock
 	faceplayer
+	call_if_set FLAG_INTERSTELLAR_MAUVILLE_DARK, MauvilleCity_Mart_EventScript_ClerkByCandle
 	interstellar_message_random gText_HowMayIServeYou, Interstellar_Text_MauvilleCity_Mart_Welcome1, Interstellar_Text_MauvilleCity_Mart_Welcome2
 	waitmessage
 	pokemart MauvilleCity_Mart_Pokemart
@@ -27,10 +33,12 @@ MauvilleCity_Mart_Pokemart:
 	pokemartlistend
 
 MauvilleCity_Mart_EventScript_ExpertM::
+	goto_if_set FLAG_INTERSTELLAR_MAUVILLE_DARK, MauvilleCity_Mart_EventScript_ExpertM_Dark
 	msgbox MauvilleCity_Mart_Text_ItemsToTemporarilyElevateStats, MSGBOX_NPC
 	end
 
 MauvilleCity_Mart_EventScript_Man::
+	goto_if_set FLAG_INTERSTELLAR_MAUVILLE_DARK, MauvilleCity_Mart_EventScript_Man_Dark
 	msgbox MauvilleCity_Mart_Text_DecisionsDetermineBattle, MSGBOX_NPC
 	end
 
@@ -49,3 +57,28 @@ MauvilleCity_Mart_Text_DecisionsDetermineBattle:
 	.string "POKéMON decided to become enormous. I\l"
 	.string "had no answer to that.$"
 
+MauvilleCity_Mart_EventScript_ExpertM_Dark::
+	msgbox MauvilleCity_Mart_EventScript_ExpertM_DarkText, MSGBOX_NPC
+	end
+
+MauvilleCity_Mart_EventScript_ExpertM_DarkText:
+	.string "I'm not shopping. I'm standing where\n"
+	.string "the light is.$"
+
+MauvilleCity_Mart_EventScript_Man_Dark::
+	msgbox MauvilleCity_Mart_EventScript_Man_DarkText, MSGBOX_NPC
+	end
+
+MauvilleCity_Mart_EventScript_Man_DarkText:
+	.string "They want a hand at the GYM. I went. A\n"
+	.string "boy knocked me flat at the door.\p"
+	.string "He said that was the test.$"
+
+MauvilleCity_Mart_EventScript_ClerkByCandle::
+	msgbox MauvilleCity_Mart_Text_ByCandle, MSGBOX_DEFAULT
+	return
+
+MauvilleCity_Mart_Text_ByCandle:
+	.string "We're open! The till is a shoebox and\n"
+	.string "the sign runs on a bicycle, but we're\l"
+	.string "open!$"

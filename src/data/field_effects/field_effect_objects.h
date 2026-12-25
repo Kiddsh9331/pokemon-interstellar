@@ -40,6 +40,18 @@ const struct SpriteFrameImage gFieldEffectObjectPicTable_MartLight[] = {
     obj_frame_tiles(gFieldEffectObjectPic_MartLight),
 };
 
+const struct SpriteFrameImage gFieldEffectObjectPicTable_BackupCenter[] = {
+    obj_frame_tiles(gFieldEffectObjectPic_BackupCenter),
+};
+
+const struct SpriteFrameImage gFieldEffectObjectPicTable_BackupMart[] = {
+    obj_frame_tiles(gFieldEffectObjectPic_BackupMart),
+};
+
+const struct SpriteFrameImage gFieldEffectObjectPicTable_BackupWindow[] = {
+    obj_frame_tiles(gFieldEffectObjectPic_BackupWindow),
+};
+
 const struct SpriteTemplate gFieldEffectObjectTemplate_BallLight = {
     .tileTag = OBJ_EVENT_PAL_TAG_LIGHT,
     .paletteTag = OBJ_EVENT_PAL_TAG_LIGHT,
@@ -67,10 +79,41 @@ const struct SpriteTemplate gFieldEffectObjectTemplate_MartLight = {
     .callback = UpdateLightSprite,
 };
 
+const struct SpriteTemplate gFieldEffectObjectTemplate_BackupCenter = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_INTERSTELLAR_BACKUP,
+    .oam = &gObjectEventBaseOam_64x64,
+    .anims = sAnimTable_Inanimate,
+    .images = gFieldEffectObjectPicTable_BackupCenter,
+    .callback = UpdateLightSprite,
+};
+
+const struct SpriteTemplate gFieldEffectObjectTemplate_BackupMart = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_INTERSTELLAR_BACKUP,
+    .oam = &gObjectEventBaseOam_64x64,
+    .anims = sAnimTable_Inanimate,
+    .images = gFieldEffectObjectPicTable_BackupMart,
+    .callback = UpdateLightSprite,
+};
+
+const struct SpriteTemplate gFieldEffectObjectTemplate_BackupWindow = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_INTERSTELLAR_BACKUP,
+    .oam = &gObjectEventBaseOam_16x16,
+    .anims = sAnimTable_Inanimate,
+    .images = gFieldEffectObjectPicTable_BackupWindow,
+    .callback = UpdateLightSprite,
+};
+
 const struct SpriteTemplate *const gFieldEffectLightTemplates[] = {
     &gFieldEffectObjectTemplate_BallLight,
     &gFieldEffectObjectTemplate_PokeCenterLight,
     &gFieldEffectObjectTemplate_MartLight,
+    [LIGHT_TYPE_BACKUP_CENTER] = &gFieldEffectObjectTemplate_BackupCenter,
+    [LIGHT_TYPE_BACKUP_MART] = &gFieldEffectObjectTemplate_BackupMart,
+    [LIGHT_TYPE_BACKUP_WINDOW] = &gFieldEffectObjectTemplate_BackupWindow,
+    [LIGHT_TYPE_BACKUP_LAMP] = &gFieldEffectObjectTemplate_BallLight,
 };
 
 const struct SpriteTemplate gFieldEffectObjectTemplate_ShadowSmall = {

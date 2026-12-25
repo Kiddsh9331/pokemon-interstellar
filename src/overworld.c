@@ -31,6 +31,7 @@
 #include "heal_location.h"
 #include "io_reg.h"
 #include "item.h"
+#include "interstellar_mauville.h"
 #include "item_icon.h"
 #include "line_break.h"
 #include "link.h"
@@ -1231,6 +1232,8 @@ u16 GetLocationMusic(struct WarpData *warp)
         return MUS_ENCOUNTER_MAGMA;
     else if (IsInfiltratedWeatherInstitute(warp) == TRUE)
         return MUS_MT_CHIMNEY;
+    else if (Interstellar_IsQuietDarkMap(warp->mapGroup, warp->mapNum))
+        return MUS_MT_PYRE;
     else
         return Overworld_GetMapHeaderByGroupAndId(warp->mapGroup, warp->mapNum)->music;
 }

@@ -1,5 +1,7 @@
 MauvilleCity_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, MauvilleCity_OnTransition
+	map_script MAP_SCRIPT_ON_LOAD, MauvilleCity_OnLoad
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, MauvilleCity_OnFrame
 	.byte 0
 
 MauvilleCity_OnTransition:
@@ -7,38 +9,368 @@ MauvilleCity_OnTransition:
 	clearflag FLAG_FORCE_MIRAGE_TOWER_VISIBLE
 	clearflag FLAG_HIDE_SLATEPORT_MUSEUM_POPULATION
 	setflag FLAG_SYS_TV_START
-	clearflag FLAG_MAUVILLE_GYM_BARRIERS_STATE
-	setvar VAR_MAUVILLE_GYM_STATE, 0
-	call_if_set FLAG_GOT_TM_THUNDERBOLT_FROM_WATTSON, MauvilleCity_EventScript_MoveWattsonBackToGym
+	setvar VAR_TEMP_B, 1
+	setflag FLAG_HIDE_MAUVILLE_CITY_WATTSON
+	call Interstellar_Mauville_EventScript_SyncPower
+	call_if_unset FLAG_INTERSTELLAR_MAUVILLE_BLACKOUT_SEEN, Interstellar_Mauville_EventScript_ArmPowerFails
+	call_if_set FLAG_INTERSTELLAR_MAUVILLE_DARK, Interstellar_Mauville_EventScript_DarkStreets
 	end
 
-MauvilleCity_EventScript_MoveWattsonBackToGym::
-	clearflag FLAG_HIDE_MAUVILLE_GYM_WATTSON
-	setflag FLAG_HIDE_MAUVILLE_CITY_WATTSON
-	setflag FLAG_WATTSON_REMATCH_AVAILABLE
+MauvilleCity_OnLoad:
+	call_if_lt VAR_INTERSTELLAR_STATE, 12, Interstellar_Mauville_EventScript_LayCable
+	call_if_set FLAG_INTERSTELLAR_MAUVILLE_DARK, Interstellar_Mauville_EventScript_LayCable
+	end
+
+MauvilleCity_OnFrame:
+	map_script_2 VAR_TEMP_B, 0, Interstellar_Mauville_EventScript_ReloadCity
+	map_script_2 VAR_TEMP_C, 1, Interstellar_Mauville_EventScript_PowerReturns
+	.2byte 0
+
+@ ---------------------------------------------------------------------------
+@ Interstellar: badge three. MAUVILLE goes dark in front of the player
+@ (state 9), stays dark while WATTSON and the player are underground (state
+@ 10), and gets its lights back the first time the player steps outside with
+@ the badge (state 12). FLAG_INTERSTELLAR_MAUVILLE_DARK is the switch: the
+@ tint, the emergency lights, the music and the residents' lines read it.
+@ See src/interstellar_mauville.c.
+@ ---------------------------------------------------------------------------
+
+@ Saves from before the blackout existed: whoever is already past WATTSON's
+@ old send-off (states 10 and 11) finds the city dark.
+Interstellar_Mauville_EventScript_SyncPower::
+	goto_if_lt VAR_INTERSTELLAR_STATE, 10, Common_EventScript_NopReturn
+	goto_if_ge VAR_INTERSTELLAR_STATE, 12, Common_EventScript_NopReturn
+	setflag FLAG_INTERSTELLAR_MAUVILLE_BLACKOUT_SEEN
+	setflag FLAG_INTERSTELLAR_MAUVILLE_DARK
 	return
 
+Interstellar_Mauville_EventScript_ArmPowerFails::
+	goto_if_ne VAR_INTERSTELLAR_STATE, 9, Common_EventScript_NopReturn
+	setvar VAR_TEMP_A, 2
+	setvar VAR_TEMP_E, 1
+	@ Nobody the scenes move may wander: lockall can freeze a walker between
+	@ two tiles, and then the scene waits for it for ever.
+	setobjectmovementtype 2, MOVEMENT_TYPE_FACE_LEFT
+	return
+
+Interstellar_Mauville_EventScript_DarkStreets::
+	setweather WEATHER_SHADE
+	goto_if_lt VAR_INTERSTELLAR_STATE, 12, Common_EventScript_NopReturn
+	setobjectmovementtype 2, MOVEMENT_TYPE_FACE_LEFT
+	setobjectmovementtype 14, MOVEMENT_TYPE_FACE_DOWN
+	setobjectmovementtype 15, MOVEMENT_TYPE_FACE_DOWN
+	setvar VAR_TEMP_C, 1
+	return
+
+Interstellar_Mauville_EventScript_LayCable::
+	special Interstellar_LayPowerCable
+	return
+
+@ Every room of the city calls this from its ON_TRANSITION.
+Interstellar_Mauville_EventScript_IndoorPower::
+	call Interstellar_Mauville_EventScript_SyncPower
+	goto_if_unset FLAG_INTERSTELLAR_MAUVILLE_DARK, Common_EventScript_NopReturn
+	setweather WEATHER_SHADE
+	return
+
+@ A save made in this map before v0.99s still carries the old objects. Load
+@ the map once more. Its own blackout scene is skipped if the player already
+@ stands past it.
+Interstellar_Mauville_EventScript_ReloadCity::
+	lockall
+	getplayerxy VAR_0x8004, VAR_0x8005
+	goto_if_ne VAR_INTERSTELLAR_STATE, 9, Interstellar_Mauville_EventScript_ReloadCityNow
+	goto_if_gt VAR_0x8005, 11, Interstellar_Mauville_EventScript_ReloadCityNow
+	setflag FLAG_INTERSTELLAR_MAUVILLE_BLACKOUT_SEEN
+	setflag FLAG_INTERSTELLAR_MAUVILLE_DARK
+Interstellar_Mauville_EventScript_ReloadCityNow::
+	warpsilent MAP_MAUVILLE_CITY, VAR_0x8004, VAR_0x8005
+	waitstate
+	releaseall
+	end
+
+Interstellar_Mauville_EventScript_LightsDip::
+	lockall
+	setvar VAR_TEMP_E, 0
+	setvar VAR_0x8004, 0
+	special Interstellar_PowerFx
+	releaseall
+	end
+
+Interstellar_Mauville_EventScript_PowerFails::
+	lockall
+	setvar VAR_TEMP_A, 0
+	setvar VAR_TEMP_E, 0
+	setflag FLAG_INTERSTELLAR_MAUVILLE_BLACKOUT_SEEN
+	hidefollower
+	fadeoutbgm 2
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, 1
+	setvar VAR_0x8006, 10
+	setvar VAR_0x8007, 4
+	playse SE_M_CHARGE
+	special ShakeCamera
+	waitstate
+	playse SE_PIN
+	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox Interstellar_Mauville_Text_HumBelow, MSGBOX_DEFAULT
+	closemessage
+	special SpawnCameraObject
+	applymovement LOCALID_CAMERA, Interstellar_Mauville_Movement_CameraToSigns
+	waitmovement 0
+	delay 20
+	setvar VAR_0x8004, 1
+	special Interstellar_PowerFx
+	playse SE_SWITCH
+	setweather WEATHER_SHADE
+	doweather
+	delay 40
+	applymovement 2, Interstellar_Mauville_Movement_RichBoyLooks
+	waitmovement 0
+	msgbox Interstellar_Mauville_Text_StreetGoesDark, MSGBOX_DEFAULT
+	closemessage
+	@ Not fadedefaultbgm: after fadeoutbgm that waits for a paused song, and so does
+	@ the next warp, for ever.
+	playbgm MUS_MT_PYRE, FALSE
+	applymovement LOCALID_CAMERA, Interstellar_Mauville_Movement_CameraBack
+	waitmovement 0
+	special RemoveCameraObject
+	msgbox Interstellar_Mauville_Text_Laugh, MSGBOX_DEFAULT
+	closemessage
+	@ He comes along the main street from the left, whatever column the player
+	@ stands in.
+	getplayerxy VAR_0x8004, VAR_0x8005
+	subvar VAR_0x8004, 9
+	setobjectxyperm 8, VAR_0x8004, 9
+	clearflag FLAG_HIDE_MAUVILLE_CITY_WATTSON
+	addobject 8
+	applymovement 8, Interstellar_Mauville_Movement_WattsonRunsIn
+	applymovement LOCALID_PLAYER, Interstellar_Mauville_Movement_PlayerSeesWattson
+	waitmovement 0
+	msgbox Interstellar_Mauville_Text_WattsonHandsNow, MSGBOX_DEFAULT
+	closemessage
+	applymovement 8, Interstellar_Mauville_Movement_WattsonRunsOff
+	applymovement LOCALID_PLAYER, Interstellar_Mauville_Movement_PlayerWatchesHimGo
+	waitmovement 0
+	removeobject 8
+	setflag FLAG_HIDE_MAUVILLE_CITY_WATTSON
+	releaseall
+	end
+
+Interstellar_Mauville_Movement_CameraToSigns:
+	walk_up
+	walk_up
+	walk_left
+	walk_left
+	step_end
+
+Interstellar_Mauville_Movement_CameraBack:
+	walk_fast_right
+	walk_fast_right
+	walk_fast_down
+	walk_fast_down
+	step_end
+
+Interstellar_Mauville_Movement_RichBoyLooks:
+	emote_exclamation_mark
+	walk_in_place_faster_left
+	delay_16
+	walk_in_place_faster_right
+	delay_16
+	walk_in_place_faster_up
+	step_end
+
+Interstellar_Mauville_Movement_WattsonRunsIn:
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_in_place_faster_down
+	step_end
+
+Interstellar_Mauville_Movement_PlayerSeesWattson:
+	walk_in_place_faster_left
+	delay_16
+	delay_16
+	delay_16
+	delay_16
+	walk_in_place_faster_up
+	step_end
+
+Interstellar_Mauville_Movement_WattsonRunsOff:
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	step_end
+
+Interstellar_Mauville_Movement_PlayerWatchesHimGo:
+	delay_16
+	walk_in_place_faster_left
+	step_end
+
+@ The first step outside with the badge.
+Interstellar_Mauville_EventScript_PowerReturns::
+	lockall
+	setvar VAR_TEMP_C, 0
+	setweather WEATHER_SUNNY
+	doweather
+	fadeoutbgm 1
+	delay 30
+	getplayerxy VAR_0x8004, VAR_0x8005
+	setvar VAR_0x8006, 0
+	call_if_le VAR_0x8004, 14, Interstellar_Mauville_EventScript_PanAlongStreet
+	delay 30
+	setvar VAR_0x8004, 2
+	special Interstellar_PowerFx
+	@ Not fadedefaultbgm: after fadeoutbgm that waits for a paused song, and so does
+	@ the next warp, for ever.
+	playbgm MUS_RUSTBORO, FALSE
+	playse SE_APPLAUSE
+	applymovement 2, Interstellar_Mauville_Movement_Cheer
+	applymovement 3, Interstellar_Mauville_Movement_Cheer
+	applymovement 4, Interstellar_Mauville_Movement_Cheer
+	applymovement 5, Interstellar_Mauville_Movement_Cheer
+	applymovement 10, Interstellar_Mauville_Movement_Cheer
+	applymovement 14, Interstellar_Mauville_Movement_Cheer
+	applymovement 15, Interstellar_Mauville_Movement_Cheer
+	waitmovement 0
+	msgbox Interstellar_Mauville_Text_LampsAreBack, MSGBOX_DEFAULT
+	closemessage
+	call_if_eq VAR_0x8006, 1, Interstellar_Mauville_EventScript_PanBack
+	releaseall
+	end
+
+Interstellar_Mauville_EventScript_PanAlongStreet::
+	setvar VAR_0x8006, 1
+	special SpawnCameraObject
+	applymovement LOCALID_CAMERA, Interstellar_Mauville_Movement_PanAlongStreet
+	waitmovement 0
+	return
+
+Interstellar_Mauville_EventScript_PanBack::
+	applymovement LOCALID_CAMERA, Interstellar_Mauville_Movement_PanBack
+	waitmovement 0
+	special RemoveCameraObject
+	return
+
+Interstellar_Mauville_Movement_PanAlongStreet:
+	walk_down
+	walk_down
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	step_end
+
+Interstellar_Mauville_Movement_PanBack:
+	walk_faster_left
+	walk_faster_left
+	walk_faster_left
+	walk_faster_left
+	walk_faster_left
+	walk_faster_left
+	walk_faster_left
+	walk_faster_left
+	walk_faster_left
+	walk_faster_up
+	walk_faster_up
+	step_end
+
+Interstellar_Mauville_Movement_Cheer:
+	jump_in_place_down
+	delay_8
+	jump_in_place_down
+	delay_4
+	jump_in_place_down
+	step_end
+
+Interstellar_Mauville_Text_HumBelow:
+	.string "Something under the street hums.\p"
+	.string "Then it swallows.$"
+
+Interstellar_Mauville_Text_StreetGoesDark:
+	.string "“The lamps! WATTSON! ALL the lamps!”\p"
+	.string "“The CENTER's still lit! Get to the\n"
+	.string "CENTER!”$"
+
+Interstellar_Mauville_Text_Laugh:
+	.string "“WAHAHAHA! There goes the last\n"
+	.string "street!”$"
+
+Interstellar_Mauville_Text_WattsonHandsNow:
+	.string "WATTSON: You! I know that face!\p"
+	.string "One of the two from LITTLEROOT! PROF.\n"
+	.string "BIRCH had you on the news, back when\l"
+	.string "the news worked!\p"
+	.string "I'm WATTSON. That was my city going\n"
+	.string "out. I need a pair of hands, and I need\l"
+	.string "them NOW.\p"
+	.string "You took that for daylight? There's\n"
+	.string "been none over MAUVILLE since the sky\l"
+	.string "broke. Lamps, kid. All lamps. MY lamps.\p"
+	.string "Now something out of the rift is\n"
+	.string "drinking my generator. Gulp, gulp, gulp!\p"
+	.string "And there's PEOPLE sitting round it.\n"
+	.string "Odd uniforms. Warming their hands, like\l"
+	.string "it's a campfire!\p"
+	.string "My GYM. End of this street, left. Follow\n"
+	.string "the fat cable!\p"
+	.string "I'll get the lift running!$"
+
+Interstellar_Mauville_Text_LampsAreBack:
+	.string "“They're on! They're ON!”\p"
+	.string "“WATTSON did it! …No. Who's that by the\n"
+	.string "GYM door?”\p"
+	.string "“That's the kid! That's the kid who\n"
+	.string "went down!”$"
+
 MauvilleCity_EventScript_Boy::
+	goto_if_set FLAG_INTERSTELLAR_MAUVILLE_DARK, MauvilleCity_EventScript_Boy_Dark
+	goto_if_ge VAR_INTERSTELLAR_STATE, 12, MauvilleCity_EventScript_Boy_Relit
 	msgbox MauvilleCity_Text_NurseHurtMonBackToHealth, MSGBOX_NPC
 	end
 
 MauvilleCity_EventScript_Maniac::
+	goto_if_set FLAG_INTERSTELLAR_MAUVILLE_DARK, MauvilleCity_EventScript_Maniac_Dark
+	goto_if_ge VAR_INTERSTELLAR_STATE, 12, MauvilleCity_EventScript_Maniac_Relit
 	msgbox MauvilleCity_Text_AllSortsOfPeopleComeThrough, MSGBOX_NPC
 	end
 
 MauvilleCity_EventScript_Woman::
+	goto_if_set FLAG_INTERSTELLAR_MAUVILLE_DARK, MauvilleCity_EventScript_Woman_Dark
+	goto_if_ge VAR_INTERSTELLAR_STATE, 12, MauvilleCity_EventScript_Woman_Relit
 	msgbox MauvilleCity_Text_RydelVeryGenerous, MSGBOX_NPC
 	end
 
 MauvilleCity_EventScript_RichBoy::
+	goto_if_set FLAG_INTERSTELLAR_MAUVILLE_DARK, MauvilleCity_EventScript_RichBoy_Dark
+	goto_if_ge VAR_INTERSTELLAR_STATE, 12, MauvilleCity_EventScript_RichBoy_Relit
 	msgbox MauvilleCity_Text_PokemonCanJumpYouOnBike, MSGBOX_NPC
 	end
 
 MauvilleCity_EventScript_CitySign::
+	goto_if_set FLAG_INTERSTELLAR_MAUVILLE_DARK, MauvilleCity_EventScript_CitySign_Dark
 	msgbox MauvilleCity_Text_CitySign, MSGBOX_SIGN
 	end
 
 MauvilleCity_EventScript_GymSign::
+	goto_if_set FLAG_INTERSTELLAR_MAUVILLE_DARK, MauvilleCity_EventScript_GymSign_Dark
 	msgbox MauvilleCity_Text_GymSign, MSGBOX_SIGN
 	end
 
@@ -47,10 +379,12 @@ MauvilleCity_EventScript_BikeShopSign::
 	end
 
 MauvilleCity_EventScript_GameCornerSign::
+	goto_if_set FLAG_INTERSTELLAR_MAUVILLE_DARK, MauvilleCity_EventScript_GameCornerSign_Dark
 	msgbox MauvilleCity_Text_GameCornerSign, MSGBOX_SIGN
 	end
 
 MauvilleCity_EventScript_SchoolKidM::
+	goto_if_set FLAG_INTERSTELLAR_MAUVILLE_DARK, MauvilleCity_EventScript_SchoolKidM_Dark
 	lock
 	faceplayer
 	goto_if_set FLAG_TV_EXPLAINED, MauvilleCity_EventScript_TVExplained
@@ -411,39 +745,6 @@ MauvilleCity_Movement_ScottExitEast:
 	walk_left
 	step_end
 
-MauvilleCity_EventScript_Wattson::
-	lock
-	faceplayer
-	goto_if_set FLAG_GOT_TM_THUNDERBOLT_FROM_WATTSON, MauvilleCity_EventScript_ReceivedThunderbolt
-	goto_if_eq VAR_NEW_MAUVILLE_STATE, 2, MauvilleCity_EventScript_CompletedNewMauville
-	goto_if_set FLAG_GOT_BASEMENT_KEY_FROM_WATTSON, MauvilleCity_EventScript_BegunNewMauville
-	msgbox MauvilleCity_Text_WattsonNeedFavorTakeKey, MSGBOX_DEFAULT
-	giveitem ITEM_BASEMENT_KEY
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	setflag FLAG_GOT_BASEMENT_KEY_FROM_WATTSON
-	msgbox MauvilleCity_Text_WattsonWontBeChallenge, MSGBOX_DEFAULT
-	release
-	end
-
-MauvilleCity_EventScript_BegunNewMauville::
-	msgbox MauvilleCity_Text_WattsonWontBeChallenge, MSGBOX_DEFAULT
-	release
-	end
-
-MauvilleCity_EventScript_CompletedNewMauville::
-	msgbox MauvilleCity_Text_WattsonThanksTakeTM, MSGBOX_DEFAULT
-	giveitem ITEM_TM_THUNDERBOLT
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	setflag FLAG_GOT_TM_THUNDERBOLT_FROM_WATTSON
-	msgbox MauvilleCity_Text_WattsonYoungTakeCharge, MSGBOX_DEFAULT
-	release
-	end
-
-MauvilleCity_EventScript_ReceivedThunderbolt::
-	msgbox MauvilleCity_Text_WattsonYoungTakeCharge, MSGBOX_DEFAULT
-	release
-	end
-
 MauvilleCity_EventScript_RegisterWallyCall::
 	lockall
 	pokenavcall MauvilleCity_Text_WallyPokenavCall
@@ -573,42 +874,6 @@ MauvilleCity_Text_ScottYouDidntHoldBack:
 	.string "… … … … … …\n"
 	.string "I'll be cheering for you!$"
 
-MauvilleCity_Text_WattsonNeedFavorTakeKey:
-	.string "WATTSON: Oh, {PLAYER}{KUN}!\n"
-	.string "You look like you have a lot of zip!\l"
-	.string "That's a good thing, wahahahaha!\p"
-	.string "Fine! I've decided!\n"
-	.string "I need a favor, {PLAYER}{KUN}!\p"
-	.string "MAUVILLE CITY has an underground\n"
-	.string "sector called NEW MAUVILLE.\p"
-	.string "{PLAYER}{KUN}, I'd like you to go there and\n"
-	.string "switch off the GENERATOR.\p"
-	.string "The GENERATOR has been running a bit\n"
-	.string "haywire. It's getting unsafe.\p"
-	.string "Here, this is the KEY to get into\n"
-	.string "NEW MAUVILLE.$"
-
-MauvilleCity_Text_WattsonWontBeChallenge:
-	.string "WATTSON: Don't you worry about it.\n"
-	.string "It won't be a challenge to you.\p"
-	.string "The entrance to NEW MAUVILLE is just\n"
-	.string "a short SURF away from ROUTE 110.\p"
-	.string "That's it, then, you have my trust!\n"
-	.string "Wahahahaha!$"
-
-MauvilleCity_Text_WattsonThanksTakeTM:
-	.string "WATTSON: Wahahahaha!\p"
-	.string "I knew it, {PLAYER}{KUN}! I knew I'd made\n"
-	.string "the right choice asking you!\p"
-	.string "This is my thanks--a TM containing\n"
-	.string "THUNDERBOLT!\p"
-	.string "Go on, you've earned it!$"
-
-MauvilleCity_Text_WattsonYoungTakeCharge:
-	.string "WATTSON: Wahahahaha!\p"
-	.string "It pleases me to no end to see\n"
-	.string "the young step up and take charge!$"
-
 MauvilleCity_Text_NurseHurtMonBackToHealth:
 	.string "Battles are cool and stuff…\p"
 	.string "But the POKéMON CENTER runs on\n"
@@ -664,3 +929,120 @@ MauvilleCity_Text_ExplainTV:
 
 MauvilleCity_Text_BeenCheckingOutTV:
 	.string "Hi, have you been checking out TVs?$"
+
+MauvilleCity_EventScript_Boy_Dark::
+	msgbox MauvilleCity_EventScript_Boy_DarkText, MSGBOX_NPC
+	end
+
+MauvilleCity_EventScript_Boy_DarkText:
+	.string "I counted eleven streets. I counted\n"
+	.string "them going out, too.\p"
+	.string "The CENTER has WATTSON's cable. That's\n"
+	.string "one light.\p"
+	.string "One is a lot, tonight.$"
+
+MauvilleCity_EventScript_Boy_Relit::
+	msgbox MauvilleCity_EventScript_Boy_RelitText, MSGBOX_NPC
+	end
+
+MauvilleCity_EventScript_Boy_RelitText:
+	.string "I went round and counted. Eleven\n"
+	.string "streets. All on.\p"
+	.string "I'm going round again.$"
+
+MauvilleCity_EventScript_Maniac_Dark::
+	msgbox MauvilleCity_EventScript_Maniac_DarkText, MSGBOX_NPC
+	end
+
+MauvilleCity_EventScript_Maniac_DarkText:
+	.string "I sold candles at the crossroads for\n"
+	.string "years. Nobody bought one.\p"
+	.string "I'm out of candles.$"
+
+MauvilleCity_EventScript_Maniac_Relit::
+	msgbox MauvilleCity_EventScript_Maniac_RelitText, MSGBOX_NPC
+	end
+
+MauvilleCity_EventScript_Maniac_RelitText:
+	.string "ROUTE 111 runs north out of town.\n"
+	.string "ROUTE 112 turns west off it, to the\l"
+	.string "cable car.\p"
+	.string "The cable car's moving again! You can\n"
+	.string "hear it from here.$"
+
+MauvilleCity_EventScript_Woman_Dark::
+	msgbox MauvilleCity_EventScript_Woman_DarkText, MSGBOX_NPC
+	end
+
+MauvilleCity_EventScript_Woman_DarkText:
+	.string "You can see the rift now. I never could,\n"
+	.string "past the lamps.\p"
+	.string "It's awfully pretty. I don't like that\n"
+	.string "it's pretty.$"
+
+MauvilleCity_EventScript_Woman_Relit::
+	msgbox MauvilleCity_EventScript_Woman_RelitText, MSGBOX_NPC
+	end
+
+MauvilleCity_EventScript_Woman_RelitText:
+	.string "The lamps came on and everyone\n"
+	.string "cheered. Then everyone went quiet and\l"
+	.string "just looked at them.\p"
+	.string "You're the one who went down. Thank\n"
+	.string "you.$"
+
+MauvilleCity_EventScript_RichBoy_Dark::
+	msgbox MauvilleCity_EventScript_RichBoy_DarkText, MSGBOX_NPC
+	end
+
+MauvilleCity_EventScript_RichBoy_DarkText:
+	.string "That was the last street. My house is\n"
+	.string "on the last street.\p"
+	.string "My MINUN won't come out from under the\n"
+	.string "bed.$"
+
+MauvilleCity_EventScript_RichBoy_Relit::
+	msgbox MauvilleCity_EventScript_RichBoy_RelitText, MSGBOX_NPC
+	end
+
+MauvilleCity_EventScript_RichBoy_RelitText:
+	.string "My house is on again! The fridge is\n"
+	.string "humming!\p"
+	.string "It's a good hum. Not the other one.$"
+
+MauvilleCity_EventScript_SchoolKidM_Dark::
+	msgbox MauvilleCity_EventScript_SchoolKidM_DarkText, MSGBOX_NPC
+	end
+
+MauvilleCity_EventScript_SchoolKidM_DarkText:
+	.string "It went off in the middle of a program.\p"
+	.string "It was still talking after the picture\n"
+	.string "went. For a while.$"
+
+MauvilleCity_EventScript_CitySign_Dark::
+	msgbox MauvilleCity_EventScript_CitySign_DarkText, MSGBOX_SIGN
+	end
+
+MauvilleCity_EventScript_CitySign_DarkText:
+	.string "“The bright and shiny city of fun!”\p"
+	.string "It is hard to read in the dark.$"
+
+MauvilleCity_EventScript_GymSign_Dark::
+	msgbox MauvilleCity_EventScript_GymSign_DarkText, MSGBOX_SIGN
+	end
+
+MauvilleCity_EventScript_GymSign_DarkText:
+	.string "MAUVILLE CITY POKéMON GYM\n"
+	.string "LEADER: WATTSON\p"
+	.string "A note is taped over the rest: “COME\n"
+	.string "IN. BRING ARMS.”$"
+
+MauvilleCity_EventScript_GameCornerSign_Dark::
+	msgbox MauvilleCity_EventScript_GameCornerSign_DarkText, MSGBOX_SIGN
+	end
+
+MauvilleCity_EventScript_GameCornerSign_DarkText:
+	.string "“The play spot for all!”\n"
+	.string "MAUVILLE GAME CORNER\p"
+	.string "The letters are dark. Someone has hung\n"
+	.string "a lantern on the G.$"
