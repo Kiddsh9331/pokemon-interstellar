@@ -991,7 +991,7 @@ Interstellar_NewMauville_Text_AshGoodTiming:
 	.string "ASH: {PLAYER}! Good timing.\p"
 	.string "There are two of them behind this door,\n"
 	.string "sitting round the generator. I counted\l"
-	.string "mugs.$"
+	.string "sneezes.$"
 
 Interstellar_NewMauville_Text_AshNoHandle:
 	.string "ASH: But it's got no handle. I've won a\n"
@@ -1151,10 +1151,10 @@ Interstellar_NewMauville_Text_AshLookingAtMe:
 	.string "ASH: It's looking at me again.$"
 
 Interstellar_NewMauville_Text_AshOneInTheLab:
-	.string "ASH: There was one like it in the lab,\n"
-	.string "back home. It shocked everybody.\p"
-	.string "I was early. I had my pick. I left that\n"
-	.string "one on the table for whoever came late.\p"
+	.string "ASH: The one on OAK's table looked at\n"
+	.string "people like that. The angry one.\p"
+	.string "I was early. I had my pick. I walked\n"
+	.string "right past it.\p"
 	.string "… … …\p"
 	.string "Funny. PIKACHU always make me go\n"
 	.string "quiet. I couldn't tell you why.$"
@@ -1193,7 +1193,7 @@ Interstellar_NewMauville_Text_GalacticANight:
 Interstellar_NewMauville_Text_GalacticBNight:
 	.string "GRUNT: There were more of us when we\n"
 	.string "fell. They went for the mountain. They\l"
-	.string "said it looked like home was burning.\p"
+	.string "said it looked a bit like home.\p"
 	.string "If you see them, tell them there's\n"
 	.string "soup.$"
 

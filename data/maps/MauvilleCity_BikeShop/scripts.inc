@@ -332,7 +332,7 @@ MauvilleCity_BikeShop_EventScript_Assistant_Dark::
 
 MauvilleCity_BikeShop_EventScript_Assistant_DarkText:
 	.string "RYDEL put a dynamo on every BIKE in\n"
-	.string "the shop. We pedalled the MART's sign\l"
+	.string "the shop. We pedaled the MART's sign\l"
 	.string "for an hour.\p"
 	.string "My legs work the same in every year.\n"
 	.string "Badly.$"
@@ -342,6 +342,6 @@ MauvilleCity_BikeShop_EventScript_Assistant_Relit::
 	end
 
 MauvilleCity_BikeShop_EventScript_Assistant_RelitText:
-	.string "The lamps are back! I'm never pedalling\n"
+	.string "The lamps are back! I'm never pedaling\n"
 	.string "again.\p"
 	.string "…RYDEL says I start at eight.$"
