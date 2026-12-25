@@ -15640,6 +15640,7 @@ Pic: Galactic Grunt M
 Gender: Male
 Music: Aqua
 Double Battle: No
+Multi Party: Half
 AI: Check Bad Move / Try To Faint
 
 Bronzor
@@ -15673,6 +15674,7 @@ Pic: Galactic Grunt F
 Gender: Female
 Music: Female
 Double Battle: No
+Multi Party: Half
 AI: Check Bad Move / Try To Faint
 
 Glameow
