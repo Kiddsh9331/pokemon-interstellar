@@ -1,8 +1,11 @@
 @ ---------------------------------------------------------------------------
-@ Interstellar: ASH, the second rival. A boy of fifteen from a world the
-@ Fracture peeled off. There he was the first one up on the first day, took a
-@ normal starter, and left the last POKéMON on OAK's table for whoever came
-@ late. Nobody did. He never explains it, because he does not know.
+@ Interstellar: ASH, the second rival. He is the boy at the end of Generation 2,
+@ RED on top of MT. SILVER, in his own old pictures: from an older, smaller,
+@ four-color world the Fracture peeled off. There he was the first one up on the
+@ first day, took a normal starter, and left the last POKéMON on OAK's table for
+@ whoever came late. Nobody did.
+@ He hardly speaks. Silences, looks, a short plain sentence; the text around him
+@ says what he does. No page of his own runs longer than two lines.
 @
 @ ROUTE 110 (state 9-11): he falls out of a rift in front of the player.
 @ NEW MAUVILLE: see that map. ROUTE 112 (state 12): he goes home, with company.
@@ -297,92 +300,95 @@ Interstellar_Route110_Movement_AshRunsOff:
 	step_end
 
 Interstellar_Route110_Text_AshDown:
-	.string "???: …Down is still down.\p"
-	.string "Good. That's one thing.$"
+	.string "???: …\p"
+	.string "…Down is still down.$"
 
 Interstellar_Route110_Text_AshTuesday:
-	.string "???: Third one this week.\p"
-	.string "Is it TUESDAY? It's always a\n"
-	.string "TUESDAY.$"
+	.string "He is small and a little flat, like\n"
+	.string "a picture from an old book.\p"
+	.string "He looks at the sea. He looks at\n"
+	.string "the grass.\p"
+	.string "???: …So many colors.$"
 
 Interstellar_Route110_Text_AshNiceCap:
-	.string "???: Oh. Hello.\p"
-	.string "Nice cap. I had one like it.\p"
-	.string "Mine was red, too. That was about\n"
-	.string "four rifts ago.$"
+	.string "He sees your cap. He reaches up and\n"
+	.string "feels for his own.\p"
+	.string "It's the same cap.\p"
+	.string "???: …Huh.$"
 
 Interstellar_Route110_Text_AshNiceHat:
-	.string "???: Oh. Hello.\p"
-	.string "Nice hat. OAK keeps one like it on\n"
-	.string "a hook by the door.\p"
-	.string "Nobody ever comes back for it.$"
+	.string "He sees your hat.\p"
+	.string "???: …OAK has that one. On a hook\n"
+	.string "by the door.\p"
+	.string "Nobody came back for it.$"
 
 Interstellar_Route110_Text_AshFromPallet:
-	.string "ASH: I'm ASH. From PALLET.\p"
-	.string "Not your PALLET. I fell through\n"
-	.string "yours. The fence is on the wrong\l"
-	.string "side.\p"
-	.string "But OAK's OAK. You've met him, I can\n"
-	.string "tell. You stand like somebody he\l"
-	.string "worries about.$"
+	.string "ASH: …ASH. From PALLET.\p"
+	.string "You must have looked glad. He\n"
+	.string "shakes his head.\p"
+	.string "ASH: Not yours. I fell past yours.\n"
+	.string "The fence is on the wrong side.$"
 
 Interstellar_Route110_Text_AshUpEarly:
-	.string "ASH: My first day, I was up before\n"
-	.string "the sun. First at the lab.\l"
-	.string "First pick of the table.\p"
-	.string "And you? Up early on the big day?$"
+	.string "ASH: First day. OAK's lab.\n"
+	.string "I was there before the sun.\p"
+	.string "He looks at you for a while. It\n"
+	.string "turns out to be a question.\p"
+	.string "Were you up early,\n"
+	.string "on your first day?$"
 
 Interstellar_Route110_Text_AshEarlyToo:
-	.string "ASH: Ha! Knew it.\p"
-	.string "It's quiet, isn't it? That early.\n"
-	.string "Just you and the street.$"
+	.string "He nods.\p"
+	.string "ASH: …It's quiet. That early.$"
 
 Interstellar_Route110_Text_AshOverslept:
-	.string "ASH: You overslept?\p"
-	.string "And it turned out all right?\p"
-	.string "…Huh.$"
+	.string "ASH: …Late?\p"
+	.string "He thinks about that for some time.\p"
+	.string "ASH: And it was all right?$"
 
 Interstellar_Route110_Text_AshOneQuickOne:
-	.string "ASH: Listen. I never know where I\n"
-	.string "am until I've had a battle.\p"
-	.string "One quick one. You look like a yes.$"
+	.string "ASH: …I never know where I am.\n"
+	.string "Not till I've had a battle.\p"
+	.string "He pulls his cap down. That is all\n"
+	.string "the asking he does.$"
 
 Interstellar_Route110_Text_AshAgain:
-	.string "ASH: There you are! I went back to\n"
-	.string "look for you.\p"
-	.string "People don't usually come again.\n"
-	.string "Will you? One more?$"
+	.string "ASH: …You came back.\p"
+	.string "People don't, mostly.\p"
+	.string "He pulls his cap down.$"
 
 Interstellar_Route110_Text_AshDefeat:
-	.string "Oh. OH. That's new!$"
+	.string "…Oh.$"
 
 Interstellar_Route110_Text_AshLost:
-	.string "ASH: I lost. Look at that.\p"
-	.string "I won every league I signed up for.\n"
-	.string "You'd think it would be louder.$"
+	.string "ASH: …I lost.\p"
+	.string "He says it again, without a sound,\n"
+	.string "to see how it feels.\p"
+	.string "ASH: I won every league.\n"
+	.string "It was quiet.$"
 
 Interstellar_Route110_Text_AshLastOne:
-	.string "ASH: You know what I keep thinking\n"
-	.string "about?\p"
-	.string "When I'd picked mine, there was one\n"
-	.string "left on OAK's table. Angry little\l"
-	.string "thing. It had shocked him twice.\p"
-	.string "I said, keep that one for whoever\n"
-	.string "comes late.$"
+	.string "He looks down at his hands.\p"
+	.string "ASH: There were more on OAK's\n"
+	.string "table. I took a nice one.\p"
+	.string "The angry one had shocked OAK.\n"
+	.string "Twice.\p"
+	.string "I left it for whoever came late.$"
 
 Interstellar_Route110_Text_AshNobodyCame:
-	.string "ASH: Nobody came late.$"
+	.string "ASH: …Nobody came.$"
 
 Interstellar_Route110_Text_AshHoldStill:
-	.string "ASH: …Anyway! Hold still.\n"
-	.string "I always pack two of everything.$"
+	.string "He holds out his POTIONS. He has\n"
+	.string "two of everything.$"
 
 Interstellar_Route110_Text_AshLights:
-	.string "ASH: See that, up the road?\p"
-	.string "The lights over there keep blinking.\n"
-	.string "Like somebody asking for something.\p"
-	.string "I'll go and look. First one there--\p"
-	.string "…Sorry. Habit.$"
+	.string "Far up the road, lights blink on\n"
+	.string "and off. He watches them.\p"
+	.string "ASH: …Somebody's calling.\p"
+	.string "First one there--\p"
+	.string "He stops. He looks almost sorry.\n"
+	.string "But he is running already.$"
 
 @ ---------------------------------------------------------------------------
 @ ROUTE 110: the gap in the sea wall. HOENN's oldest neighbours come ashore.
@@ -888,82 +894,82 @@ Interstellar_Route112_Movement_IntoTheTear:
 	step_end
 
 Interstellar_Route112_Text_AshHello:
-	.string "ASH: You're late, {PLAYER}.\p"
-	.string "…I'm joking. I'm early.\n"
-	.string "I'm always early.$"
+	.string "ASH: …{PLAYER}. You're late.\p"
+	.string "It takes you a moment to see that\n"
+	.string "this was a joke.$"
 
 Interstellar_Route112_Text_AshNewHere:
-	.string "???: Oh. Hello.\p"
-	.string "ASH: I'm ASH. From PALLET.\n"
-	.string "A different one. The fence is on\l"
-	.string "the other side there.$"
+	.string "???: …\p"
+	.string "ASH: …ASH. From PALLET.\p"
+	.string "Not yours. The fence is on the\n"
+	.string "other side there.$"
 
 Interstellar_Route112_Text_AshPikachu:
-	.string "ASH: This one has walked behind me\n"
-	.string "since the generator.\p"
-	.string "It won't go in the ball. I asked\n"
-	.string "twice. It shocked me twice.\p"
-	.string "So it walks. I keep turning round\n"
-	.string "to check.$"
+	.string "ASH: …It walks behind me.\p"
+	.string "It won't go in the ball. He asked\n"
+	.string "twice. It shocked him twice.\p"
+	.string "He turns round to see if it is\n"
+	.string "still there. It is.$"
 
 Interstellar_Route112_Text_AshNeverNo:
-	.string "ASH: I've had a hundred POKéMON.\n"
-	.string "Good ones.\p"
+	.string "ASH: I've had a hundred. Good ones.\p"
 	.string "Not one of them ever told me no.$"
 
 Interstellar_Route112_Text_AshFence:
 	.string "ASH: …\p"
-	.string "That's the fence. On the right side.\p"
-	.string "That's my PALLET.$"
+	.string "The fence. It's on the right side.\p"
+	.string "He doesn't say whose town it is.\n"
+	.string "He doesn't have to.$"
 
 Interstellar_Route112_Text_AshLightOn:
-	.string "ASH: The light's on in OAK's lab.\n"
-	.string "He leaves it on all night.\p"
-	.string "I never asked him who for.$"
+	.string "ASH: OAK's light is on.\p"
+	.string "It's on all night.\n"
+	.string "…I never asked who for.$"
 
 Interstellar_Route112_Text_AshForTheRoad:
-	.string "ASH: They never stay open long.\p"
-	.string "Long enough for one more, though.\n"
-	.string "Come on, {PLAYER}. For the road.$"
+	.string "He looks at the tear.\n"
+	.string "He looks at you.\p"
+	.string "ASH: …It won't stay open long.\p"
+	.string "He pulls his cap down.\p"
+	.string "ASH: One more. For the road.$"
 
 Interstellar_Route112_Text_AshDefeat:
-	.string "Good. I hoped it would be you.$"
+	.string "…Good. I hoped it'd be you.$"
 
 Interstellar_Route112_Text_AshVictory:
-	.string "That was close! Don't you dare\n"
-	.string "say it wasn't.$"
+	.string "…That was close. It was.$"
 
 Interstellar_Route112_Text_AshBeaten:
-	.string "ASH: So that's losing with somebody\n"
-	.string "watching.\p"
-	.string "It's better. Why is it better?$"
+	.string "ASH: …I lost again.\p"
+	.string "It's better with somebody there.$"
 
 Interstellar_Route112_Text_AshWon:
-	.string "ASH: You scared me there. Really.\p"
-	.string "Is that what people like about it?\n"
-	.string "I always wondered.$"
+	.string "ASH: …You scared me.\p"
+	.string "He is almost smiling.\p"
+	.string "ASH: So that's what it's like.$"
 
 Interstellar_Route112_Text_AshHoldStill:
-	.string "ASH: Hold still. That's a real\n"
-	.string "mountain up there.$"
+	.string "ASH: Hold still.\n"
+	.string "There's snow up there.\p"
+	.string "He looks up. There isn't any.\p"
+	.string "ASH: …No. That's the other one.$"
 
 Interstellar_Route112_Text_AshEverythingRight:
-	.string "ASH: I did everything right, you\n"
-	.string "know. First up. First pick.\l"
+	.string "ASH: First up. First pick.\n"
 	.string "First home.\p"
 	.string "I never had a bad day.\p"
-	.string "So nobody ever had to sit one out\n"
-	.string "with me.$"
+	.string "…So nobody ever\n"
+	.string "sat one out with me.$"
 
 Interstellar_Route112_Text_AshYouComing:
-	.string "ASH: You're coming?\p"
-	.string "You don't even know where it goes.$"
+	.string "ASH: …You're coming?\p"
+	.string "You don't know where it goes.$"
 
 Interstellar_Route112_Text_AshLate:
-	.string "ASH: …All right. All right!\p"
-	.string "OAK's going to say I'm late.\p"
-	.string "I've never been late in my life.\p"
-	.string "Think I'll try it.$"
+	.string "ASH: …All right.\p"
+	.string "OAK will say I'm late.\p"
+	.string "I've never been late.\p"
+	.string "…I think I'll try it.$"
 
 Interstellar_Route112_Text_TearGone:
 	.string "The tear folds shut behind them.\p"

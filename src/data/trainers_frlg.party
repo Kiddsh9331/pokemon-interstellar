@@ -15498,29 +15498,29 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Pidgeotto
+Espeon
 Level: 27
 IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
-- Wing Attack
-- Quick Attack
-- Sand Attack
-- Twister
+- Confusion
+- Swift
+- Mud-Slap
+- Reflect
 
-Dartrix
+Ivysaur
 Level: 28
 IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 - Razor Leaf
-- Pluck
-- Quick Attack
+- Take Down
+- Leech Seed
 - Synthesis
 
-Frogadier
+Wartortle
 Level: 28
 IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 - Water Pulse
-- Quick Attack
-- Smokescreen
-- Lick
+- Bite
+- Rapid Spin
+- Withdraw
 
 Charmeleon
 Level: 30
@@ -15539,29 +15539,37 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Pidgeotto
+Espeon
 Level: 33
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-- Wing Attack
-- Quick Attack
-- Twister
-- Roost
+- Psybeam
+- Swift
+- Mud-Slap
+- Reflect
 
-Frogadier
+Snorlax
+Level: 32
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Body Slam
+- Amnesia
+- Rest
+- Snore
+
+Venusaur
+Level: 33
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Giga Drain
+- Razor Leaf
+- Sludge Bomb
+- Synthesis
+
+Wartortle
 Level: 34
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Water Pulse
-- Aerial Ace
-- Smokescreen
-- Quick Attack
-
-Decidueye
-Level: 34
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-- Leaf Blade
-- Shadow Claw
-- Pluck
-- Synthesis
+- Bite
+- Icy Wind
+- Rain Dance
 
 Charmeleon
 Level: 35
