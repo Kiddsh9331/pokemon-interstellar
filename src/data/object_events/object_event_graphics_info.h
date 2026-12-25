@@ -2304,7 +2304,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Wattson = {
 
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Flannery = {
     .tileTag = TAG_NONE,
-    .paletteTag = OBJ_EVENT_PAL_TAG_NPC_1,
+    .paletteTag = (IS_FRLG ? OBJ_EVENT_PAL_TAG_NPC_BLUE : OBJ_EVENT_PAL_TAG_NPC_1),
     .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
     .size = 256,
     .width = 16,
@@ -6604,8 +6604,8 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_InterstellarRiftVe
     .affineAnims = gDummySpriteAffineAnimTable,
 };
 
-// Team Galactic grunts (Retro Platinum rip): single static down-facing frame,
-// both variants share one palette to stay inside the overworld palette pool.
+// Team Galactic grunts: bowl cut, white suit, yellow emblem, nine walking frames.
+// Both variants share one palette to stay inside the overworld palette pool.
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GalacticGruntM = {
     .tileTag = TAG_NONE,
     .paletteTag = OBJ_EVENT_PAL_TAG_INTERSTELLAR_GALACTIC,

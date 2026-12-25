@@ -145,7 +145,11 @@ const u32 gObjectEventPic_Drake[] = INCGFX_U32("graphics/object_events/pics/peop
 const u32 gObjectEventPic_Roxanne[] = INCGFX_U32("graphics/object_events/pics/people/gym_leaders/roxanne.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_Brawly[] = INCGFX_U32("graphics/object_events/pics/people/gym_leaders/brawly.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_Wattson[] = INCGFX_U32("graphics/object_events/pics/people/gym_leaders/wattson.png", ".4bpp", "-mwidth 2 -mheight 4");
+#if IS_FRLG // Interstellar: orange hair and a real walk, on the NPC_BLUE palette
+const u32 gObjectEventPic_Flannery[] = INCGFX_U32("graphics/object_events/pics/people/gym_leaders/flannery_frlg.png", ".4bpp", "-mwidth 2 -mheight 4");
+#else
 const u32 gObjectEventPic_Flannery[] = INCGFX_U32("graphics/object_events/pics/people/gym_leaders/flannery.png", ".4bpp", "-mwidth 2 -mheight 4");
+#endif
 const u32 gObjectEventPic_Norman[] = INCGFX_U32("graphics/object_events/pics/people/gym_leaders/norman.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_Winona[] = INCGFX_U32("graphics/object_events/pics/people/gym_leaders/winona.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_Liza[] = INCGFX_U32("graphics/object_events/pics/people/gym_leaders/liza.png", ".4bpp", "-mwidth 2 -mheight 4");
