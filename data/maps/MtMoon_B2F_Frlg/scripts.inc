@@ -24,38 +24,85 @@ MtMoon_B2F_EventScript_ShowFossils::
 MtMoon_B2F_EventScript_GaryRiftTrigger::
 	lockall
 	goto_if_set FLAG_INTERSTELLAR_GARY_MT_MOON_DONE, MtMoon_B2F_EventScript_GaryRiftDone
-	@ The rift tears open in the rock above the gate...
+	@ The air tears open at the top of the chamber...
 	playse SE_M_TELEPORT
 	clearflag FLAG_INTERSTELLAR_GARY_PORTAL_HIDDEN
 	addobject LOCALID_INTERSTELLAR_GARY_PORTAL
-	delay 40
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
 	waitmovement 0
+	call MtMoon_B2F_EventScript_RiftLurch
+	@ ...and blows whoever is in the way back to the foot of it (row 11).
+	getplayerxy VAR_0x8008, VAR_0x8009
+	call_if_eq VAR_0x8009, 8, MtMoon_B2F_EventScript_BlownBackThree
+	call_if_eq VAR_0x8009, 9, MtMoon_B2F_EventScript_BlownBackTwo
+	call_if_eq VAR_0x8009, 10, MtMoon_B2F_EventScript_BlownBackOne
+	call MtMoon_B2F_EventScript_LookUpAtTear
 	delay 20
-	@ ...and puts him on the ground. He walks out of it toward the player; if
-	@ they are stood right below the gate he simply stops a tile short.
+	@ GARY comes out of it the way anybody would: thrown.
+	playse SE_FALL
+	clearflag FLAG_TEMP_11
 	addobject LOCALID_INTERSTELLAR_GARY_MT_MOON
-	delay 12
-	applymovement LOCALID_INTERSTELLAR_GARY_MT_MOON, MtMoon_B2F_Movement_GaryStepOutOfRift
+	applymovement LOCALID_INTERSTELLAR_GARY_MT_MOON, MtMoon_B2F_Movement_GaryThrownOut
 	waitmovement 0
-	waitse
-	playse SE_PIN
-	applymovement LOCALID_INTERSTELLAR_GARY_MT_MOON, Common_Movement_ExclamationMark
-	waitmovement 0
-	@ ...then it snaps shut, leaving a scar in the rock.
+	playse SE_M_STRENGTH
+	delay 20
 	playse SE_M_TELEPORT
 	removeobject LOCALID_INTERSTELLAR_GARY_PORTAL
 	setflag FLAG_INTERSTELLAR_GARY_PORTAL_HIDDEN
 	clearflag FLAG_INTERSTELLAR_GARY_SCAR_HIDDEN
 	addobject LOCALID_INTERSTELLAR_GARY_SCAR
 	delay 30
+	applymovement LOCALID_INTERSTELLAR_GARY_MT_MOON, MtMoon_B2F_Movement_GaryLooksAbout
+	waitmovement 0
 	msgbox MtMoon_B2F_Text_GaryFallFromRift, MSGBOX_DEFAULT
 	closemessage
+	playse SE_PIN
+	applymovement LOCALID_INTERSTELLAR_GARY_MT_MOON, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_INTERSTELLAR_GARY_MT_MOON, Common_Movement_Delay48
+	waitmovement 0
+	msgbox MtMoon_B2F_Text_GarySeesPlayer, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_CAMERA, MtMoon_B2F_Movement_CameraBack
+	waitmovement 0
+	special RemoveCameraObject
 	switch VAR_STARTER_MON
 	case 0, MtMoon_B2F_EventScript_GaryBattleCharmander
 	case 1, MtMoon_B2F_EventScript_GaryBattleSquirtle
 	goto MtMoon_B2F_EventScript_GaryBattleBulbasaur
 	end
+
+@ The player is on row 11 and the tear on row 6, just off the top of the screen.
+MtMoon_B2F_EventScript_LookUpAtTear::
+	special SpawnCameraObject
+	applymovement LOCALID_CAMERA, MtMoon_B2F_Movement_CameraUp
+	waitmovement 0
+	return
+
+MtMoon_B2F_EventScript_BlownBackThree::
+	applymovement LOCALID_PLAYER, MtMoon_B2F_Movement_BlownBackThree
+	waitmovement 0
+	return
+
+MtMoon_B2F_EventScript_BlownBackTwo::
+	applymovement LOCALID_PLAYER, MtMoon_B2F_Movement_BlownBackTwo
+	waitmovement 0
+	return
+
+MtMoon_B2F_EventScript_BlownBackOne::
+	applymovement LOCALID_PLAYER, MtMoon_B2F_Movement_BlownBackOne
+	waitmovement 0
+	return
+
+@ One tug of the rift on the whole cave.
+MtMoon_B2F_EventScript_RiftLurch::
+	setvar VAR_0x8004, 1  @ vertical pan
+	setvar VAR_0x8005, 2  @ horizontal pan
+	setvar VAR_0x8006, 8  @ num shakes
+	setvar VAR_0x8007, 4  @ shake delay
+	special ShakeCamera
+	waitstate
+	return
 
 MtMoon_B2F_EventScript_GaryBattleCharmander::
 	trainerbattle_no_intro TRAINER_RIVAL_CERULEAN_CHARMANDER, MtMoon_B2F_Text_GaryDefeat
@@ -69,37 +116,60 @@ MtMoon_B2F_EventScript_GaryBattleBulbasaur::
 	trainerbattle_no_intro TRAINER_RIVAL_CERULEAN_BULBASAUR, MtMoon_B2F_Text_GaryDefeat
 	goto MtMoon_B2F_EventScript_GaryAfterBattle
 
+@ GARY stands on (13,8), two steps in front of the tear at (13,6). He sets off, and
+@ the tear opens again behind his back.
 MtMoon_B2F_EventScript_GaryAfterBattle::
 	msgbox MtMoon_B2F_Text_GaryAfterBattle, MSGBOX_DEFAULT
 	closemessage
-	@ He does not get to leave on his own -- the scar tears back open and takes
-	@ him before he can finish the sentence.
+	applymovement LOCALID_INTERSTELLAR_GARY_MT_MOON, MtMoon_B2F_Movement_GarySetsOff
+	call MtMoon_B2F_EventScript_LookUpAtTear
 	playse SE_M_TELEPORT
 	removeobject LOCALID_INTERSTELLAR_GARY_SCAR
 	setflag FLAG_INTERSTELLAR_GARY_SCAR_HIDDEN
 	clearflag FLAG_INTERSTELLAR_GARY_PORTAL_HIDDEN
 	addobject LOCALID_INTERSTELLAR_GARY_PORTAL
-	delay 30
-	waitse
+	call MtMoon_B2F_EventScript_RiftLurch
 	playse SE_PIN
 	applymovement LOCALID_INTERSTELLAR_GARY_MT_MOON, Common_Movement_ExclamationMark
 	waitmovement 0
-	msgbox MtMoon_B2F_Text_GaryPulledBack, MSGBOX_DEFAULT
+	msgbox MtMoon_B2F_Text_GaryFeelsPull, MSGBOX_DEFAULT
 	closemessage
-	applymovement LOCALID_INTERSTELLAR_GARY_MT_MOON, MtMoon_B2F_Movement_GaryPulledIntoRift
+	@ His feet slide. His mouth keeps going.
+	playse SE_M_GUST
+	applymovement LOCALID_INTERSTELLAR_GARY_MT_MOON, MtMoon_B2F_Movement_GarySlidesBack
 	waitmovement 0
-	playse SE_M_TELEPORT
+	msgbox MtMoon_B2F_Text_GaryTalksBig, MSGBOX_DEFAULT
+	closemessage
+	playse SE_M_GUST
+	applymovement LOCALID_INTERSTELLAR_GARY_MT_MOON, MtMoon_B2F_Movement_GaryRunsOnTheSpot
+	waitmovement 0
+	playse SE_M_GUST2
+	applymovement LOCALID_INTERSTELLAR_GARY_MT_MOON, MtMoon_B2F_Movement_GaryGrabsAtRock
+	waitmovement 0
+	call MtMoon_B2F_EventScript_RiftLurch
+	msgbox MtMoon_B2F_Text_GaryLastWords, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_0x8004, LOCALID_INTERSTELLAR_GARY_MT_MOON
+	setvar VAR_0x8005, LOCALID_INTERSTELLAR_GARY_PORTAL
+	special Interstellar_PullIntoRift
+	waitstate
 	removeobject LOCALID_INTERSTELLAR_GARY_MT_MOON
-	delay 30
-	@ ...and then it closes for good, leaving the scar behind.
+	delay 40
+	@ ...and it closes for good. The scar stays.
+	playse SE_M_TELEPORT
 	removeobject LOCALID_INTERSTELLAR_GARY_PORTAL
 	setflag FLAG_INTERSTELLAR_GARY_PORTAL_HIDDEN
 	clearflag FLAG_INTERSTELLAR_GARY_SCAR_HIDDEN
 	addobject LOCALID_INTERSTELLAR_GARY_SCAR
-	delay 30
 	setflag FLAG_INTERSTELLAR_GARY_MT_MOON_DONE
 	setvar VAR_INTERSTELLAR_MT_MOON_GARY_SCENE, 1
 	setvar VAR_MAP_SCENE_MT_MOON_B2F, 1
+	delay 50
+	applymovement LOCALID_CAMERA, MtMoon_B2F_Movement_CameraBack
+	waitmovement 0
+	special RemoveCameraObject
+	msgbox MtMoon_B2F_Text_GaryGone, MSGBOX_DEFAULT
+	closemessage
 	releaseall
 	end
 
@@ -110,53 +180,145 @@ MtMoon_B2F_EventScript_GaryRiftDone::
 	releaseall
 	end
 
-@ (13,6) is the tear itself. He comes down column 13 until something stops him
-@ -- the player, if they are stood in his way, which reads as pulling up short
-@ in front of them, otherwise the far side of the chamber at (13,10). The
-@ trigger only covers x12-15, so he always ends up within a tile or two.
-MtMoon_B2F_Movement_GaryStepOutOfRift:
-	walk_slow_down
+MtMoon_B2F_Movement_CameraUp:
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+MtMoon_B2F_Movement_CameraBack:
+	walk_down
 	walk_down
 	walk_down
 	walk_down
 	step_end
 
-@ The tear takes him back. Four steps north from anywhere on column 13 lands
-@ him at (13,7); the portal object itself blocks (13,6) and stops him dead
-@ under it, however far down the chamber he had got.
-MtMoon_B2F_Movement_GaryPulledIntoRift:
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
+MtMoon_B2F_Movement_BlownBackThree:
+	lock_facing_direction
+	disable_anim
+	slide_down
+	walk_fast_down
+	walk_down
+	restore_anim
+	unlock_facing_direction
+	step_end
+
+MtMoon_B2F_Movement_BlownBackTwo:
+	lock_facing_direction
+	disable_anim
+	walk_fast_down
+	walk_down
+	restore_anim
+	unlock_facing_direction
+	step_end
+
+MtMoon_B2F_Movement_BlownBackOne:
+	lock_facing_direction
+	disable_anim
+	walk_down
+	restore_anim
+	unlock_facing_direction
+	step_end
+
+MtMoon_B2F_Movement_GaryThrownOut:
+	jump_2_down
+	step_end
+
+MtMoon_B2F_Movement_GaryLooksAbout:
+	delay_16
+	face_left
+	delay_16
+	delay_8
+	face_right
+	delay_16
+	delay_8
+	face_up
+	delay_16
+	delay_16
+	face_down
+	delay_8
+	step_end
+
+MtMoon_B2F_Movement_GarySetsOff:
+	walk_down
+	delay_16
+	step_end
+
+MtMoon_B2F_Movement_GarySlidesBack:
+	lock_facing_direction
+	disable_anim
+	walk_slow_up
+	restore_anim
+	unlock_facing_direction
+	step_end
+
+@ Running for the stairs as hard as he can, and losing ground.
+MtMoon_B2F_Movement_GaryRunsOnTheSpot:
+	walk_in_place_faster_down
+	walk_in_place_faster_down
+	walk_in_place_faster_down
+	walk_in_place_faster_down
+	walk_in_place_faster_down
+	walk_in_place_faster_down
+	lock_facing_direction
+	walk_slow_up
+	unlock_facing_direction
+	step_end
+
+MtMoon_B2F_Movement_GaryGrabsAtRock:
+	walk_in_place_faster_left
+	walk_in_place_faster_left
+	walk_in_place_faster_right
+	walk_in_place_faster_right
+	walk_in_place_faster_left
+	walk_in_place_faster_right
+	face_down
+	delay_16
 	step_end
 
 MtMoon_B2F_Text_GaryFallFromRift:
-	.string "GARY: What was that?! One second I\n"
-	.string "was outside OAK's LAB, and now I'm\l"
-	.string "falling through a cave ceiling!\p"
-	.string "...Hold on. Why do you look so\n"
-	.string "familiar? This timeline is wrong.\p"
-	.string "I'm not letting a lookalike get the\n"
-	.string "better of me! Let's battle!$"
+	.string "GARY: Ow. Okay. One second I'm\n"
+	.string "outside GRAMPS's LAB, and the next\l"
+	.string "I'm spat out in a cave.$"
+
+MtMoon_B2F_Text_GarySeesPlayer:
+	.string "…Do I know you?\p"
+	.string "You've got the face of somebody I\n"
+	.string "always beat. Hold still.\p"
+	.string "I'm GARY OAK, and I need ONE thing\n"
+	.string "to make sense today!$"
 
 MtMoon_B2F_Text_GaryDefeat:
-	.string "GARY: What?! You really do know how\n"
-	.string "to battle...$"
+	.string "GARY: Nothing makes sense today!$"
 
 MtMoon_B2F_Text_GaryAfterBattle:
-	.string "GARY: This is not my KANTO, and you\n"
-	.string "are not anyone I remember.\p"
-	.string "I'm finding PROFESSOR OAK. If he\n"
-	.string "knows why the sky broke, he'll know\l"
+	.string "GARY: Fine. You're not anyone I\n"
+	.string "remember. I'd remember losing.\p"
+	.string "This isn't my KANTO, either. The\n"
+	.string "moon's in the wrong place.\p"
+	.string "I'm going to find GRAMPS. If he\n"
+	.string "knows why the sky broke, he knows\l"
 	.string "how to send me home.$"
 
-MtMoon_B2F_Text_GaryPulledBack:
-	.string "GARY: --no. No, it's opening\n"
-	.string "again.\p"
-	.string "I'm not finished! I have to reach\n"
-	.string "GRAMPS, I have to--\p"
-	.string "Tell him I was HERE!$"
+MtMoon_B2F_Text_GaryFeelsPull:
+	.string "GARY: …Something's got hold of my\n"
+	.string "jacket. Tell me that's you.$"
+
+MtMoon_B2F_Text_GaryTalksBig:
+	.string "GARY: Ha! It wants ME? Of course it\n"
+	.string "wants me. Everybody does.\p"
+	.string "I'll leave when I say so!$"
+
+MtMoon_B2F_Text_GaryLastWords:
+	.string "GARY: There's nothing to hold on to--\p"
+	.string "Hey. HEY! You with the face!\p"
+	.string "Tell GRAMPS I was HERE!$"
+
+MtMoon_B2F_Text_GaryGone:
+	.string "The cave is quiet again.\p"
+	.string "Two long scratches run across the\n"
+	.string "stone, from here to the scar.$"
 
 MtMoon_B2F_EventScript_Miguel::
 	lock

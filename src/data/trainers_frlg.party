@@ -4673,7 +4673,7 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
 === TRAINER_RIVAL_CERULEAN_SQUIRTLE ===
 Name: GARY
-Class: Rival Early Frlg
+Class: Rival
 Pic: Rival Early Frlg
 Gender: Male
 Music: Male
@@ -4710,7 +4710,7 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_RIVAL_CERULEAN_BULBASAUR ===
 Name: GARY
-Class: Rival Early Frlg
+Class: Rival
 Pic: Rival Early Frlg
 Gender: Male
 Music: Male
@@ -4747,7 +4747,7 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_RIVAL_CERULEAN_CHARMANDER ===
 Name: GARY
-Class: Rival Early Frlg
+Class: Rival
 Pic: Rival Early Frlg
 Gender: Male
 Music: Male
