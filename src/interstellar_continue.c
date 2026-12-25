@@ -15,6 +15,7 @@
 #include "malloc.h"
 #include "metatile_behavior.h"
 #include "overworld.h"
+#include "constants/event_object_movement.h"
 
 #if IS_FRLG
 
@@ -94,6 +95,26 @@ static bool32 IsTaken(s32 x, s32 y)
     return FALSE;
 }
 
+// People who are always there and never leave their tile close it like a wall.
+// Marking those tiles as seen keeps the search from walking through them.
+static void MarkPeopleWhoStay(u8 *seen)
+{
+    const struct MapEvents *events = gMapHeader.events;
+    s32 i;
+
+    for (i = 0; i < events->objectEventCount; i++)
+    {
+        const struct ObjectEventTemplate *object = &events->objectEvents[i];
+        s32 x = object->x + MAP_OFFSET;
+        s32 y = object->y + MAP_OFFSET;
+
+        if (object->flagId == 0 && IsInsideMap(x, y)
+         && (object->movementType <= MOVEMENT_TYPE_LOOK_AROUND
+          || (object->movementType >= MOVEMENT_TYPE_FACE_UP && object->movementType <= MOVEMENT_TYPE_ROTATE_CLOCKWISE)))
+            seen[y * gBackupMapLayout.width + x] = TRUE;
+    }
+}
+
 static bool32 IsWater(s32 x, s32 y)
 {
     return MetatileBehavior_IsSurfableWaterOrUnderwater(MapGridGetMetatileBehaviorAt(x, y));
@@ -154,11 +175,14 @@ struct Coords16 Interstellar_GetSpotForOlderSave(void)
     u8 *seen = AllocZeroed(size);
     u16 *queue = Alloc(size * sizeof(u16));
 
+    if (seen != NULL)
+        MarkPeopleWhoStay(seen);
     if (seen != NULL && queue != NULL && (IsTaken(x, y) || !HasWayOut(x, y, seen, queue)))
     {
         s32 distance, dx, dy, side;
 
         memset(seen, 0, size);
+        MarkPeopleWhoStay(seen);
         for (distance = 1; distance < gBackupMapLayout.width + gBackupMapLayout.height; distance++)
         {
             for (dy = -distance; dy <= distance; dy++)
