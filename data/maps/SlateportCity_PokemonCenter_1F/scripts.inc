@@ -35,5 +35,11 @@ SlateportCity_PokemonCenter_1F_Text_TradedMonWithFriend:
 	.string "I trade POKéMON with a friend over the\n"
 	.string "wireless. She lives in SINNOH, she says.\p"
 	.string "She asked me what it was like,\n"
-	.string "back in the old days.$"
+	.string "back in the old days.\p"
+	.string "Last night I got a stranger. A girl,\n"
+	.string "shouting over a lot of water.\p"
+	.string "“Forty-four! He was FISHING!”\p"
+	.string "Then she laughed, and then she cried.\n"
+	.string "I didn't know what to say, so I said\l"
+	.string "“Over.”$"
 

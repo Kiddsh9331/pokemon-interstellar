@@ -331,7 +331,7 @@ PewterCity_Gym_Text_BrockPostBattle::
 	.string "BROCK: They ate. All of them.\n"
 	.string "First quiet evening since the\l"
 	.string "snow came.\p"
-	.string "Keep to the lamps in MT. MOON. If\n"
+	.string "Keep to the light in MT. MOON. If\n"
 	.string "the wall hums, take another wall.\p"
 	.string "If you catch up with MAY, tell her\n"
 	.string "there's stew. And tell MISTY\l"

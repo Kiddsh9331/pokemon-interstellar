@@ -130,7 +130,12 @@ CeruleanCity_Gym_EventScript_DianaStillWater::
 CeruleanCity_Gym_EventScript_Luis::
 	trainerbattle_single TRAINER_SWIMMER_MALE_LUIS, CeruleanCity_Gym_Text_LuisIntro, CeruleanCity_Gym_Text_LuisDefeat
 	famechecker FAMECHECKER_MISTY, 2
+	goto_if_set FLAG_BADGE02_GET, CeruleanCity_Gym_EventScript_LuisAfterMisty
 	msgbox CeruleanCity_Gym_Text_LuisPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+CeruleanCity_Gym_EventScript_LuisAfterMisty::
+	msgbox CeruleanCity_Gym_Text_LuisAfterMisty, MSGBOX_AUTOCLOSE
 	end
 
 CeruleanCity_Gym_EventScript_Tess::
@@ -382,6 +387,11 @@ CeruleanCity_Gym_Text_LuisPostBattle::
 	.string "She won't lose to someone like\n"
 	.string "you!\p"
 	.string "…Probably.$"
+
+CeruleanCity_Gym_Text_LuisAfterMisty::
+	.string "You beat MISTY? In a flood?\p"
+	.string "She'll be out on the north bank by\n"
+	.string "now, telling the river about you.$"
 
 CeruleanCity_Gym_Text_TessIntro::
 	.string "Hold this rope a second? Thanks.\p"

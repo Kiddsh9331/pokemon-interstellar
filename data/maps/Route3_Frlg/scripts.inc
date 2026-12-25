@@ -374,7 +374,7 @@ Interstellar_Route3_Text_MayHeal::
 	.string "still, everybody.$"
 
 Interstellar_Route3_Text_MayDeal::
-	.string "MAY: I'll go ahead and mark the turns.\n"
+	.string "MAY: I'll go ahead and find a way.\n"
 	.string "If the cave starts to change, follow\l"
 	.string "the blue light.\p"
 	.string "And if a tear shuts between us, we\n"
