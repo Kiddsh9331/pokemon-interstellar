@@ -60,7 +60,7 @@ SlateportCity_OnFrame:
 
 Interstellar_Slateport_EventScript_Arrival::
 	lockall
-	fadescreenspeed FADE_FROM_WHITE, 2
+	@ The warp has faded the map in from white already; a second fade would flash.
 	delay 30
 	applymovement LOCALID_PLAYER, Interstellar_Slateport_Movement_ExitRift
 	waitmovement 0

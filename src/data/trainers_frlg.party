@@ -2848,7 +2848,7 @@ Level: 18
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_INTERSTELLAR_CERULEAN_GYM_2 ===
-Name: TESS
+Name: NELL
 Class: Swimmer F Frlg
 Pic: Swimmer F Frlg
 Gender: Male
@@ -4748,7 +4748,6 @@ Level: 9
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Scratch
 - Growl
-- Ember
 
 === TRAINER_INTERSTELLAR_MAY_VIRIDIAN_FIRE ===
 Name: MAY
@@ -4777,7 +4776,6 @@ Level: 9
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Tackle
 - Growl
-- Water Gun
 
 === TRAINER_INTERSTELLAR_MAY_VIRIDIAN_WATER ===
 Name: MAY
@@ -4806,7 +4804,6 @@ Level: 9
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Pound
 - Leer
-- Absorb
 
 === TRAINER_INTERSTELLAR_MAY_ROUTE3_GRASS ===
 Name: MAY
@@ -4820,28 +4817,27 @@ AI: Check Bad Move / Try To Faint / Check Viability
 Wooloo
 Ability: Run Away
 Level: 15
-IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Tackle
 - Growl
 - Defense Curl
 
 Staravia
 Level: 16
-IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
-- Wing Attack
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Quick Attack
 - Growl
 
 Rockruff
 Level: 16
-IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Rock Throw
 - Bite
 - Leer
 
 Combusken
 Level: 18
-IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Ember
 - Quick Attack
 - Double Kick
@@ -4859,28 +4855,27 @@ AI: Check Bad Move / Try To Faint / Check Viability
 Wooloo
 Ability: Run Away
 Level: 15
-IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Tackle
 - Growl
 - Defense Curl
 
 Staravia
 Level: 16
-IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
-- Wing Attack
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Quick Attack
 - Growl
 
 Rockruff
 Level: 16
-IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Rock Throw
 - Bite
 - Leer
 
 Marshtomp
 Level: 18
-IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Water Gun
 - Mud Shot
 - Tackle
@@ -4898,28 +4893,27 @@ AI: Check Bad Move / Try To Faint / Check Viability
 Wooloo
 Ability: Run Away
 Level: 15
-IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Tackle
 - Growl
 - Defense Curl
 
 Staravia
 Level: 16
-IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
-- Wing Attack
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Quick Attack
 - Growl
 
 Rockruff
 Level: 16
-IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Rock Throw
 - Bite
 - Leer
 
 Grovyle
 Level: 18
-IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Absorb
 - Quick Attack
 - Fury Cutter
@@ -7442,20 +7436,22 @@ Larvitar
 Level: 12
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 - Bite
-- Rock Throw
+- Rock Tomb
 
 Aron
 Level: 13
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
-- Headbutt
-- Rock Tomb
+- Tackle
+- Harden
+- Metal Claw
 
 Cranidos
 Level: 14
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Tackle
-- Headbutt
-- Rock Tomb
+- Rock Smash
+- Leer
+- Focus Energy
 
 === TRAINER_LEADER_MISTY ===
 Name: MISTY
