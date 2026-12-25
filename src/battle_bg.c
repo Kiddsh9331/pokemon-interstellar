@@ -882,6 +882,8 @@ extern const u16 gBattleEnvironmentPalette_FallsTwilight[];
 extern const u16 gBattleEnvironmentPalette_FallsNight[];
 extern const u16 gBattleEnvironmentPalette_MarshTwilight[];
 extern const u16 gBattleEnvironmentPalette_MarshNight[];
+extern const u16 gBattleEnvironmentPalette_CaveMoonlit[];
+extern const u16 gBattleEnvironmentPalette_CaveStarry[];
 static const u16 *const sBattleEnvironmentTimePalettes[BATTLE_ENVIRONMENT_COUNT][2] =
 {
     [BATTLE_ENVIRONMENT_GRASS] = {gBattleEnvironmentPalette_TallGrassTwilight, gBattleEnvironmentPalette_TallGrassNight},
@@ -895,6 +897,8 @@ static const u16 *const sBattleEnvironmentTimePalettes[BATTLE_ENVIRONMENT_COUNT]
     [BATTLE_ENVIRONMENT_MARSH] = {gBattleEnvironmentPalette_MarshTwilight, gBattleEnvironmentPalette_MarshNight},
 };
 
+static bool32 IsOnMap(u32 map);
+
 static const u16 *GetBattleEnvironmentPalette(u16 environment)
 {
     const u16 *palette;
@@ -903,6 +907,16 @@ static const u16 *GetBattleEnvironmentPalette(u16 environment)
     if (environment >= NELEMS(gBattleEnvironmentInfo))
         environment = BATTLE_ENVIRONMENT_PLAIN;
     palette = gBattleEnvironmentInfo[environment].palette;
+#if IS_FRLG
+    // Mt. Moon's own light
+    if (environment == BATTLE_ENVIRONMENT_CAVE)
+    {
+        if (IsOnMap(MAP_MT_MOON_1F) || IsOnMap(MAP_MT_MOON_B1F))
+            return gBattleEnvironmentPalette_CaveMoonlit;
+        if (IsOnMap(MAP_MT_MOON_B2F))
+            return gBattleEnvironmentPalette_CaveStarry;
+    }
+#endif
     if (!OW_ENABLE_DNS
      || gMapHeader.mapType == MAP_TYPE_UNDERGROUND
      || gMapHeader.mapType == MAP_TYPE_INDOOR
