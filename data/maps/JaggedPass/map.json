@@ -150,7 +150,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(HERACROSS)",
       "x": 10,
-      "y": 11,
+      "y": 10,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
       "movement_range_x": 2,
