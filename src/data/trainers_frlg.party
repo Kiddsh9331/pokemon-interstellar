@@ -15500,15 +15500,15 @@ AI: Check Bad Move / Try To Faint / Check Viability
 
 Espeon
 Level: 27
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Confusion
-- Swift
+- Quick Attack
 - Mud-Slap
 - Reflect
 
 Ivysaur
 Level: 28
-IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 - Razor Leaf
 - Take Down
 - Leech Seed
@@ -15516,7 +15516,7 @@ IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 
 Wartortle
 Level: 28
-IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 - Water Pulse
 - Bite
 - Rapid Spin
@@ -15569,7 +15569,7 @@ Level: 34
 IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 - Water Pulse
 - Bite
-- Icy Wind
+- Rapid Spin
 - Rain Dance
 
 Charmeleon
@@ -15582,7 +15582,7 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 Pikachu @ Light Ball
 Level: 35
-IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - Thunderbolt
 - Quick Attack
 - Iron Tail
