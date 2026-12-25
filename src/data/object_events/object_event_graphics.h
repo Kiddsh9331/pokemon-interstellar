@@ -145,7 +145,11 @@ const u32 gObjectEventPic_Drake[] = INCGFX_U32("graphics/object_events/pics/peop
 const u32 gObjectEventPic_Roxanne[] = INCGFX_U32("graphics/object_events/pics/people/gym_leaders/roxanne.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_Brawly[] = INCGFX_U32("graphics/object_events/pics/people/gym_leaders/brawly.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_Wattson[] = INCGFX_U32("graphics/object_events/pics/people/gym_leaders/wattson.png", ".4bpp", "-mwidth 2 -mheight 4");
+#if IS_FRLG // Interstellar: orange hair and a real walk, on the NPC_BLUE palette
+const u32 gObjectEventPic_Flannery[] = INCGFX_U32("graphics/object_events/pics/people/gym_leaders/flannery_frlg.png", ".4bpp", "-mwidth 2 -mheight 4");
+#else
 const u32 gObjectEventPic_Flannery[] = INCGFX_U32("graphics/object_events/pics/people/gym_leaders/flannery.png", ".4bpp", "-mwidth 2 -mheight 4");
+#endif
 const u32 gObjectEventPic_Norman[] = INCGFX_U32("graphics/object_events/pics/people/gym_leaders/norman.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_Winona[] = INCGFX_U32("graphics/object_events/pics/people/gym_leaders/winona.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_Liza[] = INCGFX_U32("graphics/object_events/pics/people/gym_leaders/liza.png", ".4bpp", "-mwidth 2 -mheight 4");
@@ -360,7 +364,12 @@ const u32 gObjectEventPic_Greta[] = INCGFX_U32("graphics/object_events/pics/peop
 const u32 gObjectEventPic_Noland[] = INCGFX_U32("graphics/object_events/pics/people/frontier_brains/noland.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_Lucy[] = INCGFX_U32("graphics/object_events/pics/people/frontier_brains/lucy.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_Brandon[] = INCGFX_U32("graphics/object_events/pics/people/frontier_brains/brandon.png", ".4bpp", "-mwidth 2 -mheight 4");
+#if IS_FRLG // Interstellar: the ball on the map is an Aeon Ball, with a palette of its own
+const u32 gObjectEventPic_PokeBall[] = INCGFX_U32("graphics/object_events/pics/misc/ball_aeon.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_AeonBall[] = INCGFX_U16("graphics/object_events/pics/misc/ball_aeon.png", ".gbapal");
+#else
 const u32 gObjectEventPic_PokeBall[] = INCGFX_U32("graphics/object_events/pics/misc/ball_poke.png", ".4bpp", "-mwidth 2 -mheight 4");
+#endif
 
 const u32 gObjectEventPic_DeoxysOld[] = INCGFX_U32("graphics/object_events/pics/pokemon_old/deoxys.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u32 gObjectEventPic_MewOld[] = INCGFX_U32("graphics/object_events/pics/pokemon_old/mew.png", ".4bpp", "-mwidth 2 -mheight 4");
