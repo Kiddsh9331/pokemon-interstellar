@@ -14096,6 +14096,66 @@ IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Fury Swipes
 - Screech
 
+=== TRAINER_INTERSTELLAR_MOON_A ===
+Name: SELWYN
+Class: Scientist Frlg
+Pic: Scientist Frlg
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Staryu
+Level: 16
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Water Gun
+- Rapid Spin
+- Swift
+
+Elgyem
+Level: 17
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Confusion
+- Growl
+- Heal Block
+
+Lunatone
+Level: 18
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Rock Throw
+- Confusion
+- Hypnosis
+
+=== TRAINER_INTERSTELLAR_MOON_B ===
+Name: DUGAN
+Class: Ruin Maniac Frlg
+Pic: Ruin Maniac Frlg
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Lileep
+Level: 17
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Astonish
+- Acid
+- Ingrain
+
+Anorith
+Level: 17
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Scratch
+- Metal Claw
+- Water Gun
+
+Diglett
+Level: 18
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Magnitude
+- Mud-Slap
+- Growl
+
 === TRAINER_LEADER_WATTSON ===
 Name: WATTSON
 Class: Leader Frlg

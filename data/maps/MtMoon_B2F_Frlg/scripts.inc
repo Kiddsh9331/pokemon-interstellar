@@ -458,53 +458,56 @@ MtMoon_B2F_Text_LabOnCinnabarRegeneratesFossils::
 	.string "fossils.$"
 
 MtMoon_B2F_Text_Grunt1Intro::
-	.string "We, TEAM ROCKET, shall find the\n"
-	.string "fossils!\p"
-	.string "Reviving POKéMON from them will\n"
-	.string "earn us huge riches!$"
+	.string "TEAM ROCKET came here for fossils!\n"
+	.string "We dug out a fine one!\p"
+	.string "Then it opened its eyes and swam\n"
+	.string "off through the floor!$"
 
 MtMoon_B2F_Text_Grunt1Defeat::
-	.string "Urgh!\n"
-	.string "Now I'm mad!$"
+	.string "Don't you swim off, too!$"
 
 MtMoon_B2F_Text_Grunt1PostBattle::
-	.string "You made me mad!\n"
-	.string "TEAM ROCKET will blacklist you!$"
+	.string "Go up those steps if you like. The\n"
+	.string "air's been pulling that way all day.\p"
+	.string "I lost my cap to it. Then my lunch.$"
 
 MtMoon_B2F_Text_Grunt2Intro::
-	.string "We, TEAM ROCKET, are POKéMON\n"
-	.string "gangsters!\l"
-	.string "We strike fear with our strength!$"
+	.string "We are TEAM ROCKET! We strike fear\n"
+	.string "into… is that floor TWINKLING?$"
 
 MtMoon_B2F_Text_Grunt2Defeat::
-	.string "I blew it!$"
+	.string "I blew it! I looked down!$"
 
 MtMoon_B2F_Text_Grunt2PostBattle::
-	.string "Darn it all!\n"
-	.string "My associates won't stand for this!$"
+	.string "It holds your weight. I tried it\n"
+	.string "with a pebble, then with a new guy.\p"
+	.string "He's fine. He says it's like\n"
+	.string "standing on a held breath.$"
 
 MtMoon_B2F_Text_Grunt3Intro::
 	.string "We're pulling a big job here!\n"
-	.string "Get lost, kid!$"
+	.string "Only, I've met two of me so far,\l"
+	.string "and we can't agree on the plan!$"
 
 MtMoon_B2F_Text_Grunt3Defeat::
-	.string "So, you are good…$"
+	.string "The other me would've won…$"
 
 MtMoon_B2F_Text_Grunt3PostBattle::
-	.string "If you find a fossil, give it to me\n"
-	.string "and scram!$"
+	.string "He's from next year. He won't tell\n"
+	.string "me how it goes. He just gave me a\l"
+	.string "hug.$"
 
 MtMoon_B2F_Text_Grunt4Intro::
-	.string "Little kids shouldn't be messing\n"
-	.string "around with grown-ups!\p"
-	.string "It could be bad news!$"
+	.string "Grown-ups at work! Go home, kid!\n"
+	.string "…Do you still have one? A home?$"
 
 MtMoon_B2F_Text_Grunt4Defeat::
-	.string "I'm steamed!$"
+	.string "I'm steamed! Mostly at myself.$"
 
 MtMoon_B2F_Text_Grunt4PostBattle::
 	.string "POKéMON lived here long before\n"
-	.string "people came.$"
+	.string "people came. Now they're all here\l"
+	.string "at once, long before and long after.$"
 
 MtMoon_B2F_Text_YouWantDomeFossil::
 	.string "Do you want the DOME FOSSIL?$"
@@ -529,28 +532,97 @@ MtMoon_B2F_EventScript_RiftGalactic2::
 	end
 
 MtMoon_B2F_Text_RiftGalactic1Intro::
-	.string "My BRONZOR's compass just spins\n"
-	.string "in circles here. Fine.\l"
-	.string "Battle first, questions later!$"
+	.string "My BRONZOR's compass spins in\n"
+	.string "circles here. North is a when, not\l"
+	.string "a where. Battle!$"
 
 MtMoon_B2F_Text_RiftGalactic1Defeat::
 	.string "Even BRONZOR is lost.\n"
 	.string "That never happens.$"
 
 MtMoon_B2F_Text_RiftGalactic1PostBattle::
-	.string "The boss says time and space can\n"
-	.string "be rebuilt. Whatever tore this\l"
-	.string "cave open beat him to it.$"
+	.string "Our boss says he'll tear the world\n"
+	.string "open and build a better one.\p"
+	.string "I've seen it torn open now.\n"
+	.string "Nobody's building anything.$"
 
 MtMoon_B2F_Text_RiftGalactic2Intro::
-	.string "MOON STONES? So this is a moon\n"
-	.string "mountain… but the wrong one.\l"
-	.string "The wrong world. Battle!$"
+	.string "Stars on the floor, rock on the\n"
+	.string "ceiling. Our uniforms finally match\l"
+	.string "the wallpaper. En garde!$"
 
 MtMoon_B2F_Text_RiftGalactic2Defeat::
-	.string "Fine! It's not even our moon.$"
+	.string "Fine! It's not even our sky.$"
 
 MtMoon_B2F_Text_RiftGalactic2PostBattle::
-	.string "If that scar leads back to SINNOH,\n"
-	.string "TEAM GALACTIC will be the ones\l"
-	.string "to open it.$"
+	.string "I know every star over SINNOH.\n"
+	.string "I don't know a single one of these.\p"
+	.string "Whose night is that?$"
+
+@ --- Interstellar: two people who dug, or flew, a little too far ---
+
+MtMoon_B2F_EventScript_Selwyn::
+	trainerbattle_single TRAINER_INTERSTELLAR_MOON_A, MtMoon_B2F_Text_SelwynIntro, MtMoon_B2F_Text_SelwynDefeat
+	msgbox MtMoon_B2F_Text_SelwynPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+MtMoon_B2F_EventScript_Dugan::
+	trainerbattle_single TRAINER_INTERSTELLAR_MOON_B, MtMoon_B2F_Text_DuganIntro, MtMoon_B2F_Text_DuganDefeat
+	msgbox MtMoon_B2F_Text_DuganPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+MtMoon_B2F_Text_SelwynIntro:
+	.string "SPACE CENTER, this is SELWYN!\n"
+	.string "I'm on the surface! I'm standing on\l"
+	.string "the MOON!\p"
+	.string "There's a native. It has a backpack.\n"
+	.string "I will now make contact!$"
+
+MtMoon_B2F_Text_SelwynDefeat:
+	.string "The natives train POKéMON!\n"
+	.string "Write that down!$"
+
+MtMoon_B2F_Text_SelwynPostBattle:
+	.string "A cave. In KANTO. Under a mountain\n"
+	.string "that is only CALLED the MOON.\p"
+	.string "…I crossed the sky and I'm standing\n"
+	.string "on stars. I'm counting it.$"
+
+MtMoon_B2F_Text_DuganIntro:
+	.string "I dug straight down for six days.\n"
+	.string "On the seventh, my pick hit SKY!\l"
+	.string "Stay back, it's my hole!$"
+
+MtMoon_B2F_Text_DuganDefeat:
+	.string "Should've stopped at day five!$"
+
+MtMoon_B2F_Text_DuganPostBattle:
+	.string "I dropped an old fossil in, to hear\n"
+	.string "how deep it goes.\p"
+	.string "It never hit the bottom. Something\n"
+	.string "swam past instead, and waved.$"
+
+MtMoon_B2F_EventScript_Lunatone::
+	lock
+	faceplayer
+	playmoncry SPECIES_LUNATONE, CRY_MODE_NORMAL
+	msgbox MtMoon_B2F_Text_SunAndMoon, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+MtMoon_B2F_EventScript_Solrock::
+	lock
+	faceplayer
+	playmoncry SPECIES_SOLROCK, CRY_MODE_NORMAL
+	msgbox MtMoon_B2F_Text_SunAndMoon, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+MtMoon_B2F_Text_SunAndMoon:
+	.string "SOLROCK and LUNATONE circle a piece\n"
+	.string "of night sky, day after night after\l"
+	.string "day.\p"
+	.string "They have found something small\n"
+	.string "enough to be a sun and a moon for.$"
