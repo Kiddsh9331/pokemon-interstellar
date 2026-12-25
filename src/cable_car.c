@@ -17,35 +17,62 @@
 #include "sound.h"
 #include "sprite.h"
 #include "task.h"
+#include "trig.h"
 #include "constants/event_object_movement.h"
 #include "constants/event_objects.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
+#include "constants/species.h"
 #include "constants/weather.h"
 
 #define GOING_DOWN gSpecialVar_0x8004
 
 #define STATE_END 0xFF
 
+// Interstellar: Mt. Chimney is a garden with a waterfall now, and the sky over it is cracked.
+// All art comes from docs/visuals/build-scripts/cable-car/cc.py.
+#define RIDE_FRAMES 570
+
+#define SKY_SCROLL 23           // The mountain sinks this many pixels on the way up
+#define SKY_SCROLL_FRAMES 24    // ... one every this many frames
+#define SKY_MAP_HEIGHT 23
+
+#define GROUND_SEGMENTS 3
+#define GROUND_ROWS 11
+#define GROUND_COLS 12
+#define GROUND_TOP 12           // Row of the first ground segment
+
+#define TEAR_X 128              // Middle of the crack, in pixels of the sky picture
+#define TEAR_Y 40
+#define TEAR_TIME_UP 160        // The pylons are clear of the tear and of the waterfall at these times
+#define TEAR_TIME_DOWN 172
+
+#define NUM_WATER_COLORS 8
+#define NUM_FLYERS 5
+#define NUM_DRIFT 14
+#define NUM_MIST 3
+
 enum {
     TAG_CABLE_CAR = 1,
     TAG_DOOR,
     TAG_CABLE,
+    TAG_TEAR,
+    TAG_SPRAY,
+    TAG_MIST,
 };
 
 struct CableCar
 {
     u8 bgTaskId;
     u8 state;
-    u8 weather;
-    u16 weatherDelay;
     u16 timer;
     u8 bg0HorizontalOffset;
     u8 bg0VerticalOffset;
     u8 unused0[2];
     u8 bg1HorizontalOffset;
     u8 bg1VerticalOffset;
-    u8 unused1[6];
+    u8 bg2VerticalOffset;
+    s8 sway; // The car shakes when the sky tears open
     u8 bg3HorizontalOffset;
     u8 bg3VerticalOffset;
     u8 unused2[2];
@@ -58,7 +85,7 @@ struct CableCar
     u8 groundYOffset;
     u8 groundXBase;
     u8 groundYBase;
-    u16 groundTileBuffer[9][12];
+    u16 groundTileBuffer[GROUND_ROWS][GROUND_COLS];
     u8 unused3[2];
     u16 bgTilemapBuffers[4][BG_SCREEN_SIZE];
     u16 *groundTilemap;
@@ -80,9 +107,16 @@ static void Task_AnimateBgGoingDown(u8);
 static void VBlankCB_CableCar(void);
 static void CB2_CableCar(void);
 static void AnimateGroundGoingUp(void);
+static void AnimateWaterAndCrack(void);
+static void CreateTearAndDriftSprites(void);
 static void AnimateGroundGoingDown(void);
 static void SpriteCB_CableCar(struct Sprite *);
 static void SpriteCB_Cable(struct Sprite *);
+static void SpriteCB_Tear(struct Sprite *);
+static void SpriteCB_Flyer(struct Sprite *);
+static void SpriteCB_Drift(struct Sprite *);
+static void SpriteCB_Mist(struct Sprite *);
+static void DrawFirstGroundSegments(void);
 static void DrawNextGroundSegmentGoingUp(void);
 static void DrawNextGroundSegmentGoingDown(void);
 
@@ -107,7 +141,7 @@ static const struct BgTemplate sBgTemplates[4] = {
     },
     {
         .bg = 2,
-        .charBaseIndex = 0,
+        .charBaseIndex = 2, // The sky and the mountain have their own tiles
         .mapBaseIndex = 30,
         .screenSize = 0,
         .paletteMode = 0,
@@ -131,15 +165,43 @@ static const u16 sBgMountains_Tilemap[] = INCBIN_U16("graphics/cable_car/bg_moun
 static const u16 sPylonTop_Tilemap[] = INCBIN_U16("graphics/cable_car/pylon_top.bin");
 static const u16 sPylonPole_Tilemap[] = INCBIN_U16("graphics/cable_car/pylon_pole.bin.smolTM");
 
+static const u32 sSky_Gfx[] = INCGFX_U32("graphics/cable_car/sky.png", ".4bpp.smol");
+static const u32 sTear_Gfx[] = INCGFX_U32("graphics/cable_car/tear.png", ".4bpp.smol");
+static const u16 sTearFire_Pal[] = INCGFX_U16("graphics/cable_car/tear.png", ".gbapal");
+static const u16 sTearSnow_Pal[] = INCGFX_U16("graphics/cable_car/tear_snow.pal", ".gbapal");
+static const u32 sSpray_Gfx[] = INCGFX_U32("graphics/cable_car/spray.png", ".4bpp.smol");
+static const u32 sMist_Gfx[] = INCGFX_U32("graphics/cable_car/mist.png", ".4bpp.smol");
+static const u16 sMist_Pal[] = INCGFX_U16("graphics/cable_car/mist.png", ".gbapal");
+
+// Colors 1-8 of these BG palettes are the moving water, one step along this ring every few frames
+static const u8 sWaterPalettes[] = {2, 6, 13, 14};
+static const u16 sWaterColors[NUM_WATER_COLORS] =
+{
+    RGB(31, 31, 31), RGB(29, 31, 31), RGB(25, 29, 31), RGB(21, 27, 31),
+    RGB(17, 25, 30), RGB(21, 27, 31), RGB(25, 29, 31), RGB(29, 31, 31),
+};
+
+// Colors 1-3 of this one are the light in the crack: core, edge, rim
+#define CRACK_PALETTE 15
+static const u16 sCrackColors[2][3] =
+{
+    { RGB(29, 31, 31), RGB(14, 27, 30), RGB(17,  9, 26) },
+    { RGB(21, 30, 31), RGB( 8, 19, 28), RGB(12,  5, 20) },
+};
+
 static const struct CompressedSpriteSheet sSpriteSheets[] = {
     { gCableCar_Gfx,      0x800, TAG_CABLE_CAR },
     { gCableCarDoor_Gfx,   0x40, TAG_DOOR },
     { gCableCarCable_Gfx,  0x80, TAG_CABLE },
+    { sTear_Gfx,         0x3000, TAG_TEAR },
+    { sSpray_Gfx,          0x80, TAG_SPRAY },
+    { sMist_Gfx,          0x400, TAG_MIST },
     { },
 };
 
 static const struct SpritePalette sSpritePalettes[] = {
     { gCableCar_Pal, TAG_CABLE_CAR },
+    { sMist_Pal, TAG_SPRAY },
     { }
 };
 
@@ -209,6 +271,126 @@ static const struct SpriteTemplate sSpriteTemplate_Cable =
     .callback = SpriteCB_Cable,
 };
 
+static const struct OamData sOam_Tear =
+{
+    .shape = SPRITE_SHAPE(64x64),
+    .size = SPRITE_SIZE(64x64),
+    .priority = 3, // In front of the sky, behind the jungle
+};
+
+static const struct OamData sOam_Spray =
+{
+    .shape = SPRITE_SHAPE(8x8),
+    .size = SPRITE_SIZE(8x8),
+    .priority = 1,
+};
+
+static const struct OamData sOam_Mist =
+{
+    .objMode = ST_OAM_OBJ_BLEND,
+    .shape = SPRITE_SHAPE(64x32),
+    .size = SPRITE_SIZE(64x32),
+    .priority = 2,
+};
+
+#define TEAR_ANIM(n) static const union AnimCmd sAnim_Tear##n[] = { ANIMCMD_FRAME((n) * 64, 1), ANIMCMD_END }
+TEAR_ANIM(0);
+TEAR_ANIM(1);
+TEAR_ANIM(2);
+TEAR_ANIM(3);
+TEAR_ANIM(4);
+TEAR_ANIM(5);
+
+static const union AnimCmd *const sAnims_Tear[] =
+{
+    sAnim_Tear0, sAnim_Tear1, sAnim_Tear2, sAnim_Tear3, sAnim_Tear4, sAnim_Tear5,
+};
+
+static const union AnimCmd sAnim_Drop[] =
+{
+    ANIMCMD_FRAME(0, 12),
+    ANIMCMD_FRAME(1, 12),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_Petal[] =
+{
+    ANIMCMD_FRAME(2, 14),
+    ANIMCMD_FRAME(3, 14),
+    ANIMCMD_FRAME(2, 14, .hFlip = TRUE),
+    ANIMCMD_FRAME(3, 14, .hFlip = TRUE),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd *const sAnims_Spray[] =
+{
+    sAnim_Drop,
+    sAnim_Petal,
+};
+
+static const struct SpriteTemplate sSpriteTemplate_Tear =
+{
+    .tileTag = TAG_TEAR,
+    .paletteTag = TAG_TEAR,
+    .oam = &sOam_Tear,
+    .anims = sAnims_Tear,
+    .callback = SpriteCB_Tear,
+};
+
+static const struct SpriteTemplate sSpriteTemplate_Spray =
+{
+    .tileTag = TAG_SPRAY,
+    .paletteTag = TAG_SPRAY,
+    .oam = &sOam_Spray,
+    .anims = sAnims_Spray,
+    .callback = SpriteCB_Drift,
+};
+
+static const struct SpriteTemplate sSpriteTemplate_Mist =
+{
+    .tileTag = TAG_MIST,
+    .paletteTag = TAG_SPRAY,
+    .oam = &sOam_Mist,
+    .callback = SpriteCB_Mist,
+};
+
+// The tear flickers once, opens, holds, and closes. Times count from TEAR_TIME.
+static const struct { u8 time; u8 frame; } sTearFrames[] =
+{
+    {  0, 0}, { 5, 1}, {10, 0}, {24, 1}, {28, 2}, {32, 3}, {36, 4}, {44, 5}, {52, 4}, {60, 5}, {68, 4},
+    { 76, 5}, {84, 4}, {92, 5}, {100, 4}, {108, 5}, {116, 3}, {121, 2}, {126, 1}, {131, 0}, {138, 0xFF},
+};
+
+// What comes out of it. Speed in 1/16 pixel a frame, size in 1/256.
+struct Flyer
+{
+    u8 delay;
+    s8 xSpeed;
+    s8 ySpeed;
+    u8 bob;
+    u16 size;
+};
+
+// Up: an older world, where the mountain burns and AERODACTYL never died out.
+// Down: a snowed-in one, far to the north and years ahead, and its DRIFLOON.
+static const struct Flyer sFlyers[2][NUM_FLYERS] =
+{
+    {
+        {38, -29, -3, 2, 256},
+        {50, -24, 11, 2, 200},
+        {58,  25,  6, 2, 236},
+        {70, -30, -9, 2, 220},
+        {86, -21,  4, 2, 160},
+    },
+    {
+        {38, -12,  3, 4, 256},
+        {52,  -9, -4, 5, 210},
+        {66,   9,  8, 4, 240},
+        {78, -13,  9, 5, 230},
+        {94,  -8,  2, 4, 180},
+    },
+};
+
 static void Task_LoadCableCar(u8 taskId)
 {
     if (!gPaletteFade.active)
@@ -276,12 +458,13 @@ static void CB2_LoadCableCar(void)
         sCableCar->pylonPoleTilemap = malloc_and_decompress(sPylonPole_Tilemap, &sizeOut);
         sCableCar->pylonTopTilemap = sPylonTop_Tilemap;
         DecompressAndCopyTileDataToVram(0, gCableCarBg_Gfx, 0, 0, 0);
+        DecompressAndCopyTileDataToVram(2, sSky_Gfx, 0, 0, 0);
         gMain.state++;
         break;
     case 3:
         if (!FreeTempTileDataBuffersIfPossible())
         {
-            LoadPalette(gCableCarBg_Pal, BG_PLTT_ID(0), 4 * PLTT_SIZE_4BPP);
+            LoadPalette(gCableCarBg_Pal, BG_PLTT_ID(0), BG_PLTT_SIZE);
             gMain.state++;
         }
         break;
@@ -291,38 +474,18 @@ static void CB2_LoadCableCar(void)
         gMain.state++;
         break;
     case 5:
-        if (sCableCar->weather == WEATHER_VOLCANIC_ASH)
-        {
-            gMain.state++;
-        }
-        else if (gWeatherPtr->sprites.s2.ashSprites[0])
-        {
-            for (i = 0; i < NUM_ASH_SPRITES; i++)
-            {
-                if (gWeatherPtr->sprites.s2.ashSprites[i])
-                    gWeatherPtr->sprites.s2.ashSprites[i]->oam.priority = 0;
-            }
-
-            gMain.state++;
-        }
+        gMain.state++;
         break;
     case 6:
         CopyToBgTilemapBufferRect_ChangePalette(1, sCableCar->treesTilemap, 0, 17, 32, 15, 17);
-        CopyToBgTilemapBufferRect_ChangePalette(2, sCableCar->bgMountainsTilemap, 0, 0, 30, 20, 17);
+        CopyToBgTilemapBufferRect_ChangePalette(2, sCableCar->bgMountainsTilemap, 0, 0, 30, SKY_MAP_HEIGHT, 17);
         CopyToBgTilemapBufferRect_ChangePalette(3, sCableCar->pylonTopTilemap, 0, 0, 5, 2, 17);
         CopyToBgTilemapBufferRect_ChangePalette(3, sCableCar->pylonPoleTilemap, 0, 2, 2, 20, 17);
         gMain.state++;
         break;
     case 7:
         InitGroundTilemapData(GOING_DOWN);
-        CopyToBgTilemapBufferRect_ChangePalette(0, sCableCar->groundTilemap +  0x48,  0, 14, 12, 3, 17);
-        CopyToBgTilemapBufferRect_ChangePalette(0, sCableCar->groundTilemap +  0x6C, 12, 17, 12, 3, 17);
-        CopyToBgTilemapBufferRect_ChangePalette(0, sCableCar->groundTilemap +  0x90, 24, 20, 12, 3, 17);
-        CopyToBgTilemapBufferRect_ChangePalette(0, sCableCar->groundTilemap +   0x0,  0, 17, 12, 3, 17);
-        CopyToBgTilemapBufferRect_ChangePalette(0, sCableCar->groundTilemap +  0x24,  0, 20, 12, 3, 17);
-        CopyToBgTilemapBufferRect_ChangePalette(0, sCableCar->groundTilemap +   0x0, 12, 20, 12, 3, 17);
-        CopyToBgTilemapBufferRect_ChangePalette(0, sCableCar->groundTilemap +  0x24, 12, 23, 12, 3, 17);
-        CopyToBgTilemapBufferRect_ChangePalette(0, sCableCar->groundTilemap +   0x0, 24, 23, 12, 3, 17);
+        DrawFirstGroundSegments();
         gMain.state++;
         break;
     case 8:
@@ -392,63 +555,51 @@ static void CB2_EndCableCar(void)
     SetMainCallback2(CB2_LoadMap);
 }
 
+static void SetCyclingColor(u32 index, u32 color)
+{
+    gPlttBufferUnfaded[index] = color;
+    if (!gPaletteFade.active)
+        gPlttBufferFaded[index] = color;
+}
+
+static void AnimateWaterAndCrack(void)
+{
+    u32 i, j;
+
+    if ((sCableCar->timer % 4) == 0)
+    {
+        u32 step = sCableCar->timer / 4;
+
+        for (i = 0; i < ARRAY_COUNT(sWaterPalettes); i++)
+        {
+            for (j = 0; j < NUM_WATER_COLORS; j++)
+                SetCyclingColor(BG_PLTT_ID(sWaterPalettes[i]) + 1 + j, sWaterColors[(j + step) % NUM_WATER_COLORS]);
+        }
+    }
+
+    if ((sCableCar->timer % 32) == 0)
+    {
+        for (i = 0; i < ARRAY_COUNT(sCrackColors[0]); i++)
+            SetCyclingColor(BG_PLTT_ID(CRACK_PALETTE) + 1 + i, sCrackColors[(sCableCar->timer / 32) % 2][i]);
+    }
+}
+
 static void Task_CableCar(u8 taskId)
 {
-    u8 i = 0;
-
     sCableCar->timer++;
+    AnimateWaterAndCrack();
     switch (sCableCar->state)
     {
     case 0:
-        // Wait to change weather
-        if (sCableCar->timer == sCableCar->weatherDelay)
-        {
-            SetNextWeather(sCableCar->weather);
-            sCableCar->state = 1;
-        }
-        break;
-    case 1:
-        // Update ash sprites
-        switch (sCableCar->weather)
-        {
-        case WEATHER_VOLCANIC_ASH:
-            if (gWeatherPtr->sprites.s2.ashSprites[0] != NULL && gWeatherPtr->sprites.s2.ashSprites[0]->oam.priority != 0)
-            {
-                for (; i < NUM_ASH_SPRITES; i++)
-                {
-                    if (gWeatherPtr->sprites.s2.ashSprites[i])
-                        gWeatherPtr->sprites.s2.ashSprites[i]->oam.priority = 0;
-                }
-
-                sCableCar->state = 2;
-            }
-            break;
-        case WEATHER_SUNNY:
-            if (gWeatherPtr->currWeather == WEATHER_SUNNY)
-            {
-                sCableCar->state = 2;
-            }
-            else if (sCableCar->timer >= sCableCar->weatherDelay + 8)
-            {
-                for (; i < NUM_ASH_SPRITES; i++)
-                {
-                    if (gWeatherPtr->sprites.s2.ashSprites[i])
-                        gWeatherPtr->sprites.s2.ashSprites[i]->invisible ^= 1;
-                }
-            }
-            break;
-        }
-        break;
-    case 2:
         // Wait to fade out
-        if (sCableCar->timer == 570)
+        if (sCableCar->timer == RIDE_FRAMES)
         {
-            sCableCar->state = 3;
+            sCableCar->state = 1;
             BeginNormalPaletteFade(PALETTES_ALL, 3, 0, 16, RGB_BLACK);
             FadeOutBGM(4);
         }
         break;
-    case 3:
+    case 1:
         // Wait for fade out
         if (!gPaletteFade.active)
             sCableCar->state = STATE_END;
@@ -475,6 +626,8 @@ static void Task_AnimateBgGoingUp(u8 taskId)
             sCableCar->bg1HorizontalOffset--;
             sCableCar->bg1VerticalOffset--;
         }
+        if ((sCableCar->timer % SKY_SCROLL_FRAMES) == 0 && sCableCar->bg2VerticalOffset != 0)
+            sCableCar->bg2VerticalOffset--;
 
         switch (sCableCar->bg3HorizontalOffset)
         {
@@ -496,7 +649,6 @@ static void Task_AnimateBgGoingUp(u8 taskId)
     }
 
     AnimateGroundGoingUp();
-    gSpriteCoordOffsetX = (gSpriteCoordOffsetX + 1) % 128;
 }
 
 static void Task_AnimateBgGoingDown(u8 taskId)
@@ -512,6 +664,8 @@ static void Task_AnimateBgGoingDown(u8 taskId)
             sCableCar->bg1HorizontalOffset++;
             sCableCar->bg1VerticalOffset++;
         }
+        if ((sCableCar->timer % SKY_SCROLL_FRAMES) == 0 && sCableCar->bg2VerticalOffset < SKY_SCROLL)
+            sCableCar->bg2VerticalOffset++;
 
         switch (sCableCar->bg3HorizontalOffset)
         {
@@ -537,10 +691,6 @@ static void Task_AnimateBgGoingDown(u8 taskId)
     }
 
     AnimateGroundGoingDown();
-    if (sCableCar->timer < sCableCar->weatherDelay)
-        gSpriteCoordOffsetX = (gSpriteCoordOffsetX + 247) % 248;
-    else
-        gWeatherPtr->ashBaseSpritesX = (gWeatherPtr->ashBaseSpritesX + 247) % 248;
 }
 
 static void VBlankCB_CableCar(void)
@@ -549,6 +699,7 @@ static void VBlankCB_CableCar(void)
     CopyBgTilemapBufferToVram(3);
     SetGpuReg(REG_OFFSET_BG3HOFS, sCableCar->bg3HorizontalOffset);
     SetGpuReg(REG_OFFSET_BG3VOFS, sCableCar->bg3VerticalOffset);
+    SetGpuReg(REG_OFFSET_BG2VOFS, sCableCar->bg2VerticalOffset);
     SetGpuReg(REG_OFFSET_BG1HOFS, sCableCar->bg1HorizontalOffset);
     SetGpuReg(REG_OFFSET_BG1VOFS, sCableCar->bg1VerticalOffset);
     SetGpuReg(REG_OFFSET_BG0HOFS, sCableCar->bg0HorizontalOffset);
@@ -573,12 +724,12 @@ static void SpriteCB_CableCar(struct Sprite *sprite)
         if (!GOING_DOWN)
         {
             sprite->x = sprite->sXPos - (u8)(0.14f * S16TOPOSFLOAT(sCableCar->timer));
-            sprite->y = sprite->sYPos - (u8)(0.067f * S16TOPOSFLOAT(sCableCar->timer));
+            sprite->y = sprite->sYPos - (u8)(0.067f * S16TOPOSFLOAT(sCableCar->timer)) + sCableCar->sway;
         }
         else
         {
             sprite->x = sprite->sXPos + (u8)(0.14f * S16TOPOSFLOAT(sCableCar->timer));
-            sprite->y = sprite->sYPos + (u8)(0.067f * S16TOPOSFLOAT(sCableCar->timer));
+            sprite->y = sprite->sYPos + (u8)(0.067f * S16TOPOSFLOAT(sCableCar->timer)) + sCableCar->sway;
         }
     }
 }
@@ -594,12 +745,12 @@ static void SpriteCB_Player(struct Sprite *sprite)
         if (!GOING_DOWN)
         {
             sprite->x = sprite->sXPos - (u8)(0.14f * S16TOPOSFLOAT(sCableCar->timer));
-            sprite->y = sprite->sYPos - (u8)(0.067f * S16TOPOSFLOAT(sCableCar->timer));
+            sprite->y = sprite->sYPos - (u8)(0.067f * S16TOPOSFLOAT(sCableCar->timer)) + sCableCar->sway;
         }
         else
         {
             sprite->x = sprite->sXPos + (u8)(0.14f * S16TOPOSFLOAT(sCableCar->timer));
-            sprite->y = sprite->sYPos + (u8)(0.067f * S16TOPOSFLOAT(sCableCar->timer));
+            sprite->y = sprite->sYPos + (u8)(0.067f * S16TOPOSFLOAT(sCableCar->timer)) + sCableCar->sway;
         }
 
         // Bounce up and down
@@ -723,6 +874,7 @@ static void SetBgRegs(bool8 active)
         SetGpuReg(REG_OFFSET_BG0HOFS, 0);
         SetGpuReg(REG_OFFSET_BG0VOFS, 0);
         SetGpuReg(REG_OFFSET_BLDCNT, 0);
+        SetGpuReg(REG_OFFSET_BLDALPHA, 0);
         break;
     case TRUE:
         SetGpuReg(REG_OFFSET_WININ, 0);
@@ -737,6 +889,7 @@ static void SetBgRegs(bool8 active)
             sCableCar->bg3VerticalOffset = 16;
             sCableCar->bg1HorizontalOffset = 0;
             sCableCar->bg1VerticalOffset = 80;
+            sCableCar->bg2VerticalOffset = SKY_SCROLL;
             sCableCar->bg0VerticalOffset = 0;
             sCableCar->bg0VerticalOffset = 0;
         }
@@ -746,6 +899,7 @@ static void SetBgRegs(bool8 active)
             sCableCar->bg3VerticalOffset = 232;
             sCableCar->bg1HorizontalOffset = 0;
             sCableCar->bg1VerticalOffset = 4;
+            sCableCar->bg2VerticalOffset = 0;
             sCableCar->bg0VerticalOffset = 0;
             sCableCar->bg0VerticalOffset = 0;
         }
@@ -753,7 +907,7 @@ static void SetBgRegs(bool8 active)
         SetGpuReg(REG_OFFSET_BG3HOFS, sCableCar->bg3HorizontalOffset);
         SetGpuReg(REG_OFFSET_BG3VOFS, sCableCar->bg3VerticalOffset);
         SetGpuReg(REG_OFFSET_BG2HOFS, 0);
-        SetGpuReg(REG_OFFSET_BG2VOFS, 0);
+        SetGpuReg(REG_OFFSET_BG2VOFS, sCableCar->bg2VerticalOffset);
         SetGpuReg(REG_OFFSET_BG1HOFS, sCableCar->bg1HorizontalOffset);
         SetGpuReg(REG_OFFSET_BG1VOFS, sCableCar->bg1VerticalOffset);
         SetGpuReg(REG_OFFSET_BG0HOFS, sCableCar->bg0HorizontalOffset);
@@ -766,9 +920,175 @@ static void SetBgRegs(bool8 active)
         ShowBg(2);
         ShowBg(3);
         SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT2_ALL);
+        SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(9, 9));
         break;
     }
 }
+
+#define sTimer data[0]
+#define sIndex data[1]
+#define sStep  data[2]
+
+static u32 GetTearTime(void)
+{
+    return GOING_DOWN ? TEAR_TIME_DOWN : TEAR_TIME_UP;
+}
+
+static void SpriteCB_Tear(struct Sprite *sprite)
+{
+    static const s8 sSway[] = {-1, -2, -1, 1, 2, 1, -1, -1, 1, 1, 0};
+    u32 start = GetTearTime();
+
+    if (sCableCar->state == STATE_END)
+        return;
+
+    sprite->y = TEAR_Y - sCableCar->bg2VerticalOffset;
+    if (sCableCar->timer < start)
+        return;
+
+    if (sprite->sTimer == 0)
+        PlaySE(SE_THUNDER);
+    else if (sprite->sTimer == 28)
+        PlaySE(SE_M_TELEPORT);
+    else if (sprite->sTimer == 46)
+        PlayCry_Normal(GOING_DOWN ? SPECIES_DRIFLOON : SPECIES_AERODACTYL, 0);
+
+    if (sprite->sTimer / 3 < ARRAY_COUNT(sSway))
+        sCableCar->sway = sSway[sprite->sTimer / 3];
+
+    if (sprite->sStep < ARRAY_COUNT(sTearFrames) && sprite->sTimer >= sTearFrames[sprite->sStep].time)
+    {
+        u32 frame = sTearFrames[sprite->sStep++].frame;
+
+        sprite->invisible = (frame == 0xFF);
+        if (!sprite->invisible)
+            StartSpriteAnim(sprite, frame);
+    }
+    sprite->sTimer++;
+}
+
+// Grows out of the tear and crosses the sky
+static void SpriteCB_Flyer(struct Sprite *sprite)
+{
+    const struct Flyer *flyer = &sFlyers[GOING_DOWN][sprite->sIndex];
+    s32 t = sCableCar->timer - GetTearTime() - flyer->delay;
+    s32 size, scale;
+
+    if (sCableCar->state == STATE_END || t < 0 || sprite->sTimer)
+        return;
+
+    size = min(flyer->size, 48 + t * 6);
+    scale = 0x10000 / size;
+    SetOamMatrix(sprite->oam.matrixNum, flyer->xSpeed > 0 ? -scale : scale, 0, 0, scale);
+    sprite->x = TEAR_X + ((flyer->xSpeed * t) >> 4);
+    sprite->y = TEAR_Y + 2 - sCableCar->bg2VerticalOffset + ((flyer->ySpeed * t) >> 4) + ((gSineTable[(t * 3) & 0xFF] * flyer->bob) >> 8);
+    sprite->invisible = FALSE;
+    if (sprite->x < -24 || sprite->x > DISPLAY_WIDTH + 24)
+    {
+        sprite->invisible = TRUE;
+        sprite->sTimer = TRUE; // Gone
+    }
+}
+
+// Petals all the way, spray from the falls near the top
+static void SpriteCB_Drift(struct Sprite *sprite)
+{
+    s32 i = sprite->sIndex;
+    s32 t = sCableCar->timer;
+    s32 speed = 10 + (i * 5) % 7;
+    s32 x = i * 53 + ((GOING_DOWN ? -t : t) * speed) / 16;
+    s32 y = i * 37 + (t * (4 + i % 3)) / 16 + (gSineTable[(t * 2 + i * 40) & 0xFF] >> 6);
+
+    if (sCableCar->state == STATE_END)
+        return;
+
+    sprite->x = (x & 0xFF) - 8;
+    sprite->y = (y % 176) - 8;
+    if (i >= NUM_DRIFT / 3)
+    {
+        bool32 nearTop = GOING_DOWN ? t < 250 : t > 330;
+
+        // Only change off the screen's edge, so that no drop pops in or out
+        if (sprite->x <= -4 || sprite->x >= DISPLAY_WIDTH + 4 || sprite->y <= -4 || (GOING_DOWN && t <= 1))
+            sprite->invisible = !nearTop;
+    }
+}
+
+static void SpriteCB_Mist(struct Sprite *sprite)
+{
+    static const s16 sStart[2][NUM_MIST] = {{-300, -400, -470}, {30, 130, 226}};
+    static const u8 sY[NUM_MIST] = {96, 118, 84};
+    s32 i = sprite->sIndex;
+
+    if (sCableCar->state == STATE_END)
+        return;
+
+    if (GOING_DOWN)
+        sprite->x = max(-40, sStart[1][i] - sCableCar->timer * (3 + i) / 6);
+    else
+        sprite->x = max(-40, sStart[0][i] + sCableCar->timer * (6 + i) / 6);
+    sprite->y = sY[i] + (gSineTable[(sCableCar->timer + i * 80) & 0xFF] >> 7);
+}
+
+static void CreateTearAndDriftSprites(void)
+{
+    struct SpritePalette palette = {GOING_DOWN ? sTearSnow_Pal : sTearFire_Pal, TAG_TEAR};
+    u32 species = GOING_DOWN ? SPECIES_DRIFLOON : SPECIES_AERODACTYL;
+    u32 i, spriteId;
+
+    LoadSpritePalette(&palette);
+    spriteId = CreateSprite(&sSpriteTemplate_Tear, TEAR_X, TEAR_Y, 0x70);
+    if (spriteId != MAX_SPRITES)
+        gSprites[spriteId].invisible = TRUE;
+
+    for (i = 0; i < NUM_FLYERS; i++)
+    {
+        u32 matrixNum;
+
+        spriteId = CreateObjectGraphicsSprite(species + OBJ_EVENT_MON, SpriteCB_Flyer, TEAR_X, TEAR_Y, 0x69 + i);
+        if (spriteId == MAX_SPRITES)
+            continue;
+        matrixNum = AllocOamMatrix();
+        if (matrixNum == 0xFF)
+        {
+            DestroySprite(&gSprites[spriteId]);
+            continue;
+        }
+        SetSubspriteTables(&gSprites[spriteId], NULL);
+        gSprites[spriteId].subspriteMode = SUBSPRITES_OFF;
+        gSprites[spriteId].oam.affineMode = ST_OAM_AFFINE_NORMAL;
+        gSprites[spriteId].oam.matrixNum = matrixNum;
+        gSprites[spriteId].affineAnims = gDummySpriteAffineAnimTable;
+        gSprites[spriteId].affineAnimPaused = TRUE;
+        gSprites[spriteId].oam.priority = 2;
+        gSprites[spriteId].invisible = TRUE;
+        gSprites[spriteId].sTimer = 0;
+        gSprites[spriteId].sIndex = i;
+        StartSpriteAnim(&gSprites[spriteId], ANIM_STD_GO_WEST);
+    }
+
+    for (i = 0; i < NUM_DRIFT; i++)
+    {
+        spriteId = CreateSprite(&sSpriteTemplate_Spray, 0, 0, 0x60);
+        if (spriteId != MAX_SPRITES)
+        {
+            gSprites[spriteId].sIndex = i;
+            gSprites[spriteId].invisible = (i >= NUM_DRIFT / 3) && !GOING_DOWN;
+            StartSpriteAnim(&gSprites[spriteId], i < NUM_DRIFT / 3);
+        }
+    }
+
+    for (i = 0; i < NUM_MIST; i++)
+    {
+        spriteId = CreateSprite(&sSpriteTemplate_Mist, -40, 0, 0x6F);
+        if (spriteId != MAX_SPRITES)
+            gSprites[spriteId].sIndex = i;
+    }
+}
+
+#undef sTimer
+#undef sIndex
+#undef sStep
 
 static void CreateCableCarSprites(void)
 {
@@ -776,8 +1096,8 @@ static void CreateCableCarSprites(void)
     u8 i;
 
     u16 playerGraphicsIds[2] = {
-        [MALE]   = OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL,
-        [FEMALE] = OBJ_EVENT_GFX_RIVAL_MAY_NORMAL
+        [MALE]   = IS_FRLG ? OBJ_EVENT_GFX_RED_NORMAL : OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL,
+        [FEMALE] = IS_FRLG ? OBJ_EVENT_GFX_GREEN_NORMAL : OBJ_EVENT_GFX_RIVAL_MAY_NORMAL
     };
     u16 rval = Random();
     u16 hikerGraphicsIds[4] = {
@@ -821,13 +1141,8 @@ static void CreateCableCarSprites(void)
         gSprites[spriteId].y2 = 4;
         gSprites[spriteId].sXPos = 200;
         gSprites[spriteId].sYPos = 99;
-        // Init weather
-        sCableCar->weather = WEATHER_VOLCANIC_ASH;
-        sCableCar->weatherDelay = 350;
-        SetCurrentAndNextWeatherNoDelay(WEATHER_SUNNY);
         break;
     case TRUE:
-        CopyToBgTilemapBufferRect_ChangePalette(0, sCableCar->groundTilemap + 0x24, 24, 26, 12, 3, 17);
         // Create player sprite
         spriteId = CreateObjectGraphicsSprite(playerGraphicsIds[gSaveBlock2Ptr->playerGender], SpriteCB_Player, 128, 39, 102);
         if (spriteId != MAX_SPRITES)
@@ -849,12 +1164,11 @@ static void CreateCableCarSprites(void)
         gSprites[spriteId].y2 = 4;
         gSprites[spriteId].sXPos = 128;
         gSprites[spriteId].sYPos = 65;
-        // Init weather
-        sCableCar->weather = WEATHER_SUNNY;
-        sCableCar->weatherDelay = 265;
-        SetCurrentAndNextWeatherNoDelay(WEATHER_VOLCANIC_ASH);
         break;
     }
+    SetCurrentAndNextWeatherNoDelay(WEATHER_SUNNY);
+    CreateTearAndDriftSprites();
+
     for (i = 0; i < 9; i++)
     {
         spriteId = CreateSprite(&sSpriteTemplate_Cable, 16 * i + 96, 8 * i - 8, 0x68);
@@ -911,23 +1225,40 @@ static void CreateCableCarSprites(void)
     }
 }
 
-static void BufferNextGroundSegment(void)
+// The slope is GROUND_SEGMENTS pieces that only fit together in order, each GROUND_COLS wide and 3 rows lower than the last
+static const u16 *GetGroundSegment(u32 segment)
 {
-    u8 i, j, k;
-    u8 offset;
+    return &sCableCar->groundTilemap[segment * GROUND_ROWS * GROUND_COLS];
+}
 
-    for (i = 0, k = 0, offset = 0x24 * (sCableCar->groundTilemapOffset + 2); i < 3; i++)
+static void DrawFirstGroundSegments(void)
+{
+    u32 i, row, col;
+    u32 numRows = GOING_DOWN ? 32 : 21; // On the way up the map wraps: what hangs below the screen would come back at the top
+
+    for (i = 0; i < GROUND_SEGMENTS; i++)
     {
-        for (j = 0; j < ARRAY_COUNT(sCableCar->groundTileBuffer[0]); j++)
+        for (row = 0; row < GROUND_ROWS; row++)
         {
-            sCableCar->groundTileBuffer[i][j] = sCableCar->groundTilemap[offset++];
-            sCableCar->groundTileBuffer[i + 3][j] = sCableCar->groundTilemap[k];
-            sCableCar->groundTileBuffer[i + 6][j] = (sCableCar->groundTilemap + 0x24)[k];
-            k++;
+            for (col = 0; col < GROUND_COLS; col++)
+            {
+                u32 x = i * GROUND_COLS + col;
+                u32 y = GROUND_TOP + i * 3 + row;
+
+                if (x < 32 && y < numRows)
+                    FillBgTilemapBufferRect(0, GetGroundSegment(i)[row * GROUND_COLS + col], x, y, 1, 1, 17);
+            }
         }
     }
+}
 
-    sCableCar->groundTilemapOffset = (sCableCar->groundTilemapOffset + 1) % 3;
+static void BufferNextGroundSegment(void)
+{
+    CpuCopy16(GetGroundSegment(sCableCar->groundTilemapOffset), sCableCar->groundTileBuffer, sizeof(sCableCar->groundTileBuffer));
+    if (GOING_DOWN)
+        sCableCar->groundTilemapOffset = (sCableCar->groundTilemapOffset + 1) % GROUND_SEGMENTS;
+    else
+        sCableCar->groundTilemapOffset = (sCableCar->groundTilemapOffset + GROUND_SEGMENTS - 1) % GROUND_SEGMENTS;
 }
 
 static void AnimateGroundGoingUp(void)
@@ -988,7 +1319,7 @@ static void DrawNextGroundSegmentGoingUp(void)
         sCableCar->groundSegmentYStart = (sCableCar->groundSegmentYStart + 29) % 32;
         sCableCar->groundTileIdx = 12;
         BufferNextGroundSegment();
-        groundX_Up = (sCableCar->groundSegmentYStart + 1) % 32;
+        groundX_Up = (sCableCar->groundSegmentYStart + GROUND_ROWS - 8) % 32;
         FillBgTilemapBufferRect(0, 0, 0, groundX_Up, 32, 9, 17);
     }
 }
@@ -1036,7 +1367,7 @@ static void InitGroundTilemapData(bool8 goingDown)
     default:
         sCableCar->groundTilemapOffset = 2;
         sCableCar->groundSegmentXStart = 0;
-        sCableCar->groundSegmentYStart = 20;
+        sCableCar->groundSegmentYStart = GROUND_TOP + 6;
         sCableCar->groundTileIdx = 12;
         BufferNextGroundSegment();
         DrawNextGroundSegmentGoingUp();
@@ -1044,7 +1375,7 @@ static void InitGroundTilemapData(bool8 goingDown)
     case TRUE:
         sCableCar->groundTilemapOffset = 2;
         sCableCar->groundSegmentXStart = 28;
-        sCableCar->groundSegmentYStart = 20;
+        sCableCar->groundSegmentYStart = GROUND_TOP + 6;
         sCableCar->groundTileIdx = 4;
         BufferNextGroundSegment();
         DrawNextGroundSegmentGoingDown();
