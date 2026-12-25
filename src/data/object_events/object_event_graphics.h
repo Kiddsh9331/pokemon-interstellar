@@ -360,7 +360,12 @@ const u32 gObjectEventPic_Greta[] = INCGFX_U32("graphics/object_events/pics/peop
 const u32 gObjectEventPic_Noland[] = INCGFX_U32("graphics/object_events/pics/people/frontier_brains/noland.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_Lucy[] = INCGFX_U32("graphics/object_events/pics/people/frontier_brains/lucy.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_Brandon[] = INCGFX_U32("graphics/object_events/pics/people/frontier_brains/brandon.png", ".4bpp", "-mwidth 2 -mheight 4");
+#if IS_FRLG // Interstellar: the ball on the map is an Aeon Ball, with a palette of its own
+const u32 gObjectEventPic_PokeBall[] = INCGFX_U32("graphics/object_events/pics/misc/ball_aeon.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_AeonBall[] = INCGFX_U16("graphics/object_events/pics/misc/ball_aeon.png", ".gbapal");
+#else
 const u32 gObjectEventPic_PokeBall[] = INCGFX_U32("graphics/object_events/pics/misc/ball_poke.png", ".4bpp", "-mwidth 2 -mheight 4");
+#endif
 
 const u32 gObjectEventPic_DeoxysOld[] = INCGFX_U32("graphics/object_events/pics/pokemon_old/deoxys.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u32 gObjectEventPic_MewOld[] = INCGFX_U32("graphics/object_events/pics/pokemon_old/mew.png", ".4bpp", "-mwidth 2 -mheight 4");
