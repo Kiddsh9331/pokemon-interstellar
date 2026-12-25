@@ -646,3 +646,4 @@ gSpecials::
 	def_special Interstellar_IsMonKeptAway
 	def_special Interstellar_StartAggressiveMonBattle
 	def_special Interstellar_PullIntoRift, waitstate=1
+	def_special Interstellar_WingedShadow
