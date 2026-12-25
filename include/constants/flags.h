@@ -1286,9 +1286,9 @@
 #define FLAG_INTERSTELLAR_HIDE_ASH_NM                                   0x4BB // Interstellar mirror
 #define FLAG_INTERSTELLAR_ASH_ROUTE112_DONE                             0x4BC // Interstellar mirror
 #define FLAG_INTERSTELLAR_HIDE_ASH_ROUTE112                             0x4BD // Interstellar mirror
-#define FLAG_INTERSTELLAR_ASH_EVENT_A                                   0x4BE // Interstellar mirror
-#define FLAG_INTERSTELLAR_ASH_EVENT_B                                   0x4BF // Interstellar mirror
-#define FLAG_INTERSTELLAR_ASH_EVENT_C                                   0x4C0 // Interstellar mirror
+#define FLAG_INTERSTELLAR_R110_SHORE_DONE                               0x4BE // Interstellar mirror
+#define FLAG_INTERSTELLAR_R110_CABLE_DONE                               0x4BF // Interstellar mirror
+#define FLAG_INTERSTELLAR_R110_VOLTORB_DONE                             0x4C0 // Interstellar mirror
 #define FLAG_INTERSTELLAR_MAUVILLE_BLACKOUT_SEEN                        0x4C1 // Interstellar mirror
 #define FLAG_INTERSTELLAR_HIDE_MAUVILLE_OUTSIDE_WATTSON                 0x4C2 // Interstellar mirror
 #define FLAG_INTERSTELLAR_MAUVILLE_LIFT_OPEN                            0x4C3 // Interstellar mirror

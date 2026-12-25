@@ -15,6 +15,9 @@ Route110_OnTransition:
 	call Common_EventScript_SetupRivalGfxId
 	call Common_EventScript_SetupRivalOnBikeGfxId
 	call_if_eq VAR_CYCLING_CHALLENGE_STATE, 1, Route110_EventScript_SaveCyclingMusic
+.if IS_FRLG
+	call Interstellar_Route110_EventScript_SyncScenes
+.endif
 	end
 
 Route110_EventScript_SaveCyclingMusic::
@@ -83,6 +86,7 @@ Route110_EventScript_OldMan::
 	end
 
 Route110_EventScript_OldWoman::
+	goto_if_set FLAG_INTERSTELLAR_R110_SHORE_DONE, Interstellar_Route110_EventScript_OldWomanAnorith
 	msgbox Route110_Text_WalkOnTheLowRoad, MSGBOX_NPC
 	end
 
@@ -889,11 +893,12 @@ Route110_Text_ChallengeReactionWorst:
 	.string "returning that BIKE to RYDEL.$"
 
 Route110_Text_RatedForNumberOfCollisions:
-	.string "This is CYCLING ROAD.\p"
-	.string "If you were to ride from MAUVILLE to\n"
-	.string "SLATEPORT on a MACH BIKE, you would\l"
-	.string "be rated for the number of collisions\l"
-	.string "and your total time.$"
+	.string "This is the CYCLING ROAD.\p"
+	.string "Bring a MACH BIKE down from MAUVILLE\n"
+	.string "and I'll time you. I count what you\l"
+	.string "hit, too.\p"
+	.string "Twice this week somebody finished\n"
+	.string "before he started. I let it stand.$"
 
 Route110_Text_AlwaysAimHigher:
 	.string "Whatever the sky does, a road is\n"
@@ -903,11 +908,9 @@ Route110_Text_AlwaysAimHigher:
 	.string "Aim higher!$"
 
 Route110_Text_AcroBikesDoNotQualify:
-	.string "On this CYCLING ROAD, those riding\n"
-	.string "MACH BIKES are rated for their number\l"
-	.string "of collisions and their total times.\p"
-	.string "ACRO BIKES do not qualify for rating.\n"
-	.string "They are easy to turn, so it's not fair.$"
+	.string "ACRO BIKES don't count, sorry.\p"
+	.string "They hop. And some days the road up\n"
+	.string "there hops back. It isn't fair.$"
 
 Route110_Text_SlateportCitySign:
 	.string "ROUTE 110\n"
@@ -918,10 +921,11 @@ Route110_Text_CyclingRoadSign:
 
 Route110_Text_AquaWasHere:
 	.string "“TEAM AQUA was here!”\p"
-	.string "Someone painted that onto this sign,\n"
-	.string "but then someone else painted over it.\p"
-	.string "“TEAM MAGMA rules!” is what it\n"
-	.string "says now.$"
+	.string "Someone painted over it.\n"
+	.string "“TEAM MAGMA rules!”\p"
+	.string "The rain has washed out a third one\n"
+	.string "underneath, much older.\p"
+	.string "“TEAM ROCKET is hiring.”$"
 
 Route110_Text_Route103Sign:
 	.string "ROUTE 110\n"
@@ -1063,18 +1067,20 @@ Interstellar_Route110_Text_LassPost:
 	.string "I guess you're someone strong.$"
 
 Interstellar_Route110_Text_CamperIntro:
-	.string "I camped this route before the\n"
-	.string "sky broke, and I'm not leaving.\p"
-	.string "Somebody has to remember what\n"
-	.string "normal looked like.$"
+	.string "I put my tent up the summer they\n"
+	.string "opened the CYCLING ROAD.\p"
+	.string "I closed the flap. I opened the\n"
+	.string "flap. The ribbon's gone, the road's\l"
+	.string "old, and I'm still ten.$"
 
 Interstellar_Route110_Text_CamperDefeat:
-	.string "Fine. New normal wins.$"
+	.string "Okay. Your year wins.$"
 
 Interstellar_Route110_Text_CamperPost:
-	.string "MAUVILLE still has lights.\n"
-	.string "WATTSON doesn't sleep, they say.\p"
-	.string "Go on. The road holds.$"
+	.string "I'm staying where I can see\n"
+	.string "MAUVILLE.\p"
+	.string "If a town has its lights on, then\n"
+	.string "it's somebody's year. That'll do.$"
 
 Interstellar_Route110_Text_YoungsterIntro:
 	.string "I was walking to VERMILION and\n"
@@ -1089,7 +1095,8 @@ Interstellar_Route110_Text_YoungsterDefeat:
 Interstellar_Route110_Text_YoungsterPost:
 	.string "A lady with huge hair told me the\n"
 	.string "mountain up north grows flowers\l"
-	.string "now. Mountains DO that here?$"
+	.string "now. Mountains DO that here?\p"
+	.string "I only wanted to see the boats.$"
 
 Interstellar_Route110_EventScript_SandbarScar::
 	msgbox Interstellar_Route110_Text_SandbarScar, MSGBOX_SIGN
@@ -1100,3 +1107,14 @@ Interstellar_Route110_Text_SandbarScar:
 	.string "drained in a single night.\p"
 	.string "The tear that drank it still hangs\n"
 	.string "over the wet sand, humming.$"
+
+@ She has seen the ANORITH too (data/scripts/interstellar_ash.inc).
+Interstellar_Route110_EventScript_OldWomanAnorith::
+	msgbox Interstellar_Route110_Text_OldWomanAnorith, MSGBOX_NPC
+	end
+
+Interstellar_Route110_Text_OldWomanAnorith:
+	.string "ANORITH! Up the road in single file,\n"
+	.string "as if they'd paid the toll!\p"
+	.string "Forty years I've walked it, and now\n"
+	.string "I'm the young one here.$"

@@ -53,14 +53,16 @@ Route110_SeasideCyclingRoadNorthEntrance_EventScript_ClearCyclingRoad::
 	end
 
 Route110_SeasideCyclingRoadNorthEntrance_Text_GoAllOutOnCyclingRoad:
-	.string "The CYCLING ROAD is open.\p"
-	.string "It hums with the rift some days and\n"
-	.string "skips under your wheels.\p"
-	.string "Go as fast as you like. Try not to\n"
-	.string "fall off the decade.$"
+	.string "SLATEPORT, all downhill.\p"
+	.string "Hold on to your hat at the third\n"
+	.string "bend. The rift takes hats.\p"
+	.string "They turn up here again. Yesterday,\n"
+	.string "mostly.$"
 
 Route110_SeasideCyclingRoadNorthEntrance_Text_TooDangerousToWalk:
-	.string "Sorry, you can't walk on CYCLING\n"
-	.string "ROAD. It's too dangerous.\p"
+	.string "Sorry, nobody walks the CYCLING\n"
+	.string "ROAD.\p"
+	.string "A man tried on MONDAY. He came back\n"
+	.string "on the SUNDAY before.\p"
 	.string "Please come back with a BIKE.$"
 

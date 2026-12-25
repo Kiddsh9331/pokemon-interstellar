@@ -556,6 +556,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_InterstellarGateStorm,  OBJ_EVENT_PAL_TAG_INTERSTELLAR_GATE_STORM},
     {gObjectEventPal_InterstellarMewtwo,     OBJ_EVENT_PAL_TAG_INTERSTELLAR_MEWTWO},
     {gObjectEventPal_AeonBall,               OBJ_EVENT_PAL_TAG_INTERSTELLAR_AEON_BALL},
+    {gObjectEventPal_InterstellarAsh,        OBJ_EVENT_PAL_TAG_INTERSTELLAR_ASH},
     // Both Galactic grunt variants share this palette (identical in source).
     {gObjectEventPal_InterstellarGalactic,   OBJ_EVENT_PAL_TAG_INTERSTELLAR_GALACTIC},
 #endif // IS_FRLG

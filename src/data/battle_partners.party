@@ -88,11 +88,23 @@ AI: Basic Trainer
 Pidgeotto
 Level: 29
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Wing Attack
+- Quick Attack
+- Twister
+- Sand Attack
 
 Frogadier
 Level: 30
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Water Pulse
+- Aerial Ace
+- Smokescreen
+- Quick Attack
 
 Charmeleon
 Level: 31
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Fire Fang
+- Dragon Breath
+- Slash
+- Smokescreen

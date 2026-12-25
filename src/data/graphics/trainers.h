@@ -10,6 +10,9 @@ const u16 gTrainerPalette_Hiker[] = INCGFX_U16("graphics/trainers/front_pics/hik
 const u32 gTrainerFrontPic_AquaGruntM[] = INCGFX_U32("graphics/trainers/front_pics/aqua_grunt_m.png", ".4bpp.smol");
 const u16 gTrainerPalette_AquaGruntM[] = INCGFX_U16("graphics/trainers/front_pics/aqua_grunt_m.png", ".gbapal");
 
+const u32 gTrainerFrontPic_InterstellarAsh[] = INCGFX_U32("graphics/trainers/front_pics/interstellar_ash.png", ".4bpp.smol");
+const u16 gTrainerPalette_InterstellarAsh[] = INCGFX_U16("graphics/trainers/front_pics/interstellar_ash.png", ".gbapal");
+
 const u32 gTrainerFrontPic_GalacticGruntM[] = INCGFX_U32("graphics/trainers/front_pics/galactic_grunt_m.png", ".4bpp.smol");
 const u16 gTrainerPalette_GalacticGruntM[] = INCGFX_U16("graphics/trainers/front_pics/galactic_grunt_m.png", ".gbapal");
 
@@ -478,6 +481,7 @@ const u16 gTrainerPalette_PainterFrlg[] = INCGFX_U16("graphics/trainers/palettes
 static const u8 gTrainerBackPic_None[] = INCGFX_U8("graphics/trainers/back_pics/none.png", ".4bpp");
 const u8 gTrainerBackPic_Brendan[] = INCGFX_U8("graphics/trainers/back_pics/brendan.png", ".4bpp");
 const u8 gTrainerBackPic_May[] = INCGFX_U8("graphics/trainers/back_pics/may.png", ".4bpp");
+const u8 gTrainerBackPic_InterstellarAsh[] = INCGFX_U8("graphics/trainers/back_pics/interstellar_ash.png", ".4bpp");
 const u8 gTrainerBackPic_Red[] = INCGFX_U8("graphics/trainers/back_pics/red.png", ".4bpp");
 const u8 gTrainerBackPic_Leaf[] = INCGFX_U8("graphics/trainers/back_pics/leaf.png", ".4bpp");
 const u8 gTrainerBackPic_RubySapphireBrendan[] = INCGFX_U8("graphics/trainers/back_pics/brendan_rs.png", ".4bpp");
@@ -488,6 +492,7 @@ const u8 gTrainerBackPic_Flannery[] = INCGFX_U8("graphics/trainers/back_pics/fla
 const u8 gTrainerBackPic_Pokedude[] = INCGFX_U8("graphics/trainers/back_pics/pokedude.png", ".4bpp");
 const u8 gTrainerBackPic_OldMan[] = INCGFX_U8("graphics/trainers/back_pics/old_man.png", ".4bpp");
 
+const u16 gTrainerBackPicPalette_InterstellarAsh[] = INCGFX_U16("graphics/trainers/back_pics/interstellar_ash.png", ".gbapal");
 const u16 gTrainerBackPicPalette_Red[] = INCGFX_U16("graphics/trainers/back_pics/red.png", ".gbapal");
 const u16 gTrainerBackPicPalette_Leaf[] = INCGFX_U16("graphics/trainers/back_pics/leaf.png", ".gbapal");
 const u16 gTrainerBackPicPalette_Pokedude[] = INCGFX_U16("graphics/trainers/back_pics/pokedude.png", ".gbapal");
@@ -659,8 +664,8 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     },
     [TRAINER_PIC_INTERSTELLAR_ASH] =
     {
-        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Red, gTrainerPalette_Red),
-        .backPic = TRAINER_BACK_PIC(5, gTrainerBackPic_Red, gTrainerBackPicPalette_Red, sBackAnims_Kanto),
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_InterstellarAsh, gTrainerPalette_InterstellarAsh),
+        .backPic = TRAINER_BACK_PIC(5, gTrainerBackPic_InterstellarAsh, gTrainerBackPicPalette_InterstellarAsh, sBackAnims_Kanto),
     },
     [TRAINER_PIC_GALACTIC_GRUNT_F] =
     {
