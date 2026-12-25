@@ -1,14 +1,62 @@
 MtChimney_MapScripts::
 	map_script MAP_SCRIPT_ON_RESUME, MtChimney_OnResume
 	map_script MAP_SCRIPT_ON_TRANSITION, MtChimney_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, MtChimney_OnFrame
 	.byte 0
+
+MtChimney_OnFrame:
+	map_script_2 VAR_TEMP_5, 0, Interstellar_MtChimney_EventScript_CheckForSwimmer
+	.2byte 0
+
+@ The river used to be shallow enough to wade in. A save made out there would
+@ be stuck in deep water now, so the current brings it back to the station.
+@ VAR_TEMP_5 is 1 in every save made since, and after every way in.
+Interstellar_MtChimney_EventScript_CheckForSwimmer::
+	setvar VAR_TEMP_5, 1
+	getplayerxy VAR_0x8004, VAR_0x8005
+	goto_if_lt VAR_0x8004, 12, Interstellar_MtChimney_EventScript_NotSwimming
+	goto_if_gt VAR_0x8004, 24, Interstellar_MtChimney_EventScript_NotSwimming
+	@ The lake under the falls
+	goto_if_lt VAR_0x8005, 11, Interstellar_MtChimney_EventScript_NotSwimming
+	goto_if_le VAR_0x8005, 14, Interstellar_MtChimney_EventScript_WashedAshore
+	goto_if_le VAR_0x8005, 17, Interstellar_MtChimney_EventScript_CheckLowerLake
+	@ The river down to the bridge
+	goto_if_lt VAR_0x8005, 23, Interstellar_MtChimney_EventScript_NotSwimming
+	goto_if_eq VAR_0x8005, 23, Interstellar_MtChimney_EventScript_CheckTopStep
+	goto_if_gt VAR_0x8005, 35, Interstellar_MtChimney_EventScript_NotSwimming
+	goto_if_le VAR_0x8005, 31, Interstellar_MtChimney_EventScript_WashedAshore
+	goto_if_ge VAR_0x8004, 23, Interstellar_MtChimney_EventScript_WashedAshore
+Interstellar_MtChimney_EventScript_NotSwimming::
+	end
+
+Interstellar_MtChimney_EventScript_CheckLowerLake::
+	goto_if_eq VAR_0x8004, 12, Interstellar_MtChimney_EventScript_NotSwimming
+	goto_if_gt VAR_0x8004, 21, Interstellar_MtChimney_EventScript_NotSwimming
+	goto Interstellar_MtChimney_EventScript_WashedAshore
+
+Interstellar_MtChimney_EventScript_CheckTopStep::
+	goto_if_lt VAR_0x8004, 21, Interstellar_MtChimney_EventScript_NotSwimming
+Interstellar_MtChimney_EventScript_WashedAshore::
+	lockall
+	msgbox Interstellar_MtChimney_Text_WashedAshore, MSGBOX_DEFAULT
+	closemessage
+	warp MAP_MT_CHIMNEY, 18, 38
+	waitstate
+	releaseall
+	end
 
 MtChimney_OnTransition:
 	@ Interstellar: no more ash on a mountain that grows gardens.
 	setvar VAR_JAGGED_PASS_ASH_WEATHER, 0
 	call Interstellar_MtChimney_EventScript_SyncFlannery
+	call Interstellar_MtChimney_EventScript_PlaceStandoff
 	end
 
+@ Who stands on the overlook. Leaders and gate only stay out in the open once
+@ their scene has been seen and the battle after it was lost (SCENE 1).
+@ This also runs on resume: Continue skips the transition script, and a save
+@ made up here before these flags existed had MAXIE, ARCHIE and an open gate
+@ pop in on the first step the camera took.
 Interstellar_MtChimney_EventScript_SyncFlannery::
 	setflag FLAG_INTERSTELLAR_HIDE_CHIMNEY_FLANNERY
 	setflag FLAG_INTERSTELLAR_HIDE_CHIMNEY_LEADERS
@@ -17,10 +65,23 @@ Interstellar_MtChimney_EventScript_SyncFlannery::
 	goto_if_lt VAR_INTERSTELLAR_STATE, 12, Interstellar_MtChimney_EventScript_SyncFlanneryDone
 	goto_if_ge VAR_INTERSTELLAR_STATE, 13, Interstellar_MtChimney_EventScript_SyncFlanneryDone
 	clearflag FLAG_INTERSTELLAR_HIDE_CHIMNEY_FLANNERY
+	goto_if_set FLAG_INTERSTELLAR_CHIMNEY_TAG_DONE, Interstellar_MtChimney_EventScript_SyncFlanneryDone
+	goto_if_ne VAR_INTERSTELLAR_CHIMNEY_SCENE, 1, Interstellar_MtChimney_EventScript_SyncFlanneryDone
+	clearflag FLAG_INTERSTELLAR_HIDE_CHIMNEY_LEADERS
+	clearflag FLAG_INTERSTELLAR_HIDE_CHIMNEY_PORTAL
+	setflag FLAG_INTERSTELLAR_HIDE_CHIMNEY_SCAR
 Interstellar_MtChimney_EventScript_SyncFlanneryDone::
 	return
 
+@ Lost the battle, came back: she never left her place in the line.
+Interstellar_MtChimney_EventScript_PlaceStandoff::
+	goto_if_ne VAR_INTERSTELLAR_CHIMNEY_SCENE, 1, Interstellar_MtChimney_EventScript_SyncFlanneryDone
+	setobjectxyperm LOCALID_INTERSTELLAR_CHIMNEY_FLANNERY, 10, 6
+	setobjectmovementtype LOCALID_INTERSTELLAR_CHIMNEY_FLANNERY, MOVEMENT_TYPE_FACE_RIGHT
+	return
+
 MtChimney_OnResume:
+	call Interstellar_MtChimney_EventScript_SyncFlannery
 	end
 
 MtChimney_EventScript_Archie::
@@ -761,10 +822,6 @@ MtChimney_Text_MachineMakesNoResponse:
 	.string "This mysterious machine…\n"
 	.string "It makes no response whatsoever.$"
 
-MtChimney_Text_RouteSign:
-	.string "{DOWN_ARROW} JAGGED PATH\n"
-	.string "LAVARIDGE TOWN AHEAD$"
-
 MtChimney_Text_ShelbyIntro:
 	.string "I've been to the hot springs and\n"
 	.string "refreshed my tired bones.\l"
@@ -876,119 +933,232 @@ Interstellar_MtChimney_EventScript_BowlReveal::
 	releaseall
 	end
 
+@ Nobody gets past FLANNERY's camp without her: both tiles of the path are
+@ triggers. She talks once, the scar opens once. After a lost battle the four
+@ of them are still standing there, and it goes straight to the fight.
+Interstellar_MtChimney_EventScript_OverlookTrigger::
+	lockall
+	setvar VAR_TEMP_4, 1
+	goto_if_ne VAR_INTERSTELLAR_STATE, 12, Interstellar_MtChimney_EventScript_OverlookClear
+	hidefollower
+	goto_if_set FLAG_INTERSTELLAR_CHIMNEY_TAG_DONE, Interstellar_MtChimney_EventScript_OnlyTheBadgeTalk
+	goto_if_eq VAR_INTERSTELLAR_CHIMNEY_SCENE, 1, Interstellar_MtChimney_EventScript_Standoff
+	goto Interstellar_MtChimney_EventScript_OverlookScene
+	end
+
+Interstellar_MtChimney_EventScript_OverlookClear::
+	releaseall
+	end
+
+@ Talking to her is only possible once the scene is over.
 Interstellar_EventScript_FlanneryChimney::
 	lock
 	faceplayer
-	goto_if_set FLAG_INTERSTELLAR_CHIMNEY_TAG_DONE, Interstellar_MtChimney_EventScript_FlanneryAfterScene
-	goto_if_eq VAR_TEMP_4, 1, Interstellar_MtChimney_EventScript_TagPrompt
-	msgbox Interstellar_MtChimney_Text_FlanneryGardenIntro, MSGBOX_DEFAULT
-	closemessage
-	setvar VAR_TEMP_4, 1
-	goto Interstellar_MtChimney_EventScript_RimGateOpens
-	end
-
-@ The scar on the shore was never quite closed. It opens for two men who
-@ have already lived through all of this, and are not the men who did it.
-Interstellar_MtChimney_EventScript_RimGateOpens::
-	msgbox Interstellar_MtChimney_Text_ScarSplits, MSGBOX_DEFAULT
-	closemessage
-	turnobject LOCALID_PLAYER, DIR_EAST
-	turnobject 31, DIR_EAST
-	delay 12
-	playse SE_THUNDER
-	@ No screen fade anywhere in this scene. Nothing here warps, so a fade never gets its
-	@ palettes reloaded, and it fights the day/night tint over the same buffer -- the map
-	@ ends up darker after every beat. The thunder and the shake carry it instead.
-	setflag FLAG_INTERSTELLAR_HIDE_CHIMNEY_SCAR
-	removeobject 36
-	clearflag FLAG_INTERSTELLAR_HIDE_CHIMNEY_PORTAL
-	addobject 37
-	clearflag FLAG_INTERSTELLAR_HIDE_CHIMNEY_LEADERS
-	addobject 34
-	addobject 35
-	setvar VAR_0x8004, 2
-	setvar VAR_0x8005, 2
-	setvar VAR_0x8006, 8
-	setvar VAR_0x8007, 3
-	special ShakeCamera
-	waitstate
-	delay 20
-	applymovement 34, Common_Movement_ExclamationMark
-	applymovement 35, Common_Movement_ExclamationMark
-	waitmovement 0
-	msgbox Interstellar_MtChimney_Text_MaxieMtChimney, MSGBOX_DEFAULT
-	msgbox Interstellar_MtChimney_Text_ArchieCold, MSGBOX_DEFAULT
-	msgbox Interstellar_MtChimney_Text_MaxieSettled, MSGBOX_DEFAULT
-	msgbox Interstellar_MtChimney_Text_ArchieWhyHere, MSGBOX_DEFAULT
-	closemessage
-	turnobject 31, DIR_EAST
-	msgbox Interstellar_MtChimney_Text_FlanneryMyMountain, MSGBOX_DEFAULT
-	closemessage
-	turnobject 34, DIR_NORTH
-	delay 16
-	turnobject 34, DIR_WEST
-	msgbox Interstellar_MtChimney_Text_MaxieMeteoriteGone, MSGBOX_DEFAULT
-	msgbox Interstellar_MtChimney_Text_ArchieHandOff, MSGBOX_DEFAULT
-	msgbox Interstellar_MtChimney_Text_MaxieOldHabits, MSGBOX_DEFAULT
-	msgbox Interstellar_MtChimney_Text_ArchieOldest, MSGBOX_DEFAULT
-	closemessage
-	turnobject 31, DIR_SOUTH
-	turnobject LOCALID_PLAYER, DIR_WEST
-	msgbox Interstellar_MtChimney_Text_FlanneryNotOnMyRim, MSGBOX_DEFAULT
-Interstellar_MtChimney_EventScript_TagPrompt::
-	msgbox Interstellar_MtChimney_Text_FlanneryPickThree, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, YES, Interstellar_MtChimney_EventScript_TagChooseParty
-	msgbox Interstellar_MtChimney_Text_FlanneryPatient, MSGBOX_DEFAULT
+	goto_if_eq VAR_INTERSTELLAR_STATE, 12, Interstellar_MtChimney_EventScript_TalkedEarly
+	msgbox Interstellar_MtChimney_Text_FlanneryHeadsDown, MSGBOX_DEFAULT
 	release
 	end
 
+@ A save from an older version can stand right next to her in state 12.
+Interstellar_MtChimney_EventScript_TalkedEarly::
+	goto_if_set FLAG_INTERSTELLAR_CHIMNEY_TAG_DONE, Interstellar_MtChimney_EventScript_BadgeTalk
+	msgbox Interstellar_MtChimney_Text_FlanneryAFewStepsBack, MSGBOX_DEFAULT
+	release
+	end
+
+Interstellar_MtChimney_EventScript_OverlookScene::
+	@ Older saves can have any of these standing here already.
+	removeobject LOCALID_INTERSTELLAR_CHIMNEY_MAXIE
+	removeobject LOCALID_INTERSTELLAR_CHIMNEY_ARCHIE
+	removeobject LOCALID_INTERSTELLAR_CHIMNEY_GATE
+	delay 20
+	playse SE_PIN
+	applymovement LOCALID_INTERSTELLAR_CHIMNEY_FLANNERY, Interstellar_MtChimney_Movement_FlanneryNotices
+	waitmovement 0
+	msgbox Interstellar_MtChimney_Text_FlanneryGardenIntro, MSGBOX_DEFAULT
+	closemessage
+
+	@ The scar on the shore was never quite closed. It opens for two men who
+	@ have already lived through all of this, and are not the men who did it.
+	call Interstellar_MtChimney_EventScript_Rumble
+	applymovement LOCALID_INTERSTELLAR_CHIMNEY_FLANNERY, Common_Movement_WalkInPlaceFasterRight
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
+	waitmovement 0
+	msgbox Interstellar_MtChimney_Text_ScarSplits, MSGBOX_DEFAULT
+	closemessage
+	playse SE_THUNDER
+	fadescreenswapbuffers FADE_TO_WHITE
+	removeobject LOCALID_INTERSTELLAR_CHIMNEY_SCAR
+	clearflag FLAG_INTERSTELLAR_HIDE_CHIMNEY_PORTAL
+	addobject LOCALID_INTERSTELLAR_CHIMNEY_GATE
+	fadescreenswapbuffers FADE_FROM_WHITE
+	call Interstellar_MtChimney_EventScript_Rumble
+
+	@ You and FLANNERY both go for a better look.
+	getplayerxy VAR_0x8004, VAR_0x8005
+	applymovement LOCALID_INTERSTELLAR_CHIMNEY_FLANNERY, Interstellar_MtChimney_Movement_FlanneryToTheRim
+	call_if_eq VAR_0x8004, 9, Interstellar_MtChimney_EventScript_PlayerCloserFromLeft
+	call_if_ne VAR_0x8004, 9, Interstellar_MtChimney_EventScript_PlayerCloserFromRight
+	waitmovement 0
+	delay 30
+
+	@ MAXIE first. He comes out of the light and knows exactly where he is.
+	clearflag FLAG_INTERSTELLAR_HIDE_CHIMNEY_LEADERS
+	setobjectxyperm LOCALID_INTERSTELLAR_CHIMNEY_MAXIE, 14, 7
+	playse SE_M_TELEPORT
+	addobject LOCALID_INTERSTELLAR_CHIMNEY_MAXIE
+	applymovement LOCALID_INTERSTELLAR_CHIMNEY_MAXIE, Interstellar_MtChimney_Movement_ComeThrough
+	waitmovement 0
+	applymovement LOCALID_INTERSTELLAR_CHIMNEY_MAXIE, Interstellar_MtChimney_Movement_MaxieLooksRound
+	waitmovement 0
+	msgbox Interstellar_MtChimney_Text_MaxieMtChimney, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_INTERSTELLAR_CHIMNEY_MAXIE, Interstellar_MtChimney_Movement_MaxieMakesRoom
+	waitmovement 0
+
+	setobjectxyperm LOCALID_INTERSTELLAR_CHIMNEY_ARCHIE, 14, 7
+	playse SE_M_TELEPORT
+	addobject LOCALID_INTERSTELLAR_CHIMNEY_ARCHIE
+	applymovement LOCALID_INTERSTELLAR_CHIMNEY_ARCHIE, Interstellar_MtChimney_Movement_ComeThrough
+	waitmovement 0
+	applymovement LOCALID_INTERSTELLAR_CHIMNEY_ARCHIE, Interstellar_MtChimney_Movement_ArchieLooksRound
+	waitmovement 0
+	msgbox Interstellar_MtChimney_Text_ArchieCold, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_INTERSTELLAR_CHIMNEY_MAXIE, Common_Movement_WalkInPlaceFasterDown
+	applymovement LOCALID_INTERSTELLAR_CHIMNEY_ARCHIE, Interstellar_MtChimney_Movement_ArchieToMaxie
+	waitmovement 0
+	msgbox Interstellar_MtChimney_Text_MaxieSettled, MSGBOX_DEFAULT
+	msgbox Interstellar_MtChimney_Text_ArchieWhyHere, MSGBOX_DEFAULT
+	closemessage
+	setobjectxyperm LOCALID_INTERSTELLAR_CHIMNEY_MAXIE, 12, 6
+	setobjectxyperm LOCALID_INTERSTELLAR_CHIMNEY_ARCHIE, 12, 7
+
+	playse SE_PIN
+	applymovement LOCALID_INTERSTELLAR_CHIMNEY_FLANNERY, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_INTERSTELLAR_CHIMNEY_FLANNERY, Interstellar_MtChimney_Movement_FlanneryStepsIn
+	applymovement LOCALID_PLAYER, Interstellar_MtChimney_Movement_PlayerStepsIn
+	waitmovement 0
+	applymovement LOCALID_INTERSTELLAR_CHIMNEY_MAXIE, Common_Movement_WalkInPlaceFasterLeft
+	applymovement LOCALID_INTERSTELLAR_CHIMNEY_ARCHIE, Common_Movement_WalkInPlaceFasterLeft
+	waitmovement 0
+	msgbox Interstellar_MtChimney_Text_FlanneryMyMountain, MSGBOX_DEFAULT
+	closemessage
+
+	@ And then, with nobody meaning it to, the old quarrel starts up again.
+	applymovement LOCALID_INTERSTELLAR_CHIMNEY_MAXIE, Interstellar_MtChimney_Movement_MaxieLooksAtTheFalls
+	waitmovement 0
+	msgbox Interstellar_MtChimney_Text_MaxieMeteoriteGone, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_INTERSTELLAR_CHIMNEY_ARCHIE, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	msgbox Interstellar_MtChimney_Text_ArchieHandOff, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_INTERSTELLAR_CHIMNEY_MAXIE, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	msgbox Interstellar_MtChimney_Text_MaxieOldHabits, MSGBOX_DEFAULT
+	msgbox Interstellar_MtChimney_Text_ArchieOldest, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_INTERSTELLAR_CHIMNEY_SCENE, 1
+	msgbox Interstellar_MtChimney_Text_FlanneryNotOnMyRim, MSGBOX_DEFAULT
+	closemessage
+	goto Interstellar_MtChimney_EventScript_FlanneryHealsFirst
+	end
+
+@ The short version, for a player who lost and climbed back up.
+Interstellar_MtChimney_EventScript_Standoff::
+	getplayerxy VAR_0x8004, VAR_0x8005
+	call_if_eq VAR_0x8004, 9, Interstellar_MtChimney_EventScript_PlayerCloserFromLeft
+	call_if_ne VAR_0x8004, 9, Interstellar_MtChimney_EventScript_PlayerCloserFromRight
+	waitmovement 0
+	applymovement LOCALID_PLAYER, Interstellar_MtChimney_Movement_PlayerStepsIn
+	waitmovement 0
+	msgbox Interstellar_MtChimney_Text_FlanneryStillHere, MSGBOX_DEFAULT
+	closemessage
+Interstellar_MtChimney_EventScript_FlanneryHealsFirst::
+	applymovement LOCALID_INTERSTELLAR_CHIMNEY_FLANNERY, Common_Movement_WalkInPlaceFasterDown
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	msgbox Interstellar_MtChimney_Text_FlanneryHoldStill, MSGBOX_DEFAULT
+	closemessage
+	playfanfare MUS_HEAL
+	waitfanfare
+	special HealPlayerParty
+	msgbox Interstellar_MtChimney_Text_FlanneryWithMe, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_INTERSTELLAR_CHIMNEY_FLANNERY, Common_Movement_WalkInPlaceFasterRight
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
+	applymovement LOCALID_INTERSTELLAR_CHIMNEY_MAXIE, Common_Movement_WalkInPlaceFasterLeft
+	applymovement LOCALID_INTERSTELLAR_CHIMNEY_ARCHIE, Common_Movement_WalkInPlaceFasterLeft
+	waitmovement 0
 Interstellar_MtChimney_EventScript_TagChooseParty::
-	special SavePlayerParty
 	fadescreen FADE_TO_BLACK
 	special ChooseHalfPartyForBattle
 	goto_if_ne VAR_RESULT, 0, Interstellar_MtChimney_EventScript_DoTagBattle
-	special LoadPlayerParty
-	goto Interstellar_MtChimney_EventScript_TagPrompt
+	msgbox Interstellar_MtChimney_Text_FlanneryPickThree, MSGBOX_DEFAULT
+	closemessage
+	goto Interstellar_MtChimney_EventScript_TagChooseParty
 
+@ Both men are "Multi Party: Half" in trainers_frlg.party. Without that the
+@ choice of three is ignored, the party comes back with copies in it, and a
+@ defeat counts as a win.
 Interstellar_MtChimney_EventScript_DoTagBattle::
 	multi_2_vs_2 TRAINER_INTERSTELLAR_CHIMNEY_MAXIE, Interstellar_MtChimney_Text_MaxieLose, TRAINER_INTERSTELLAR_CHIMNEY_ARCHIE, Interstellar_MtChimney_Text_ArchieLose, PARTNER_FLANNERY
-	switch VAR_RESULT
-	case 1, Interstellar_MtChimney_EventScript_TagWon
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, Interstellar_MtChimney_EventScript_TagWon
 	fadescreen FADE_TO_BLACK
 	special SetCB2WhiteOut
 	waitstate
+	end
 
 Interstellar_MtChimney_EventScript_TagWon::
-	special LoadPlayerParty
 	setflag FLAG_INTERSTELLAR_CHIMNEY_TAG_DONE
+	setvar VAR_INTERSTELLAR_CHIMNEY_SCENE, 2
+	delay 20
 	msgbox Interstellar_MtChimney_Text_MaxieItsOver, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_INTERSTELLAR_CHIMNEY_ARCHIE, Common_Movement_WalkInPlaceFasterUp
+	applymovement LOCALID_INTERSTELLAR_CHIMNEY_MAXIE, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
 	msgbox Interstellar_MtChimney_Text_ArchieNotThoseMen, MSGBOX_DEFAULT
 	msgbox Interstellar_MtChimney_Text_MaxieBackThrough, MSGBOX_DEFAULT
 	closemessage
-	turnobject 34, DIR_EAST
-	turnobject 35, DIR_EAST
-	delay 24
-	playse SE_M_TELEPORT
-	removeobject 34
-	removeobject 35
-	setflag FLAG_INTERSTELLAR_HIDE_CHIMNEY_LEADERS
-	removeobject 37
-	setflag FLAG_INTERSTELLAR_HIDE_CHIMNEY_PORTAL
-	clearflag FLAG_INTERSTELLAR_HIDE_CHIMNEY_SCAR
-	addobject 36
-	setvar VAR_0x8004, 1
-	setvar VAR_0x8005, 2
-	setvar VAR_0x8006, 6
-	setvar VAR_0x8007, 2
-	special ShakeCamera
-	waitstate
-	delay 20
-	turnobject 31, DIR_SOUTH
-	turnobject LOCALID_PLAYER, DIR_WEST
-	msgbox Interstellar_MtChimney_Text_FlanneryWritingThatDown, MSGBOX_DEFAULT
-	msgbox Interstellar_MtChimney_Text_FlanneryBadgePart, MSGBOX_DEFAULT
+	@ ARCHIE goes first and waits in the light. MAXIE looks back once.
+	applymovement LOCALID_INTERSTELLAR_CHIMNEY_ARCHIE, Interstellar_MtChimney_Movement_ArchieIntoTheGate
+	waitmovement 0
+	applymovement LOCALID_INTERSTELLAR_CHIMNEY_MAXIE, Interstellar_MtChimney_Movement_MaxieToTheGate
+	waitmovement 0
+	msgbox Interstellar_MtChimney_Text_MaxieLastLook, MSGBOX_DEFAULT
 	closemessage
-	msgbox Interstellar_MtChimney_Text_FlanneryPatchUp, MSGBOX_DEFAULT
+	playse SE_M_TELEPORT
+	applymovement LOCALID_INTERSTELLAR_CHIMNEY_ARCHIE, Interstellar_MtChimney_Movement_GoThrough
+	waitmovement 0
+	removeobject LOCALID_INTERSTELLAR_CHIMNEY_ARCHIE
+	applymovement LOCALID_INTERSTELLAR_CHIMNEY_MAXIE, Interstellar_MtChimney_Movement_MaxieIntoTheGate
+	waitmovement 0
+	playse SE_M_TELEPORT
+	applymovement LOCALID_INTERSTELLAR_CHIMNEY_MAXIE, Interstellar_MtChimney_Movement_GoThrough
+	waitmovement 0
+	removeobject LOCALID_INTERSTELLAR_CHIMNEY_MAXIE
+	delay 20
+	fadescreenswapbuffers FADE_TO_WHITE
+	removeobject LOCALID_INTERSTELLAR_CHIMNEY_GATE
+	clearflag FLAG_INTERSTELLAR_HIDE_CHIMNEY_SCAR
+	addobject LOCALID_INTERSTELLAR_CHIMNEY_SCAR
+	fadescreenswapbuffers FADE_FROM_WHITE
+	call Interstellar_MtChimney_EventScript_Rumble
+	delay 30
+	@ The notebook is right behind her.
+	applymovement LOCALID_INTERSTELLAR_CHIMNEY_FLANNERY, Interstellar_MtChimney_Movement_FlanneryWrites
+	waitmovement 0
+	msgbox Interstellar_MtChimney_Text_FlanneryWritingThatDown, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_INTERSTELLAR_CHIMNEY_FLANNERY, Common_Movement_WalkInPlaceFasterDown
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+Interstellar_MtChimney_EventScript_BadgeTalk::
+	msgbox Interstellar_MtChimney_Text_FlanneryBadgePart, MSGBOX_DEFAULT
 	closemessage
 	playfanfare MUS_HEAL
 	waitfanfare
@@ -997,23 +1167,235 @@ Interstellar_MtChimney_EventScript_TagWon::
 	closemessage
 	setvar VAR_INTERSTELLAR_STATE, 13
 	clearflag FLAG_INTERSTELLAR_FLANNERY_AWAY
-	@ She stays put: taking her off a live map wants a fade, and fades are what broke this
-	@ scene. The hide flag has her gone the next time you climb up.
+	@ She stays put for now. The hide flag has her gone the next time you climb up.
 	setflag FLAG_INTERSTELLAR_HIDE_CHIMNEY_FLANNERY
+	releaseall
+	end
+
+@ Won in an older version, but left before the badge talk.
+Interstellar_MtChimney_EventScript_OnlyTheBadgeTalk::
+	playse SE_PIN
+	applymovement LOCALID_INTERSTELLAR_CHIMNEY_FLANNERY, Interstellar_MtChimney_Movement_FlanneryNotices
+	waitmovement 0
+	goto Interstellar_MtChimney_EventScript_BadgeTalk
+	end
+
+Interstellar_MtChimney_EventScript_Rumble::
+	setvar VAR_0x8004, 2
+	setvar VAR_0x8005, 2
+	setvar VAR_0x8006, 8
+	setvar VAR_0x8007, 3
+	special ShakeCamera
+	waitstate
+	return
+
+Interstellar_MtChimney_EventScript_PlayerCloserFromLeft::
+	applymovement LOCALID_PLAYER, Interstellar_MtChimney_Movement_PlayerCloserFromLeft
+	return
+
+Interstellar_MtChimney_EventScript_PlayerCloserFromRight::
+	applymovement LOCALID_PLAYER, Interstellar_MtChimney_Movement_PlayerCloserFromRight
+	return
+
+Interstellar_MtChimney_Movement_FlanneryNotices:
+	emote_exclamation_mark
+	delay_16
+	delay_16
+	walk_in_place_faster_down
+	step_end
+
+@ (9,10) -> (10,8)
+Interstellar_MtChimney_Movement_PlayerCloserFromLeft:
+	walk_right
+Interstellar_MtChimney_Movement_PlayerCloserFromRight:
+	walk_up
+	walk_up
+	walk_in_place_faster_right
+	step_end
+
+@ (9,7) -> (10,7)
+Interstellar_MtChimney_Movement_FlanneryToTheRim:
+	walk_right
+	step_end
+
+@ In the gate, at (14,7): thin as a reflection first, then solid.
+Interstellar_MtChimney_Movement_ComeThrough:
+	set_invisible
+	delay_8
+	set_visible
+	delay_2
+	set_invisible
+	delay_4
+	set_visible
+	delay_4
+	set_invisible
+	delay_2
+	set_visible
+	delay_16
+	walk_slow_left
+	step_end
+
+Interstellar_MtChimney_Movement_GoThrough:
+	set_invisible
+	delay_2
+	set_visible
+	delay_4
+	set_invisible
+	delay_4
+	set_visible
+	delay_2
+	set_invisible
+	delay_16
+	step_end
+
+Interstellar_MtChimney_Movement_MaxieLooksRound:
+	delay_16
+	face_up
+	delay_16
+	delay_16
+	face_down
+	delay_16
+	delay_16
+	face_left
+	delay_16
+	step_end
+
+@ (13,7) -> (12,6)
+Interstellar_MtChimney_Movement_MaxieMakesRoom:
+	walk_up
+	walk_left
+	step_end
+
+Interstellar_MtChimney_Movement_ArchieLooksRound:
+	delay_16
+	face_down
+	delay_16
+	delay_16
+	face_up
+	delay_16
+	delay_16
+	face_left
+	step_end
+
+@ (13,7) -> (12,7)
+Interstellar_MtChimney_Movement_ArchieToMaxie:
+	walk_left
+	face_up
+	step_end
+
+@ (10,7) -> (10,6), and you take her place
+Interstellar_MtChimney_Movement_FlanneryStepsIn:
+	walk_fast_up
+	walk_in_place_faster_right
+	step_end
+
+@ (10,8) -> (10,7)
+Interstellar_MtChimney_Movement_PlayerStepsIn:
+	delay_8
+	walk_up
+	walk_in_place_faster_right
+	step_end
+
+Interstellar_MtChimney_Movement_MaxieLooksAtTheFalls:
+	walk_in_place_faster_up
+	delay_16
+	delay_16
+	walk_in_place_faster_right
+	delay_16
+	step_end
+
+@ (12,7) -> (14,7)
+Interstellar_MtChimney_Movement_ArchieIntoTheGate:
+	walk_right
+	walk_right
+	delay_8
+	face_left
+	step_end
+
+@ (12,6) -> (13,7)
+Interstellar_MtChimney_Movement_MaxieToTheGate:
+	walk_right
+	walk_down
+	delay_16
+	face_up
+	delay_16
+	delay_16
+	step_end
+
+Interstellar_MtChimney_Movement_MaxieIntoTheGate:
+	walk_right
+	face_left
+	delay_16
+	step_end
+
+Interstellar_MtChimney_Movement_FlanneryWrites:
+	walk_in_place_faster_left
+	delay_16
+	delay_16
+	walk_in_place_left
+	walk_in_place_left
+	delay_16
+	step_end
+
+@ ---------------------------------------------------------------------------
+@ Interstellar: what is left of the volcano, and what FLANNERY brought up here.
+@ ---------------------------------------------------------------------------
+Interstellar_MtChimney_EventScript_SignOverlook::
+	msgbox Interstellar_MtChimney_Text_SignOverlook, MSGBOX_SIGN
+	end
+
+Interstellar_MtChimney_EventScript_SignPass::
+	msgbox Interstellar_MtChimney_Text_SignPass, MSGBOX_SIGN
+	end
+
+Interstellar_MtChimney_EventScript_Notebook::
+	msgbox Interstellar_MtChimney_Text_Notebook, MSGBOX_SIGN
+	end
+
+Interstellar_MtChimney_EventScript_Tripod::
+	msgbox Interstellar_MtChimney_Text_Tripod, MSGBOX_SIGN
+	end
+
+Interstellar_MtChimney_EventScript_Ember::
+	msgbox Interstellar_MtChimney_Text_Ember, MSGBOX_SIGN
+	end
+
+Interstellar_MtChimney_EventScript_Tent::
+	msgbox Interstellar_MtChimney_Text_Tent, MSGBOX_SIGN
+	end
+
+Interstellar_MtChimney_EventScript_CraterSign::
+	msgbox Interstellar_MtChimney_Text_CraterSign, MSGBOX_SIGN
+	end
+
+Interstellar_MtChimney_EventScript_Vent::
+	msgbox Interstellar_MtChimney_Text_Vent, MSGBOX_SIGN
+	end
+
+Interstellar_MtChimney_EventScript_Pipe::
+	msgbox Interstellar_MtChimney_Text_Pipe, MSGBOX_SIGN
+	end
+
+Interstellar_MtChimney_EventScript_BoardsHiker::
+	msgbox Interstellar_MtChimney_Text_BoardsHiker, MSGBOX_NPC
+	end
+
+@ Neither of them minds an audience, so no faceplayer here.
+Interstellar_MtChimney_EventScript_VentTorkoal::
+	lock
+	playmoncry SPECIES_TORKOAL, CRY_MODE_NORMAL
+	msgbox Interstellar_MtChimney_Text_VentTorkoal, MSGBOX_DEFAULT
+	waitmoncry
 	release
 	end
 
-Interstellar_MtChimney_EventScript_FlanneryAfterScene::
-	msgbox Interstellar_MtChimney_Text_FlanneryHeadsDown, MSGBOX_DEFAULT
+Interstellar_MtChimney_EventScript_Masquerain::
+	lock
+	faceplayer
+	playmoncry SPECIES_MASQUERAIN, CRY_MODE_NORMAL
+	msgbox Interstellar_MtChimney_Text_Masquerain, MSGBOX_DEFAULT
+	waitmoncry
 	release
-	end
-
-Interstellar_MtChimney_EventScript_MaxieIdle::
-	msgbox Interstellar_MtChimney_Text_MaxieIdle, MSGBOX_NPC
-	end
-
-Interstellar_MtChimney_EventScript_ArchieIdle::
-	msgbox Interstellar_MtChimney_Text_ArchieIdle, MSGBOX_NPC
 	end
 
 Interstellar_MtChimney_EventScript_RimScar::
@@ -1064,55 +1446,6 @@ Interstellar_MtChimney_EventScript_Mimi::
 	msgbox Interstellar_MtChimney_Text_MimiPost, MSGBOX_AUTOCLOSE
 	end
 
-Interstellar_MtChimney_Text_BowlReveal:
-	.string "Spray drifts over the rim.\p"
-	.string "Where the mountain's fire was, a\n"
-	.string "garden hangs from the crater walls,\l"
-	.string "drinking a waterfall.\p"
-	.string "And under the water, faint as a\n"
-	.string "pulse: warmth.\p"
-	.string "Not gone. Waiting.$"
-
-Interstellar_MtChimney_Text_FlanneryGardenIntro:
-	.string "FLANNERY: Don't say it.\p"
-	.string "Everyone says it. “It's beautiful,\n"
-	.string "FLANNERY.” And it is.\p"
-	.string "My family kept this volcano for\n"
-	.string "four generations. The springs.\l"
-	.string "The ash. Heat in the floorboards.\p"
-	.string "One morning the mountain forgot\n"
-	.string "all of it.\p"
-	.string "Now there's a waterfall where my\n"
-	.string "grandfather's fire was, and it\l"
-	.string "doesn't even have the decency\l"
-	.string "to be ugly.\p"
-	.string "…A MASQUERAIN landed on my arm\n"
-	.string "yesterday. At this altitude.\p"
-	.string "I took notes for three hours.$"
-
-Interstellar_MtChimney_Text_FlanneryPickThree:
-	.string "FLANNERY: Two of us, two of them.\n"
-	.string "I bring three, you bring three.\p"
-	.string "Ready?$"
-
-Interstellar_MtChimney_Text_FlanneryPatient:
-	.string "FLANNERY: Fix your team first.\n"
-	.string "They'll wait.\p"
-	.string "Anger that old is patient.$"
-
-Interstellar_MtChimney_Text_FlanneryBadgePart:
-	.string "FLANNERY: So. You're climbing with\n"
-	.string "a fresh DYNAMO BADGE, which makes\l"
-	.string "you mine next.\p"
-	.string "Good. I'm the LAVARIDGE leader.\n"
-	.string "I guard what's left of the fire.\p"
-	.string "Finish looking. I mean it -- look\n"
-	.string "properly. Then come down.\p"
-	.string "I'll be at the gym, deciding\n"
-	.string "whether fire still means anything\l"
-	.string "on this mountain.\p"
-	.string "You're going to help me decide.$"
-
 Interstellar_MtChimney_Text_AquaIntro:
 	.string "More sea! That was the entire\n"
 	.string "plan!\p"
@@ -1143,11 +1476,6 @@ Interstellar_MtChimney_Text_RocketPost:
 	.string "Someone else's summer, on every\n"
 	.string "channel.\p"
 	.string "It's not a bad show, honestly.$"
-
-Interstellar_MtChimney_Text_FlanneryPatchUp:
-	.string "FLANNERY: You took that standing up.\p"
-	.string "Hold still. Grandpa's rule: nobody\n"
-	.string "walks off my mountain hurt.$"
 
 Interstellar_MtChimney_Text_FlanneryPatchedUp:
 	.string "FLANNERY: There. Good as new.\p"
@@ -1188,28 +1516,6 @@ Interstellar_MtChimney_Text_MimiPost:
 	.string "I hope it doesn't wake up\n"
 	.string "embarrassed.$"
 
-Interstellar_MtChimney_Text_ScarSplits:
-	.string "Behind you, the scar on the shore\n"
-	.string "splits with a sound like tearing\l"
-	.string "cloth.$"
-
-Interstellar_MtChimney_Text_MaxieMtChimney:
-	.string "MAXIE: …MT. CHIMNEY.$"
-
-Interstellar_MtChimney_Text_ArchieCold:
-	.string "ARCHIE: MAXIE. Why is the crater\n"
-	.string "cold?$"
-
-Interstellar_MtChimney_Text_MaxieSettled:
-	.string "MAXIE: We settled this. Years ago.\p"
-	.string "SOOTOPOLIS, in the rain. You shook\n"
-	.string "my hand. You said we were done.$"
-
-Interstellar_MtChimney_Text_ArchieWhyHere:
-	.string "ARCHIE: I remember.\p"
-	.string "So why are we standing where it\n"
-	.string "started?$"
-
 Interstellar_MtChimney_Text_FlanneryMyMountain:
 	.string "FLANNERY: Started?\p"
 	.string "This is MY mountain. Nothing\n"
@@ -1231,12 +1537,6 @@ Interstellar_MtChimney_Text_MaxieOldHabits:
 
 Interstellar_MtChimney_Text_ArchieOldest:
 	.string "ARCHIE: The oldest.$"
-
-Interstellar_MtChimney_Text_FlanneryNotOnMyRim:
-	.string "FLANNERY: You two want to re-run\n"
-	.string "the worst day of your lives?\p"
-	.string "Not on my rim.\p"
-	.string "You. With me.$"
 
 Interstellar_MtChimney_Text_MaxieLose:
 	.string "Old habits lose, too.$"
@@ -1262,14 +1562,6 @@ Interstellar_MtChimney_Text_MaxieBackThrough:
 Interstellar_MtChimney_Text_FlanneryWritingThatDown:
 	.string "FLANNERY: …I'm writing that one\n"
 	.string "down.$"
-
-Interstellar_MtChimney_Text_MaxieIdle:
-	.string "MAXIE: I have stood here before.\n"
-	.string "I did not enjoy it then, either.$"
-
-Interstellar_MtChimney_Text_ArchieIdle:
-	.string "ARCHIE: A lake. On MY volcano.\p"
-	.string "…His volcano. Whatever.$"
 
 Interstellar_MtChimney_Text_RimScar:
 	.string "The tear on the shore, sealed to a\n"
@@ -1331,3 +1623,182 @@ Interstellar_MtChimney_Text_RocketMDefeat:
 Interstellar_MtChimney_Text_RocketMPost:
 	.string "Three timelines, and I still can't\n"
 	.string "find the exit.$"
+
+MtChimney_Text_RouteSign:
+	.string "MT. CHIMNEY, SUMMIT\p"
+	.string "OVERLOOK: over the bridge, then up\n"
+	.string "the steps.\p"
+	.string "Please keep off the water. It\n"
+	.string "leaves the mountain quickly.$"
+
+Interstellar_MtChimney_Text_SignOverlook:
+	.string "OVERLOOK\n"
+	.string "Follow the path.$"
+
+Interstellar_MtChimney_Text_SignPass:
+	.string "{DOWN_ARROW} JAGGED PASS\n"
+	.string "LAVARIDGE TOWN, on foot$"
+
+Interstellar_MtChimney_Text_BowlReveal:
+	.string "Spray drifts over the rim.\p"
+	.string "Where the mountain's fire was, a\n"
+	.string "garden hangs from the crater walls,\l"
+	.string "drinking a waterfall.\p"
+	.string "And under the water, faint as a\n"
+	.string "pulse: warmth.$"
+
+Interstellar_MtChimney_Text_FlanneryGardenIntro:
+	.string "FLANNERY: Don't say it.\p"
+	.string "Everyone says it. “It's beautiful,\n"
+	.string "FLANNERY.” And it is.\p"
+	.string "My family kept this volcano for\n"
+	.string "four generations. One morning it\l"
+	.string "forgot all of us.\p"
+	.string "Now there's a waterfall where my\n"
+	.string "grandfather's fire was, and it\l"
+	.string "doesn't even have the decency\l"
+	.string "to be ugly.\p"
+	.string "…A MASQUERAIN landed on my arm\n"
+	.string "yesterday. At this altitude.\p"
+	.string "I took notes for three hours.$"
+
+Interstellar_MtChimney_Text_FlanneryAFewStepsBack:
+	.string "FLANNERY: Shh. That scar on the\n"
+	.string "shore is humming.\p"
+	.string "Take a few steps back down the\n"
+	.string "path, then come up slowly.$"
+
+Interstellar_MtChimney_Text_ScarSplits:
+	.string "The scar on the shore splits with\n"
+	.string "a sound like tearing cloth.$"
+
+Interstellar_MtChimney_Text_MaxieMtChimney:
+	.string "MAXIE: …MT. CHIMNEY.\p"
+	.string "No. MT. CHIMNEY is on fire.$"
+
+Interstellar_MtChimney_Text_ArchieCold:
+	.string "ARCHIE: MAXIE. Why is the crater\n"
+	.string "cold?$"
+
+Interstellar_MtChimney_Text_MaxieSettled:
+	.string "MAXIE: We settled this. Years ago.\p"
+	.string "SOOTOPOLIS, in the rain. You shook\n"
+	.string "my hand. You said we were done.$"
+
+Interstellar_MtChimney_Text_ArchieWhyHere:
+	.string "ARCHIE: I remember.\p"
+	.string "So why are we standing where it\n"
+	.string "started?$"
+
+Interstellar_MtChimney_Text_FlanneryNotOnMyRim:
+	.string "FLANNERY: You two want to re-run\n"
+	.string "the worst day of your lives?\p"
+	.string "Not on my rim.$"
+
+Interstellar_MtChimney_Text_FlanneryStillHere:
+	.string "FLANNERY: There you are.\p"
+	.string "They haven't moved. Neither have I.\n"
+	.string "Anger that old is patient.$"
+
+Interstellar_MtChimney_Text_FlanneryHoldStill:
+	.string "FLANNERY: Hold still a second.\p"
+	.string "Grandpa's rule: nobody fights hurt\n"
+	.string "on this mountain.$"
+
+Interstellar_MtChimney_Text_FlanneryWithMe:
+	.string "FLANNERY: Three of yours, three of\n"
+	.string "mine.\p"
+	.string "You. With me.$"
+
+Interstellar_MtChimney_Text_FlanneryPickThree:
+	.string "FLANNERY: They're not going\n"
+	.string "anywhere. Neither are we.\p"
+	.string "Pick your three.$"
+
+Interstellar_MtChimney_Text_MaxieLastLook:
+	.string "MAXIE: …It is a good lake.\p"
+	.string "ARCHIE: Don't tell me that. Tell\n"
+	.string "me at home.$"
+
+Interstellar_MtChimney_Text_FlanneryBadgePart:
+	.string "FLANNERY: So. You're climbing with\n"
+	.string "a fresh DYNAMO BADGE, which makes\l"
+	.string "you mine next.\p"
+	.string "Good. I'm the LAVARIDGE leader.\n"
+	.string "I guard what's left of the fire.\p"
+	.string "Have a proper look around first.\n"
+	.string "Then come down the pass. I'll be\l"
+	.string "at the gym, deciding whether fire\l"
+	.string "still means anything up here.\p"
+	.string "You're going to help me decide.\p"
+	.string "Now hold still. Nobody walks off\n"
+	.string "my mountain hurt, either.$"
+
+Interstellar_MtChimney_Text_Notebook:
+	.string "FLANNERY's field notes.\p"
+	.string "“Day 1. The crater is full of\n"
+	.string "water. I hate it.”\p"
+	.string "“Day 4. Eleven kinds of flower.\n"
+	.string "None of them grow above the tree\l"
+	.string "line. Told them so.”\p"
+	.string "“Day 9. The lake is 2 degrees\n"
+	.string "warmer at the bottom. CHECK AGAIN.”\p"
+	.string "“CHECK AGAIN” is underlined three\n"
+	.string "times.$"
+
+Interstellar_MtChimney_Text_Tripod:
+	.string "A measuring scope, aimed at the\n"
+	.string "middle of the lake.\p"
+	.string "Far down in the dark blue, a speck\n"
+	.string "of orange. It blinks. Or you do.$"
+
+Interstellar_MtChimney_Text_Ember:
+	.string "A lantern with a single ember in\n"
+	.string "it. The label says GRANDPA.\p"
+	.string "The glow leans toward the lake.\n"
+	.string "There is no wind.$"
+
+Interstellar_MtChimney_Text_Tent:
+	.string "A bedroll, six empty tea cups and\n"
+	.string "a spare LAVARIDGE GYM key.\p"
+	.string "She has been up here for days.$"
+
+Interstellar_MtChimney_Text_CraterSign:
+	.string "“DANGER! ACTIVE CRATER.\n"
+	.string "Do not lean over the rim.”\p"
+	.string "Below it, in pencil: “It misses\n"
+	.string "being dangerous. Be nice. -F.”$"
+
+Interstellar_MtChimney_Text_Vent:
+	.string "An old steam vent. Stone cold, with\n"
+	.string "moss growing in its throat.$"
+
+Interstellar_MtChimney_Text_Pipe:
+	.string "A pipe, half buried. The stamp says\n"
+	.string "LAVARIDGE HOT SPRINGS, LINE 1.\p"
+	.string "It drips. The drops are cold.$"
+
+Interstellar_MtChimney_Text_BoardsHiker:
+	.string "Stay on the boards and the steps,\n"
+	.string "friend. The river goes over the\l"
+	.string "edge, and so did my hat.\p"
+	.string "The girl from LAVARIDGE marked the\n"
+	.string "whole way up. She said the mountain\l"
+	.string "used to need a guide. Now it needs\l"
+	.string "a lifeguard.$"
+
+Interstellar_MtChimney_Text_VentTorkoal:
+	.string "The TORKOAL blows into the cold\n"
+	.string "vent. Waits. Blows again.\p"
+	.string "The LOTAD thinks it's a game, and\n"
+	.string "is winning.$"
+
+Interstellar_MtChimney_Text_Masquerain:
+	.string "The MASQUERAIN has page 14 of\n"
+	.string "somebody's notes all to itself.\p"
+	.string "It seems to be posing.$"
+
+Interstellar_MtChimney_Text_WashedAshore:
+	.string "The river is deeper than it was.\p"
+	.string "The current has you, and it knows\n"
+	.string "the way down to the bridge.$"

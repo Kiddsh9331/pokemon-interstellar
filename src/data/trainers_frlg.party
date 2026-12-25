@@ -14856,6 +14856,7 @@ Gender: Male
 Music: Magma
 Items: Hyper Potion
 Double Battle: No
+Multi Party: Half
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Solrock
@@ -14890,6 +14891,7 @@ Gender: Male
 Music: Aqua
 Items: Hyper Potion
 Double Battle: No
+Multi Party: Half
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Lunatone

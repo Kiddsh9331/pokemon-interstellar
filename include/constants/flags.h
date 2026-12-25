@@ -1296,7 +1296,7 @@
 #define FLAG_INTERSTELLAR_MAUVILLE_EVENT_B                              0x4C5 // Interstellar mirror
 #define FLAG_INTERSTELLAR_MAUVILLE_EVENT_C                              0x4C6 // Interstellar mirror
 #define FLAG_INTERSTELLAR_MAUVILLE_EVENT_D                              0x4C7 // Interstellar mirror
-#define FLAG_INTERSTELLAR_CHIMNEY_EVENT_A                               0x4C8 // Interstellar mirror
+#define FLAG_INTERSTELLAR_ITEM_CHIMNEY_ISLAND                               0x4C8 // Interstellar mirror
 #define FLAG_INTERSTELLAR_CHIMNEY_EVENT_B                               0x4C9 // Interstellar mirror
 #define FLAG_INTERSTELLAR_CHIMNEY_EVENT_C                               0x4CA // Interstellar mirror
 #define FLAG_INTERSTELLAR_CHIMNEY_EVENT_D                               0x4CB // Interstellar mirror
