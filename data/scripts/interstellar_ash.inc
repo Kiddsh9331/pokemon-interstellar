@@ -106,9 +106,11 @@ Interstellar_Route110_EventScript_AshTrigger::
 	@ A follower walking behind a player who came south stands where ASH lands.
 	hidefollower
 	getplayerxy VAR_0x8009, VAR_0x800A
-	@ The tear opens in the player's column, and beside the southern road that
-	@ is under the trees: one step to the middle first.
+	@ The tear opens in the player's column. At the edges of the southern road
+	@ that is under the trees, on the left of the northern one under the rail:
+	@ a step or two to the middle first.
 	call_if_eq VAR_0x800A, 85, Interstellar_Route110_EventScript_PlayerToMiddle
+	call_if_eq VAR_0x800A, 5, Interstellar_Route110_EventScript_PlayerOffTheRail
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
 	waitmovement 0
 	goto_if_eq VAR_INTERSTELLAR_ASH_SCENE, 1, Interstellar_Route110_EventScript_AshAgain
@@ -200,8 +202,6 @@ Interstellar_Route110_EventScript_AshBattle::
 	msgbox Interstellar_Route110_Text_AshLights, MSGBOX_DEFAULT
 	closemessage
 	playbgm MUS_RG_RIVAL_EXIT, FALSE
-	call_if_eq VAR_0x8009, 7, Interstellar_Route110_EventScript_AshSidestep
-	call_if_eq VAR_0x8009, 11, Interstellar_Route110_EventScript_AshSidestep
 	applymovement LOCALID_INTERSTELLAR_R110_ASH, Interstellar_Route110_Movement_AshRunsOff
 	waitmovement 0
 	removeobject LOCALID_INTERSTELLAR_R110_ASH
@@ -215,6 +215,12 @@ Interstellar_Route110_EventScript_PlayerToMiddle::
 	getplayerxy VAR_0x8009, VAR_0x800A
 	return
 
+Interstellar_Route110_EventScript_PlayerOffTheRail::
+	call_if_eq VAR_0x8009, 11, Interstellar_Route110_EventScript_PlayerStepsRight
+	call_if_lt VAR_0x8009, 13, Interstellar_Route110_EventScript_PlayerStepsRight
+	getplayerxy VAR_0x8009, VAR_0x800A
+	return
+
 Interstellar_Route110_EventScript_PlayerStepsRight::
 	applymovement LOCALID_PLAYER, Common_Movement_WalkRight
 	waitmovement 0
@@ -222,12 +228,6 @@ Interstellar_Route110_EventScript_PlayerStepsRight::
 
 Interstellar_Route110_EventScript_PlayerStepsLeft::
 	applymovement LOCALID_PLAYER, Common_Movement_WalkLeft
-	waitmovement 0
-	return
-
-@ On the left edge of either road the way north has a sign or a tree in it.
-Interstellar_Route110_EventScript_AshSidestep::
-	applymovement LOCALID_INTERSTELLAR_R110_ASH, Interstellar_Route110_Movement_AshSidestep
 	waitmovement 0
 	return
 
@@ -306,10 +306,6 @@ Interstellar_Route110_Movement_AshRunsUp:
 	walk_fast_down
 	walk_fast_down
 	walk_fast_down
-	step_end
-
-Interstellar_Route110_Movement_AshSidestep:
-	walk_fast_right
 	step_end
 
 Interstellar_Route110_Movement_AshRunsOff:
