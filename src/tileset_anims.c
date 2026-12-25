@@ -207,7 +207,7 @@ const u16 *const gTilesetAnims_InterstellarMtMoonB2F_Glow[] = {
 // Interstellar: the river down Jagged Pass. One sheet per step; the tiles sit
 // in one run at INTERSTELLAR_RIVER_TILE of the map's own tileset.
 #define INTERSTELLAR_RIVER_TILE 252
-#define INTERSTELLAR_CHIMNEY_RIVER_TILE 99
+#define INTERSTELLAR_CHIMNEY_RIVER_TILE 95
 
 const u16 gTilesetAnims_InterstellarJaggedPass_River_Frame0[] = INCGFX_U16("data/tilesets/secondary/interstellar_jagged_pass/anim/river/0.png", ".4bpp", "-num_tiles 143 -Wnum_tiles");
 const u16 gTilesetAnims_InterstellarJaggedPass_River_Frame1[] = INCGFX_U16("data/tilesets/secondary/interstellar_jagged_pass/anim/river/1.png", ".4bpp", "-num_tiles 143 -Wnum_tiles");
@@ -221,10 +221,10 @@ const u16 *const gTilesetAnims_InterstellarJaggedPass_River[] = {
     gTilesetAnims_InterstellarJaggedPass_River_Frame3
 };
 
-const u16 gTilesetAnims_InterstellarMtChimney_River_Frame0[] = INCGFX_U16("data/tilesets/secondary/interstellar_mt_chimney/anim/river/0.png", ".4bpp", "-num_tiles 180 -Wnum_tiles");
-const u16 gTilesetAnims_InterstellarMtChimney_River_Frame1[] = INCGFX_U16("data/tilesets/secondary/interstellar_mt_chimney/anim/river/1.png", ".4bpp", "-num_tiles 180 -Wnum_tiles");
-const u16 gTilesetAnims_InterstellarMtChimney_River_Frame2[] = INCGFX_U16("data/tilesets/secondary/interstellar_mt_chimney/anim/river/2.png", ".4bpp", "-num_tiles 180 -Wnum_tiles");
-const u16 gTilesetAnims_InterstellarMtChimney_River_Frame3[] = INCGFX_U16("data/tilesets/secondary/interstellar_mt_chimney/anim/river/3.png", ".4bpp", "-num_tiles 180 -Wnum_tiles");
+const u16 gTilesetAnims_InterstellarMtChimney_River_Frame0[] = INCGFX_U16("data/tilesets/secondary/interstellar_mt_chimney/anim/river/0.png", ".4bpp", "-num_tiles 173 -Wnum_tiles");
+const u16 gTilesetAnims_InterstellarMtChimney_River_Frame1[] = INCGFX_U16("data/tilesets/secondary/interstellar_mt_chimney/anim/river/1.png", ".4bpp", "-num_tiles 173 -Wnum_tiles");
+const u16 gTilesetAnims_InterstellarMtChimney_River_Frame2[] = INCGFX_U16("data/tilesets/secondary/interstellar_mt_chimney/anim/river/2.png", ".4bpp", "-num_tiles 173 -Wnum_tiles");
+const u16 gTilesetAnims_InterstellarMtChimney_River_Frame3[] = INCGFX_U16("data/tilesets/secondary/interstellar_mt_chimney/anim/river/3.png", ".4bpp", "-num_tiles 173 -Wnum_tiles");
 
 const u16 *const gTilesetAnims_InterstellarMtChimney_River[] = {
     gTilesetAnims_InterstellarMtChimney_River_Frame0,

@@ -1296,11 +1296,11 @@
 #define FLAG_INTERSTELLAR_NM_GREEN_DOOR_OPEN                              0x4C5 // Interstellar mirror
 #define FLAG_INTERSTELLAR_NM_ASH_MET                                    0x4C6 // Interstellar mirror
 #define FLAG_INTERSTELLAR_NM_TAG_WON                                   0x4C7 // Interstellar mirror
-#define FLAG_INTERSTELLAR_CHIMNEY_EVENT_A                               0x4C8 // Interstellar mirror
-#define FLAG_INTERSTELLAR_CHIMNEY_EVENT_B                               0x4C9 // Interstellar mirror
-#define FLAG_INTERSTELLAR_CHIMNEY_EVENT_C                               0x4CA // Interstellar mirror
-#define FLAG_INTERSTELLAR_CHIMNEY_EVENT_D                               0x4CB // Interstellar mirror
-#define FLAG_INTERSTELLAR_CHIMNEY_EVENT_E                               0x4CC // Interstellar mirror
+#define FLAG_INTERSTELLAR_ITEM_CHIMNEY_ISLAND                               0x4C8 // Interstellar mirror
+#define FLAG_INTERSTELLAR_ROAD_TV_DONE                               0x4C9 // Interstellar mirror
+#define FLAG_INTERSTELLAR_ROAD_CARAVAN_DONE                               0x4CA // Interstellar mirror
+#define FLAG_INTERSTELLAR_ROAD_VERA_GIFT                               0x4CB // Interstellar mirror
+#define FLAG_INTERSTELLAR_ROAD_LAST_FLASK                               0x4CC // Interstellar mirror
 #define FLAG_INTERSTELLAR_CHIMNEY_EVENT_F                               0x4CD // Interstellar mirror
 #define FLAG_INTERSTELLAR_CHIMNEY_EVENT_G                               0x4CE // Interstellar mirror
 #define FLAG_INTERSTELLAR_CHIMNEY_EVENT_H                               0x4CF // Interstellar mirror

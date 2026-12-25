@@ -83,12 +83,16 @@ MtChimney_CableCarStation_Movement_ExitCableCar:
 	step_end
 
 MtChimney_CableCarStation_Text_CableCarReadyGetOn:
-	.string "The CABLE CAR is ready to go down.\n"
-	.string "Would you like to be on it?$"
+	.string "The ash used to blow in under that\n"
+	.string "door. Now it's petals.\p"
+	.string "I sweep them up just the same. Then\n"
+	.string "I put one behind my ear.\p"
+	.string "The CABLE CAR is ready. Going down?$"
 
 MtChimney_CableCarStation_Text_StepThisWay:
-	.string "Please step this way.$"
+	.string "This way. Hold on to your hat. The\n"
+	.string "river has enough of them.$"
 
 MtChimney_CableCarStation_Text_RideAnotherTime:
-	.string "Please ride with us another time.$"
+	.string "Can't blame you. Stay a while.$"
 

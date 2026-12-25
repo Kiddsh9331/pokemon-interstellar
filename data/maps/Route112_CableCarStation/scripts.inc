@@ -99,12 +99,99 @@ Interstellar_CableCarStation_Text_NoPower:
 	.string "nobody goes up.$"
 
 Route112_CableCarStation_Text_CableCarReadyGetOn:
-	.string "The CABLE CAR is ready to go up.\n"
-	.string "Would you like to be on it?$"
+	.string "I still bring the broom. Eleven\n"
+	.string "years I swept ash off this platform,\l"
+	.string "every single morning.\p"
+	.string "Not one flake in weeks. The broom\n"
+	.string "looks brand new. I hate it.\p"
+	.string "…The CABLE CAR is ready. Going up?$"
 
 Route112_CableCarStation_Text_StepThisWay:
-	.string "Please step this way.$"
+	.string "Mind the gap. Mind the spray at\n"
+	.string "the top, too.$"
 
 Route112_CableCarStation_Text_RideAnotherTime:
-	.string "Please ride with us another time.$"
+	.string "No hurry. The mountain has never\n"
+	.string "been this patient.$"
 
+@ ---------------------------------------------------------------------------
+@ Interstellar: the last hot-spring water in HOENN, in a flask.
+@ ---------------------------------------------------------------------------
+Interstellar_CableCarStation_EventScript_BathWoman::
+	lock
+	faceplayer
+	goto_if_set FLAG_INTERSTELLAR_ROAD_LAST_FLASK, Interstellar_CableCarStation_EventScript_BathWomanAfter
+	msgbox Interstellar_CableCarStation_Text_BathWoman, MSGBOX_DEFAULT
+	release
+	end
+
+Interstellar_CableCarStation_EventScript_BathWomanAfter::
+	msgbox Interstellar_CableCarStation_Text_BathWomanAfter, MSGBOX_DEFAULT
+	release
+	end
+
+Interstellar_CableCarStation_EventScript_BathMan::
+	lock
+	faceplayer
+	goto_if_set FLAG_INTERSTELLAR_ROAD_LAST_FLASK, Interstellar_CableCarStation_EventScript_BathManAfter
+	msgbox Interstellar_CableCarStation_Text_BathManFlask, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_INTERSTELLAR_STATION_BATH_MAN, Common_Movement_WalkInPlaceFasterUp
+	applymovement LOCALID_INTERSTELLAR_STATION_BATH_WOMAN, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	delay 40
+	msgbox Interstellar_CableCarStation_Text_BathWomanNods, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_INTERSTELLAR_STATION_BATH_MAN, Common_Movement_FacePlayer
+	waitmovement 0
+	msgbox Interstellar_CableCarStation_Text_BathManPours, MSGBOX_DEFAULT
+	closemessage
+	playfanfare MUS_HEAL
+	waitfanfare
+	special HealPlayerParty
+	setflag FLAG_INTERSTELLAR_ROAD_LAST_FLASK
+	msgbox Interstellar_CableCarStation_Text_BathManStillWarm, MSGBOX_DEFAULT
+	release
+	end
+
+Interstellar_CableCarStation_EventScript_BathManAfter::
+	msgbox Interstellar_CableCarStation_Text_BathManAfter, MSGBOX_DEFAULT
+	release
+	end
+
+Interstellar_CableCarStation_Text_BathWoman:
+	.string "Forty years, the same bath on the\n"
+	.string "same evening. LAVARIDGE, second\l"
+	.string "pool from the left.\p"
+	.string "The day it went cold, he filled a\n"
+	.string "flask first. He won't drink it. He\l"
+	.string "won't put it down.$"
+
+Interstellar_CableCarStation_Text_BathWomanAfter:
+	.string "He slept last night. First time\n"
+	.string "since the water went cold.\p"
+	.string "Thank you for being thirsty, dear.$"
+
+Interstellar_CableCarStation_Text_BathManFlask:
+	.string "This is the last of it. The last hot\n"
+	.string "water off MT. CHIMNEY.\p"
+	.string "I've been saving it. I couldn't tell\n"
+	.string "you what for.\p"
+	.string "…You're going up there, aren't you?\n"
+	.string "In those wet shoes.$"
+
+Interstellar_CableCarStation_Text_BathWomanNods:
+	.string "She nods.$"
+
+Interstellar_CableCarStation_Text_BathManPours:
+	.string "Then hold out your hands. One sip\n"
+	.string "for everybody you've got.$"
+
+Interstellar_CableCarStation_Text_BathManStillWarm:
+	.string "Still warm. How about that.\p"
+	.string "Go and see if the mountain is, too.$"
+
+Interstellar_CableCarStation_Text_BathManAfter:
+	.string "The flask is empty. My hands are\n"
+	.string "still warm, though.\p"
+	.string "Funny. I thought I'd mind.$"
