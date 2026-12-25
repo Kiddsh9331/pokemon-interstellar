@@ -1,9 +1,9 @@
 @ ---------------------------------------------------------------------------
 @ Interstellar: ASH, the second rival. He is the boy at the end of Generation 2,
-@ RED on top of MT. SILVER, in his own old pictures: from an older, smaller,
-@ four-color world the Fracture peeled off. There he was the first one up on the
-@ first day, took a normal starter, and left the last POKéMON on OAK's table for
-@ whoever came late. Nobody did.
+@ RED on top of MT. SILVER, in his own old pictures: from an older, smaller
+@ world the Fracture peeled off, black, white and gray all over. There he was
+@ the first one up on the first day, took a normal starter, and left the last
+@ POKéMON on OAK's table for whoever came late. Nobody did.
 @ He hardly speaks. Silences, looks, a short plain sentence; the text around him
 @ says what he does. No page of his own runs longer than two lines.
 @
