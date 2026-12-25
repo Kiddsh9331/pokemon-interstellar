@@ -4671,6 +4671,213 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 - Mud Shot
 - Take Down
 
+/* MAY in Act 1. GRASS / FIRE / WATER is the starter the PLAYER took. WOOLOO came
+ * out of the tear on ROUTE 1, STARLY slept in her bag, ROCKRUFF found her in PEWTER.
+ * The same team, grown up, stands at the SKY PILLAR (INTERSTELLAR_RIVAL_SP). */
+=== TRAINER_INTERSTELLAR_MAY_VIRIDIAN_GRASS ===
+Name: MAY
+Class: Rival
+Pic: May
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Wooloo
+Ability: Run Away
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Tackle
+- Growl
+
+Starly
+Level: 6
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Tackle
+- Growl
+
+Torchic
+Level: 9
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Scratch
+- Growl
+- Ember
+
+=== TRAINER_INTERSTELLAR_MAY_VIRIDIAN_FIRE ===
+Name: MAY
+Class: Rival
+Pic: May
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Wooloo
+Ability: Run Away
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Tackle
+- Growl
+
+Starly
+Level: 6
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Tackle
+- Growl
+
+Mudkip
+Level: 9
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Tackle
+- Growl
+- Water Gun
+
+=== TRAINER_INTERSTELLAR_MAY_VIRIDIAN_WATER ===
+Name: MAY
+Class: Rival
+Pic: May
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Wooloo
+Ability: Run Away
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Tackle
+- Growl
+
+Starly
+Level: 6
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Tackle
+- Growl
+
+Treecko
+Level: 9
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Pound
+- Leer
+- Absorb
+
+=== TRAINER_INTERSTELLAR_MAY_ROUTE3_GRASS ===
+Name: MAY
+Class: Rival
+Pic: May
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Wooloo
+Ability: Run Away
+Level: 15
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Tackle
+- Growl
+- Defense Curl
+
+Staravia
+Level: 16
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Wing Attack
+- Quick Attack
+- Growl
+
+Rockruff
+Level: 16
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Rock Throw
+- Bite
+- Leer
+
+Combusken
+Level: 18
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Ember
+- Quick Attack
+- Double Kick
+- Growl
+
+=== TRAINER_INTERSTELLAR_MAY_ROUTE3_FIRE ===
+Name: MAY
+Class: Rival
+Pic: May
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Wooloo
+Ability: Run Away
+Level: 15
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Tackle
+- Growl
+- Defense Curl
+
+Staravia
+Level: 16
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Wing Attack
+- Quick Attack
+- Growl
+
+Rockruff
+Level: 16
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Rock Throw
+- Bite
+- Leer
+
+Marshtomp
+Level: 18
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Water Gun
+- Mud Shot
+- Tackle
+- Growl
+
+=== TRAINER_INTERSTELLAR_MAY_ROUTE3_WATER ===
+Name: MAY
+Class: Rival
+Pic: May
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Wooloo
+Ability: Run Away
+Level: 15
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Tackle
+- Growl
+- Defense Curl
+
+Staravia
+Level: 16
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Wing Attack
+- Quick Attack
+- Growl
+
+Rockruff
+Level: 16
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Rock Throw
+- Bite
+- Leer
+
+Grovyle
+Level: 18
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Absorb
+- Quick Attack
+- Fury Cutter
+- Leer
+
 === TRAINER_RIVAL_CERULEAN_SQUIRTLE ===
 Name: GARY
 Class: Rival Early Frlg
@@ -14598,27 +14805,28 @@ Music: Female
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Mightyena
+Dubwool
+Ability: Steadfast
 Level: 39
-IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
-- Crunch
-- Scary Face
-- Swagger
-- Thief
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Headbutt
+- Double Kick
+- Defense Curl
+- Growl
 
 
-Pelipper
+Lycanroc
 Level: 39
-IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
-- Water Pulse
-- Wing Attack
-- Supersonic
-- Protect
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Rock Slide
+- Bite
+- Quick Attack
+- Howl
 
 
-Swellow
+Staraptor
 Level: 40
-IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
 - Aerial Ace
 - Quick Attack
 - Endeavor
@@ -14651,27 +14859,28 @@ Music: Female
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Mightyena
+Dubwool
+Ability: Steadfast
 Level: 39
-IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
-- Crunch
-- Scary Face
-- Swagger
-- Thief
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Headbutt
+- Double Kick
+- Defense Curl
+- Growl
 
 
-Pelipper
+Lycanroc
 Level: 39
-IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
-- Water Pulse
-- Wing Attack
-- Supersonic
-- Protect
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Rock Slide
+- Bite
+- Quick Attack
+- Howl
 
 
-Swellow
+Staraptor
 Level: 40
-IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
 - Aerial Ace
 - Quick Attack
 - Endeavor
@@ -14704,27 +14913,28 @@ Music: Female
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Mightyena
+Dubwool
+Ability: Steadfast
 Level: 39
-IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
-- Crunch
-- Scary Face
-- Swagger
-- Thief
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Headbutt
+- Double Kick
+- Defense Curl
+- Growl
 
 
-Pelipper
+Lycanroc
 Level: 39
-IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
-- Water Pulse
-- Wing Attack
-- Supersonic
-- Protect
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Rock Slide
+- Bite
+- Quick Attack
+- Howl
 
 
-Swellow
+Staraptor
 Level: 40
-IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
 - Aerial Ace
 - Quick Attack
 - Endeavor
