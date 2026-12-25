@@ -8,7 +8,14 @@ ViridianCity_OnTransition::
 	call_if_eq VAR_MAP_SCENE_VIRIDIAN_CITY_OLD_MAN, 1, ViridianCity_EventScript_SetOldManStandingByRoad
 	call_if_ge VAR_MAP_SCENE_VIRIDIAN_CITY_OLD_MAN, 2, ViridianCity_EventScript_SetOldManNormal
 	call_if_eq VAR_MAP_SCENE_VIRIDIAN_CITY_GYM_DOOR, 0, ViridianCity_EventScript_TryUnlockGym
+	@ The rest of the flock, after the tear on ROUTE 1.
+	setflag FLAG_TEMP_13
+	call_if_set FLAG_INTERSTELLAR_ROUTE1_RIFT_DONE, Interstellar_Viridian_EventScript_ShowFlock
 	end
+
+Interstellar_Viridian_EventScript_ShowFlock::
+	clearflag FLAG_TEMP_13
+	return
 
 ViridianCity_EventScript_SetOldManNormal::
 	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_OLD_MAN_1
@@ -74,7 +81,12 @@ ViridianCity_EventScript_GymDoor::
 	end
 
 ViridianCity_EventScript_Boy::
+	goto_if_set FLAG_INTERSTELLAR_ROUTE1_RIFT_DONE, ViridianCity_EventScript_BoyAfterTear
 	msgbox ViridianCity_Text_CanCarryMonsAnywhere, MSGBOX_NPC
+	end
+
+ViridianCity_EventScript_BoyAfterTear::
+	msgbox Interstellar_Viridian_Text_BoyFlock, MSGBOX_NPC
 	end
 
 @ --- Interstellar: on-the-loose Pokémon and uneasy NPC (rift chaos flavor, no battle) ---
@@ -87,7 +99,12 @@ Interstellar_EventScript_ViridianLooseMon::
 	end
 
 Interstellar_EventScript_ViridianUneasyWoman::
+	goto_if_set FLAG_INTERSTELLAR_ROUTE1_RIFT_DONE, Interstellar_EventScript_ViridianUneasyWomanAfterTear
 	msgbox Interstellar_Text_ViridianUneasyWoman, MSGBOX_NPC
+	end
+
+Interstellar_EventScript_ViridianUneasyWomanAfterTear::
+	msgbox Interstellar_Viridian_Text_WomanFlock, MSGBOX_NPC
 	end
 
 Interstellar_Text_ViridianLooseMon::
@@ -133,15 +150,9 @@ ViridianCity_EventScript_TutorialOldMan::
 	goto_if_eq VAR_MAP_SCENE_VIRIDIAN_CITY_OLD_MAN, 0, ViridianCity_EventScript_TutorialNotReady
 	end
 
+@ The coffee lesson never happens in this world, so nobody has his TEACHY TV.
 ViridianCity_EventScript_AskIfTeachyTVHelpful::
-	msgbox ViridianCity_Text_HowsTeachyTVHelping, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, ViridianCity_EventScript_TeachyTVNotHelpful
-	msgbox ViridianCity_Text_MyGrandsonOnTheShow
-	release
-	end
-
-ViridianCity_EventScript_TeachyTVNotHelpful::
-	msgbox ViridianCity_Text_TooBusyForTeachyTV
+	msgbox ViridianCity_Text_BackFromPewter
 	release
 	end
 
@@ -178,6 +189,7 @@ ViridianCity_EventScript_TutorialNotReady::
 ViridianCity_EventScript_Youngster::
 	lock
 	faceplayer
+	goto_if_set FLAG_INTERSTELLAR_ROUTE1_RIFT_DONE, Interstellar_Viridian_EventScript_YoungsterCounts
 	msgbox ViridianCity_Text_WantToKnowAboutCaterpillarMons, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, ViridianCity_EventScript_YoungsterExplainCaterpillars
 	goto_if_eq VAR_RESULT, NO, ViridianCity_EventScript_YoungsterDeclineExplanation
@@ -265,19 +277,22 @@ ViridianCity_EventScript_DoTutorialBattle::
 ViridianCity_Text_CanCarryMonsAnywhere::
 	.string "Those AEON BALLS at your waist!\n"
 	.string "You have POKéMON, don't you?\p"
-	.string "It's great that you can carry and\n"
-	.string "use POKéMON anytime, anywhere.$"
+	.string "Mine won't come out of its ball today.\n"
+	.string "It can hear something I can't.$"
 
 ViridianCity_Text_GymClosedWonderWhoLeaderIs::
 	.string "This POKéMON GYM is always closed.\p"
-	.string "I wonder who the LEADER is?$"
+	.string "This morning the lights were on, so\n"
+	.string "I knocked.\p"
+	.string "“Five more minutes,” said somebody.\n"
+	.string "It was my voice.$"
 
 ViridianCity_Text_ViridiansGymLeaderReturned::
 	.string "VIRIDIAN GYM's LEADER returned!$"
 
 ViridianCity_Text_WantToKnowAboutCaterpillarMons::
-	.string "You want to know about the two\n"
-	.string "kinds of caterpillar POKéMON?$"
+	.string "Want to know how to tell the bugs in\n"
+	.string "the forest apart?$"
 
 ViridianCity_Text_OhOkayThen::
 	.string "Oh, okay then!$"
@@ -285,8 +300,8 @@ ViridianCity_Text_OhOkayThen::
 ViridianCity_Text_ExplainCaterpieWeedle::
 	.string "CATERPIE has no poison,\n"
 	.string "but WEEDLE does.\p"
-	.string "Watch that your POKéMON aren't\n"
-	.string "stabbed by WEEDLE's POISON STING.$"
+	.string "The one as long as a bus, I don't\n"
+	.string "know. It wasn't in my book.$"
 
 ViridianCity_Text_GrandpaHasntHadCoffeeYet::
 	.string "Oh, Grandpa!\n"
@@ -295,10 +310,12 @@ ViridianCity_Text_GrandpaHasntHadCoffeeYet::
 	.string "He hasn't had his coffee yet.$"
 
 ViridianCity_Text_GoShoppingInPewterOccasionally::
-	.string "I go shopping in PEWTER CITY\n"
-	.string "occasionally.\p"
-	.string "I have to take the winding trail in\n"
-	.string "VIRIDIAN FOREST when I go.$"
+	.string "I go shopping in PEWTER CITY now and\n"
+	.string "then, through VIRIDIAN FOREST.\p"
+	.string "It used to take me twenty minutes.\n"
+	.string "Last time it took until dark.\p"
+	.string "The trees had moved closer together.\n"
+	.string "And they were OLD.$"
 
 ViridianCity_Text_ThisIsPrivateProperty::
 	.string "I absolutely forbid you from\n"
@@ -336,32 +353,17 @@ ViridianCity_Text_WatchThatToLearnBasics::
 ViridianCity_Text_WeakenMonsFirstToCatch::
 	.string "Well, now, I've had my coffee, and\n"
 	.string "that's what I need to get going!\p"
-	.string "But I made it too strong.\n"
-	.string "It gave me a headache…\p"
-	.string "Incidentally, are you filling your\n"
-	.string "POKéDEX?\p"
-	.string "At first, focus on weakening the\n"
-	.string "POKéMON before trying to catch it.$"
+	.string "I had it this morning. Then it was\n"
+	.string "this morning again, so I had another.\p"
+	.string "Filling your POKéDEX, are you?\p"
+	.string "Weaken a POKéMON before you throw\n"
+	.string "a ball. The lit-up ones hold best.$"
 
-ViridianCity_Text_HowsTeachyTVHelping::
-	.string "Well, now, I've had my coffee, and\n"
-	.string "that's what I need to get going!\p"
-	.string "But I made it too strong.\n"
-	.string "It gave me a headache…\p"
-	.string "Incidentally, is my old TEACHY TV\n"
-	.string "helping you?$"
-
-ViridianCity_Text_MyGrandsonOnTheShow::
-	.string "Wahaha!\n"
-	.string "It's my grandson on the show!\p"
-	.string "Since he's the one doing the\n"
-	.string "teaching, you're bound to learn.$"
-
-ViridianCity_Text_TooBusyForTeachyTV::
-	.string "Hm… You're too busy to not even\n"
-	.string "have the time for TEACHY TV…\p"
-	.string "Time is money, and neither should\n"
-	.string "be ill spent…$"
+ViridianCity_Text_BackFromPewter::
+	.string "Back from PEWTER, are you? I can tell\n"
+	.string "by the snow on your shoes.\p"
+	.string "In my day we had the seasons one at\n"
+	.string "a time, and we were glad of it.$"
 
 ViridianCity_Text_CitySign::
 	.string "VIRIDIAN CITY \n"
@@ -384,112 +386,228 @@ ViridianCity_Text_MovesLimitedByPP::
 ViridianCity_Text_GymSign::
 	.string "VIRIDIAN CITY POKéMON GYM$"
 
-Interstellar_Viridian_EventScript_MayScout::
-	goto Interstellar_Viridian_EventScript_MayScoutCommon
-	end
-
-Interstellar_Viridian_EventScript_MayScoutTrigger::
-	goto Interstellar_Viridian_EventScript_MayScoutCommon
-	end
-
-Interstellar_Viridian_EventScript_MayScoutCommon::
+@ ---------------------------------------------------------------------------
+@ MAY, for the first time since the fall. (21,16) and (22,16) are the only two
+@ tiles that lead north, between the city sign and the hedge. She stands at
+@ (22,14). Losing to her is allowed: she patches the player up either way.
+@ ---------------------------------------------------------------------------
+Interstellar_Viridian_EventScript_May::
+Interstellar_Viridian_EventScript_MayTrigger::
 	lockall
-	@ May waits two tiles north of the trigger row. Walk her down into the
-	@ player's own column so she actually arrives before she speaks.
-	getplayerxy VAR_0x8004, VAR_0x8005
-	call_if_eq VAR_0x8004, 19, Interstellar_Viridian_EventScript_MayWalk19
-	call_if_eq VAR_0x8004, 20, Interstellar_Viridian_EventScript_MayWalk20
-	call_if_eq VAR_0x8004, 21, Interstellar_Viridian_EventScript_MayWalk21
-	call_if_eq VAR_0x8004, 22, Interstellar_Viridian_EventScript_MayWalk22
-	call_if_eq VAR_0x8004, 23, Interstellar_Viridian_EventScript_MayWalk23
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
 	waitmovement 0
-	msgbox Interstellar_Viridian_Text_MayScout, MSGBOX_DEFAULT
+	msgbox Interstellar_Viridian_Text_MayAlone, MSGBOX_DEFAULT
 	closemessage
-	setvar VAR_INTERSTELLAR_MAY_VIRIDIAN_SCENE, 1
+	playse SE_PIN
+	applymovement LOCALID_INTERSTELLAR_MAY_VIRIDIAN, Interstellar_Viridian_Movement_MayNotices
+	waitmovement 0
+	msgbox Interstellar_Viridian_Text_MayIsThatYou, MSGBOX_DEFAULT
+	closemessage
+	getplayerxy VAR_0x8004, VAR_0x8005
+	call_if_eq VAR_0x8004, 21, Interstellar_Viridian_EventScript_MayRuns21
+	call_if_eq VAR_0x8004, 22, Interstellar_Viridian_EventScript_MayRuns22
+	msgbox Interstellar_Viridian_Text_MayReunion, MSGBOX_DEFAULT
+	closemessage
+	switch VAR_STARTER_MON
+	case 0, Interstellar_Viridian_EventScript_MayGrass
+	case 1, Interstellar_Viridian_EventScript_MayFire
+	trainerbattle_earlyrival TRAINER_INTERSTELLAR_MAY_VIRIDIAN_WATER, RIVAL_BATTLE_HEAL_AFTER, Interstellar_Viridian_Text_MayDefeat, Interstellar_Viridian_Text_MayVictory
+	goto Interstellar_Viridian_EventScript_MayAfterBattle
+
+Interstellar_Viridian_EventScript_MayGrass::
+	trainerbattle_earlyrival TRAINER_INTERSTELLAR_MAY_VIRIDIAN_GRASS, RIVAL_BATTLE_HEAL_AFTER, Interstellar_Viridian_Text_MayDefeat, Interstellar_Viridian_Text_MayVictory
+	goto Interstellar_Viridian_EventScript_MayAfterBattle
+
+Interstellar_Viridian_EventScript_MayFire::
+	trainerbattle_earlyrival TRAINER_INTERSTELLAR_MAY_VIRIDIAN_FIRE, RIVAL_BATTLE_HEAL_AFTER, Interstellar_Viridian_Text_MayDefeat, Interstellar_Viridian_Text_MayVictory
+	goto Interstellar_Viridian_EventScript_MayAfterBattle
+
+@ VAR_RESULT is TRUE when the player lost.
+Interstellar_Viridian_EventScript_MayAfterBattle::
+	call_if_eq VAR_RESULT, FALSE, Interstellar_Viridian_EventScript_MayYouWon
+	call_if_eq VAR_RESULT, TRUE, Interstellar_Viridian_EventScript_MayYouLost
+	msgbox Interstellar_Viridian_Text_MayHoldStill, MSGBOX_DEFAULT
+	closemessage
+	playfanfare MUS_HEAL
+	waitfanfare
+	special HealPlayerParty
+	delay 20
+	@ The scanner has an opinion about the forest.
+	playse SE_POKENAV_CALL
+	applymovement LOCALID_INTERSTELLAR_MAY_VIRIDIAN, Interstellar_Viridian_Movement_MayReadsScanner
+	waitmovement 0
+	waitse
+	msgbox Interstellar_Viridian_Text_MayForestIsOld, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_INTERSTELLAR_MAY_VIRIDIAN, Interstellar_Viridian_Movement_MayTurnsToGo
+	waitmovement 0
+	msgbox Interstellar_Viridian_Text_MayDontVanish, MSGBOX_DEFAULT
+	closemessage
 	applymovement LOCALID_INTERSTELLAR_MAY_VIRIDIAN, Interstellar_Viridian_Movement_MayLeavesForRoute2
 	waitmovement 0
+	setvar VAR_INTERSTELLAR_MAY_VIRIDIAN_SCENE, 1
 	setflag FLAG_INTERSTELLAR_MAY_VIRIDIAN_DONE
 	removeobject LOCALID_INTERSTELLAR_MAY_VIRIDIAN
 	releaseall
 	end
 
-Interstellar_Viridian_EventScript_MayWalk19::
-	applymovement LOCALID_INTERSTELLAR_MAY_VIRIDIAN, Interstellar_Viridian_Movement_MayTo19
-	waitmovement 0
+Interstellar_Viridian_EventScript_MayYouWon::
+	msgbox Interstellar_Viridian_Text_MayYouWon, MSGBOX_DEFAULT
 	return
 
-Interstellar_Viridian_EventScript_MayWalk20::
-	applymovement LOCALID_INTERSTELLAR_MAY_VIRIDIAN, Interstellar_Viridian_Movement_MayTo20
-	waitmovement 0
+Interstellar_Viridian_EventScript_MayYouLost::
+	msgbox Interstellar_Viridian_Text_MayYouLost, MSGBOX_DEFAULT
 	return
 
-Interstellar_Viridian_EventScript_MayWalk21::
+Interstellar_Viridian_EventScript_MayRuns21::
 	applymovement LOCALID_INTERSTELLAR_MAY_VIRIDIAN, Interstellar_Viridian_Movement_MayTo21
 	waitmovement 0
 	return
 
-Interstellar_Viridian_EventScript_MayWalk22::
+Interstellar_Viridian_EventScript_MayRuns22::
 	applymovement LOCALID_INTERSTELLAR_MAY_VIRIDIAN, Interstellar_Viridian_Movement_MayTo22
 	waitmovement 0
 	return
 
-Interstellar_Viridian_EventScript_MayWalk23::
-	applymovement LOCALID_INTERSTELLAR_MAY_VIRIDIAN, Interstellar_Viridian_Movement_MayTo23
-	waitmovement 0
-	return
+Interstellar_Viridian_EventScript_Wooloo::
+	lock
+	faceplayer
+	playmoncry SPECIES_WOOLOO, CRY_MODE_NORMAL
+	msgbox Interstellar_Viridian_Text_Wooloo, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
 
-Interstellar_Viridian_Movement_MayTo19:
-	walk_down
-	walk_left
-	walk_left
-	walk_left
-	walk_in_place_faster_down
-	step_end
+Interstellar_Viridian_EventScript_YoungsterCounts::
+	msgbox Interstellar_Viridian_Text_YoungsterCounts, MSGBOX_DEFAULT
+	release
+	end
 
-Interstellar_Viridian_Movement_MayTo20:
-	walk_down
-	walk_left
-	walk_left
-	walk_in_place_faster_down
+Interstellar_Viridian_Movement_MayNotices:
+	face_down
+	emote_exclamation_mark
+	delay_16
 	step_end
 
 Interstellar_Viridian_Movement_MayTo21:
-	walk_down
-	walk_left
-	walk_in_place_faster_down
+	walk_fast_down
+	walk_fast_left
+	face_down
 	step_end
 
 Interstellar_Viridian_Movement_MayTo22:
-	walk_down
-	walk_in_place_faster_down
+	walk_fast_down
 	step_end
 
-Interstellar_Viridian_Movement_MayTo23:
-	walk_down
-	walk_right
-	walk_in_place_faster_down
+Interstellar_Viridian_Movement_MayReadsScanner:
+	emote_exclamation_mark
+	delay_16
+	face_up
+	delay_16
+	delay_16
+	step_end
+
+Interstellar_Viridian_Movement_MayTurnsToGo:
+	walk_up
+	walk_up
+	delay_16
+	face_down
 	step_end
 
 Interstellar_Viridian_Movement_MayLeavesForRoute2:
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
 	step_end
 
-Interstellar_Viridian_Text_MayScout:
-	.string "MAY: There you are! I woke up on\n"
-	.string "the west coast after the same flash.\p"
-	.string "My dad's scanner keeps finding tears\n"
-	.string "where the wild POKéMON go silent.\p"
-	.string "BROCK is keeping PEWTER together.\n"
-	.string "I'm heading through ROUTE 2 and\l"
-	.string "VIRIDIAN FOREST to reach him.\p"
-	.string "Then I'll check MT. MOON for another\n"
-	.string "signal. Don't disappear again!$"
+Interstellar_Viridian_Text_MayAlone::
+	.string "MAY: ROUTE 1, closed. The forest, not\n"
+	.string "closed. The forest, REALLY not…$"
+
+Interstellar_Viridian_Text_MayIsThatYou::
+	.string "MAY: …{PLAYER}?$"
+
+Interstellar_Viridian_Text_MayReunion::
+	.string "MAY: Wait. Say something only you\n"
+	.string "would say.\p"
+	.string "…Nothing. Not a word. It's you!\p"
+	.string "I woke up on a beach. It was the wrong\n"
+	.string "beach. The sun was on the wrong side\l"
+	.string "of the sea.\p"
+	.string "No LITTLEROOT. No DAD. Just his\n"
+	.string "scanner, and it won't stop beeping.\p"
+	.string "I'm fine. I've been fine all day.\p"
+	.string "I'm not even alone. This one rolled\n"
+	.string "into me on ROUTE 1. The bird was\l"
+	.string "asleep in my bag. It's from SINNOH.\p"
+	.string "…My hands won't stop shaking.\p"
+	.string "Could we just battle? Like at home?\n"
+	.string "One normal thing. Please.$"
+
+Interstellar_Viridian_Text_MayDefeat::
+	.string "There. That was normal.\n"
+	.string "That was SO normal.$"
+
+Interstellar_Viridian_Text_MayVictory::
+	.string "I won? …I won! No, no, no.\n"
+	.string "Don't you dare faint on me, too.$"
+
+Interstellar_Viridian_Text_MayYouWon::
+	.string "MAY: Still annoying to battle.\n"
+	.string "Good. Never change.$"
+
+Interstellar_Viridian_Text_MayYouLost::
+	.string "MAY: I don't care who won. I just had\n"
+	.string "to see you get up again.$"
+
+Interstellar_Viridian_Text_MayHoldStill::
+	.string "Now hold still, all of you. A nurse\n"
+	.string "showed me this an hour ago.$"
+
+Interstellar_Viridian_Text_MayForestIsOld::
+	.string "MAY: There it goes. It says the forest\n"
+	.string "is old today.\p"
+	.string "Not big. Not dangerous. Just…\n"
+	.string "a hundred million years old.\p"
+	.string "And on the far side there's a man\n"
+	.string "called BROCK, holding PEWTER\l"
+	.string "together. I want to ask him how.$"
+
+Interstellar_Viridian_Text_MayDontVanish::
+	.string "MAY: There's only the one road, so\n"
+	.string "you're coming, too. Aren't you?\p"
+	.string "Don't you vanish again, {PLAYER}.$"
+
+Interstellar_Viridian_Text_Wooloo::
+	.string "WOOLOO has a flower in its mouth and\n"
+	.string "no idea where it is.$"
+
+Interstellar_Viridian_Text_YoungsterCounts::
+	.string "I'm counting the WOOLOO, in case\n"
+	.string "somebody comes to fetch them.\p"
+	.string "There's nine. Or eleven. I keep\n"
+	.string "falling asleep.$"
 
 ViridianCity_Text_GymDoorsAreLocked::
 	.string "VIRIDIAN GYM's doors are locked…$"
+
+Interstellar_Viridian_Text_BoyFlock::
+	.string "A hole opened over the MART and it\n"
+	.string "rained WOOLOO. Honest!\p"
+	.string "One of them went in by the door and\n"
+	.string "came out by the door.\p"
+	.string "It didn't buy anything. There's wool\n"
+	.string "on everything.$"
+
+Interstellar_Viridian_Text_WomanFlock::
+	.string "Somebody keeps calling, down by\n"
+	.string "ROUTE 1. A boy, I think.\p"
+	.string "“WOOLOO! WOOLOO!” And there's\n"
+	.string "nobody there.\p"
+	.string "I called back that they're all right,\n"
+	.string "and that we'd feed them.\p"
+	.string "I don't know if it got through.$"
