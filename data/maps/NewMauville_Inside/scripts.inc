@@ -194,6 +194,7 @@ Interstellar_NewMauville_EventScript_MeetAsh::
 	waitmoncry
 	applymovement LOCALID_NEW_MAUVILLE_ASH, Common_Movement_WalkInPlaceFasterLeft
 	waitmovement 0
+	call_if_eq VAR_INTERSTELLAR_ASH_SCENE, 0, Interstellar_NewMauville_EventScript_AshNewHere
 	msgbox Interstellar_NewMauville_Text_AshGoodTiming, MSGBOX_DEFAULT
 	closemessage
 	special SpawnCameraObject
@@ -221,6 +222,11 @@ Interstellar_NewMauville_EventScript_MeetAsh::
 	setvar VAR_TEMP_8, 1
 	releaseall
 	end
+
+@ Only a save from before he fell onto ROUTE 110 has not met him yet.
+Interstellar_NewMauville_EventScript_AshNewHere::
+	msgbox Interstellar_NewMauville_Text_AshNewHere, MSGBOX_DEFAULT
+	return
 
 Interstellar_NewMauville_Movement_PikachuNotices:
 	walk_in_place_faster_left
@@ -987,6 +993,12 @@ Interstellar_NewMauville_Text_RideUp:
 	.string "The lift hums under your feet.\p"
 	.string "Ride up to MAUVILLE GYM?$"
 
+Interstellar_NewMauville_Text_AshNewHere:
+	.string "???: …ASH. From PALLET.\p"
+	.string "A boy, small and a little flat,\n"
+	.string "like a picture from an old book.\p"
+	.string "You tell him your name. He nods.$"
+
 Interstellar_NewMauville_Text_AshGoodTiming:
 	.string "ASH: …{PLAYER}.\p"
 	.string "He points at the door. He holds up\n"
@@ -1163,7 +1175,8 @@ Interstellar_NewMauville_Text_AshOneInTheLab:
 	.string "… … …\p"
 	.string "PIKACHU make me go quiet.\n"
 	.string "I don't know why.\p"
-	.string "You hadn't noticed a difference.$"
+	.string "You listen for the difference.\n"
+	.string "There isn't one.$"
 
 Interstellar_NewMauville_Text_AshGoesNorth:
 	.string "ASH: …North. There's a mountain.\p"

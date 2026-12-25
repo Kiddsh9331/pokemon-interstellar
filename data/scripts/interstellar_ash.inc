@@ -76,6 +76,8 @@ Interstellar_Route110_EventScript_SyncScenes::
 	call_if_unset FLAG_INTERSTELLAR_R110_VOLTORB_DONE, Interstellar_Route110_EventScript_ReadyVoltorb
 Interstellar_Route110_EventScript_SyncAsh::
 	goto_if_set FLAG_INTERSTELLAR_ASH_NM_DONE, Interstellar_Route110_EventScript_SyncEnd
+	@ An older save can meet him in NEW MAUVILLE first. He is not up here, then.
+	goto_if_set FLAG_INTERSTELLAR_NM_ASH_MET, Interstellar_Route110_EventScript_SyncEnd
 	goto_if_set FLAG_INTERSTELLAR_ASH_ROUTE110_DONE, Interstellar_Route110_EventScript_SyncEnd
 	setvar VAR_TEMP_1, 1
 Interstellar_Route110_EventScript_SyncEnd::
@@ -323,7 +325,7 @@ Interstellar_Route110_Text_AshNiceHat:
 	.string "Nobody came back for it.$"
 
 Interstellar_Route110_Text_AshFromPallet:
-	.string "ASH: …ASH. From PALLET.\p"
+	.string "???: …ASH. From PALLET.\p"
 	.string "You must have looked glad. He\n"
 	.string "shakes his head.\p"
 	.string "ASH: Not yours. I fell past yours.\n"
@@ -387,8 +389,8 @@ Interstellar_Route110_Text_AshLights:
 	.string "and off. He watches them.\p"
 	.string "ASH: …Somebody's calling.\p"
 	.string "First one there--\p"
-	.string "He stops. He looks almost sorry.\n"
-	.string "But he is running already.$"
+	.string "He breaks off. He looks almost\n"
+	.string "sorry. Then he runs anyway.$"
 
 @ ---------------------------------------------------------------------------
 @ ROUTE 110: the gap in the sea wall. HOENN's oldest neighbours come ashore.
@@ -808,6 +810,7 @@ Interstellar_Route112_EventScript_AshHello::
 
 @ A save from before he existed can get here without having met him.
 Interstellar_Route112_EventScript_AshNewHere::
+	goto_if_set FLAG_INTERSTELLAR_ASH_NM_DONE, Interstellar_Route112_EventScript_AshHello
 	msgbox Interstellar_Route112_Text_AshNewHere, MSGBOX_DEFAULT
 	return
 
@@ -899,10 +902,9 @@ Interstellar_Route112_Text_AshHello:
 	.string "this was a joke.$"
 
 Interstellar_Route112_Text_AshNewHere:
-	.string "???: …\p"
-	.string "ASH: …ASH. From PALLET.\p"
-	.string "Not yours. The fence is on the\n"
-	.string "other side there.$"
+	.string "???: …ASH. From PALLET.\p"
+	.string "ASH: Not yours. The fence is\n"
+	.string "on the other side there.$"
 
 Interstellar_Route112_Text_AshPikachu:
 	.string "ASH: …It walks behind me.\p"
@@ -958,8 +960,8 @@ Interstellar_Route112_Text_AshEverythingRight:
 	.string "ASH: First up. First pick.\n"
 	.string "First home.\p"
 	.string "I never had a bad day.\p"
-	.string "…So nobody ever\n"
-	.string "sat one out with me.$"
+	.string "…So nobody ever sat one out\n"
+	.string "with me.$"
 
 Interstellar_Route112_Text_AshYouComing:
 	.string "ASH: …You're coming?\p"
