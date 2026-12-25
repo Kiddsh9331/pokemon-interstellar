@@ -973,6 +973,13 @@ enum Collision CheckForObjectEventCollision(struct ObjectEvent *objectEvent, s16
 
     if (ShouldJumpLedge(x, y, direction))
     {
+        s16 landingX = x, landingY = y;
+
+        // Nobody may jump onto a person who stands below the ledge.
+        MoveCoords(GetLedgeJumpDirection(x, y, direction), &landingX, &landingY);
+        if (GetObjectObjectCollidesWith(objectEvent, landingX, landingY, FALSE) < OBJECT_EVENTS_COUNT)
+            return COLLISION_OBJECT_EVENT;
+
         IncrementGameStat(GAME_STAT_JUMPED_DOWN_LEDGES);
         return COLLISION_LEDGE_JUMP;
     }
