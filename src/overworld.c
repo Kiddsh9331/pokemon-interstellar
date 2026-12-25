@@ -2195,6 +2195,7 @@ static void FieldCB_FadeTryShowMapPopup(void)
 void CB2_ContinueSavedGame(void)
 {
     u8 trainerHillMapId;
+    s32 redrawnRoomDoor;
 
     FieldClearVBlankHBlankCallbacks();
     StopMapMusic();
@@ -2204,6 +2205,7 @@ void CB2_ContinueSavedGame(void)
 
     LoadSaveblockMapHeader();
     ClearDiveAndHoleWarps();
+    redrawnRoomDoor = Interstellar_GetDoorForSaveInRedrawnRoom();
     trainerHillMapId = GetCurrentTrainerHillMapId();
     if (gMapHeader.mapLayoutId == LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR)
         LoadBattlePyramidFloorObjectEventScripts();
@@ -2231,6 +2233,14 @@ void CB2_ContinueSavedGame(void)
     {
         ClearContinueGameWarpStatus();
         SetWarpDestinationToContinueGameWarp();
+        WarpIntoMap();
+        TryPutTodaysRivalTrainerOnAir();
+        SetMainCallback2(CB2_LoadMap);
+    }
+    else if (redrawnRoomDoor != WARP_ID_NONE)
+    {
+        // Interstellar: saved in a room that looks different now, so come in by its door
+        SetWarpDestinationToMapWarp(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum, redrawnRoomDoor);
         WarpIntoMap();
         TryPutTodaysRivalTrainerOnAir();
         SetMainCallback2(CB2_LoadMap);
