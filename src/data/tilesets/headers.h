@@ -1504,6 +1504,39 @@ const struct Tileset gTileset_ViridianForest =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_InterstellarMtMoon1F =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_InterstellarMtMoon1F,
+    .palettes = gTilesetPalettes_InterstellarMtMoon1F,
+    .metatiles = gMetatiles_InterstellarMtMoon1F,
+    .metatileAttributes = gMetatileAttributes_InterstellarMtMoon1F,
+    .callback = InitTilesetAnim_InterstellarMtMoon1F,
+};
+
+const struct Tileset gTileset_InterstellarMtMoonB1F =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_InterstellarMtMoonB1F,
+    .palettes = gTilesetPalettes_InterstellarMtMoonB1F,
+    .metatiles = gMetatiles_InterstellarMtMoonB1F,
+    .metatileAttributes = gMetatileAttributes_InterstellarMtMoonB1F,
+    .callback = InitTilesetAnim_InterstellarMtMoonB1F,
+};
+
+const struct Tileset gTileset_InterstellarMtMoonB2F =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_InterstellarMtMoonB2F,
+    .palettes = gTilesetPalettes_InterstellarMtMoonB2F,
+    .metatiles = gMetatiles_InterstellarMtMoonB2F,
+    .metatileAttributes = gMetatileAttributes_InterstellarMtMoonB2F,
+    .callback = InitTilesetAnim_InterstellarMtMoonB2F,
+};
+
 const struct Tileset gTileset_InterstellarPrimevalForest =
 {
     .isCompressed = TRUE,

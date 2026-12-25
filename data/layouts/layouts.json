@@ -5992,7 +5992,7 @@
       "border_width": 2,
       "border_height": 2,
       "primary_tileset": "gTileset_General_Frlg",
-      "secondary_tileset": "gTileset_Cave_Frlg",
+      "secondary_tileset": "gTileset_InterstellarMtMoon1F",
       "border_filepath": "data/layouts/MtMoon_1F_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/MtMoon_1F_Frlg/map.bin",
       "layout_version": "frlg"
@@ -6005,7 +6005,7 @@
       "border_width": 2,
       "border_height": 2,
       "primary_tileset": "gTileset_General_Frlg",
-      "secondary_tileset": "gTileset_Cave_Frlg",
+      "secondary_tileset": "gTileset_InterstellarMtMoonB1F",
       "border_filepath": "data/layouts/MtMoon_B1F_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/MtMoon_B1F_Frlg/map.bin",
       "layout_version": "frlg"
@@ -6018,7 +6018,7 @@
       "border_width": 2,
       "border_height": 2,
       "primary_tileset": "gTileset_General_Frlg",
-      "secondary_tileset": "gTileset_Cave_Frlg",
+      "secondary_tileset": "gTileset_InterstellarMtMoonB2F",
       "border_filepath": "data/layouts/MtMoon_B2F_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/MtMoon_B2F_Frlg/map.bin",
       "layout_version": "frlg"

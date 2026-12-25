@@ -378,6 +378,15 @@ const u16 gMetatileAttributes_SSAnne[] = INCBIN_U16("data/tilesets/secondary/ss_
 
 const u16 gMetatiles_ViridianForest[] = INCBIN_U16("data/tilesets/secondary/viridian_forest_frlg/metatiles.bin");
 const u16 gMetatileAttributes_ViridianForest[] = INCBIN_U16("data/tilesets/secondary/viridian_forest_frlg/metatile_attributes.bin");
+const u16 gMetatiles_InterstellarMtMoon1F[] = INCBIN_U16("data/tilesets/secondary/interstellar_mt_moon_1f/metatiles.bin");
+const u16 gMetatileAttributes_InterstellarMtMoon1F[] = INCBIN_U16("data/tilesets/secondary/interstellar_mt_moon_1f/metatile_attributes.bin");
+
+const u16 gMetatiles_InterstellarMtMoonB1F[] = INCBIN_U16("data/tilesets/secondary/interstellar_mt_moon_b1f/metatiles.bin");
+const u16 gMetatileAttributes_InterstellarMtMoonB1F[] = INCBIN_U16("data/tilesets/secondary/interstellar_mt_moon_b1f/metatile_attributes.bin");
+
+const u16 gMetatiles_InterstellarMtMoonB2F[] = INCBIN_U16("data/tilesets/secondary/interstellar_mt_moon_b2f/metatiles.bin");
+const u16 gMetatileAttributes_InterstellarMtMoonB2F[] = INCBIN_U16("data/tilesets/secondary/interstellar_mt_moon_b2f/metatile_attributes.bin");
+
 const u16 gMetatiles_InterstellarPrimevalForest[] = INCBIN_U16("data/tilesets/secondary/interstellar_primeval_forest/metatiles.bin");
 const u16 gMetatileAttributes_InterstellarPrimevalForest[] = INCBIN_U16("data/tilesets/secondary/interstellar_primeval_forest/metatile_attributes.bin");
 

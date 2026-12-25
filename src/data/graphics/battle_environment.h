@@ -28,6 +28,8 @@ const u32 gBattleEnvironmentTilemap_Rock[] = INCGFX_U32("graphics/battle_environ
 
 const u32 gBattleEnvironmentTiles_Cave[] = INCGFX_U32("graphics/battle_environment/hns_cave/tiles.png", ".4bpp.smol");
 const u16 gBattleEnvironmentPalette_Cave[] = INCGFX_U16("graphics/battle_environment/hns_cave/palette.pal", ".gbapal");
+const u16 gBattleEnvironmentPalette_CaveMoonlit[] = INCGFX_U16("graphics/battle_environment/hns_cave/moonlit.pal", ".gbapal");
+const u16 gBattleEnvironmentPalette_CaveStarry[] = INCGFX_U16("graphics/battle_environment/hns_cave/starry.pal", ".gbapal");
 const u32 gBattleEnvironmentTilemap_Cave[] = INCGFX_U32("graphics/battle_environment/hns_cave/map.bin", ".smolTM");
 
 const u32 gBattleEnvironmentTiles_Building[] = INCGFX_U32("graphics/battle_environment/building/tiles.png", ".4bpp.smol");

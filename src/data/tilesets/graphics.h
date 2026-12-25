@@ -2540,6 +2540,72 @@ const u16 gTilesetPalettes_ViridianForest[][16] =
     INCGFX_U16("data/tilesets/secondary/viridian_forest_frlg/palettes/15.pal", ".gbapal"),
 };
 
+const u32 gTilesetTiles_InterstellarMtMoon1F[] = INCGFX_U32("data/tilesets/secondary/interstellar_mt_moon_1f/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_InterstellarMtMoon1F[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_1f/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_1f/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_1f/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_1f/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_1f/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_1f/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_1f/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_1f/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_1f/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_1f/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_1f/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_1f/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_1f/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_1f/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_1f/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_1f/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_InterstellarMtMoonB1F[] = INCGFX_U32("data/tilesets/secondary/interstellar_mt_moon_b1f/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_InterstellarMtMoonB1F[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_b1f/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_b1f/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_b1f/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_b1f/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_b1f/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_b1f/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_b1f/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_b1f/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_b1f/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_b1f/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_b1f/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_b1f/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_b1f/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_b1f/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_b1f/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_b1f/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_InterstellarMtMoonB2F[] = INCGFX_U32("data/tilesets/secondary/interstellar_mt_moon_b2f/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_InterstellarMtMoonB2F[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_b2f/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_b2f/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_b2f/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_b2f/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_b2f/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_b2f/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_b2f/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_b2f/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_b2f/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_b2f/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_b2f/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_b2f/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_b2f/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_b2f/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_b2f/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_b2f/palettes/15.pal", ".gbapal"),
+};
+
 const u32 gTilesetTiles_InterstellarPrimevalForest[] = INCGFX_U32("data/tilesets/secondary/interstellar_primeval_forest/tiles.png", ".4bpp.fastSmol");
 
 const u16 gTilesetPalettes_InterstellarPrimevalForest[][16] =

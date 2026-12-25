@@ -57,6 +57,7 @@
 #include "text.h"
 #include "text_window.h"
 #include "tilesets.h"
+#include "trig.h"
 #include "tv.h"
 #include "wallclock.h"
 #include "window.h"
@@ -5876,16 +5877,199 @@ void Interstellar_StartAggressiveMonBattle(void)
 
 // --- Pokémon Interstellar ---
 // Pulls the object with local id gSpecialVar_0x8004 into the rift object with local id
-// gSpecialVar_0x8005. The script goes on when it is gone; it still has to removeobject it.
+// gSpecialVar_0x8005: it is lifted off the ground, circles the rift ever closer, spins
+// ever faster, shrinks and is gone. The script goes on when the rift has swallowed it;
+// it still has to removeobject the (now invisible) object.
+//
+// The object itself is only hidden. What flies is a copy of its sprite that borrows
+// the object's tiles, so nothing the object code does can get in the way, and shadow
+// and reflection leave with the original.
+#define tTimer      data[0]
+#define tObjectId   data[1]
+#define tFlyer      data[2] // MAX_SPRITES: none, only the rift flares
+#define tRiftSprite data[3] // MAX_SPRITES: no such rift, straight up
+#define tStartX     data[4]
+#define tStartY     data[5]
+#define tMatrix     data[6]
+#define tAngle      data[7]
+#define tDistance   data[8]
+
+#define PULL_LIFT_FRAMES   26
+#define PULL_LIFT_HEIGHT   12
+#define PULL_SPIRAL_FRAMES 64
+#define PULL_AFTER_FRAMES  20
+#define PULL_ORBIT         36 // widest circle round the rift, in pixels
+#define PULL_APPROACH_FRAMES 32
+
+static void PullIntoRift_GetTarget(s16 *data, s32 *x, s32 *y)
+{
+    if (tRiftSprite == MAX_SPRITES)
+    {
+        *x = tStartX;
+        *y = tStartY - 48;
+    }
+    else
+    {
+        struct Sprite *rift = &gSprites[tRiftSprite];
+        *x = rift->x + rift->x2;
+        *y = rift->y + rift->y2;
+    }
+}
+
+static void PullIntoRift_SetFlyer(s16 *data, s32 x, s32 y, u32 rotation, s32 scale)
+{
+    struct Sprite *flyer = &gSprites[tFlyer];
+    struct Sprite *original = &gSprites[gObjectEvents[tObjectId].spriteId];
+    // Pictures of someone facing east are the west ones mirrored
+    bool32 mirrored = (original->oam.matrixNum & ST_OAM_HFLIP) != 0;
+
+    flyer->x = x;
+    flyer->y = y;
+    flyer->oam.tileNum = original->oam.tileNum; // the legs keep running
+    SetOamMatrixRotationScaling(tMatrix, mirrored ? -scale : scale, scale, rotation);
+}
+
 static void Task_InterstellarPullIntoRift(u8 taskId)
 {
-    if (++gTasks[taskId].data[0] < 30)
+    s16 *data = gTasks[taskId].data;
+    s32 t = tTimer++;
+    s32 x, y, p, shake = 0;
+
+    if (t < PULL_LIFT_FRAMES)
+    {
+        // Off the ground, kicking. The ground is still trying to keep hold of him.
+        p = t + 1;
+        x = tStartX + ((t & 2) ? 1 : -1);
+        y = tStartY - (PULL_LIFT_HEIGHT * p * p) / (PULL_LIFT_FRAMES * PULL_LIFT_FRAMES);
+        if (tFlyer != MAX_SPRITES)
+            PullIntoRift_SetFlyer(data, x, y, (u16)(Sin((t * 16) & 0xFF, 1 + p / 4) * 0x180), 0x100);
+        Interstellar_SetRiftFlare(p / 8);
+        shake = (t & 4) ? 1 : -1;
+    }
+    else if (t < PULL_LIFT_FRAMES + PULL_SPIRAL_FRAMES)
+    {
+        s32 square, distance;
+        u32 angle;
+
+        p = t - PULL_LIFT_FRAMES + 1;
+        square = p * p; // up to 64 * 64 = 4096: everything speeds up on the way in
+        if (tFlyer != MAX_SPRITES)
+        {
+            if (p == 1)
+                gSprites[tFlyer].subpriority = 0;
+            PullIntoRift_GetTarget(data, &x, &y);
+            // Whoever stood far off is first drawn straight in, then goes round
+            distance = min(tDistance, PULL_ORBIT);
+            distance -= (distance * square) / 4096;
+            if (tDistance > PULL_ORBIT && p < PULL_APPROACH_FRAMES)
+            {
+                distance += (tDistance - PULL_ORBIT) * (PULL_APPROACH_FRAMES * PULL_APPROACH_FRAMES - p * p) / (PULL_APPROACH_FRAMES * PULL_APPROACH_FRAMES);
+            }
+            angle = (tAngle + (square * 560) / 4096) & 0xFF;
+            x += Cos(angle, distance);
+            y += Sin(angle, distance);
+            PullIntoRift_SetFlyer(data, x, y, (u16)((square * p) + p * 0x100), 0x100 - (square * p * 27) / 0x8000);
+        }
+        Interstellar_SetRiftFlare(3 + p / 12 + ((t & 4) ? 2 : 0));
+        shake = (t & 2) ? 1 + p / 40 : -1 - p / 40;
+    }
+    else if (t < PULL_LIFT_FRAMES + PULL_SPIRAL_FRAMES + PULL_AFTER_FRAMES)
+    {
+        // Gone. The rift lights up and settles.
+        p = t - PULL_LIFT_FRAMES - PULL_SPIRAL_FRAMES;
+        if (p == 0)
+        {
+            if (tFlyer != MAX_SPRITES)
+            {
+                FreeOamMatrix(tMatrix);
+                DestroySprite(&gSprites[tFlyer]);
+                tFlyer = MAX_SPRITES;
+            }
+            PlaySE(SE_M_TELEPORT);
+        }
+        Interstellar_SetRiftFlare(16 - (p * 16) / PULL_AFTER_FRAMES);
+        shake = (3 - p / 5) * ((p & 2) ? 1 : -1);
+    }
+    else
+    {
+        Interstellar_SetRiftFlare(0);
+        SetCameraPanning(0, 0);
+        InstallCameraPanAheadCallback();
+        DestroyTask(taskId);
+        ScriptContext_Enable();
         return;
-    DestroyTask(taskId);
-    ScriptContext_Enable();
+    }
+    SetCameraPanning(shake, 0);
 }
 
 void Interstellar_PullIntoRift(void)
 {
-    CreateTask(Task_InterstellarPullIntoRift, 8);
+    u8 personId, riftId;
+    s32 x, y;
+    s16 *data = gTasks[CreateTask(Task_InterstellarPullIntoRift, 8)].data;
+
+    tFlyer = MAX_SPRITES;
+    tRiftSprite = MAX_SPRITES;
+    if (!TryGetObjectEventIdByLocalIdAndMap(gSpecialVar_0x8005, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, &riftId))
+        tRiftSprite = gObjectEvents[riftId].spriteId;
+    if (!TryGetObjectEventIdByLocalIdAndMap(gSpecialVar_0x8004, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, &personId))
+    {
+        struct ObjectEvent *person = &gObjectEvents[personId];
+        struct Sprite *original = &gSprites[person->spriteId];
+
+        tObjectId = personId;
+        tStartX = original->x + original->x2;
+        tStartY = original->y + original->y2;
+        PullIntoRift_GetTarget(data, &x, &y);
+        x = tStartX - x;
+        y = tStartY - PULL_LIFT_HEIGHT - y;
+        tDistance = Sqrt(x * x + y * y);
+        tAngle = ArcTan2(x, y) >> 8;
+
+        if (!person->invisible && (tMatrix = AllocOamMatrix()) != 0xFF)
+        {
+            tFlyer = CreateCopySpriteAt(original, tStartX, tStartY, original->subpriority);
+            if (tFlyer == MAX_SPRITES)
+            {
+                FreeOamMatrix(tMatrix);
+            }
+            else
+            {
+                struct Sprite *flyer = &gSprites[tFlyer];
+
+                flyer->callback = SpriteCallbackDummy;
+                flyer->usingSheet = TRUE; // the tiles are not ours to free
+                flyer->animPaused = TRUE;
+                flyer->affineAnimPaused = TRUE;
+                flyer->affineAnims = gDummySpriteAffineAnimTable;
+                flyer->subspriteMode = SUBSPRITES_OFF;
+                flyer->x2 = 0;
+                flyer->y2 = 0;
+                flyer->oam.priority = 1; // over roofs, rocks and the rift
+                flyer->oam.affineMode = ST_OAM_AFFINE_DOUBLE;
+                flyer->oam.matrixNum = tMatrix;
+                CalcCenterToCornerVec(flyer, flyer->oam.shape, flyer->oam.size, flyer->oam.affineMode);
+                PullIntoRift_SetFlyer(data, tStartX, tStartY, 0, 0x100);
+            }
+        }
+        if (!person->inanimate)
+        {
+            StartSpriteAnim(original, GetMoveDirectionFastAnimNum(person->facingDirection));
+            original->animPaused = FALSE;
+        }
+        person->invisible = TRUE;
+        original->invisible = TRUE;
+    }
+    SetCameraPanningCallback(NULL);
+    PlaySE(SE_M_WHIRLPOOL);
 }
+
+#undef tTimer
+#undef tObjectId
+#undef tFlyer
+#undef tRiftSprite
+#undef tStartX
+#undef tStartY
+#undef tMatrix
+#undef tAngle
+#undef tDistance

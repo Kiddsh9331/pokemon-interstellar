@@ -39,96 +39,96 @@ MtMoon_B1F_EventScript_RiftMagma2::
 	end
 
 MtMoon_B1F_Text_RiftRocket1Intro::
-	.string "Ngh… one second I was in a\n"
-	.string "warehouse, now I'm in a cave?\p"
-	.string "Whatever! Hand over your\n"
-	.string "POKéMON!$"
+	.string "I was stacking crates in a\n"
+	.string "warehouse. I turned round: no\l"
+	.string "crates, no warehouse!\p"
+	.string "Hand over your POKéMON. I have to\n"
+	.string "bring back SOMETHING!$"
 
 MtMoon_B1F_Text_RiftRocket1Defeat::
-	.string "This whole cave is wrong, and now\n"
-	.string "I've lost too!$"
+	.string "Then I'll bring back a crystal!$"
 
 MtMoon_B1F_Text_RiftRocket1PostBattle::
-	.string "I don't even recognize this part\n"
-	.string "of MT. MOON. Or is it MT. MOON?$"
+	.string "I snapped a crystal off. By the\n"
+	.string "time I had it in the bag, there\l"
+	.string "were two in the wall.$"
 
 MtMoon_B1F_Text_RiftRocket2Intro::
-	.string "Great, dragged into a cave by a\n"
-	.string "crack in the air. Typical.\p"
-	.string "Fine, let's get this over with!$"
+	.string "Dragged into a hole by a crack in\n"
+	.string "the air. On my day OFF.\l"
+	.string "Let's get this over with!$"
 
 MtMoon_B1F_Text_RiftRocket2Defeat::
-	.string "Just my luck. Pulled through a\n"
-	.string "rift AND beaten.$"
+	.string "Swallowed by a rift AND beaten.\n"
+	.string "On my day off.$"
 
 MtMoon_B1F_Text_RiftRocket2PostBattle::
-	.string "There are TINY MUSHROOMS growing\n"
-	.string "everywhere down here. Creepy.$"
+	.string "The mushrooms down here smell like\n"
+	.string "the ones my gran used to pick.\p"
+	.string "She picked them in a wood that\n"
+	.string "isn't there anymore.$"
 
 MtMoon_B1F_Text_RiftRocket3Intro::
-	.string "I was chasing a MEOWTH. Now I'm\n"
-	.string "chasing you instead!$"
+	.string "I was chasing a MEOWTH. It ran into\n"
+	.string "a crack, so I ran into a crack.\l"
+	.string "Have you seen a MEOWTH?$"
 
 MtMoon_B1F_Text_RiftRocket3Defeat::
-	.string "Lost the MEOWTH, lost the battle.\n"
-	.string "Rough day.$"
+	.string "Lost the MEOWTH, lost the battle.$"
 
 MtMoon_B1F_Text_RiftRocket3PostBattle::
-	.string "Whatever tore that scar open, it's\n"
-	.string "still humming behind me.$"
+	.string "I hear it now and then, behind the\n"
+	.string "rock. It sounds older every time.$"
 
 MtMoon_B1F_Text_RiftAqua1Intro::
-	.string "TEAM AQUA doesn't do caves. But\n"
-	.string "here I am, so let's battle!$"
+	.string "TEAM AQUA doesn't do caves!\n"
+	.string "But nobody here knows that yet!$"
 
 MtMoon_B1F_Text_RiftAqua1Defeat::
-	.string "This isn't even close to the sea.\n"
-	.string "None of this makes sense!$"
+	.string "Now they know.$"
 
 MtMoon_B1F_Text_RiftAqua1PostBattle::
 	.string "The scar I fell through is still\n"
-	.string "open. I can feel the pull from\l"
-	.string "here.$"
+	.string "open. Stand near it and your\l"
+	.string "shoelaces point at it.$"
 
 MtMoon_B1F_Text_RiftAqua2Intro::
-	.string "One minute I'm on a boat, the next\n"
-	.string "I'm underground. Let's battle and\l"
-	.string "sort out the details later!$"
+	.string "One minute I'm on a boat. The next,\n"
+	.string "the boat is a CARBINK.\l"
+	.string "I'm taking it out on you!$"
 
 MtMoon_B1F_Text_RiftAqua2Defeat::
 	.string "Beaten, lost, and nowhere near\n"
-	.string "water. Not my day.$"
+	.string "water.$"
 
 MtMoon_B1F_Text_RiftAqua2PostBattle::
-	.string "These BIG MUSHROOMS smell like the\n"
-	.string "tide. That can't be right.$"
+	.string "That CARBINK won't leave my side.\n"
+	.string "I don't have the heart to tell it\l"
+	.string "I'm not a rock.$"
 
 MtMoon_B1F_Text_RiftMagma1Intro::
-	.string "TEAM MAGMA answers to the boss,\n"
-	.string "not to whatever scar dropped me\l"
-	.string "here. Let's battle!$"
+	.string "We wanted more land! I'm standing\n"
+	.string "under more land than I ever saw,\l"
+	.string "and I want OUT!$"
 
 MtMoon_B1F_Text_RiftMagma1Defeat::
-	.string "This cave is colder than anything\n"
-	.string "MAGMA'S ever operated in!$"
+	.string "Be careful what you wish for…$"
 
 MtMoon_B1F_Text_RiftMagma1PostBattle::
-	.string "I felt the ground crack open\n"
-	.string "behind me, then I was just… here.$"
+	.string "Those crystals give light, but no\n"
+	.string "heat. That's what gets me. Light\l"
+	.string "like that ought to be warm.$"
 
 MtMoon_B1F_Text_RiftMagma2Intro::
-	.string "Never seen so many MOON STONES\n"
-	.string "in one place. Let's battle before\l"
-	.string "I figure out how I got here.$"
+	.string "Sssh. The walls are ticking.\n"
+	.string "Like a cooling engine. Or a clock.\l"
+	.string "Battle me so I can't hear it!$"
 
 MtMoon_B1F_Text_RiftMagma2Defeat::
-	.string "Lost again. This whole cave is\n"
-	.string "against me today.$"
+	.string "Tick. Tick. Tick.$"
 
 MtMoon_B1F_Text_RiftMagma2PostBattle::
-	.string "Rocket, Aqua, and now us MAGMA\n"
-	.string "folks, all pulled into one cave.\l"
-	.string "Something's very wrong here.$"
+	.string "It ticks backward. I timed it.$"
 
 MtMoon_B1F_EventScript_RiftGalactic1::
 	trainerbattle_single TRAINER_INTERSTELLAR_GALACTIC_MTMOON_1, MtMoon_B1F_Text_RiftGalactic1Intro, MtMoon_B1F_Text_RiftGalactic1Defeat
@@ -141,28 +141,43 @@ MtMoon_B1F_EventScript_RiftGalactic2::
 	end
 
 MtMoon_B1F_Text_RiftGalactic1Intro::
-	.string "TEAM GALACTIC was promised a new\n"
-	.string "universe. This cave isn't it.\l"
-	.string "Battle!$"
+	.string "We were promised a new universe.\n"
+	.string "Clean. Quiet. Empty.\l"
+	.string "THIS one is full of people!$"
 
 MtMoon_B1F_Text_RiftGalactic1Defeat::
-	.string "Not even my STUNKY knows where\n"
-	.string "we are.$"
+	.string "And they're good at this!$"
 
 MtMoon_B1F_Text_RiftGalactic1PostBattle::
-	.string "That scar hums like the lab\n"
-	.string "generators back home.\l"
-	.string "It worries me.$"
+	.string "Nobody told us there would be\n"
+	.string "someone living in the new world.\p"
+	.string "Come to think of it, nobody told us\n"
+	.string "about the old one, either.$"
 
 MtMoon_B1F_Text_RiftGalactic2Intro::
 	.string "I was guarding a lab in VEILSTONE.\n"
-	.string "Then the wall folded.\l"
-	.string "You'll do as a test subject!$"
+	.string "Then the wall folded up like paper.\l"
+	.string "You're my first witness. Battle!$"
 
 MtMoon_B1F_Text_RiftGalactic2Defeat::
-	.string "Beaten in a cave I can't even\n"
-	.string "find on a map…$"
+	.string "Beaten in a cave that isn't on the\n"
+	.string "map yet…$"
 
 MtMoon_B1F_Text_RiftGalactic2PostBattle::
-	.string "Space isn't supposed to fold on\n"
-	.string "its own. That's OUR job.$"
+	.string "In my year, this cave has a gift\n"
+	.string "shop. It sells crystals.\p"
+	.string "I always thought they were plastic.$"
+
+@ --- Interstellar: it took the AQUA grunt for a rock like itself ---
+MtMoon_B1F_EventScript_Carbink::
+	lock
+	faceplayer
+	playmoncry SPECIES_CARBINK, CRY_MODE_NORMAL
+	msgbox MtMoon_B1F_Text_Carbink, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+MtMoon_B1F_Text_Carbink:
+	.string "CARBINK is wearing a blue bandanna.\p"
+	.string "It looks proud of it.$"

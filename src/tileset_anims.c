@@ -32,6 +32,9 @@ static void TilesetAnim_Mauville(u16);
 static void TilesetAnim_Lavaridge(u16);
 static void TilesetAnim_InterstellarJaggedPass(u16);
 static void TilesetAnim_InterstellarMtChimney(u16);
+static void TilesetAnim_InterstellarMtMoon1F(u16);
+static void TilesetAnim_InterstellarMtMoonB1F(u16);
+static void TilesetAnim_InterstellarMtMoonB2F(u16);
 static void TilesetAnim_EverGrande(u16);
 static void TilesetAnim_Pacifidlog(u16);
 static void TilesetAnim_Sootopolis(u16);
@@ -161,6 +164,44 @@ const u16 *const gTilesetAnims_General_LandWaterEdge[] = {
     gTilesetAnims_General_LandWaterEdge_Frame1,
     gTilesetAnims_General_LandWaterEdge_Frame2,
     gTilesetAnims_General_LandWaterEdge_Frame3
+};
+
+// Interstellar: moonlight on water, moonstone, crystals and stars in Mt. Moon. moonpaint.py
+// puts every glowing tile at the start of the sheet, right after the blank one.
+const u16 gTilesetAnims_InterstellarMtMoon1F_Glow_Frame0[] = INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_1f/anim/glow/0.png", ".4bpp");
+const u16 gTilesetAnims_InterstellarMtMoon1F_Glow_Frame1[] = INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_1f/anim/glow/1.png", ".4bpp");
+const u16 gTilesetAnims_InterstellarMtMoon1F_Glow_Frame2[] = INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_1f/anim/glow/2.png", ".4bpp");
+const u16 gTilesetAnims_InterstellarMtMoon1F_Glow_Frame3[] = INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_1f/anim/glow/3.png", ".4bpp");
+
+const u16 *const gTilesetAnims_InterstellarMtMoon1F_Glow[] = {
+    gTilesetAnims_InterstellarMtMoon1F_Glow_Frame0,
+    gTilesetAnims_InterstellarMtMoon1F_Glow_Frame1,
+    gTilesetAnims_InterstellarMtMoon1F_Glow_Frame2,
+    gTilesetAnims_InterstellarMtMoon1F_Glow_Frame3
+};
+
+const u16 gTilesetAnims_InterstellarMtMoonB1F_Glow_Frame0[] = INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_b1f/anim/glow/0.png", ".4bpp");
+const u16 gTilesetAnims_InterstellarMtMoonB1F_Glow_Frame1[] = INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_b1f/anim/glow/1.png", ".4bpp");
+const u16 gTilesetAnims_InterstellarMtMoonB1F_Glow_Frame2[] = INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_b1f/anim/glow/2.png", ".4bpp");
+const u16 gTilesetAnims_InterstellarMtMoonB1F_Glow_Frame3[] = INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_b1f/anim/glow/3.png", ".4bpp");
+
+const u16 *const gTilesetAnims_InterstellarMtMoonB1F_Glow[] = {
+    gTilesetAnims_InterstellarMtMoonB1F_Glow_Frame0,
+    gTilesetAnims_InterstellarMtMoonB1F_Glow_Frame1,
+    gTilesetAnims_InterstellarMtMoonB1F_Glow_Frame2,
+    gTilesetAnims_InterstellarMtMoonB1F_Glow_Frame3
+};
+
+const u16 gTilesetAnims_InterstellarMtMoonB2F_Glow_Frame0[] = INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_b2f/anim/glow/0.png", ".4bpp");
+const u16 gTilesetAnims_InterstellarMtMoonB2F_Glow_Frame1[] = INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_b2f/anim/glow/1.png", ".4bpp");
+const u16 gTilesetAnims_InterstellarMtMoonB2F_Glow_Frame2[] = INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_b2f/anim/glow/2.png", ".4bpp");
+const u16 gTilesetAnims_InterstellarMtMoonB2F_Glow_Frame3[] = INCGFX_U16("data/tilesets/secondary/interstellar_mt_moon_b2f/anim/glow/3.png", ".4bpp");
+
+const u16 *const gTilesetAnims_InterstellarMtMoonB2F_Glow[] = {
+    gTilesetAnims_InterstellarMtMoonB2F_Glow_Frame0,
+    gTilesetAnims_InterstellarMtMoonB2F_Glow_Frame1,
+    gTilesetAnims_InterstellarMtMoonB2F_Glow_Frame2,
+    gTilesetAnims_InterstellarMtMoonB2F_Glow_Frame3
 };
 
 // Interstellar: the river down Jagged Pass. One sheet per step; the tiles sit
@@ -779,6 +820,27 @@ void InitTilesetAnim_InterstellarJaggedPass(void)
     sSecondaryTilesetAnimCallback = TilesetAnim_InterstellarJaggedPass;
 }
 
+void InitTilesetAnim_InterstellarMtMoon1F(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = sPrimaryTilesetAnimCounterMax;
+    sSecondaryTilesetAnimCallback = TilesetAnim_InterstellarMtMoon1F;
+}
+
+void InitTilesetAnim_InterstellarMtMoonB1F(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = sPrimaryTilesetAnimCounterMax;
+    sSecondaryTilesetAnimCallback = TilesetAnim_InterstellarMtMoonB1F;
+}
+
+void InitTilesetAnim_InterstellarMtMoonB2F(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = sPrimaryTilesetAnimCounterMax;
+    sSecondaryTilesetAnimCallback = TilesetAnim_InterstellarMtMoonB2F;
+}
+
 void InitTilesetAnim_InterstellarMtChimney(void)
 {
     sSecondaryTilesetAnimCounter = 0;
@@ -974,6 +1036,33 @@ static void TilesetAnim_InterstellarJaggedPass(u16 timer)
     {
         u16 i = (timer / 8) % ARRAY_COUNT(gTilesetAnims_InterstellarJaggedPass_River);
         AppendTilesetAnimToBuffer(gTilesetAnims_InterstellarJaggedPass_River[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + INTERSTELLAR_RIVER_TILE)), sizeof(gTilesetAnims_InterstellarJaggedPass_River_Frame0));
+    }
+}
+
+static void TilesetAnim_InterstellarMtMoon1F(u16 timer)
+{
+    if (timer % 16 == 5)
+    {
+        u16 i = (timer / 16) % ARRAY_COUNT(gTilesetAnims_InterstellarMtMoon1F_Glow);
+        AppendTilesetAnimToBuffer(gTilesetAnims_InterstellarMtMoon1F_Glow[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 1)), sizeof(gTilesetAnims_InterstellarMtMoon1F_Glow_Frame0));
+    }
+}
+
+static void TilesetAnim_InterstellarMtMoonB1F(u16 timer)
+{
+    if (timer % 16 == 5)
+    {
+        u16 i = (timer / 16) % ARRAY_COUNT(gTilesetAnims_InterstellarMtMoonB1F_Glow);
+        AppendTilesetAnimToBuffer(gTilesetAnims_InterstellarMtMoonB1F_Glow[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 1)), sizeof(gTilesetAnims_InterstellarMtMoonB1F_Glow_Frame0));
+    }
+}
+
+static void TilesetAnim_InterstellarMtMoonB2F(u16 timer)
+{
+    if (timer % 16 == 5)
+    {
+        u16 i = (timer / 16) % ARRAY_COUNT(gTilesetAnims_InterstellarMtMoonB2F_Glow);
+        AppendTilesetAnimToBuffer(gTilesetAnims_InterstellarMtMoonB2F_Glow[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 1)), sizeof(gTilesetAnims_InterstellarMtMoonB2F_Glow_Frame0));
     }
 }
 
