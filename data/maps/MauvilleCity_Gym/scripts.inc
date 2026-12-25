@@ -10,7 +10,6 @@ MauvilleCity_Gym_MapScripts::
 @ DYNAMO BADGE is won at the generator in NEW MAUVILLE. The electric barriers
 @ are gone from the layout for good.
 MauvilleCity_Gym_OnTransition:
-	setvar VAR_TEMP_B, 1
 	setvar VAR_TEMP_A, 0
 	call_if_eq VAR_INTERSTELLAR_STATE, 9, Interstellar_MauvilleGym_EventScript_DarkIfUnseen
 	call Interstellar_Mauville_EventScript_IndoorPower
@@ -60,18 +59,8 @@ MauvilleCity_Gym_OnLoad:
 	end
 
 MauvilleCity_Gym_OnFrame:
-	map_script_2 VAR_TEMP_B, 0, Interstellar_MauvilleGym_EventScript_Reload
 	map_script_2 VAR_INTERSTELLAR_MAUVILLE_SCENE, 13, Interstellar_MauvilleGym_EventScript_BackUp
 	.2byte 0
-
-@ See Interstellar_Mauville_EventScript_ReloadCity.
-Interstellar_MauvilleGym_EventScript_Reload::
-	lockall
-	getplayerxy VAR_0x8004, VAR_0x8005
-	warpsilent MAP_MAUVILLE_CITY_GYM, VAR_0x8004, VAR_0x8005
-	waitstate
-	releaseall
-	end
 
 @ WATTSON's platform is the service lift.
 Interstellar_MauvilleGym_EventScript_LiftPlate::

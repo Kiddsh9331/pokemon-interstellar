@@ -23,7 +23,6 @@ NewMauville_Inside_EventScript_TryRemoveVoltorb::
 	return
 
 NewMauville_Inside_OnTransition:
-	setvar VAR_TEMP_B, 1
 	setvar VAR_TEMP_5, 1
 	call Interstellar_Mauville_EventScript_SyncPower
 	@ The door upstairs never shuts on someone who is already down here.
@@ -32,6 +31,8 @@ NewMauville_Inside_OnTransition:
 	call_if_unset FLAG_DEFEATED_VOLTORB_2_NEW_MAUVILLE, NewMauville_Inside_EventScript_ShowVoltorb2
 	call_if_unset FLAG_DEFEATED_VOLTORB_3_NEW_MAUVILLE, NewMauville_Inside_EventScript_ShowVoltorb3
 	goto_if_ge VAR_INTERSTELLAR_STATE, 12, Interstellar_NewMauville_EventScript_NightShiftOnly
+	@ In older saves it was switched off before the badge.
+	clearflag FLAG_INTERSTELLAR_NM_GENERATOR_OFF
 	setweather WEATHER_SHADE
 	clearflag FLAG_INTERSTELLAR_HIDE_NEWMAUVILLE_WATTSON
 	clearflag FLAG_INTERSTELLAR_HIDE_ASH_NM
@@ -116,26 +117,8 @@ Interstellar_NewMauville_EventScript_ShutGreenDoor::
 	return
 
 NewMauville_Inside_OnFrame:
-	map_script_2 VAR_TEMP_B, 0, Interstellar_NewMauville_EventScript_Reload
 	map_script_2 VAR_INTERSTELLAR_MAUVILLE_SCENE, 11, Interstellar_NewMauville_EventScript_ArriveWithWattson
 	.2byte 0
-
-@ See Interstellar_Mauville_EventScript_ReloadCity. Someone who saved behind
-@ the green door finds it open.
-Interstellar_NewMauville_EventScript_Reload::
-	lockall
-	getplayerxy VAR_0x8004, VAR_0x8005
-	call_if_ge VAR_0x8004, 22, Interstellar_NewMauville_EventScript_ReloadEastSide
-	warpsilent MAP_NEW_MAUVILLE_INSIDE, VAR_0x8004, VAR_0x8005
-	waitstate
-	releaseall
-	end
-
-Interstellar_NewMauville_EventScript_ReloadEastSide::
-	goto_if_gt VAR_0x8005, 8, Common_EventScript_NopReturn
-	setflag FLAG_INTERSTELLAR_NM_ASH_MET
-	setflag FLAG_INTERSTELLAR_NM_GREEN_DOOR_OPEN
-	return
 
 @ ---------------------------------------------------------------------------
 @ The lift

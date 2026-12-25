@@ -9,7 +9,6 @@ MauvilleCity_OnTransition:
 	clearflag FLAG_FORCE_MIRAGE_TOWER_VISIBLE
 	clearflag FLAG_HIDE_SLATEPORT_MUSEUM_POPULATION
 	setflag FLAG_SYS_TV_START
-	setvar VAR_TEMP_B, 1
 	setflag FLAG_HIDE_MAUVILLE_CITY_WATTSON
 	call Interstellar_Mauville_EventScript_SyncPower
 	call_if_unset FLAG_INTERSTELLAR_MAUVILLE_BLACKOUT_SEEN, Interstellar_Mauville_EventScript_ArmPowerFails
@@ -22,7 +21,6 @@ MauvilleCity_OnLoad:
 	end
 
 MauvilleCity_OnFrame:
-	map_script_2 VAR_TEMP_B, 0, Interstellar_Mauville_EventScript_ReloadCity
 	map_script_2 VAR_TEMP_C, 1, Interstellar_Mauville_EventScript_PowerReturns
 	.2byte 0
 
@@ -46,6 +44,9 @@ Interstellar_Mauville_EventScript_SyncPower::
 
 Interstellar_Mauville_EventScript_ArmPowerFails::
 	goto_if_ne VAR_INTERSTELLAR_STATE, 9, Common_EventScript_NopReturn
+	@ An older save may stand in the main street already, past the scene.
+	getplayerxy VAR_0x8004, VAR_0x8005
+	goto_if_le VAR_0x8005, 11, Interstellar_MauvilleGym_EventScript_DarkIfUnseen
 	setvar VAR_TEMP_A, 2
 	setvar VAR_TEMP_E, 1
 	@ Nobody the scenes move may wander: lockall can freeze a walker between
@@ -72,22 +73,6 @@ Interstellar_Mauville_EventScript_IndoorPower::
 	goto_if_unset FLAG_INTERSTELLAR_MAUVILLE_DARK, Common_EventScript_NopReturn
 	setweather WEATHER_SHADE
 	return
-
-@ A save made in this map before v0.99s still carries the old objects. Load
-@ the map once more. Its own blackout scene is skipped if the player already
-@ stands past it.
-Interstellar_Mauville_EventScript_ReloadCity::
-	lockall
-	getplayerxy VAR_0x8004, VAR_0x8005
-	goto_if_ne VAR_INTERSTELLAR_STATE, 9, Interstellar_Mauville_EventScript_ReloadCityNow
-	goto_if_gt VAR_0x8005, 11, Interstellar_Mauville_EventScript_ReloadCityNow
-	setflag FLAG_INTERSTELLAR_MAUVILLE_BLACKOUT_SEEN
-	setflag FLAG_INTERSTELLAR_MAUVILLE_DARK
-Interstellar_Mauville_EventScript_ReloadCityNow::
-	warpsilent MAP_MAUVILLE_CITY, VAR_0x8004, VAR_0x8005
-	waitstate
-	releaseall
-	end
 
 Interstellar_Mauville_EventScript_LightsDip::
 	lockall
