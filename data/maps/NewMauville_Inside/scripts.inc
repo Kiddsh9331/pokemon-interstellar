@@ -1002,7 +1002,7 @@ Interstellar_NewMauville_Text_RideUp:
 
 Interstellar_NewMauville_Text_AshNewHere:
 	.string "???: …ASH. From PALLET.\p"
-	.string "A boy, small and a little flat,\n"
+	.string "A boy, small, and gray all over,\n"
 	.string "like a picture from an old book.\p"
 	.string "You tell him your name. He nods.$"
 
