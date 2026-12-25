@@ -247,16 +247,7 @@
     },
     {
       "type": "trigger",
-      "x": 12,
-      "y": 2,
-      "elevation": 3,
-      "var": "VAR_TEMP_6",
-      "var_value": "1",
-      "script": "Interstellar_NewMauville_EventScript_MeetAsh"
-    },
-    {
-      "type": "trigger",
-      "x": 12,
+      "x": 14,
       "y": 3,
       "elevation": 3,
       "var": "VAR_TEMP_6",
