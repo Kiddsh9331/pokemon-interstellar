@@ -645,3 +645,4 @@ gSpecials::
 	def_special Interstellar_GetTalkedMonSpecies
 	def_special Interstellar_IsMonKeptAway
 	def_special Interstellar_StartAggressiveMonBattle
+	def_special Interstellar_PullIntoRift, waitstate=1

@@ -696,11 +696,39 @@
 #define TRAINER_INTERSTELLAR_SUMMIT_AQUA_F             678
 #define TRAINER_INTERSTELLAR_SUMMIT_ROCKET             679
 
+// v0.99s. GRASS/FIRE/WATER is the player's own starter type (VAR_STARTER_MON 0/1/2).
+#define TRAINER_INTERSTELLAR_MAY_VIRIDIAN_GRASS                 680
+#define TRAINER_INTERSTELLAR_MAY_VIRIDIAN_FIRE                  681
+#define TRAINER_INTERSTELLAR_MAY_VIRIDIAN_WATER                 682
+#define TRAINER_INTERSTELLAR_MAY_ROUTE3_GRASS                   683
+#define TRAINER_INTERSTELLAR_MAY_ROUTE3_FIRE                    684
+#define TRAINER_INTERSTELLAR_MAY_ROUTE3_WATER                   685
+#define TRAINER_INTERSTELLAR_PEWTER_GYM_2                       686
+#define TRAINER_INTERSTELLAR_CERULEAN_GYM_2                     687
+#define TRAINER_INTERSTELLAR_MOON_A                             688
+#define TRAINER_INTERSTELLAR_MOON_B                             689
+#define TRAINER_INTERSTELLAR_MOON_C                             690
+#define TRAINER_INTERSTELLAR_MOON_D                             691
+#define TRAINER_INTERSTELLAR_ASH_ROUTE110                       692
+#define TRAINER_INTERSTELLAR_ASH_ROUTE112                       693
+#define TRAINER_INTERSTELLAR_NM_TAG_A                           694
+#define TRAINER_INTERSTELLAR_NM_TAG_B                           695
+#define TRAINER_INTERSTELLAR_MAUVILLE_A                         696
+#define TRAINER_INTERSTELLAR_MAUVILLE_B                         697
+#define TRAINER_INTERSTELLAR_MAUVILLE_C                         698
+#define TRAINER_INTERSTELLAR_MAUVILLE_D                         699
+#define TRAINER_INTERSTELLAR_ROAD_A                             700
+#define TRAINER_INTERSTELLAR_ROAD_B                             701
+#define TRAINER_INTERSTELLAR_ROAD_C                             702
+#define TRAINER_INTERSTELLAR_ROAD_D                             703
+#define TRAINER_INTERSTELLAR_ROAD_E                             704
+#define TRAINER_INTERSTELLAR_ROAD_F                             705
+
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is
 //       only space for 25 additional trainers before trainer flag space overflows.
 //       MAX_TRAINERS_COUNT_FRLG can be increased but will take up additional saveblock space
 
-#define TRAINERS_COUNT_FRLG                      680
+#define TRAINERS_COUNT_FRLG                      706
 #define MAX_TRAINERS_COUNT_FRLG                  768
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_FRLG_H

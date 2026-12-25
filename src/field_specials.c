@@ -5873,3 +5873,19 @@ void Interstellar_StartAggressiveMonBattle(void)
     CreateScriptedWildMon(gSpecialVar_0x8004, GetAggressiveMonLevel(), ITEM_NONE);
     BattleSetup_StartAggressiveMonBattle();
 }
+
+// --- Pokémon Interstellar ---
+// Pulls the object with local id gSpecialVar_0x8004 into the rift object with local id
+// gSpecialVar_0x8005. The script goes on when it is gone; it still has to removeobject it.
+static void Task_InterstellarPullIntoRift(u8 taskId)
+{
+    if (++gTasks[taskId].data[0] < 30)
+        return;
+    DestroyTask(taskId);
+    ScriptContext_Enable();
+}
+
+void Interstellar_PullIntoRift(void)
+{
+    CreateTask(Task_InterstellarPullIntoRift, 8);
+}
