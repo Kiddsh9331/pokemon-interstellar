@@ -300,7 +300,12 @@ MauvilleCity_Gym_EventScript_Ben::
 
 MauvilleCity_Gym_EventScript_Shawn::
 	trainerbattle_single TRAINER_INTERSTELLAR_GYM_SHAWN, MauvilleCity_Gym_Text_ShawnIntro, MauvilleCity_Gym_Text_ShawnDefeat
+	goto_if_ge VAR_INTERSTELLAR_STATE, 12, MauvilleCity_Gym_EventScript_ShawnLightsOn
 	msgbox MauvilleCity_Gym_Text_ShawnPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+MauvilleCity_Gym_EventScript_ShawnLightsOn::
+	msgbox MauvilleCity_Gym_Text_ShawnLightsOn, MSGBOX_AUTOCLOSE
 	end
 
 MauvilleCity_Gym_EventScript_Kirk::
@@ -391,6 +396,12 @@ MauvilleCity_Gym_Text_ShawnPostBattle:
 	.string "minutes.\p"
 	.string "He laughs louder when he's worried.\n"
 	.string "You'll hear.$"
+
+MauvilleCity_Gym_Text_ShawnLightsOn:
+	.string "The lift's right behind me. Nobody has\n"
+	.string "touched the lever since you came up.\p"
+	.string "The old man still laughs. Just not\n"
+	.string "as loud. That's how I know.$"
 
 MauvilleCity_Gym_Text_KirkIntro:
 	.string "No more cranking! My arms want a\n"
