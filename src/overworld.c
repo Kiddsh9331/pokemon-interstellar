@@ -1952,6 +1952,23 @@ static void UpdateInterstellarRiftPulse(void)
     ApplyInterstellarRiftFlare(palNum);
 }
 
+// ASH and his PIKACHU never had colors, so no evening light puts any on them: they get
+// darker with the hour, and stay gray. During a fade too, or they would blush for a moment.
+static void UpdateInterstellarGrayPeople(void)
+{
+    u32 i, palNum = IndexOfSpritePaletteTag(OBJ_EVENT_PAL_TAG_INTERSTELLAR_ASH);
+    u16 *pal;
+
+    if (palNum == 0xFF)
+        return;
+    pal = &gPlttBufferFaded[OBJ_PLTT_ID(palNum)];
+    for (i = 1; i <= 4; i++) // white, light, dark, black
+    {
+        u32 gray = (GET_R(pal[i]) * 77 + GET_G(pal[i]) * 150 + GET_B(pal[i]) * 29) >> 8;
+        pal[i] = RGB(gray, gray, gray);
+    }
+}
+
 static void OverworldBasic(void)
 {
     ScriptContext_RunScript();
@@ -1962,6 +1979,7 @@ static void OverworldBasic(void)
     BuildOamBuffer();
     UpdatePaletteFade();
     UpdateInterstellarRiftPulse();
+    UpdateInterstellarGrayPeople();
     Interstellar_UpdateStormLightning();
     UpdateTilesetAnimations();
     DoScheduledBgTilemapCopiesToVram();

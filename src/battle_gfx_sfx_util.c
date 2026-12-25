@@ -838,15 +838,11 @@ static const u16 sInterstellarAshPikachuPal[] = INCGFX_U16("graphics/pokemon/pik
 
 bool32 Interstellar_IsAshPikachu(enum BattlerId battler, enum Species species)
 {
-#ifdef TRAINER_INTERSTELLAR_ASH_ROUTE112
     return species == SPECIES_PIKACHU
         && (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
         && TRAINER_BATTLE_PARAM.opponentA == TRAINER_INTERSTELLAR_ASH_ROUTE112
         && !IsOnPlayerSide(battler)
         && !gBattleMons[battler].volatiles.transformed;
-#else
-    return FALSE;
-#endif
 }
 
 // Replaces the picture and hands back the palette that goes with it.

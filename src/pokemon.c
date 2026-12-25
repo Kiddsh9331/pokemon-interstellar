@@ -5681,7 +5681,11 @@ static void Task_PokemonSummaryAnimateAfterDelay(u8 taskId)
 
 void BattleAnimateFrontSprite(struct Sprite *sprite, enum Species species, bool8 noCry, u8 panMode)
 {
-    if (gHitMarker & HITMARKER_NO_ANIMATIONS && !(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK)))
+    // ASH's PIKACHU moves the way it did in Generation 2, picture by picture (the caller
+    // starts that). The usual yellow flash would be the only color on it.
+    if (Interstellar_IsAshPikachu(sprite->data[0], species)) // data[0] = sBattler
+        DoMonFrontSpriteAnimation(sprite, species, noCry, panMode | SKIP_FRONT_ANIM);
+    else if (gHitMarker & HITMARKER_NO_ANIMATIONS && !(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK)))
         DoMonFrontSpriteAnimation(sprite, species, noCry, panMode | SKIP_FRONT_ANIM);
     else
         DoMonFrontSpriteAnimation(sprite, species, noCry, panMode);
@@ -5716,13 +5720,6 @@ void DoMonFrontSpriteAnimation(struct Sprite *sprite, enum Species species, bool
             PlayCry_Normal(species, pan);
             if (HasTwoFramesAnimation(species))
                 StartSpriteAnim(sprite, 1);
-        }
-        // ASH's PIKACHU moves the way it did in Generation 2, picture by picture. The usual
-        // yellow flash would be the only color on it.
-        if (gMain.inBattle && sprite == &gSprites[gBattlerSpriteIds[B_BATTLER_1]] && Interstellar_IsAshPikachu(B_BATTLER_1, species))
-        {
-            sprite->callback = SpriteCallbackDummy;
-            return;
         }
         if (gSpeciesInfo[species].frontAnimDelay != 0)
         {

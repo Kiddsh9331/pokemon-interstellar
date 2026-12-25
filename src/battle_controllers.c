@@ -3070,6 +3070,14 @@ static void LaunchKOAnimation(enum BattlerId battlerId, u16 animId, bool32 isFro
     enum Species species = GetBattlerVisualSpecies(battlerId);
     u32 spriteId = gBattlerSpriteIds[battlerId];
 
+    // No yellow flash on ASH's PIKACHU: only its two pictures move, and nothing has to be waited for.
+    if (isFront && Interstellar_IsAshPikachu(battlerId, species))
+    {
+        StartSpriteAnim(&gSprites[spriteId], 1);
+        PlayCry_Normal(species, CRY_PRIORITY_NORMAL);
+        return;
+    }
+
     gBattleStruct->battlerKOAnimsRunning++;
 
     if (isFront)
