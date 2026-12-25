@@ -4748,7 +4748,6 @@ Level: 9
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Scratch
 - Growl
-- Ember
 
 === TRAINER_INTERSTELLAR_MAY_VIRIDIAN_FIRE ===
 Name: MAY
@@ -4777,7 +4776,6 @@ Level: 9
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Tackle
 - Growl
-- Water Gun
 
 === TRAINER_INTERSTELLAR_MAY_VIRIDIAN_WATER ===
 Name: MAY
@@ -4806,7 +4804,6 @@ Level: 9
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Pound
 - Leer
-- Absorb
 
 === TRAINER_INTERSTELLAR_MAY_ROUTE3_GRASS ===
 Name: MAY
@@ -7442,20 +7439,22 @@ Larvitar
 Level: 12
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 - Bite
-- Rock Throw
+- Rock Tomb
 
 Aron
 Level: 13
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
-- Headbutt
-- Rock Tomb
+- Tackle
+- Harden
+- Metal Claw
 
 Cranidos
 Level: 14
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Tackle
-- Headbutt
-- Rock Tomb
+- Rock Smash
+- Leer
+- Focus Energy
 
 === TRAINER_LEADER_MISTY ===
 Name: MISTY
