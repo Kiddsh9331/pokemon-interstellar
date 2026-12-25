@@ -16,13 +16,13 @@ runs on one screen; your party, bag and battle info show on the other. Pokémon 
 **A kit fits exactly one ROM.** With any other version the app falls back to reading the game by itself:
 party, bag and money still show, but the extras below do not.
 
-## Making the ROM for demo v0.99s
+## Making the ROM for demo v0.99t
 
 ROMs are not distributed here. You can build one on Linux or WSL, and you need no base ROM:
 
 ```bash
 sudo apt install build-essential binutils-arm-none-eabi gcc-arm-none-eabi libnewlib-arm-none-eabi libpng-dev python3
-git clone --depth 1 --branch v0.99s https://github.com/Kiddsh9331/pokemon-interstellar.git
+git clone --depth 1 --branch v0.99t https://github.com/Kiddsh9331/pokemon-interstellar.git
 cd pokemon-interstellar
 make firered RELEASE=1 -j$(nproc)
 sha1sum pokefirered-release.gba
@@ -31,7 +31,7 @@ sha1sum pokefirered-release.gba
 `RELEASE=1` matters: the kit does not fit the development build. The last line must show:
 
 ```
-22a12ac7bf7696864e993749abbec63ceed6cc51
+0c2101ee3218dea8a8807cef80aa358333d77cbd
 ```
 
 If it shows something else, your compiler is a different version (the kit was made with `arm-none-eabi-gcc` 14.2.1).
