@@ -216,7 +216,9 @@ Interstellar_NewMauville_EventScript_MeetAsh::
 	special SpawnCameraObject
 	applymovement LOCALID_CAMERA, Interstellar_NewMauville_Movement_CameraToDoor
 	applymovement LOCALID_NEW_MAUVILLE_ASH, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
+	@ The camera, not ASH: moved again while it is still on its way it would
+	@ ignore the way back, and the player would walk off the screen.
+	waitmovement LOCALID_CAMERA
 	msgbox Interstellar_NewMauville_Text_AshNoHandle, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_CAMERA, Interstellar_NewMauville_Movement_CameraFromDoor
@@ -230,6 +232,7 @@ Interstellar_NewMauville_EventScript_MeetAsh::
 	setobjectmovementtype LOCALID_NEW_MAUVILLE_PIKACHU, MOVEMENT_TYPE_FACE_DOWN
 	msgbox Interstellar_NewMauville_Text_AshItsPikachu, MSGBOX_DEFAULT
 	closemessage
+	waitmovement LOCALID_NEW_MAUVILLE_PIKACHU
 	applymovement LOCALID_NEW_MAUVILLE_ASH, Common_Movement_WalkInPlaceFasterRight
 	waitmovement 0
 	setvar VAR_TEMP_8, 1
@@ -544,7 +547,7 @@ Interstellar_NewMauville_EventScript_TagWon::
 	applymovement 9, Interstellar_NewMauville_Movement_WattsonComesOver
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
 	applymovement LOCALID_NEW_MAUVILLE_ASH, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
+	waitmovement 9
 	setobjectxyperm 9, 31, 5
 	msgbox Interstellar_NewMauville_Text_WattsonSheRunsWild, MSGBOX_DEFAULT
 	closemessage
@@ -768,7 +771,7 @@ Interstellar_NewMauville_EventScript_AshQuietMoment::
 	applymovement LOCALID_NEW_MAUVILLE_ASH, Interstellar_NewMauville_Movement_AshLeaves
 	applymovement LOCALID_NEW_MAUVILLE_PIKACHU, Interstellar_NewMauville_Movement_PikachuFollowsAsh
 	applymovement LOCALID_PLAYER, Interstellar_NewMauville_Movement_PlayerWatchesAshGo
-	waitmovement 0
+	waitmovement LOCALID_NEW_MAUVILLE_PIKACHU
 	removeobject LOCALID_NEW_MAUVILLE_ASH
 	removeobject LOCALID_NEW_MAUVILLE_PIKACHU
 	setflag FLAG_INTERSTELLAR_HIDE_ASH_NM
