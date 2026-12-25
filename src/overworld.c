@@ -31,6 +31,7 @@
 #include "heal_location.h"
 #include "io_reg.h"
 #include "item.h"
+#include "interstellar_continue.h"
 #include "interstellar_mauville.h"
 #include "item_icon.h"
 #include "line_break.h"
@@ -2225,7 +2226,7 @@ static void FieldCB_FadeTryShowMapPopup(void)
 void CB2_ContinueSavedGame(void)
 {
     u8 trainerHillMapId;
-    s32 redrawnRoomDoor;
+    bool32 isOlderMap;
 
     FieldClearVBlankHBlankCallbacks();
     StopMapMusic();
@@ -2235,7 +2236,7 @@ void CB2_ContinueSavedGame(void)
 
     LoadSaveblockMapHeader();
     ClearDiveAndHoleWarps();
-    redrawnRoomDoor = Interstellar_GetDoorForSaveInRedrawnRoom();
+    isOlderMap = Interstellar_IsSaveOfOlderMap();
     trainerHillMapId = GetCurrentTrainerHillMapId();
     if (gMapHeader.mapLayoutId == LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR)
         LoadBattlePyramidFloorObjectEventScripts();
@@ -2251,6 +2252,8 @@ void CB2_ContinueSavedGame(void)
         InitBattlePyramidMap(TRUE);
     else if (trainerHillMapId != 0)
         InitTrainerHillMap();
+    else if (isOlderMap)
+        InitMap();
     else
         InitMapFromSavedGame();
 
@@ -2267,11 +2270,15 @@ void CB2_ContinueSavedGame(void)
         TryPutTodaysRivalTrainerOnAir();
         SetMainCallback2(CB2_LoadMap);
     }
-    else if (redrawnRoomDoor != WARP_ID_NONE)
+    else if (isOlderMap)
     {
-        // Interstellar: saved in a room that looks different now, so come in by its door
-        SetWarpDestinationToMapWarp(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum, redrawnRoomDoor);
+        // Interstellar: saved on an older version of this map, so walk in afresh
+        struct Coords16 spot = Interstellar_GetSpotForOlderSave();
+
+        SetWarpDestinationToMapWarp(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum, WARP_ID_NONE);
         WarpIntoMap();
+        gSaveBlock1Ptr->pos = spot;
+        ResetInitialPlayerAvatarState();
         TryPutTodaysRivalTrainerOnAir();
         SetMainCallback2(CB2_LoadMap);
     }

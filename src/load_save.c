@@ -3,6 +3,7 @@
 #include "berry_powder.h"
 #include "fake_rtc.h"
 #include "follower_npc.h"
+#include "interstellar_continue.h"
 #include "item.h"
 #include "load_save.h"
 #include "main.h"
@@ -243,6 +244,7 @@ void LoadObjectEvents(void)
 
 void CopyPartyAndObjectsToSave(void)
 {
+    Interstellar_StampSave();
     SavePlayerParty();
     SaveObjectEvents();
 }

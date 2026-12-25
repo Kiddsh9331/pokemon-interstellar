@@ -600,44 +600,6 @@ static void ClearSavedMapView(void)
     CpuFill16(0, gSaveBlock1Ptr->mapView, sizeof(gSaveBlock1Ptr->mapView));
 }
 
-// Interstellar: rooms that were redrawn with other tilesets after players
-// could already have a save in them, and the door to put such a player at. The
-// save holds the tiles round the player; drawn with the new tilesets they are
-// rubble. Only list a room whose tiles never change during play: there any
-// difference between the save and the layout means the save is of the old room.
-static const struct {
-    u16 layoutId;
-    s8 warpId;
-} sRedrawnRooms[] =
-{
-    {LAYOUT_PEWTER_CITY_GYM, 1},
-    {LAYOUT_CERULEAN_CITY_GYM, 1},
-};
-
-s32 Interstellar_GetDoorForSaveInRedrawnRoom(void)
-{
-    const struct MapLayout *layout = gMapHeader.mapLayout;
-
-    for (u32 i = 0; i < ARRAY_COUNT(sRedrawnRooms); i++)
-    {
-        if (sRedrawnRooms[i].layoutId != gMapHeader.mapLayoutId || SavedMapViewIsEmpty())
-            continue;
-        for (s32 y = 0; y < MAP_OFFSET_H; y++)
-        {
-            for (s32 x = 0; x < MAP_OFFSET_W; x++)
-            {
-                s32 mapX = gSaveBlock1Ptr->pos.x + x - MAP_OFFSET;
-                s32 mapY = gSaveBlock1Ptr->pos.y + y - MAP_OFFSET;
-
-                if (mapX >= 0 && mapX < layout->width && mapY >= 0 && mapY < layout->height
-                 && gSaveBlock1Ptr->mapView[y * MAP_OFFSET_W + x] != layout->map[mapY * layout->width + mapX])
-                    return sRedrawnRooms[i].warpId;
-            }
-        }
-    }
-    return WARP_ID_NONE;
-}
-
 static void LoadSavedMapView(void)
 {
     u8 yMode;
