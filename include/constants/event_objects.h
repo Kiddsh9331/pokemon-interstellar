@@ -427,6 +427,7 @@ enum
     OBJ_EVENT_GFX_INTERSTELLAR_MEWTWO,
     OBJ_EVENT_GFX_INTERSTELLAR_ASH,
     OBJ_EVENT_GFX_INTERSTELLAR_RIFT_GATE_GRAY, // the KANTO view without its colors: ASH's own world
+    OBJ_EVENT_GFX_INTERSTELLAR_PIKACHU, // the one that follows ASH: no colors either, and on his palette
     NUM_OBJ_EVENT_GFX,
 };
 

@@ -44,5 +44,7 @@ void FreeMonSpritesGfx(void);
 bool32 ShouldPlayNormalMonCry(struct Pokemon *mon);
 bool32 Interstellar_IsRiftTouchedWild(enum BattlerId battler);
 bool32 Interstellar_IsAnchor(enum Species species);
+bool32 Interstellar_IsAshPikachu(enum BattlerId battler, enum Species species);
+const u16 *Interstellar_LoadAshPikachu(void *gfx);
 
 #endif // GUARD_BATTLE_GFX_SFX_UTIL_H

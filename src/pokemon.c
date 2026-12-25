@@ -5,6 +5,7 @@
 #include "battle_ai_util.h"
 #include "battle_anim.h"
 #include "battle_controllers.h"
+#include "battle_gfx_sfx_util.h"
 #include "battle_message.h"
 #include "battle_pike.h"
 #include "battle_pyramid.h"
@@ -5715,6 +5716,13 @@ void DoMonFrontSpriteAnimation(struct Sprite *sprite, enum Species species, bool
             PlayCry_Normal(species, pan);
             if (HasTwoFramesAnimation(species))
                 StartSpriteAnim(sprite, 1);
+        }
+        // ASH's PIKACHU moves the way it did in Generation 2, picture by picture. The usual
+        // yellow flash would be the only color on it.
+        if (gMain.inBattle && sprite == &gSprites[gBattlerSpriteIds[B_BATTLER_1]] && Interstellar_IsAshPikachu(B_BATTLER_1, species))
+        {
+            sprite->callback = SpriteCallbackDummy;
+            return;
         }
         if (gSpeciesInfo[species].frontAnimDelay != 0)
         {

@@ -15,6 +15,8 @@
 #include "util.h"
 #include "pokemon.h"
 #include "constants/moves.h"
+#include "constants/opponents.h"
+#include "battle_setup.h"
 #include "task.h"
 #include "sprite.h"
 #include "sound.h"
@@ -829,6 +831,31 @@ static void ApplyInterstellarRiftCorruption(u32 paletteOffset, enum Species spec
     }
 }
 
+// The PIKACHU that follows ASH comes from the world he comes from: the Generation 2
+// picture, in black, white and gray. Only his, only on his side of the field.
+static const u32 sInterstellarAshPikachuPic[] = INCGFX_U32("graphics/pokemon/pikachu/interstellar_ash_front.png", ".4bpp.smol");
+static const u16 sInterstellarAshPikachuPal[] = INCGFX_U16("graphics/pokemon/pikachu/interstellar_ash_front.png", ".gbapal");
+
+bool32 Interstellar_IsAshPikachu(enum BattlerId battler, enum Species species)
+{
+#ifdef TRAINER_INTERSTELLAR_ASH_ROUTE112
+    return species == SPECIES_PIKACHU
+        && (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+        && TRAINER_BATTLE_PARAM.opponentA == TRAINER_INTERSTELLAR_ASH_ROUTE112
+        && !IsOnPlayerSide(battler)
+        && !gBattleMons[battler].volatiles.transformed;
+#else
+    return FALSE;
+#endif
+}
+
+// Replaces the picture and hands back the palette that goes with it.
+const u16 *Interstellar_LoadAshPikachu(void *gfx)
+{
+    DecompressDataWithHeaderWram(sInterstellarAshPikachuPic, gfx);
+    return sInterstellarAshPikachuPal;
+}
+
 // The whole look of a rift-touched wild Pokémon. The picture has just been
 // decompressed and its own palette has just been loaded. A shiny keeps its own
 // colours, or nobody would ever know they met one.
@@ -895,6 +922,9 @@ void BattleLoadMonSpriteGfx(struct Pokemon *mon, enum BattlerId battler)
         paletteData = GetMonFrontSpritePal(mon);
     else
         paletteData = GetMonSpritePalFromSpeciesAndPersonality(species, isShiny, personalityValue);
+
+    if (Interstellar_IsAshPikachu(battler, species))
+        paletteData = Interstellar_LoadAshPikachu(gMonSpritesGfxPtr->spritesGfx[position]);
 
     LoadPalette(paletteData, paletteOffset, PLTT_SIZE_4BPP);
     LoadPalette(paletteData, BG_PLTT_ID(8) + BG_PLTT_ID(battler), PLTT_SIZE_4BPP);
@@ -1203,6 +1233,8 @@ void HandleSpeciesGfxDataChange(enum BattlerId battlerAtk, enum BattlerId battle
     src = gMonSpritesGfxPtr->spritesGfx[position];
     paletteOffset = OBJ_PLTT_ID(battlerAtk);
     paletteData = GetMonSpritePalFromSpeciesAndPersonality(targetSpecies, isShiny, personalityValue);
+    if (!IsContest() && changeType != SPECIES_GFX_CHANGE_TRANSFORM && Interstellar_IsAshPikachu(battlerAtk, targetSpecies))
+        paletteData = Interstellar_LoadAshPikachu(gMonSpritesGfxPtr->spritesGfx[position]);
     LoadPalette(paletteData, paletteOffset, PLTT_SIZE_4BPP);
     if (!IsContest())
         TryApplyInterstellarRiftLook(battlerAtk, targetSpecies, personalityValue, isShiny, gMonSpritesGfxPtr->spritesGfx[position], paletteData);

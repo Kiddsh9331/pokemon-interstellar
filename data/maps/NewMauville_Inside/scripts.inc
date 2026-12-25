@@ -1022,6 +1022,8 @@ Interstellar_NewMauville_Text_AshItsPikachu:
 	.string "It lives down here, on whatever the\n"
 	.string "generator drops. It has been at his\l"
 	.string "heels since the stairs.\p"
+	.string "It is as gray as he is. You look\n"
+	.string "twice. It isn't dust.\p"
 	.string "ASH: I said no. It doesn't listen.\p"
 	.string "He nods after it. You go and look.\n"
 	.string "He'll watch the door.$"

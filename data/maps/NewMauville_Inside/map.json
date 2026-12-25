@@ -174,7 +174,7 @@
     },
     {
       "local_id": "LOCALID_NEW_MAUVILLE_PIKACHU",
-      "graphics_id": "OBJ_EVENT_GFX_SPECIES(PIKACHU)",
+      "graphics_id": "OBJ_EVENT_GFX_INTERSTELLAR_PIKACHU",
       "x": 16,
       "y": 4,
       "elevation": 3,
