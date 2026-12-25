@@ -67,8 +67,11 @@ Interstellar_Route110_EventScript_SyncScenes::
 	call_if_unset FLAG_INTERSTELLAR_R110_SHORE_DONE, Interstellar_Route110_EventScript_ReadyShore
 	@ The rest is about the grid failing, and that is over at badge three.
 	goto_if_gt VAR_INTERSTELLAR_STATE, 11, Interstellar_Route110_EventScript_SyncEnd
+	@ These two happen while the city is still lit, so not after the blackout.
+	goto_if_set FLAG_INTERSTELLAR_MAUVILLE_BLACKOUT_SEEN, Interstellar_Route110_EventScript_SyncAsh
 	call_if_unset FLAG_INTERSTELLAR_R110_CABLE_DONE, Interstellar_Route110_EventScript_ReadyCable
 	call_if_unset FLAG_INTERSTELLAR_R110_VOLTORB_DONE, Interstellar_Route110_EventScript_ReadyVoltorb
+Interstellar_Route110_EventScript_SyncAsh::
 	goto_if_set FLAG_INTERSTELLAR_ASH_NM_DONE, Interstellar_Route110_EventScript_SyncEnd
 	goto_if_set FLAG_INTERSTELLAR_ASH_ROUTE110_DONE, Interstellar_Route110_EventScript_SyncEnd
 	setvar VAR_TEMP_1, 1
@@ -294,7 +297,7 @@ Interstellar_Route110_Movement_AshRunsOff:
 	step_end
 
 Interstellar_Route110_Text_AshDown:
-	.string "???: ...Down is still down.\p"
+	.string "???: …Down is still down.\p"
 	.string "Good. That's one thing.$"
 
 Interstellar_Route110_Text_AshTuesday:
@@ -337,7 +340,7 @@ Interstellar_Route110_Text_AshEarlyToo:
 Interstellar_Route110_Text_AshOverslept:
 	.string "ASH: You overslept?\p"
 	.string "And it turned out all right?\p"
-	.string "...Huh.$"
+	.string "…Huh.$"
 
 Interstellar_Route110_Text_AshOneQuickOne:
 	.string "ASH: Listen. I never know where I\n"
@@ -371,7 +374,7 @@ Interstellar_Route110_Text_AshNobodyCame:
 	.string "ASH: Nobody came late.$"
 
 Interstellar_Route110_Text_AshHoldStill:
-	.string "ASH: ...Anyway! Hold still.\n"
+	.string "ASH: …Anyway! Hold still.\n"
 	.string "I always pack two of everything.$"
 
 Interstellar_Route110_Text_AshLights:
@@ -379,7 +382,7 @@ Interstellar_Route110_Text_AshLights:
 	.string "The lights over there keep blinking.\n"
 	.string "Like somebody asking for something.\p"
 	.string "I'll go and look. First one there--\p"
-	.string "...Sorry. Habit.$"
+	.string "…Sorry. Habit.$"
 
 @ ---------------------------------------------------------------------------
 @ ROUTE 110: the gap in the sea wall. HOENN's oldest neighbours come ashore.
@@ -886,7 +889,7 @@ Interstellar_Route112_Movement_IntoTheTear:
 
 Interstellar_Route112_Text_AshHello:
 	.string "ASH: You're late, {PLAYER}.\p"
-	.string "...I'm joking. I'm early.\n"
+	.string "…I'm joking. I'm early.\n"
 	.string "I'm always early.$"
 
 Interstellar_Route112_Text_AshNewHere:
@@ -909,7 +912,7 @@ Interstellar_Route112_Text_AshNeverNo:
 	.string "Not one of them ever told me no.$"
 
 Interstellar_Route112_Text_AshFence:
-	.string "ASH: ...\p"
+	.string "ASH: …\p"
 	.string "That's the fence. On the right side.\p"
 	.string "That's my PALLET.$"
 
@@ -957,7 +960,7 @@ Interstellar_Route112_Text_AshYouComing:
 	.string "You don't even know where it goes.$"
 
 Interstellar_Route112_Text_AshLate:
-	.string "ASH: ...All right. All right!\p"
+	.string "ASH: …All right. All right!\p"
 	.string "OAK's going to say I'm late.\p"
 	.string "I've never been late in my life.\p"
 	.string "Think I'll try it.$"

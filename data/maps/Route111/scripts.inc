@@ -1130,8 +1130,8 @@ Interstellar_Route111_Text_WinstrateDoor:
 
 Interstellar_Route111_Text_TrainerHillDoor:
 	.string "It's locked. A note on the glass:\p"
-	.string "“If you hear yourself on the stairs,\n"
-	.string "please let yourself pass.”$"
+	.string "“Back in five minutes.\n"
+	.string "We are already back. Please knock.”$"
 
 Interstellar_Route111_Text_FishermanFound:
 	.string "The tide left this behind. We don't\n"

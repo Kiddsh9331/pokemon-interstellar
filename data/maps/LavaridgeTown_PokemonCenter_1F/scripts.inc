@@ -31,9 +31,9 @@ LavaridgeTown_PokemonCenter_1F_EventScript_Gentleman::
 LavaridgeTown_PokemonCenter_1F_Text_TrainersPokemonSpendTimeTogether:
 	.string "I think POKéMON get closer to their\n"
 	.string "TRAINERS if they spend time together.\p"
-	.string "Mine walks behind me now instead of riding\n"
-	.string "in its ball. A girl from JOHTO showed me.\l"
-	.string "Everybody does it there, she says.$"
+	.string "Mine walks behind me now instead of\n"
+	.string "riding in its ball. A girl from JOHTO\l"
+	.string "showed me. Everybody does it there.$"
 
 LavaridgeTown_PokemonCenter_1F_Text_HotSpringCanInvigorate:
 	.string "Sitting in a hot-spring pool used\n"

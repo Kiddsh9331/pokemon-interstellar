@@ -282,7 +282,7 @@ Interstellar_OaksLab_Text_OakExpShare:
 Interstellar_OaksLab_Text_OakTestKit:
 	.string "OAK: Before you go-- a few tools\n"
 	.string "for testing the rift routes.\p"
-	.string "I kept them in a drawer labelled\n"
+	.string "I kept them in a drawer labeled\n"
 	.string "'ABSOLUTELY NOT FOR STUDENTS.'\p"
 	.string "Which makes them perfect for you.$"
 
