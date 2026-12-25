@@ -106,6 +106,9 @@ Interstellar_Route110_EventScript_AshTrigger::
 	@ A follower walking behind a player who came south stands where ASH lands.
 	hidefollower
 	getplayerxy VAR_0x8009, VAR_0x800A
+	@ The tear opens in the player's column, and beside the southern road that
+	@ is under the trees: one step to the middle first.
+	call_if_eq VAR_0x800A, 85, Interstellar_Route110_EventScript_PlayerToMiddle
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
 	waitmovement 0
 	goto_if_eq VAR_INTERSTELLAR_ASH_SCENE, 1, Interstellar_Route110_EventScript_AshAgain
@@ -205,6 +208,22 @@ Interstellar_Route110_EventScript_AshBattle::
 	fadedefaultbgm
 	releaseall
 	end
+
+Interstellar_Route110_EventScript_PlayerToMiddle::
+	call_if_eq VAR_0x8009, 7, Interstellar_Route110_EventScript_PlayerStepsRight
+	call_if_eq VAR_0x8009, 10, Interstellar_Route110_EventScript_PlayerStepsLeft
+	getplayerxy VAR_0x8009, VAR_0x800A
+	return
+
+Interstellar_Route110_EventScript_PlayerStepsRight::
+	applymovement LOCALID_PLAYER, Common_Movement_WalkRight
+	waitmovement 0
+	return
+
+Interstellar_Route110_EventScript_PlayerStepsLeft::
+	applymovement LOCALID_PLAYER, Common_Movement_WalkLeft
+	waitmovement 0
+	return
 
 @ On the left edge of either road the way north has a sign or a tree in it.
 Interstellar_Route110_EventScript_AshSidestep::
