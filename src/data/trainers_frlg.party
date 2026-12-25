@@ -14918,6 +14918,139 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Ice Fang
 - Screech
 
+=== TRAINER_INTERSTELLAR_ROAD_A ===
+Name: VICTOR
+Class: Winstrate
+Pic: Pokefan M
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Linoone
+Level: 31
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Slash
+- Headbutt
+- Covet
+- Odor Sleuth
+
+Furret
+Level: 31
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Slam
+- Quick Attack
+- Helping Hand
+- Defense Curl
+
+Bibarel
+Level: 32
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Hyper Fang
+- Water Gun
+- Yawn
+- Rollout
+
+=== TRAINER_INTERSTELLAR_ROAD_B ===
+Name: DOUG
+Class: Ruin Maniac
+Pic: Ruin Maniac
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Krokorok
+Level: 31
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Sand Tomb
+- Bite
+- Mud-Slap
+- Swagger
+
+Cranidos
+Level: 32
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Take Down
+- Assurance
+- Focus Energy
+- Scary Face
+
+=== TRAINER_INTERSTELLAR_ROAD_C ===
+Name: COLE
+Class: Swimmer M Frlg
+Pic: Swimmer M Frlg
+Gender: Male
+Music: Swimmer
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Frillish
+Level: 31
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Water Pulse
+- Night Shade
+- Absorb
+- Recover
+
+Lumineon
+Level: 32
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Water Pulse
+- Gust
+- Attract
+- Safeguard
+
+=== TRAINER_INTERSTELLAR_ROAD_D ===
+Name: GRUNT
+Class: Team Magma
+Pic: Magma Grunt M
+Gender: Male
+Music: Magma
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Litwick
+Level: 32
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Fire Spin
+- Night Shade
+- Confuse Ray
+- Smog
+
+Magmar
+Level: 33
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Fire Punch
+- Smokescreen
+- Confuse Ray
+- Feint Attack
+
+=== TRAINER_INTERSTELLAR_ROAD_E ===
+Name: MARLON
+Class: Triathlete
+Pic: Running Triathlete M
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Blitzle
+Level: 32
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Flame Charge
+- Shock Wave
+- Pursuit
+- Thunder Wave
+
+Dodrio
+Level: 33
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Tri Attack
+- Drill Peck
+- Pursuit
+- Rage
+
 === TRAINER_INTERSTELLAR_R110_PSYCHIC ===
 Name: HOLLIS
 Class: Psychic

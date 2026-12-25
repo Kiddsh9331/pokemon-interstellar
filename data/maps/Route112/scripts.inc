@@ -322,3 +322,80 @@ Interstellar_Route112_Text_WrongMayGone:
 	.string "looking back.\p"
 	.string "A JOHTO badge case, five badges\n"
 	.string "lit, swings at her hip.$"
+
+@ ---------------------------------------------------------------------------
+@ Interstellar: a MAGMA grunt and the only campfire on the mountain. It has
+@ never been lit.
+@ ---------------------------------------------------------------------------
+Interstellar_Route112_EventScript_WetFireGrunt::
+	trainerbattle_single TRAINER_INTERSTELLAR_ROAD_D, Interstellar_Route112_Text_WetFireIntro, Interstellar_Route112_Text_WetFireDefeat, Interstellar_Route112_EventScript_WetFireGivesUp
+	msgbox Interstellar_Route112_Text_WetFirePost, MSGBOX_AUTOCLOSE
+	end
+
+Interstellar_Route112_EventScript_WetFireGivesUp::
+	msgbox Interstellar_Route112_Text_WetFireLastMatch, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_INTERSTELLAR_R112_WET_FIRE_GRUNT, Interstellar_Route112_Movement_WetFireTriesAgain
+	waitmovement 0
+	playse SE_FAILURE
+	delay 40
+	msgbox Interstellar_Route112_Text_WetFireOut, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_INTERSTELLAR_R112_WET_FIRE_GRUNT, Interstellar_Route112_Movement_WetFireLooksAtTheFalls
+	waitmovement 0
+	msgbox Interstellar_Route112_Text_WetFirePretty, MSGBOX_DEFAULT
+	release
+	end
+
+Interstellar_Route112_EventScript_WetFire::
+	msgbox Interstellar_Route112_Text_WetFire, MSGBOX_SIGN
+	end
+
+Interstellar_Route112_Movement_WetFireTriesAgain:
+	walk_in_place_faster_left
+	delay_16
+	walk_in_place_left
+	walk_in_place_left
+	delay_16
+	step_end
+
+Interstellar_Route112_Movement_WetFireLooksAtTheFalls:
+	walk_in_place_faster_down
+	delay_16
+	delay_16
+	walk_in_place_faster_up
+	delay_16
+	delay_16
+	step_end
+
+Interstellar_Route112_Text_WetFireIntro:
+	.string "TEAM MAGMA can light anything!\p"
+	.string "Volcanoes! Forests, by accident!\n"
+	.string "One wet log? One WET LOG?\p"
+	.string "Stop looking at me!$"
+
+Interstellar_Route112_Text_WetFireDefeat:
+	.string "I'm out too, then.$"
+
+Interstellar_Route112_Text_WetFireLastMatch:
+	.string "Last match. Watch this.$"
+
+Interstellar_Route112_Text_WetFireOut:
+	.string "Pfft.\p"
+	.string "…You saw that, right? For a second\n"
+	.string "it was nearly a fire.$"
+
+Interstellar_Route112_Text_WetFirePretty:
+	.string "We wanted the land to grow. And up\n"
+	.string "there it's growing like crazy.\p"
+	.string "Nobody told me it would be green.$"
+
+Interstellar_Route112_Text_WetFirePost:
+	.string "It's pretty, all right? The water.\n"
+	.string "I said it.\p"
+	.string "Don't tell the AQUA lot.$"
+
+Interstellar_Route112_Text_WetFire:
+	.string "Wet logs, stacked with real care.\p"
+	.string "Forty burnt matches, in a neat\n"
+	.string "little row.$"

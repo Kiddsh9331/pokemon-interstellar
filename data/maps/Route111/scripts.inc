@@ -1,6 +1,7 @@
 Route111_MapScripts::
 	map_script MAP_SCRIPT_ON_LOAD, Route111_OnLoad
 	map_script MAP_SCRIPT_ON_TRANSITION, Route111_OnTransition
+	map_script MAP_SCRIPT_ON_RESUME, Route111_OnResume
 	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, Route111_OnWarp
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, Route111_OnFrame
 	.byte 0
@@ -44,9 +45,34 @@ Route111_OnTransition:
 	call_if_eq VAR_MIRAGE_TOWER_STATE, 1, Route111_EventScript_SetFallingPlayerGfx
 	call_if_eq VAR_MIRAGE_TOWER_STATE, 2, Route111_EventScript_SetMirageTowerGone
 	call Route111_EventScript_CheckSetSandstorm
-	call GabbyAndTy_EventScript_UpdateLocation
-	goto_if_not_defeated TRAINER_VICKY, Route111_EventScript_SetWinstratesNotDefeated
+	call Interstellar_Route111_EventScript_SyncRoad
+	call_if_set FLAG_INTERSTELLAR_ROAD_TV_DONE, Interstellar_Route111_EventScript_CrewOffTheRoad
 	end
+
+@ Interstellar: the vanilla WINSTRATE run and the GABBY & TY battles do not play
+@ here. Their trainer numbers belong to KANTO trainers in this build. Also run
+@ on resume, because Continue skips the transition script.
+Route111_OnResume:
+	call Interstellar_Route111_EventScript_SyncRoad
+	end
+
+Interstellar_Route111_EventScript_SyncRoad::
+	setflag FLAG_HIDE_ROUTE_111_VICTORIA_WINSTRATE
+	setflag FLAG_HIDE_ROUTE_111_VIVI_WINSTRATE
+	setflag FLAG_HIDE_ROUTE_111_VICKY_WINSTRATE
+	clearflag FLAG_HIDE_ROUTE_111_GABBY_AND_TY_1
+	setflag FLAG_HIDE_ROUTE_111_GABBY_AND_TY_2
+	setflag FLAG_HIDE_ROUTE_111_GABBY_AND_TY_3
+	setflag FLAG_TEMP_14
+	setflag FLAG_TEMP_15
+	return
+
+Interstellar_Route111_EventScript_CrewOffTheRoad::
+	setobjectxyperm LOCALID_ROUTE111_GABBY_1, 9, 85
+	setobjectxyperm LOCALID_ROUTE111_TY_1, 9, 84
+	setobjectmovementtype LOCALID_ROUTE111_GABBY_1, MOVEMENT_TYPE_FACE_LEFT
+	setobjectmovementtype LOCALID_ROUTE111_TY_1, MOVEMENT_TYPE_FACE_LEFT
+	return
 
 Route111_EventScript_SetFallingPlayerGfx::
 	checkplayergender
@@ -641,12 +667,14 @@ Route111_Text_RouteSignMauville:
 	.string "{DOWN_ARROW} MAUVILLE CITY$"
 
 Route111_Text_WinstrateHouseSign:
-	.string "“Our family's hearts beat as one!”\n"
-	.string "THE WINSTRATE'S HOUSE$"
+	.string "THE WINSTRATES' HOUSE\p"
+	.string "“Four hearts that beat as one!”\p"
+	.string "The four has been scratched out,\n"
+	.string "and painted back in. Twice.$"
 
 Route111_Text_RouteSign112:
 	.string "ROUTE 111\n"
-	.string "{LEFT_ARROW} ROUTE 112$"
+	.string "{LEFT_ARROW} ROUTE 112, MT. CHIMNEY$"
 
 Route111_Text_RouteSign113:
 	.string "ROUTE 111\n"
@@ -658,11 +686,9 @@ Route111_Text_OldLadysRestStopSign:
 
 Route111_Text_TrainerTipsSpAtkSpDef:
 	.string "TRAINER TIPS\p"
-	.string "One of the indicators of a POKéMON's\n"
-	.string "powerfulness is SP. ATK. It stands for\l"
-	.string "“SPECIAL ATTACK.”\p"
-	.string "Likewise, SP. DEF stands for “SPECIAL\n"
-	.string "DEFENSE.”$"
+	.string "If the road is longer than it was\n"
+	.string "yesterday, it isn't you.\p"
+	.string "Do not count the milestones.$"
 
 Route111_Text_ShouldBeMirageTowerAroundHere:
 	.string "There was a tower of sand out here.\n"
@@ -673,14 +699,11 @@ Route111_Text_ShouldBeMirageTowerAroundHere:
 	.string "hadn't happened.$"
 
 Route111_Text_MirageTowerClearlyVisible:
-	.string "I see it!\n"
-	.string "The tower of sand!\p"
-	.string "The sand tower they called a mirage\n"
-	.string "is clearly visible!\p"
-	.string "But it looks so fragile…\n"
-	.string "It could crumble away anytime…\p"
-	.string "I want to go inside it, but I can't\n"
-	.string "get my courage up for it…$"
+	.string "There! The tower of sand!\p"
+	.string "It's back, and it isn't even wet.\p"
+	.string "Some days it's here. Some days it\n"
+	.string "was never here. I bring lunch\l"
+	.string "either way.$"
 
 Route111_Text_ThatWasShockingSandRainedDown:
 	.string "Whoa…\n"
@@ -705,19 +728,539 @@ Route111_Text_RootFossilDisappeared:
 	.string "the sand…$"
 
 Route111_Text_MauvilleUncleToldMeToTakeRockSmash:
-	.string "Oh, no!\p"
-	.string "My uncle in MAUVILLE told me to take\n"
-	.string "ROCK SMASH with me if I was going to\l"
-	.string "ROUTE 111!\p"
-	.string "My uncle? He lives across from\n"
-	.string "the bike shop in MAUVILLE.$"
+	.string "My uncle in MAUVILLE told me to\n"
+	.string "bring ROCK SMASH up here.\p"
+	.string "He didn't tell me the boulders\n"
+	.string "would have barnacles on them.\p"
+	.string "He lives across from the bike shop,\n"
+	.string "if you want one too. ROCK SMASH.\l"
+	.string "Not a barnacle.$"
 
 Route111_Text_TrainerHillSign:
-	.string "{RIGHT_ARROW} TRAINER HILL ENTRANCE\p"
-	.string "“Scale the heights, you hot-blooded\n"
-	.string "TRAINERS!”$"
+	.string "{RIGHT_ARROW} TRAINER HILL\p"
+	.string "“CLOSED. The third floor now comes\n"
+	.string "before the second. Sorry!”$"
 
 Route111_Text_BrineInYourEyes:
 	.string "Salt rain, straight in the eyes.\n"
 	.string "You can't see a step ahead.\p"
 	.string "GOGGLES would help out here.$"
+
+@ ---------------------------------------------------------------------------
+@ Interstellar: the road up. Everybody out here has lost something small to the
+@ sky, and gets on with it.
+@ ---------------------------------------------------------------------------
+
+@ The WINSTRATES are four. Five came down for breakfast.
+Interstellar_Route111_EventScript_Victor::
+	trainerbattle_single TRAINER_INTERSTELLAR_ROAD_A, Interstellar_Route111_Text_VictorIntro, Interstellar_Route111_Text_VictorDefeat
+	msgbox Interstellar_Route111_Text_VictorPost, MSGBOX_AUTOCLOSE
+	end
+
+Interstellar_Route111_EventScript_Vera::
+	lock
+	faceplayer
+	goto_if_set FLAG_INTERSTELLAR_ROAD_VERA_GIFT, Interstellar_Route111_EventScript_VeraAfter
+	goto_if_defeated TRAINER_INTERSTELLAR_ROAD_A, Interstellar_Route111_EventScript_VeraGift
+	msgbox Interstellar_Route111_Text_Vera, MSGBOX_DEFAULT
+	release
+	end
+
+Interstellar_Route111_EventScript_VeraGift::
+	msgbox Interstellar_Route111_Text_VeraGift, MSGBOX_DEFAULT
+	giveitem ITEM_MACHO_BRACE
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_INTERSTELLAR_ROAD_VERA_GIFT
+	msgbox Interstellar_Route111_Text_VeraAfter, MSGBOX_DEFAULT
+	release
+	end
+
+Interstellar_Route111_EventScript_VeraAfter::
+	msgbox Interstellar_Route111_Text_VeraAfter, MSGBOX_DEFAULT
+	release
+	end
+
+Interstellar_Route111_EventScript_WinstrateDoor::
+	msgbox Interstellar_Route111_Text_WinstrateDoor, MSGBOX_SIGN
+	end
+
+Interstellar_Route111_EventScript_TrainerHillDoor::
+	msgbox Interstellar_Route111_Text_TrainerHillDoor, MSGBOX_SIGN
+	end
+
+@ The marsh has a tide now. It brings things.
+Interstellar_Route111_EventScript_Fisherman::
+	lock
+	faceplayer
+	msgbox Interstellar_Route111_Text_FishermanFound, MSGBOX_DEFAULT
+	closemessage
+	turnobject LOCALID_INTERSTELLAR_R111_FISHERMAN, DIR_EAST
+	delay 30
+	msgbox Interstellar_Route111_Text_FishermanDate, MSGBOX_DEFAULT
+	release
+	end
+
+Interstellar_Route111_EventScript_WashedUpSign::
+	msgbox Interstellar_Route111_Text_WashedUpSign, MSGBOX_SIGN
+	end
+
+Interstellar_Route111_EventScript_RuinManiac::
+	trainerbattle_single TRAINER_INTERSTELLAR_ROAD_B, Interstellar_Route111_Text_RuinManiacIntro, Interstellar_Route111_Text_RuinManiacDefeat
+	msgbox Interstellar_Route111_Text_RuinManiacPost, MSGBOX_AUTOCLOSE
+	end
+
+Interstellar_Route111_EventScript_Swimmer::
+	trainerbattle_single TRAINER_INTERSTELLAR_ROAD_C, Interstellar_Route111_Text_SwimmerIntro, Interstellar_Route111_Text_SwimmerDefeat
+	msgbox Interstellar_Route111_Text_SwimmerPost, MSGBOX_AUTOCLOSE
+	end
+
+Interstellar_Route111_EventScript_Runner::
+	trainerbattle_single TRAINER_INTERSTELLAR_ROAD_E, Interstellar_Route111_Text_RunnerIntro, Interstellar_Route111_Text_RunnerDefeat
+	msgbox Interstellar_Route111_Text_RunnerPost, MSGBOX_AUTOCLOSE
+	end
+
+@ GABBY and TY film a tear, and the other side films back.
+Interstellar_Route111_EventScript_FilmTrigger::
+	lockall
+	setvar VAR_TEMP_4, 1
+	goto_if_set FLAG_INTERSTELLAR_ROAD_TV_DONE, Interstellar_Route111_EventScript_NothingToSee
+	setflag FLAG_INTERSTELLAR_ROAD_TV_DONE
+	playse SE_PIN
+	applymovement LOCALID_ROUTE111_GABBY_1, Interstellar_Route111_Movement_GabbyShush
+	waitmovement 0
+	msgbox Interstellar_Route111_Text_GabbyShush, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_ROUTE111_GABBY_1, Common_Movement_WalkInPlaceFasterLeft
+	@ One step up, so the whole tear fits in the picture.
+	getplayerxy VAR_0x8004, VAR_0x8005
+	call_if_eq VAR_0x8004, 5, Interstellar_Route111_EventScript_CloserFromTheEdge
+	call_if_ne VAR_0x8004, 5, Interstellar_Route111_EventScript_Closer
+	waitmovement 0
+	delay 20
+	call Interstellar_Route111_EventScript_Rumble
+	playse SE_THUNDER
+	fadescreenswapbuffers FADE_TO_WHITE
+	clearflag FLAG_TEMP_14
+	addobject LOCALID_INTERSTELLAR_R111_TV_TEAR
+	fadescreenswapbuffers FADE_FROM_WHITE
+	delay 20
+	msgbox Interstellar_Route111_Text_GabbyLive, MSGBOX_DEFAULT
+	closemessage
+	delay 20
+	clearflag FLAG_HIDE_ROUTE_111_GABBY_AND_TY_2
+	addobject LOCALID_ROUTE111_GABBY_2
+	addobject LOCALID_ROUTE111_TY_2
+	playse SE_M_TELEPORT
+	applymovement LOCALID_ROUTE111_GABBY_2, Interstellar_Route111_Movement_Flicker
+	applymovement LOCALID_ROUTE111_TY_2, Interstellar_Route111_Movement_Flicker
+	waitmovement 0
+	delay 20
+	playse SE_PIN
+	applymovement LOCALID_ROUTE111_GABBY_1, Common_Movement_ExclamationMark
+	applymovement LOCALID_ROUTE111_TY_1, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox Interstellar_Route111_Text_WhoIsFilming, MSGBOX_DEFAULT
+	closemessage
+	@ Both GABBYs do the same thing at the same time.
+	applymovement LOCALID_ROUTE111_GABBY_1, Interstellar_Route111_Movement_GabbyWaves
+	applymovement LOCALID_ROUTE111_GABBY_2, Interstellar_Route111_Movement_OtherGabbyWaves
+	waitmovement 0
+	msgbox Interstellar_Route111_Text_SameSentence, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_ROUTE111_GABBY_2, Interstellar_Route111_Movement_Fade
+	applymovement LOCALID_ROUTE111_TY_2, Interstellar_Route111_Movement_Fade
+	waitmovement 0
+	removeobject LOCALID_ROUTE111_GABBY_2
+	removeobject LOCALID_ROUTE111_TY_2
+	playse SE_M_TELEPORT
+	fadescreenswapbuffers FADE_TO_WHITE
+	removeobject LOCALID_INTERSTELLAR_R111_TV_TEAR
+	fadescreenswapbuffers FADE_FROM_WHITE
+	delay 40
+	applymovement LOCALID_ROUTE111_GABBY_1, Common_Movement_WalkInPlaceFasterUp
+	applymovement LOCALID_ROUTE111_TY_1, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	msgbox Interstellar_Route111_Text_DidWeGetThat, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_ROUTE111_GABBY_1, Common_Movement_FacePlayer
+	waitmovement 0
+	msgbox Interstellar_Route111_Text_BothShots, MSGBOX_DEFAULT
+	closemessage
+	@ ...and out of the road.
+	applymovement LOCALID_ROUTE111_TY_1, Interstellar_Route111_Movement_OffTheRoad
+	applymovement LOCALID_ROUTE111_GABBY_1, Interstellar_Route111_Movement_OffTheRoad
+	waitmovement 0
+	setobjectxyperm LOCALID_ROUTE111_GABBY_1, 9, 85
+	setobjectxyperm LOCALID_ROUTE111_TY_1, 9, 84
+	releaseall
+	end
+
+Interstellar_Route111_EventScript_CloserFromTheEdge::
+	applymovement LOCALID_PLAYER, Interstellar_Route111_Movement_CloserFromTheEdge
+	return
+
+Interstellar_Route111_EventScript_Closer::
+	applymovement LOCALID_PLAYER, Common_Movement_WalkUp
+	return
+
+Interstellar_Route111_EventScript_NothingToSee::
+	releaseall
+	end
+
+Interstellar_Route111_EventScript_Gabby::
+	msgbox Interstellar_Route111_Text_Gabby, MSGBOX_NPC
+	end
+
+Interstellar_Route111_EventScript_Ty::
+	msgbox Interstellar_Route111_Text_Ty, MSGBOX_NPC
+	end
+
+@ The warm-blooded half of MT. CHIMNEY moves out.
+Interstellar_Route111_EventScript_CaravanTrigger::
+	lockall
+	setvar VAR_TEMP_5, 1
+	goto_if_set FLAG_INTERSTELLAR_ROAD_CARAVAN_DONE, Interstellar_Route111_EventScript_NothingToSee
+	setflag FLAG_INTERSTELLAR_ROAD_CARAVAN_DONE
+	hidefollower
+	msgbox Interstellar_Route111_Text_RangerMakeRoom, MSGBOX_DEFAULT
+	closemessage
+	getplayerxy VAR_0x8004, VAR_0x8005
+	call_if_eq VAR_0x8004, 11, Interstellar_Route111_EventScript_StepAside
+	call_if_eq VAR_0x8004, 12, Interstellar_Route111_EventScript_LookLeft
+	call_if_lt VAR_0x8004, 11, Interstellar_Route111_EventScript_LookRight
+	@ Only now: they wait above the edge of the picture, and a step of the
+	@ camera would take the last two away again.
+	clearflag FLAG_TEMP_15
+	addobject LOCALID_INTERSTELLAR_R111_RANGER
+	addobject LOCALID_INTERSTELLAR_R111_NUMEL
+	addobject LOCALID_INTERSTELLAR_R111_SLUGMA
+	addobject LOCALID_INTERSTELLAR_R111_TORKOAL
+	applymovement LOCALID_INTERSTELLAR_R111_RANGER, Interstellar_Route111_Movement_CaravanComesDown
+	applymovement LOCALID_INTERSTELLAR_R111_NUMEL, Interstellar_Route111_Movement_CaravanComesDown
+	applymovement LOCALID_INTERSTELLAR_R111_SLUGMA, Interstellar_Route111_Movement_CaravanComesDown
+	applymovement LOCALID_INTERSTELLAR_R111_TORKOAL, Interstellar_Route111_Movement_CaravanComesDown
+	waitmovement 0
+	applymovement LOCALID_INTERSTELLAR_R111_RANGER, Common_Movement_FacePlayer
+	waitmovement 0
+	msgbox Interstellar_Route111_Text_RangerSpringsCold, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_INTERSTELLAR_R111_RANGER, Interstellar_Route111_Movement_CaravanThreeSteps
+	applymovement LOCALID_INTERSTELLAR_R111_NUMEL, Interstellar_Route111_Movement_CaravanThreeSteps
+	applymovement LOCALID_INTERSTELLAR_R111_SLUGMA, Interstellar_Route111_Movement_CaravanThreeSteps
+	applymovement LOCALID_INTERSTELLAR_R111_TORKOAL, Interstellar_Route111_Movement_CaravanThreeSteps
+	waitmovement 0
+	@ TORKOAL is last in line and stops to look at you.
+	applymovement LOCALID_INTERSTELLAR_R111_TORKOAL, Common_Movement_FacePlayer
+	waitmovement 0
+	delay 30
+	playmoncry SPECIES_TORKOAL, CRY_MODE_NORMAL
+	msgbox Interstellar_Route111_Text_TorkoalSteam, MSGBOX_DEFAULT
+	waitmoncry
+	closemessage
+	applymovement LOCALID_INTERSTELLAR_R111_RANGER, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	msgbox Interstellar_Route111_Text_RangerFirstInNineDays, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_INTERSTELLAR_R111_RANGER, Interstellar_Route111_Movement_CaravanLeaves
+	applymovement LOCALID_INTERSTELLAR_R111_NUMEL, Interstellar_Route111_Movement_CaravanLeaves
+	applymovement LOCALID_INTERSTELLAR_R111_SLUGMA, Interstellar_Route111_Movement_CaravanLeaves
+	applymovement LOCALID_INTERSTELLAR_R111_TORKOAL, Interstellar_Route111_Movement_CaravanLeaves
+	waitmovement 0
+	removeobject LOCALID_INTERSTELLAR_R111_RANGER
+	removeobject LOCALID_INTERSTELLAR_R111_NUMEL
+	removeobject LOCALID_INTERSTELLAR_R111_SLUGMA
+	removeobject LOCALID_INTERSTELLAR_R111_TORKOAL
+	setflag FLAG_TEMP_15
+	releaseall
+	end
+
+Interstellar_Route111_EventScript_StepAside::
+	applymovement LOCALID_PLAYER, Interstellar_Route111_Movement_StepAside
+	waitmovement 0
+	return
+
+Interstellar_Route111_EventScript_LookLeft::
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
+	waitmovement 0
+	return
+
+Interstellar_Route111_EventScript_LookRight::
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
+	waitmovement 0
+	return
+
+Interstellar_Route111_EventScript_Rumble::
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, 2
+	setvar VAR_0x8006, 6
+	setvar VAR_0x8007, 3
+	special ShakeCamera
+	waitstate
+	return
+
+Interstellar_Route111_Movement_GabbyShush:
+	emote_exclamation_mark
+	delay_16
+	walk_in_place_faster_down
+	step_end
+
+Interstellar_Route111_Movement_Flicker:
+	set_invisible
+	delay_8
+	set_visible
+	delay_2
+	set_invisible
+	delay_4
+	set_visible
+	delay_4
+	set_invisible
+	delay_2
+	set_visible
+	step_end
+
+Interstellar_Route111_Movement_Fade:
+	set_invisible
+	delay_4
+	set_visible
+	delay_4
+	set_invisible
+	delay_4
+	set_visible
+	delay_2
+	set_invisible
+	delay_8
+	step_end
+
+Interstellar_Route111_Movement_GabbyWaves:
+	jump_in_place_left
+	delay_16
+	walk_in_place_left
+	walk_in_place_left
+	step_end
+
+Interstellar_Route111_Movement_OtherGabbyWaves:
+	jump_in_place_right
+	delay_16
+	walk_in_place_right
+	walk_in_place_right
+	step_end
+
+@ (11,84) -> (9,84) and (11,85) -> (9,85), to where the tear was
+Interstellar_Route111_Movement_OffTheRoad:
+	walk_left
+	walk_left
+	step_end
+
+@ (5,87) -> (6,86)
+Interstellar_Route111_Movement_CloserFromTheEdge:
+	walk_right
+	walk_up
+	step_end
+
+Interstellar_Route111_Movement_StepAside:
+	walk_left
+	face_right
+	step_end
+
+@ (11,74) -> (11,80)
+Interstellar_Route111_Movement_CaravanComesDown:
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	step_end
+
+Interstellar_Route111_Movement_CaravanThreeSteps:
+	walk_down
+	walk_down
+	walk_down
+	step_end
+
+Interstellar_Route111_Movement_CaravanLeaves:
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	step_end
+
+Interstellar_Route111_Text_VictorIntro:
+	.string "VICTOR: There are four of us\n"
+	.string "WINSTRATES. VICTORIA, VIVI, VICKY\l"
+	.string "and me.\p"
+	.string "This morning, five of us came down\n"
+	.string "for breakfast.\p"
+	.string "She knows all our birthdays. She\n"
+	.string "says she's my little sister.\p"
+	.string "I can't think. Battle me, please?$"
+
+Interstellar_Route111_Text_VictorDefeat:
+	.string "VICTOR: Still can't think.$"
+
+Interstellar_Route111_Text_VictorPost:
+	.string "VICTOR: She laid the table without\n"
+	.string "asking where the plates were.\p"
+	.string "Five plates. We've always had five\n"
+	.string "plates. I never once asked why.$"
+
+Interstellar_Route111_Text_Vera:
+	.string "I'm VERA WINSTRATE. The youngest.\p"
+	.string "The wallpaper's right. The creaky\n"
+	.string "stair is right. VICTOR snores\l"
+	.string "right.\p"
+	.string "They just skip me when they count.$"
+
+Interstellar_Route111_Text_VeraGift:
+	.string "VERA: He battles like he's saying\n"
+	.string "sorry. That's him, all right.\p"
+	.string "At my house, whoever beats VICTOR\n"
+	.string "gets a prize. House rules.$"
+
+Interstellar_Route111_Text_VeraAfter:
+	.string "VERA: VICKY asked me how I take my\n"
+	.string "tea. My VICKY never had to ask.\p"
+	.string "But she asked.$"
+
+Interstellar_Route111_Text_WinstrateDoor:
+	.string "Voices behind the door. Somebody\n"
+	.string "is counting chairs.$"
+
+Interstellar_Route111_Text_TrainerHillDoor:
+	.string "It's locked. A note on the glass:\p"
+	.string "“If you hear yourself on the stairs,\n"
+	.string "please let yourself pass.”$"
+
+Interstellar_Route111_Text_FishermanFound:
+	.string "The tide left this behind. We don't\n"
+	.string "have a tide. We don't have a sea!\p"
+	.string "A town sign, look. “…LEAF TOWN:\n"
+	.string "Fresh and free!” Never heard of it.$"
+
+Interstellar_Route111_Text_FishermanDate:
+	.string "The rust says forty years in salt\n"
+	.string "water. The painter wrote a date on\l"
+	.string "the back.\p"
+	.string "It's next spring.\p"
+	.string "I'll keep it standing. Somebody's\n"
+	.string "going to come looking for home.$"
+
+Interstellar_Route111_Text_WashedUpSign:
+	.string "The first letters are gone.\p"
+	.string "“…LEAF TOWN\n"
+	.string "Fresh and free!”$"
+
+Interstellar_Route111_Text_RuinManiacIntro:
+	.string "There's a desert under this marsh!\n"
+	.string "I have the map right here.\p"
+	.string "The map is from last year. The\n"
+	.string "marsh is from before that. Don't\l"
+	.string "ask. Dig, or battle!$"
+
+Interstellar_Route111_Text_RuinManiacDefeat:
+	.string "Down to the bedrock!$"
+
+Interstellar_Route111_Text_RuinManiacPost:
+	.string "I dug three meters and found my\n"
+	.string "own lunch box. Older than me.\p"
+	.string "The sandwich was still warm.$"
+
+Interstellar_Route111_Text_SwimmerIntro:
+	.string "I was doing laps off SLATEPORT.\n"
+	.string "I dived. One breath.\p"
+	.string "I came up in that puddle. Which way\n"
+	.string "is the sea? No? Fine, battle!$"
+
+Interstellar_Route111_Text_SwimmerDefeat:
+	.string "Cold. Very cold.$"
+
+Interstellar_Route111_Text_SwimmerPost:
+	.string "I tried going back down. It's\n"
+	.string "ankle deep.\p"
+	.string "My towel is still on the beach.$"
+
+Interstellar_Route111_Text_RunnerIntro:
+	.string "Same road, every day, nine years.\p"
+	.string "Today it has two extra bends and I\n"
+	.string "still beat my time. Keep up!$"
+
+Interstellar_Route111_Text_RunnerDefeat:
+	.string "Second place, huh.$"
+
+Interstellar_Route111_Text_RunnerPost:
+	.string "Somebody ran past me at dawn. My\n"
+	.string "shoes, my stride.\p"
+	.string "He waved. He was winning.$"
+
+Interstellar_Route111_Text_GabbyShush:
+	.string "GABBY: Shh! We're live in three.\n"
+	.string "TY, tell me you have this.\p"
+	.string "TY: Rolling.$"
+
+Interstellar_Route111_Text_GabbyLive:
+	.string "GABBY: This is GABBY, on ROUTE 111,\n"
+	.string "where the sky has just come open\l"
+	.string "at knee height.\p"
+	.string "We can see a beach. We can see--$"
+
+Interstellar_Route111_Text_WhoIsFilming:
+	.string "TY: …GABBY. There's a crew in\n"
+	.string "there.\p"
+	.string "GABBY: Whose crew?\p"
+	.string "TY: Ours.$"
+
+Interstellar_Route111_Text_SameSentence:
+	.string "The other GABBY talks into her\n"
+	.string "microphone. There's no sound.\p"
+	.string "It looks like the same sentence.$"
+
+Interstellar_Route111_Text_DidWeGetThat:
+	.string "GABBY: Did we get that?\p"
+	.string "TY: We got them getting us.\p"
+	.string "GABBY: Then it's on the evening\n"
+	.string "news. Somebody's evening, anyway.$"
+
+Interstellar_Route111_Text_BothShots:
+	.string "GABBY: You were in the picture,\n"
+	.string "by the way.\p"
+	.string "Both pictures.$"
+
+Interstellar_Route111_Text_Gabby:
+	.string "GABBY: She had my jacket. She had\n"
+	.string "my hair on a good day.\p"
+	.string "And a better sky behind her. I'm\n"
+	.string "not jealous. I'm a journalist.$"
+
+Interstellar_Route111_Text_Ty:
+	.string "TY: The tape is eleven seconds\n"
+	.string "longer than the scene was.\p"
+	.string "In the last eleven, it's us. From\n"
+	.string "the front.$"
+
+Interstellar_Route111_Text_RangerMakeRoom:
+	.string "Voice: Room on the road, please!\n"
+	.string "Warm ones coming through!$"
+
+Interstellar_Route111_Text_RangerSpringsCold:
+	.string "RANGER: Thanks. LAVARIDGE RANGER,\n"
+	.string "a long way off my mountain.\p"
+	.string "These live on hot stones. There\n"
+	.string "aren't any. They've slept in one\l"
+	.string "big heap for a week.\p"
+	.string "WATTSON says the generator under\n"
+	.string "MAUVILLE runs warm all night. So:\l"
+	.string "left foot, right foot.$"
+
+Interstellar_Route111_Text_TorkoalSteam:
+	.string "The TORKOAL breathes out. One thin\n"
+	.string "curl of steam.$"
+
+Interstellar_Route111_Text_RangerFirstInNineDays:
+	.string "RANGER: That's his first in nine\n"
+	.string "days! Come on, old man.\p"
+	.string "If you meet FLANNERY up there, tell\n"
+	.string "her nobody's missing. She counts\l"
+	.string "them at night. She thinks we don't\l"
+	.string "know.$"
