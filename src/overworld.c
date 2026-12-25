@@ -1860,6 +1860,7 @@ static const u16 sGatePalTags[] = {
     OBJ_EVENT_PAL_TAG_INTERSTELLAR_GATE_KANTO,
     OBJ_EVENT_PAL_TAG_INTERSTELLAR_GATE_JOHTO,
     OBJ_EVENT_PAL_TAG_INTERSTELLAR_GATE_STORM,
+    OBJ_EVENT_PAL_TAG_INTERSTELLAR_GATE_GRAY,
 };
 
 // Slots 4-6 of a gate's palette sit in turn around its torn rim. Passing one bright

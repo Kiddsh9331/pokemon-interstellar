@@ -325,16 +325,18 @@ Interstellar_Route110_Text_AshDown:
 	.string "…Down is still down.$"
 
 Interstellar_Route110_Text_AshTuesday:
-	.string "He is small and a little flat, like\n"
+	.string "He is small, and gray all over, like\n"
 	.string "a picture from an old book.\p"
 	.string "He looks at the sea. He looks at\n"
 	.string "the grass.\p"
-	.string "???: …So many colors.$"
+	.string "???: …So many colors.\p"
+	.string "He looks down at himself.\n"
+	.string "Black. White. Some gray.$"
 
 Interstellar_Route110_Text_AshNiceCap:
 	.string "He sees your cap. He reaches up and\n"
 	.string "feels for his own.\p"
-	.string "It's the same cap.\p"
+	.string "It's the same cap. Yours is red.\p"
 	.string "???: …Huh.$"
 
 Interstellar_Route110_Text_AshNiceHat:
@@ -750,7 +752,7 @@ Interstellar_Route112_EventScript_AshTrigger::
 	delay 30
 	playse SE_WARP_IN
 	fadescreenswapbuffers FADE_TO_WHITE
-	ash_tear LOCALID_INTERSTELLAR_R112_TEAR, FLAG_TEMP_14, OBJ_EVENT_GFX_INTERSTELLAR_RIFT_GATE_KANTO, 2
+	ash_tear LOCALID_INTERSTELLAR_R112_TEAR, FLAG_TEMP_14, OBJ_EVENT_GFX_INTERSTELLAR_RIFT_GATE_GRAY, 2
 	fadescreenswapbuffers FADE_FROM_WHITE
 	delay 60
 	msgbox Interstellar_Route112_Text_AshFence, MSGBOX_DEFAULT
@@ -937,6 +939,7 @@ Interstellar_Route112_Text_AshNeverNo:
 	.string "Not one of them ever told me no.$"
 
 Interstellar_Route112_Text_AshFence:
+	.string "There isn't a color in it anywhere.\p"
 	.string "ASH: …\p"
 	.string "The fence. It's on the right side.\p"
 	.string "He doesn't say whose town it is.\n"

@@ -555,6 +555,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_InterstellarGateKanto,  OBJ_EVENT_PAL_TAG_INTERSTELLAR_GATE_KANTO},
     {gObjectEventPal_InterstellarGateJohto,  OBJ_EVENT_PAL_TAG_INTERSTELLAR_GATE_JOHTO},
     {gObjectEventPal_InterstellarGateStorm,  OBJ_EVENT_PAL_TAG_INTERSTELLAR_GATE_STORM},
+    {gObjectEventPal_InterstellarGateGray,   OBJ_EVENT_PAL_TAG_INTERSTELLAR_GATE_GRAY},
     {gObjectEventPal_InterstellarMewtwo,     OBJ_EVENT_PAL_TAG_INTERSTELLAR_MEWTWO},
     {gObjectEventPal_AeonBall,               OBJ_EVENT_PAL_TAG_INTERSTELLAR_AEON_BALL},
     {gObjectEventPal_InterstellarAsh,        OBJ_EVENT_PAL_TAG_INTERSTELLAR_ASH},
@@ -1880,6 +1881,7 @@ static enum InterstellarRiftShape GetInterstellarRiftShape(u32 graphicsId)
     case OBJ_EVENT_GFX_INTERSTELLAR_RIFT_GATE_KANTO:
     case OBJ_EVENT_GFX_INTERSTELLAR_RIFT_GATE_JOHTO:
     case OBJ_EVENT_GFX_INTERSTELLAR_RIFT_GATE_STORM:
+    case OBJ_EVENT_GFX_INTERSTELLAR_RIFT_GATE_GRAY:
         return RIFT_SHAPE_GATE;
     case OBJ_EVENT_GFX_INTERSTELLAR_RIFT_VEIL:
         return RIFT_SHAPE_VEIL;

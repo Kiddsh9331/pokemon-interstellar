@@ -347,6 +347,7 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Interstella
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_InterstellarGateKanto;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_InterstellarGateJohto;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_InterstellarGateStorm;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_InterstellarGateGray;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_InterstellarMewtwo;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_InterstellarAsh;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_InterstellarRiftScar;
@@ -770,6 +771,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_INTERSTELLAR_MEWTWO] = &gObjectEventGraphicsInfo_InterstellarMewtwo,
     [OBJ_EVENT_GFX_INTERSTELLAR_ASH] = &gObjectEventGraphicsInfo_InterstellarAsh,
     [OBJ_EVENT_GFX_INTERSTELLAR_RIFT_GATE_STORM] = &gObjectEventGraphicsInfo_InterstellarGateStorm,
+    [OBJ_EVENT_GFX_INTERSTELLAR_RIFT_GATE_GRAY] = &gObjectEventGraphicsInfo_InterstellarGateGray,
     [OBJ_EVENT_GFX_GALACTIC_GRUNT_M]         = &gObjectEventGraphicsInfo_GalacticGruntM,
     [OBJ_EVENT_GFX_GALACTIC_GRUNT_F]         = &gObjectEventGraphicsInfo_GalacticGruntF,
     [OBJ_EVENT_GFX_LAPRAS_DOLL]              = &gObjectEventGraphicsInfo_LaprasDoll,
