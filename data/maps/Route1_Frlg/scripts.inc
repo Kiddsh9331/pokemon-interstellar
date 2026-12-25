@@ -1,5 +1,159 @@
 Route1_Frlg_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Interstellar_Route1_OnTransition
 	.byte 0
+
+@ The tear on the road and the WOOLOO that came out of it. TEMP flags, worked
+@ out again on every load; the WOOLOO stays once the scene has played.
+Interstellar_Route1_OnTransition::
+	setflag FLAG_TEMP_11
+	setflag FLAG_TEMP_12
+	setflag FLAG_TEMP_13
+	goto_if_unset FLAG_INTERSTELLAR_ROUTE1_RIFT_DONE, Interstellar_Route1_OnTransition_Arm
+	clearflag FLAG_TEMP_12
+	end
+
+@ Armed here with a 2, not by a var that is still 0: a save from before this
+@ scene that wakes up on the map does not know its objects yet.
+Interstellar_Route1_OnTransition_Arm::
+	setvar VAR_TEMP_1, 2
+	end
+
+@ The road out of PALLET is two tiles wide here, (12,36) and (13,36).
+Interstellar_Route1_EventScript_TearTrigger::
+	lockall
+	setvar VAR_TEMP_1, 1
+	goto_if_set FLAG_INTERSTELLAR_ROUTE1_RIFT_DONE, Interstellar_Route1_EventScript_TearDone
+	playse SE_THUNDER
+	clearflag FLAG_TEMP_13
+	addobject LOCALID_INTERSTELLAR_R1_SCAR
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, 1
+	setvar VAR_0x8006, 8
+	setvar VAR_0x8007, 3
+	special ShakeCamera
+	waitstate
+	playse SE_M_TELEPORT
+	removeobject LOCALID_INTERSTELLAR_R1_SCAR
+	clearflag FLAG_TEMP_11
+	addobject LOCALID_INTERSTELLAR_R1_TEAR
+	delay 24
+	playse SE_PIN
+	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
+	waitmovement 0
+	delay 16
+	@ Out it comes. The template says where it grazes later, so start it on the tear.
+	playse SE_FALL
+	setobjectxyperm LOCALID_INTERSTELLAR_R1_WOOLOO, 13, 33
+	clearflag FLAG_TEMP_12
+	addobject LOCALID_INTERSTELLAR_R1_WOOLOO
+	applymovement LOCALID_INTERSTELLAR_R1_WOOLOO, Interstellar_Route1_Movement_WoolooTumblesOut
+	waitmovement 0
+	getplayerxy VAR_0x8004, VAR_0x8005
+	call_if_eq VAR_0x8004, 12, Interstellar_Route1_EventScript_WoolooToColumn12
+	playse SE_M_HEADBUTT
+	applymovement LOCALID_INTERSTELLAR_R1_WOOLOO, Interstellar_Route1_Movement_WoolooBump
+	waitmovement 0
+	playmoncry SPECIES_WOOLOO, CRY_MODE_NORMAL
+	waitmoncry
+	msgbox Interstellar_Route1_Text_VoiceWooloo, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_INTERSTELLAR_R1_WOOLOO, Interstellar_Route1_Movement_WoolooListens
+	waitmovement 0
+	msgbox Interstellar_Route1_Text_VoiceYourRain, MSGBOX_DEFAULT
+	closemessage
+	@ It shuts in the middle of a word.
+	playse SE_M_TELEPORT
+	removeobject LOCALID_INTERSTELLAR_R1_TEAR
+	clearflag FLAG_TEMP_13
+	addobject LOCALID_INTERSTELLAR_R1_SCAR
+	delay 30
+	removeobject LOCALID_INTERSTELLAR_R1_SCAR
+	delay 40
+	applymovement LOCALID_INTERSTELLAR_R1_WOOLOO, Interstellar_Route1_Movement_WoolooGoesToLook
+	waitmovement 0
+	delay 40
+	msgbox Interstellar_Route1_Text_JustARoad, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_INTERSTELLAR_R1_WOOLOO, Interstellar_Route1_Movement_WoolooGrazes
+	waitmovement 0
+	setobjectxyperm LOCALID_INTERSTELLAR_R1_WOOLOO, 16, 33
+	setflag FLAG_INTERSTELLAR_ROUTE1_RIFT_DONE
+Interstellar_Route1_EventScript_TearDone::
+	releaseall
+	end
+
+Interstellar_Route1_EventScript_WoolooToColumn12::
+	applymovement LOCALID_INTERSTELLAR_R1_WOOLOO, Common_Movement_WalkLeftFast
+	waitmovement 0
+	return
+
+Interstellar_Route1_EventScript_Wooloo::
+	lock
+	faceplayer
+	playmoncry SPECIES_WOOLOO, CRY_MODE_NORMAL
+	msgbox Interstellar_Route1_Text_Wooloo, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+Interstellar_Route1_Movement_WoolooTumblesOut:
+	jump_2_down
+	face_left
+	delay_4
+	face_up
+	delay_4
+	face_right
+	delay_4
+	face_down
+	step_end
+
+Interstellar_Route1_Movement_WoolooBump:
+	jump_in_place_down
+	delay_8
+	step_end
+
+Interstellar_Route1_Movement_WoolooListens:
+	face_up
+	delay_16
+	emote_question_mark
+	delay_16
+	step_end
+
+Interstellar_Route1_Movement_WoolooGoesToLook:
+	walk_up
+	delay_16
+	face_left
+	delay_16
+	face_right
+	delay_16
+	face_up
+	step_end
+
+Interstellar_Route1_Movement_WoolooGrazes:
+	walk_slow_right
+	walk_slow_right
+	face_down
+	step_end
+
+Interstellar_Route1_Text_VoiceWooloo::
+	.string "“WOOLOO! Oi! Come back here!”$"
+
+Interstellar_Route1_Text_VoiceYourRain::
+	.string "“…Hullo? Is somebody there?\p"
+	.string "“Blimey. You've got our rain.\p"
+	.string "“You couldn't shoo him back over,\n"
+	.string "could you? He only listens to--”$"
+
+Interstellar_Route1_Text_JustARoad::
+	.string "The road is just a road again.\p"
+	.string "WOOLOO looks at the spot where home\n"
+	.string "was a moment ago.\p"
+	.string "Then it starts on the grass.$"
+
+Interstellar_Route1_Text_Wooloo::
+	.string "WOOLOO has found the good grass.\p"
+	.string "Every now and then it stops and looks\n"
+	.string "up the road, as if somebody called.$"
 
 Route1_EventScript_MartClerk::
 	lock

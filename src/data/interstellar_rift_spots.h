@@ -7,18 +7,22 @@
 // The third value is the largest rift that fits there: anything bigger would be
 // drawn over a neighbouring character, sign, item, door or wall.
 //
+// Taken out by hand in v0.99s, because story scenes play there: ROUTE 1 (13,35)
+// and (9,35), VIRIDIAN CITY (31,20) and (38,23), VIRIDIAN FOREST (21,21), PEWTER (22,35), (23,29) and (17,33),
+// ROUTE 3 (70,6). Leave them out when this file is generated again.
+//
 // The first anchorCount spots of a map sit beside an NPC the rift dropped
 // here; the shuffler keeps those fixed and only randomises the rest.
 
 static const struct RiftSpot sRiftSpots_ROUTE1[] = {
     {19, 18, RIFT_LARGE}, { 6, 30, RIFT_MED}, { 8, 24, RIFT_MED}, {19,  7, RIFT_LARGE}, {18, 25, RIFT_MED},
-    {13, 35, RIFT_MED}, { 9, 35, RIFT_MED}, {15,  9, RIFT_SMALL}, {14, 14, RIFT_MED}, {18, 30, RIFT_MED},
+    {15,  9, RIFT_SMALL}, {14, 14, RIFT_MED}, {18, 30, RIFT_MED},
     {18, 14, RIFT_LARGE}, { 5, 14, RIFT_MED}, { 5,  9, RIFT_MED}, { 6, 19, RIFT_MED},
 };
 
 static const struct RiftSpot sRiftSpots_VIRIDIAN_CITY[] = {
-    {34, 28, RIFT_LARGE}, {12, 22, RIFT_MED}, {33, 34, RIFT_LARGE}, {22, 35, RIFT_MED}, {31, 20, RIFT_LARGE},
-    {19, 23, RIFT_LARGE}, {20, 28, RIFT_LARGE}, {13, 32, RIFT_LARGE}, {38, 23, RIFT_LARGE}, {39, 28, RIFT_LARGE},
+    {34, 28, RIFT_LARGE}, {12, 22, RIFT_MED}, {33, 34, RIFT_LARGE}, {22, 35, RIFT_MED},
+    {19, 23, RIFT_LARGE}, {20, 28, RIFT_LARGE}, {13, 32, RIFT_LARGE}, {39, 28, RIFT_LARGE},
     {23,  8, RIFT_MED}, {26, 34, RIFT_LARGE}, {37, 34, RIFT_LARGE}, {27, 22, RIFT_MED},
 };
 
@@ -31,18 +35,18 @@ static const struct RiftSpot sRiftSpots_ROUTE2[] = {
 static const struct RiftSpot sRiftSpots_VIRIDIAN_FOREST[] = {
     { 3, 27, RIFT_SMALL}, {13,  9, RIFT_LARGE}, {43, 28, RIFT_MED}, {36, 57, RIFT_LARGE}, {15, 59, RIFT_LARGE},
     {23, 59, RIFT_LARGE}, {42, 51, RIFT_LARGE}, {46, 60, RIFT_LARGE}, {37, 18, RIFT_LARGE}, {30, 18, RIFT_LARGE},
-    {28, 49, RIFT_LARGE}, {41, 39, RIFT_LARGE}, {21, 21, RIFT_LARGE},
+    {28, 49, RIFT_LARGE}, {41, 39, RIFT_LARGE},
 };
 
 static const struct RiftSpot sRiftSpots_PEWTER_CITY[] = {
-    {22, 35, RIFT_MED}, {24, 22, RIFT_MED}, {17, 33, RIFT_LARGE}, {24, 15, RIFT_MED}, {23, 29, RIFT_MED},
+    {24, 22, RIFT_MED}, {12, 33, RIFT_LARGE}, {24, 15, RIFT_MED},
     {29, 14, RIFT_LARGE}, { 8, 27, RIFT_MED}, {28, 35, RIFT_MED}, {15, 11, RIFT_LARGE},
     {33, 22, RIFT_MED}, {37, 18, RIFT_MED}, {34,  5, RIFT_LARGE}, {10, 12, RIFT_MED},
 };
 
 static const struct RiftSpot sRiftSpots_ROUTE3[] = {
     {75, 15, RIFT_MED}, {15,  6, RIFT_MED}, {26, 11, RIFT_MED}, {59, 14, RIFT_LARGE}, {43, 12, RIFT_LARGE},
-    {35, 12, RIFT_LARGE}, {70,  6, RIFT_LARGE}, {14, 11, RIFT_MED}, {64, 14, RIFT_LARGE}, {70, 15, RIFT_LARGE},
+    {35, 12, RIFT_LARGE}, {14, 11, RIFT_MED}, {64, 14, RIFT_LARGE}, {70, 15, RIFT_LARGE},
     {43, 16, RIFT_MED}, {27,  6, RIFT_MED}, {39, 15, RIFT_MED},
 };
 

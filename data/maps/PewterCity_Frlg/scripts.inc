@@ -11,12 +11,298 @@ PewterCity_OnTransition::
 	@ pre-sets VAR_MAP_SCENE_PEWTER_CITY to 2, so its triggers can never fire.
 	@ That NPC now holds the ROUTE 3 gate instead of standing in the road with
 	@ nothing to do. TEMP flag, recomputed every load, so it cannot latch.
+	call Interstellar_Pewter_EventScript_SyncBrock
 	clearflag FLAG_TEMP_11
 	goto_if_unset FLAG_DEFEATED_BROCK, PewterCity_OnTransition_End
 	setflag FLAG_TEMP_11
 
 PewterCity_OnTransition_End::
 	end
+
+@ BROCK is out in the road for the player's first walk up from ROUTE 2, and at
+@ no other time: whoever starts anywhere else in town (a building, a save from
+@ before this scene) finds him in the GYM, which never waits for this.
+Interstellar_Pewter_EventScript_SyncBrock::
+	setflag FLAG_INTERSTELLAR_HIDE_PEWTER_BROCK
+	setvar VAR_TEMP_3, 1
+	goto_if_set FLAG_DEFEATED_BROCK, Common_EventScript_NopReturn
+	goto_if_set FLAG_INTERSTELLAR_PEWTER_BROCK_MET, Common_EventScript_NopReturn
+	getplayerxy VAR_0x8004, VAR_0x8005
+	goto_if_lt VAR_0x8005, 36, Common_EventScript_NopReturn
+	clearflag FLAG_INTERSTELLAR_HIDE_PEWTER_BROCK
+	setvar VAR_TEMP_3, 2 @ arms the triggers, see ROUTE 1
+	return
+
+@ The road in from ROUTE 2 is four tiles wide at row 36. Wherever they come in,
+@ the player ends up at (22,34), looking up at the road.
+Interstellar_Pewter_EventScript_BrockTrigger::
+	lockall
+	setvar VAR_TEMP_3, 1
+	goto_if_set FLAG_DEFEATED_BROCK, Interstellar_Pewter_EventScript_BrockSceneOver
+	goto_if_set FLAG_INTERSTELLAR_PEWTER_BROCK_MET, Interstellar_Pewter_EventScript_BrockSceneOver
+	hidefollower
+	getplayerxy VAR_0x8004, VAR_0x8005
+	call_if_eq VAR_0x8004, 20, Interstellar_Pewter_EventScript_PlayerFrom20
+	call_if_eq VAR_0x8004, 21, Interstellar_Pewter_EventScript_PlayerFrom21
+	call_if_eq VAR_0x8004, 22, Interstellar_Pewter_EventScript_PlayerFrom22
+	call_if_eq VAR_0x8004, 23, Interstellar_Pewter_EventScript_PlayerFrom23
+	playmoncry SPECIES_CRANIDOS, CRY_MODE_ENCOUNTER
+	applymovement LOCALID_INTERSTELLAR_PEWTER_CRANIDOS, Interstellar_Pewter_Movement_CranidosPaws
+	waitmovement 0
+	waitmoncry
+	msgbox Interstellar_Pewter_Text_KidItsComing, MSGBOX_DEFAULT
+	closemessage
+	playse SE_PIN
+	applymovement LOCALID_INTERSTELLAR_PEWTER_KID, Common_Movement_ExclamationMark
+	applymovement LOCALID_INTERSTELLAR_PEWTER_GRANNY, Common_Movement_ExclamationMark
+	waitmovement 0
+	@ It puts its head down and runs at the boy. BROCK steps into the road.
+	applymovement LOCALID_INTERSTELLAR_PEWTER_CRANIDOS, Interstellar_Pewter_Movement_CranidosCharges
+	applymovement LOCALID_INTERSTELLAR_PEWTER_BROCK, Interstellar_Pewter_Movement_BrockStepsIn
+	waitmovement 0
+	playse SE_M_HEADBUTT
+	applymovement LOCALID_INTERSTELLAR_PEWTER_BROCK, Interstellar_Pewter_Movement_BrockPushedBack
+	applymovement LOCALID_INTERSTELLAR_PEWTER_CRANIDOS, Interstellar_Pewter_Movement_CranidosPushes
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, 2
+	setvar VAR_0x8006, 6
+	setvar VAR_0x8007, 3
+	special ShakeCamera
+	waitstate
+	waitmovement 0
+	delay 30
+	msgbox Interstellar_Pewter_Text_BrockEasyNow, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_INTERSTELLAR_PEWTER_CRANIDOS, Interstellar_Pewter_Movement_CranidosCalms
+	waitmovement 0
+	playmoncry SPECIES_CRANIDOS, CRY_MODE_WEAK
+	waitmoncry
+	msgbox Interstellar_Pewter_Text_BrockNewToMeToo, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_INTERSTELLAR_PEWTER_BROCK, Interstellar_Pewter_Movement_BrockToPlayer
+	waitmovement 0
+	applymovement LOCALID_INTERSTELLAR_PEWTER_CRANIDOS, Interstellar_Pewter_Movement_CranidosFollows
+	waitmovement 0
+	msgbox Interstellar_Pewter_Text_BrockTheTown, MSGBOX_DEFAULT
+	msgbox Interstellar_Pewter_Text_BrockComeToGym, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_INTERSTELLAR_PEWTER_BROCK, Interstellar_Pewter_Movement_BrockLeaves
+	applymovement LOCALID_INTERSTELLAR_PEWTER_CRANIDOS, Interstellar_Pewter_Movement_CranidosLeaves
+	waitmovement 0
+	removeobject LOCALID_INTERSTELLAR_PEWTER_BROCK
+	removeobject LOCALID_INTERSTELLAR_PEWTER_CRANIDOS
+	setflag FLAG_INTERSTELLAR_HIDE_PEWTER_BROCK
+	setflag FLAG_INTERSTELLAR_PEWTER_BROCK_MET
+Interstellar_Pewter_EventScript_BrockSceneOver::
+	releaseall
+	end
+
+Interstellar_Pewter_EventScript_PlayerFrom20::
+	applymovement LOCALID_PLAYER, Interstellar_Pewter_Movement_PlayerFrom20
+	waitmovement 0
+	return
+
+Interstellar_Pewter_EventScript_PlayerFrom21::
+	applymovement LOCALID_PLAYER, Interstellar_Pewter_Movement_PlayerFrom21
+	waitmovement 0
+	return
+
+Interstellar_Pewter_EventScript_PlayerFrom22::
+	applymovement LOCALID_PLAYER, Interstellar_Pewter_Movement_PlayerFrom22
+	waitmovement 0
+	return
+
+Interstellar_Pewter_EventScript_PlayerFrom23::
+	applymovement LOCALID_PLAYER, Interstellar_Pewter_Movement_PlayerFrom23
+	waitmovement 0
+	return
+
+Interstellar_Pewter_EventScript_Brock::
+	msgbox Interstellar_Pewter_Text_BrockComeToGym, MSGBOX_NPC
+	end
+
+Interstellar_Pewter_EventScript_Kid::
+	lock
+	faceplayer
+	goto_if_set FLAG_DEFEATED_BROCK, Interstellar_Pewter_EventScript_KidBadge
+	goto_if_unset FLAG_INTERSTELLAR_PEWTER_BROCK_MET, Interstellar_Pewter_EventScript_KidWaiting
+	msgbox Interstellar_Pewter_Text_KidAfter, MSGBOX_DEFAULT
+	release
+	end
+
+Interstellar_Pewter_EventScript_KidWaiting::
+	msgbox Interstellar_Pewter_Text_KidWaiting, MSGBOX_DEFAULT
+	release
+	end
+
+Interstellar_Pewter_EventScript_KidBadge::
+	msgbox Interstellar_Pewter_Text_KidBadge, MSGBOX_DEFAULT
+	release
+	end
+
+Interstellar_Pewter_EventScript_Granny::
+	msgbox Interstellar_Pewter_Text_Granny, MSGBOX_NPC
+	end
+
+Interstellar_Pewter_Movement_PlayerFrom20:
+	walk_up
+	walk_right
+	walk_right
+	walk_up
+	step_end
+
+Interstellar_Pewter_Movement_PlayerFrom21:
+	walk_up
+	walk_right
+	walk_up
+	step_end
+
+Interstellar_Pewter_Movement_PlayerFrom22:
+	walk_up
+	walk_up
+	step_end
+
+Interstellar_Pewter_Movement_PlayerFrom23:
+	walk_up
+	walk_left
+	walk_up
+	step_end
+
+Interstellar_Pewter_Movement_CranidosPaws:
+	walk_in_place_fast_left
+	walk_in_place_fast_left
+	walk_left
+	walk_in_place_fast_left
+	walk_in_place_fast_left
+	step_end
+
+Interstellar_Pewter_Movement_CranidosCharges:
+	walk_faster_left
+	walk_faster_left
+	walk_faster_left
+	walk_faster_left
+	walk_faster_left
+	step_end
+
+Interstellar_Pewter_Movement_BrockStepsIn:
+	walk_fast_down
+	walk_fast_down
+	face_right
+	step_end
+
+Interstellar_Pewter_Movement_BrockPushedBack:
+	lock_facing_direction
+	walk_fast_left
+	unlock_facing_direction
+	step_end
+
+Interstellar_Pewter_Movement_CranidosPushes:
+	walk_fast_left
+	walk_in_place_fast_left
+	walk_in_place_fast_left
+	walk_in_place_left
+	step_end
+
+Interstellar_Pewter_Movement_CranidosCalms:
+	delay_16
+	walk_in_place_left
+	delay_16
+	emote_question_mark
+	delay_16
+	step_end
+
+Interstellar_Pewter_Movement_BrockToPlayer:
+	delay_16
+	walk_down
+	walk_right
+	walk_right
+	face_down
+	step_end
+
+Interstellar_Pewter_Movement_CranidosFollows:
+	walk_right
+	face_down
+	step_end
+
+Interstellar_Pewter_Movement_BrockLeaves:
+	walk_right
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+Interstellar_Pewter_Movement_CranidosLeaves:
+	delay_16
+	delay_16
+	delay_16
+	walk_right
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+Interstellar_Pewter_Text_KidItsComing::
+	.string "KID: It's coming back! BROCK!$"
+
+Interstellar_Pewter_Text_BrockEasyNow::
+	.string "BROCK: Got you. Easy, now. Easy.\p"
+	.string "Nobody's chasing you.$"
+
+Interstellar_Pewter_Text_BrockNewToMeToo::
+	.string "BROCK: There we are. The snow's new\n"
+	.string "to me, too.$"
+
+Interstellar_Pewter_Text_BrockTheTown::
+	.string "BROCK: You came through the forest.\n"
+	.string "Then you've seen the shadow.\p"
+	.string "That's an AERODACTYL. The MUSEUM had\n"
+	.string "two. The night the sky broke, one of\l"
+	.string "them left by the roof.\p"
+	.string "They're waking up. They don't know\n"
+	.string "what snow is, or a street, or a\l"
+	.string "window. So they run at things.\p"
+	.string "Somebody has to stand there.\p"
+	.string "This little one isn't even ours. It\n"
+	.string "walked out of some other town's\l"
+	.string "museum. A town I've never heard of.$"
+
+Interstellar_Pewter_Text_BrockComeToGym::
+	.string "BROCK: OAK called about you. You want\n"
+	.string "the road to MT. MOON, and everything\l"
+	.string "that scares them comes down from it.\p"
+	.string "I don't let people up there until I've\n"
+	.string "stood in front of them myself.\p"
+	.string "So come to the GYM, west of here.\n"
+	.string "Knock the snow off first.$"
+
+Interstellar_Pewter_Text_KidWaiting::
+	.string "BROCK's in the GYM. He's got one of\n"
+	.string "the old POKéMON in there with him.\p"
+	.string "It's scared of the light switch.$"
+
+Interstellar_Pewter_Text_KidAfter::
+	.string "BROCK let it run right into him! He\n"
+	.string "says it was only scared.\p"
+	.string "…I was, too.$"
+
+Interstellar_Pewter_Text_KidBadge::
+	.string "You beat BROCK? And he's still\n"
+	.string "standing?\p"
+	.string "He's ALWAYS still standing.$"
+
+Interstellar_Pewter_Text_Granny::
+	.string "I paid ¥50 to see those bones, when\n"
+	.string "I was a girl.\p"
+	.string "They were quieter then.$"
 
 @ The gate out to ROUTE 3 is four tiles wide, so one body cannot plug it. The
 @ guard holds the middle and these triggers turn the player back on the rest.
@@ -723,7 +1009,7 @@ PewterCity_Movement_WalkInPlaceLeft::
 
 Text_DreamEaterTeach::
 	.string "Yawn!\n"
-	.string "I must have dozed off in the sun.\p"
+	.string "I must have dozed off in the rain.\p"
 	.string "I had this weird dream about\n"
 	.string "a DROWZEE eating my dream.\p"
 	.string "And…\n"

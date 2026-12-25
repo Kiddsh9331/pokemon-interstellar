@@ -4,7 +4,120 @@ ViridianForest_Frlg_MapScripts::
 
 ViridianForest_OnTransition::
 	setworldmapflag FLAG_WORLD_MAP_VIRIDIAN_FOREST
+	goto_if_set FLAG_INTERSTELLAR_FOREST_SHADOW_DONE, Interstellar_ViridianForest_EventScript_NobodyAtThePond
+	setvar VAR_TEMP_1, 2 @ arms the trigger, see ROUTE 1
 	end
+
+Interstellar_ViridianForest_EventScript_NobodyAtThePond::
+	setflag FLAG_TEMP_11
+	end
+
+@ ---------------------------------------------------------------------------
+@ The forest remembers how old it is. Everybody walks through the shallow pond
+@ between the two halves of the forest, x 24-26 and rows 23-25; the trigger is
+@ column 25. The rain stops, the small ones at the water run, and something
+@ very large goes over. Then it is an ordinary wet forest again.
+@ ---------------------------------------------------------------------------
+Interstellar_ViridianForest_EventScript_ShadowTrigger::
+	lockall
+	setvar VAR_TEMP_1, 1
+	goto_if_set FLAG_INTERSTELLAR_FOREST_SHADOW_DONE, Interstellar_ViridianForest_EventScript_ShadowDone
+	fadeoutbgm 1
+	playse SE_RAIN_STOP
+	setweather WEATHER_SUNNY
+	doweather
+	delay 50
+	msgbox Interstellar_ViridianForest_Text_RainStops, MSGBOX_DEFAULT
+	closemessage
+	delay 20
+	setvar VAR_0x8004, 2
+	setvar VAR_0x8005, 0
+	setvar VAR_0x8006, 5
+	setvar VAR_0x8007, 5
+	special ShakeCamera
+	waitstate
+	playse SE_PIN
+	applymovement LOCALID_INTERSTELLAR_VF_PIKACHU, Common_Movement_ExclamationMark
+	applymovement LOCALID_INTERSTELLAR_VF_SEEDOT, Common_Movement_ExclamationMark
+	applymovement LOCALID_INTERSTELLAR_VF_CATERPIE, Common_Movement_ExclamationMark
+	waitmovement 0
+	delay 36 @ until the "!" is gone; it does not leave the screen with them
+	@ Into the long grass, as fast as each of them can.
+	playse SE_FLEE
+	applymovement LOCALID_INTERSTELLAR_VF_PIKACHU, Interstellar_ViridianForest_Movement_PikachuRuns
+	applymovement LOCALID_INTERSTELLAR_VF_SEEDOT, Interstellar_ViridianForest_Movement_SeedotRuns
+	applymovement LOCALID_INTERSTELLAR_VF_CATERPIE, Interstellar_ViridianForest_Movement_CaterpieRuns
+	delay 40
+	setvar VAR_0x8004, 0
+	special Interstellar_WingedShadow
+	delay 34
+	playmoncry SPECIES_AERODACTYL, CRY_MODE_ENCOUNTER
+	delay 50
+	waitmovement 0
+	waitmoncry
+	removeobject LOCALID_INTERSTELLAR_VF_PIKACHU
+	removeobject LOCALID_INTERSTELLAR_VF_SEEDOT
+	removeobject LOCALID_INTERSTELLAR_VF_CATERPIE
+	playse SE_PIN
+	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
+	waitmovement 0
+	delay 40
+	playse SE_RAIN
+	resetweather
+	doweather
+	fadeinbgm 2
+	delay 50
+	msgbox Interstellar_ViridianForest_Text_RainComesBack, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_INTERSTELLAR_FOREST_SHADOW_DONE
+Interstellar_ViridianForest_EventScript_ShadowDone::
+	releaseall
+	end
+
+Interstellar_ViridianForest_Movement_PikachuRuns:
+	walk_faster_left
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	step_end
+
+Interstellar_ViridianForest_Movement_SeedotRuns:
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+Interstellar_ViridianForest_Movement_CaterpieRuns:
+	delay_8
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+Interstellar_ViridianForest_Text_RainStops::
+	.string "The rain stops. All of it, at once.\p"
+	.string "Nothing sings. Nothing moves.$"
+
+Interstellar_ViridianForest_Text_RainComesBack::
+	.string "The rain comes back, as if somebody\n"
+	.string "had only just remembered it.\p"
+	.string "Whatever that was, it was here before\n"
+	.string "the trees were.$"
 
 ViridianForest_EventScript_Youngster::
 	msgbox ViridianForest_Text_FriendsItchingToBattle, MSGBOX_NPC
@@ -86,25 +199,26 @@ ViridianForest_EventScript_Tess::
 ViridianForest_Text_FriendsItchingToBattle::
 	.string "I came here with some friends to\n"
 	.string "catch us some BUG POKéMON!\p"
-	.string "They're all itching to get into\n"
-	.string "some POKéMON battles!$"
+	.string "We keep finding ones nobody has a\n"
+	.string "name for. We take turns naming them.$"
 
 ViridianForest_Text_RickIntro::
-	.string "Hey! You have POKéMON!\n"
-	.string "Come on!\l"
-	.string "Let's battle 'em!$"
+	.string "Hey! You have POKéMON!\p"
+	.string "Quick, battle me, while mine are still\n"
+	.string "the bugs I came in with!$"
 
 ViridianForest_Text_RickDefeat::
 	.string "No!\nCATERPIE can't hack it!$"
 
 ViridianForest_Text_RickPostBattle::
-	.string "Ssh! You'll scare the bugs away.\n"
-	.string "Another time, okay?$"
+	.string "Ssh! You'll scare the bugs away.\p"
+	.string "You'll wake the big ones, too.\n"
+	.string "So, SSH.$"
 
 ViridianForest_Text_DougIntro::
-	.string "Yo!\n"
-	.string "You can't jam out if you're a\l"
-	.string "POKéMON TRAINER!$"
+	.string "Yo! Listen to that!\p"
+	.string "No birds. Not one! It's way too quiet\n"
+	.string "in here. Let's make some noise!$"
 
 ViridianForest_Text_DougDefeat::
 	.string "Huh?\n"
@@ -112,21 +226,24 @@ ViridianForest_Text_DougDefeat::
 
 ViridianForest_Text_DougPostBattle::
 	.string "That totally stinks! I'm going to\n"
-	.string "catch some stronger ones!$"
+	.string "catch something bigger.\p"
+	.string "…Not THAT big. Did you see those\n"
+	.string "footprints?$"
 
 ViridianForest_Text_SammyIntro::
-	.string "Hey, wait up!\n"
-	.string "What's the hurry? Why the rush?$"
+	.string "Hey, wait up! What's the hurry?\n"
+	.string "The forest isn't going anywhere.\p"
+	.string "…It did on Tuesday, though.$"
 
 ViridianForest_Text_SammyDefeat::
 	.string "I give!\n"
 	.string "You're good at this!$"
 
 ViridianForest_Text_SammyPostBattle::
-	.string "Sometimes, you can find stuff on\n"
-	.string "the ground.\p"
-	.string "I'm looking for the stuff I\n"
-	.string "dropped. Can you help me?$"
+	.string "I dropped something under the big\n"
+	.string "fern. Then I went back for it.\p"
+	.string "The fern was gone. It's not even that\n"
+	.string "I'm lost. The FERN is lost.$"
 
 ViridianForest_Text_AnthonyIntro::
 	.string "I might be little, but I won't like\n"
@@ -137,30 +254,38 @@ ViridianForest_Text_AnthonyDefeat::
 	.string "Nothing went right.$"
 
 ViridianForest_Text_AnthonyPostBattle::
-	.string "I lost some of my allowance…$"
+	.string "I lost some of my allowance…\p"
+	.string "The path was straight when I came in.\n"
+	.string "I'd like to lose THIS path instead.$"
 
 ViridianForest_Text_CharlieIntro::
-	.string "Did you know that POKéMON evolve?$"
+	.string "Did you know that POKéMON evolve?\p"
+	.string "In here it's more like the whole forest\n"
+	.string "does. Backward!$"
 
 ViridianForest_Text_CharlieDefeat::
 	.string "Oh!\n"
 	.string "I lost!$"
 
 ViridianForest_Text_CharliePostBattle::
-	.string "BUG POKéMON evolve quickly.\n"
-	.string "They're a lot of fun!$"
+	.string "Did you see it go over? The wings\n"
+	.string "came first.\p"
+	.string "I counted to nine before the tail.$"
 
 ViridianForest_Text_RanOutOfPokeBalls::
-	.string "I was throwing AEON BALLS to\n"
-	.string "catch POKéMON, and I ran out.\p"
-	.string "That's why you can never have too\n"
-	.string "many AEON BALLS.$"
+	.string "I threw an AEON BALL at everything\n"
+	.string "that moved, and I ran out.\p"
+	.string "They slide right off the POKéMON that\n"
+	.string "belong here. The ones from the tears,\l"
+	.string "they hold like glue.$"
 
 ViridianForest_Text_AvoidGrassyAreasWhenWeak::
 	.string "TRAINER TIPS\p"
 	.string "If your POKéMON are weak and you\n"
 	.string "want to avoid battles, stay away\l"
-	.string "from grassy areas!$"
+	.string "from tall grass!\p"
+	.string "Someone has added: “It's taller than\n"
+	.string "the sign now.”$"
 
 ViridianForest_Text_UseAntidoteForPoison::
 	.string "For poison, use ANTIDOTE!\n"
