@@ -1863,6 +1863,31 @@ static const u16 sGatePalTags[] = {
 #define GATE_RIM_SLOT   4
 #define GATE_RIM_PERIOD 48 // frames for the light to travel three segments
 
+// 0 (none) to 16 (white): how brightly the rifts flare while one swallows somebody.
+static u8 sRiftFlare = 0;
+
+void Interstellar_SetRiftFlare(u32 amount)
+{
+    sRiftFlare = min(amount, 16);
+}
+
+static void ApplyInterstellarRiftFlare(u32 palNum)
+{
+    u32 i;
+    u16 *pal = &gPlttBufferFaded[OBJ_PLTT_ID(palNum)];
+
+    if (sRiftFlare == 0)
+        return;
+    for (i = 1; i < 16; i++)
+    {
+        s32 r = GET_R(pal[i]), g = GET_G(pal[i]), b = GET_B(pal[i]);
+        r += ((28 - r) * sRiftFlare) / 16;
+        g += ((30 - g) * sRiftFlare) / 16;
+        b += ((31 - b) * sRiftFlare) / 16;
+        pal[i] = RGB(r, g, b);
+    }
+}
+
 static void UpdateInterstellarGateRim(u32 palNum)
 {
     static u8 sGateTimer = 0;
@@ -1899,6 +1924,7 @@ static void UpdateInterstellarRiftPulse(void)
         if (palNum != 0xFF)
         {
             UpdateInterstellarGateRim(palNum);
+            ApplyInterstellarRiftFlare(palNum);
             break;
         }
     }
@@ -1918,6 +1944,7 @@ static void UpdateInterstellarRiftPulse(void)
         u32 lvl = ph < 128 ? ph : 256 - ph;
         gPlttBufferFaded[base + 10 + i] = sRiftStarRamp[lvl >> 4];
     }
+    ApplyInterstellarRiftFlare(palNum);
 }
 
 static void OverworldBasic(void)

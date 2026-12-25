@@ -95,6 +95,7 @@ void LoadObjEventTemplatesFromHeader(void);
 void Interstellar_RandomiseRifts(void);
 u32 Interstellar_GetRiftSeed(void);
 void Interstellar_UpdateStormLightning(void);
+void Interstellar_SetRiftFlare(u32 amount);
 void LoadSaveblockObjEventScripts(void);
 void SetObjEventTemplateCoords(u8 localId, s16 x, s16 y);
 void SetObjEventTemplateMovementType(u8 localId, u8 movementType);
