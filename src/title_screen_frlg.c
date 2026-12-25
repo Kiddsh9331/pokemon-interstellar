@@ -24,6 +24,7 @@
 #include "scanline_effect.h"
 #include "sound.h"
 #include "task.h"
+#include "trig.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
 
@@ -60,10 +61,8 @@ static void SetTitleScreenScene_Run(s16 *data);
 static void SetGpuRegsForTitleScreenRun(void);
 static void SetTitleScreenScene_Restart(s16 *data);
 static void SetTitleScreenScene_Cry(s16 *data);
-static void Task_TitleScreen_SlideWin0(u8 taskId);
 static void Task_TitleScreen_BlinkPressStart(u8 taskId);
 static void SignalEndTitleScreenPaletteSomethingTask(void);
-static void UpdateScanlineEffectRegBuffer(s16 y);
 static void ScheduleStopScanlineEffect(void);
 static void LoadMainTitleScreenPalsAndResetBgs(void);
 static void CB2_FadeOutTransitionToSaveClearScreen(void);
@@ -73,34 +72,65 @@ static void LoadSpriteGfxAndPals(void);
 #if defined(FIRERED)
 static void SpriteCallback_TitleScreenFlame(struct Sprite *sprite);
 static void Task_FlameSpawner(u8 taskId);
+static void StopTitleEffects(void);
 #elif defined(LEAFGREEN)
+static void Task_TitleScreen_SlideWin0(u8 taskId);
+static void UpdateScanlineEffectRegBuffer(s16 y);
 static void SpriteCallback_TitleScreenLeaf(struct Sprite *sprite);
 static void Task_LeafSpawner(u8 taskId);
 #endif
+#if defined(LEAFGREEN)
 static void TitleScreen_srand(u8 taskId, u8 field, u16 seed);
 static u16 TitleScreen_rand(u8 taskId, u8 field);
 static u32 CreateBlankSprite(void);
 static void SetPalOnOrCreateBlankSprite(bool32 hasCreatedBlankSprite);
+#endif
 static u8 CreateSlashSprite(void);
 static void DeactivateSlashSprite(u8 spriteId);
 static bool32 IsSlashSpriteDeactivated(u8 spriteId);
 static void SpriteCallback_Slash(struct Sprite *sprite);
 
+#if defined(LEAFGREEN)
 static const u8 sBorderBgTiles[] = INCGFX_U8("graphics/title_screen_frlg/border_bg.png", ".4bpp.smol");
-
-#if defined(FIRERED)
-static const u8 sBorderBgMap[] = INCBIN_U8("graphics/title_screen_frlg/firered/border_bg.bin.smolTM");
-#elif defined(LEAFGREEN)
 static const u8 sBorderBgMap[] = INCBIN_U8("graphics/title_screen_frlg/leafgreen/border_bg.bin.smolTM");
 #endif
 
+#if defined(FIRERED)
+static const u32 sSlash_Gfx[] = INCGFX_U32("graphics/title_screen_frlg/firered/title_glint.png", ".4bpp.smol");
+#else
 static const u32 sSlash_Gfx[] = INCGFX_U32("graphics/title_screen_frlg/slash.png", ".4bpp.smol");
+#endif
 
 #if defined(FIRERED)
 static const u16 sFlames_Pal[] = INCGFX_U16("graphics/title_screen_frlg/firered/flames.png", ".gbapal");
 // Interstellar: loaded raw (not smol) — see LoadSpriteGfxAndPals.
 static const u32 sFlames_Gfx[] = INCGFX_U32("graphics/title_screen_frlg/firered/flames.png", ".4bpp");
-static const u32 sBlankFlames_Gfx[] = INCGFX_U32("graphics/title_screen_frlg/firered/blank_flames.png", ".4bpp.smol");
+
+// The title picture: three 8bpp layers that share one tile sheet and one
+// 256-colour palette. All of it is written by one script, see title_palette.h.
+static const u16 sTitle_Pal[] = INCGFX_U16("graphics/title_screen_frlg/firered/title.pal", ".gbapal");
+static const u16 sTitle_Tiles[] = INCGFX_U16("graphics/title_screen_frlg/firered/title_tiles.png", ".8bpp"); // raw, too large for the smol temp buffer
+static const u16 sTitleBack_Map[] = INCBIN_U16("graphics/title_screen_frlg/firered/title_back.bin");
+static const u16 sTitleDeoxys_Map[] = INCBIN_U16("graphics/title_screen_frlg/firered/title_deoxys.bin");
+static const u16 sTitleLogo_Map[] = INCBIN_U16("graphics/title_screen_frlg/firered/title_logo.bin");
+static const u16 sPressStart_Pal[] = INCGFX_U16("graphics/title_screen_frlg/firered/title_press_start.png", ".gbapal");
+static const u32 sPressStart_Gfx[] = INCGFX_U32("graphics/title_screen_frlg/firered/title_press_start.png", ".4bpp");
+
+enum
+{
+    TITLE_BACKDROP,
+    TITLE_SKY,
+    TITLE_STAR,
+    TITLE_VOID,
+    TITLE_CRACK,
+    TITLE_BODY,
+    TITLE_OUTLINE,
+    TITLE_HALO,
+    TITLE_CRYSTAL,
+    TITLE_LOGO,
+};
+
+#include "../graphics/title_screen_frlg/firered/title_palette.h"
 #elif defined(LEAFGREEN)
 static const u16 sLeaves_Pal[] = INCGFX_U16("graphics/title_screen_frlg/leafgreen/leaves.png", ".gbapal");
 static const u32 sLeaves_Gfx[] = INCGFX_U32("graphics/title_screen_frlg/leafgreen/leaves.png", ".4bpp.smol");
@@ -108,15 +138,6 @@ static const u32 sStreak_Gfx[] = INCGFX_U32("graphics/title_screen_frlg/leafgree
 #endif
 
 #ifdef FIRERED
-const u16 gGraphics_TitleScreen_GameTitleLogoPals[] = INCGFX_U16("graphics/title_screen_frlg/firered/game_title_logo.pal", ".gbapal");
-const u16 gGraphics_TitleScreen_GameTitleLogoTiles[] = INCGFX_U16("graphics/title_screen_frlg/firered/game_title_logo.png", ".8bpp"); // Interstellar: raw, too large for smol temp buffer
-const u16 gGraphics_TitleScreen_GameTitleLogoMap[] = INCBIN_U16("graphics/title_screen_frlg/firered/game_title_logo.bin");
-const u16 gGraphics_TitleScreen_BoxArtMonPals[] = INCGFX_U16("graphics/title_screen_frlg/firered/box_art_mon.pal", ".gbapal");
-const u8 gGraphics_TitleScreen_BoxArtMonTiles[] = INCGFX_U8("graphics/title_screen_frlg/firered/box_art_mon.png", ".4bpp.smol");
-const u8 gGraphics_TitleScreen_BoxArtMonMap[] = INCBIN_U8("graphics/title_screen_frlg/firered/box_art_mon.bin.smolTM");
-const u16 gGraphics_TitleScreen_BackgroundPals[] = INCGFX_U16("graphics/title_screen_frlg/firered/background.pal", ".gbapal");
-const u8 gGraphics_TitleScreen_CopyrightPressStartTiles[] = INCGFX_U8("graphics/title_screen_frlg/copyright_press_start.png", ".4bpp.smol");
-const u8 gGraphics_TitleScreen_CopyrightPressStartMap[] = INCBIN_U8("graphics/title_screen_frlg/copyright_press_start.bin.smolTM");
 const u16 gTitleScreen_Slash_Pal[] = INCGFX_U16("graphics/title_screen_frlg/firered/slash.pal", ".gbapal");
 #endif
 
@@ -133,7 +154,9 @@ const u8 gGraphics_TitleScreen_CopyrightPressStartMap[] = INCBIN_U8("graphics/ti
 const u16 gTitleScreen_Slash_Pal[] = INCGFX_U16("graphics/title_screen_frlg/leafgreen/slash.pal", ".gbapal");
 #endif
 
+#if defined(LEAFGREEN)
 const u32 gTitleScreen_BlankSprite_Tiles[] = INCGFX_U32("graphics/title_screen_frlg/blank_sprite.png", ".4bpp.smol");
+#endif
 
 static const struct OamData sOamData_FlameOrLeaf = {
     .objMode = ST_OAM_OBJ_NORMAL,
@@ -199,6 +222,7 @@ enum {
     TILE_TAG_BLANK,
     TILE_TAG_SLASH,
     TILE_TAG_STARS = 0x4500,
+    TILE_TAG_PRESS_START,
 };
 
 enum {
@@ -206,8 +230,10 @@ enum {
     PAL_TAG_UNUSED,
     PAL_TAG_SLASH,
     PAL_TAG_STARS = 0x4501,
+    PAL_TAG_PRESS_START,
 };
 
+#if defined(LEAFGREEN)
 static const struct SpriteTemplate sSpriteTemplate_FlameOrLeaf = {
     .tileTag = TILE_TAG_FLAME_OR_LEAF,
     .paletteTag = PAL_TAG_DEFAULT,
@@ -218,18 +244,6 @@ static const struct SpriteTemplate sSpriteTemplate_FlameOrLeaf = {
     .callback = SpriteCallbackDummy
 };
 
-#if defined(FIRERED)
-static const struct SpriteTemplate sSpriteTemplate_BlankFlame = {
-    .tileTag = TILE_TAG_BLANK_OR_STREAK,
-    .paletteTag = PAL_TAG_DEFAULT,
-    .oam = &sOamData_FlameOrLeaf,
-    .anims = sSpriteAnim_FlameOrLeaf,
-    .images = NULL,
-    .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = SpriteCallbackDummy
-};
-
-#elif defined(LEAFGREEN)
 static const struct OamData sOamData_Streak = {
     .shape = SPRITE_SHAPE(32x16),
     .size = SPRITE_SIZE(32x16),
@@ -245,7 +259,6 @@ static const struct SpriteTemplate sSpriteTemplate_Streak = {
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCallbackDummy
 };
-#endif
 
 static const struct OamData sOamData_BlankSprite = {
     .objMode = ST_OAM_OBJ_NORMAL,
@@ -265,6 +278,7 @@ static const struct SpriteTemplate sSpriteTemplate_BlankSprite = {
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCallbackDummy
 };
+#endif
 
 static const struct OamData sOamData_SlashSprite = {
     .objMode = ST_OAM_OBJ_WINDOW,
@@ -285,6 +299,36 @@ static const struct SpriteTemplate sSlashSpriteTemplate = {
     .callback = SpriteCallbackDummy
 };
 
+#if defined(FIRERED)
+// All three layers read the same tile sheet (charblock 0 up to the maps).
+static const struct BgTemplate sBgTemplates[] = {
+    {
+        .bg = 1, // logo
+        .charBaseIndex = 0,
+        .mapBaseIndex = 29,
+        .screenSize = 0,
+        .paletteMode = 1,
+        .priority = 2,
+        .baseTile = 0
+    }, {
+        .bg = 2, // DEOXYS
+        .charBaseIndex = 0,
+        .mapBaseIndex = 30,
+        .screenSize = 0,
+        .paletteMode = 1,
+        .priority = 1,
+        .baseTile = 0
+    }, {
+        .bg = 3, // the four regions, the broken sky, the cracks
+        .charBaseIndex = 0,
+        .mapBaseIndex = 31,
+        .screenSize = 0,
+        .paletteMode = 1,
+        .priority = 3,
+        .baseTile = 0
+    }
+};
+#else
 static const struct BgTemplate sBgTemplates[] = {
     {
         .bg = 0,
@@ -296,7 +340,7 @@ static const struct BgTemplate sBgTemplates[] = {
         .baseTile = 0
     }, {
         .bg = 1,
-        .charBaseIndex = 3, // Interstellar: BG0 fullscreen art needs charblocks 0-2
+        .charBaseIndex = 3,
         .mapBaseIndex = 30,
         .screenSize = 0,
         .paletteMode = 0, // 4bpp
@@ -320,6 +364,7 @@ static const struct BgTemplate sBgTemplates[] = {
         .baseTile = 0
     }
 };
+#endif
 
 static void (*const sSceneFuncs[])(s16 *data) = {
     [TITLESCREENSCENE_INIT]        = SetTitleScreenScene_Init,
@@ -332,14 +377,10 @@ static void (*const sSceneFuncs[])(s16 *data) = {
 
 #if defined(FIRERED)
 static const struct CompressedSpriteSheet sSpriteSheets[] = {
-    {sBlankFlames_Gfx,               0x500, TILE_TAG_BLANK_OR_STREAK},
-    {gTitleScreen_BlankSprite_Tiles, 0x400, TILE_TAG_BLANK},
-    {sSlash_Gfx,                     0x800, TILE_TAG_SLASH}
+    {sSlash_Gfx, 0x800, TILE_TAG_SLASH}
 };
 
-// The twinkling stars: same art as the legacy "flames" sheet, but loaded raw
-// under fresh tags and driven by a simple spawner of our own, because the
-// legacy flame pipeline stopped producing visible sprites.
+// The twinkling stars and PRESS START, loaded raw.
 static const struct SpriteSheet sFlamesSheetRaw = {
     (const u8 *)sFlames_Gfx, 0x500, TILE_TAG_STARS
 };
@@ -348,24 +389,70 @@ static const struct SpritePalette sStarsPalRaw = {
     sFlames_Pal, PAL_TAG_STARS
 };
 
+static const struct SpriteSheet sPressStartSheet = {
+    (const u8 *)sPressStart_Gfx, 0x300, TILE_TAG_PRESS_START
+};
+
+static const struct SpritePalette sPressStartPal = {
+    sPressStart_Pal, PAL_TAG_PRESS_START
+};
+
+// Behind DEOXYS and the logo, in front of the sky.
+static const struct OamData sOamData_Star = {
+    .shape = SPRITE_SHAPE(16x16),
+    .size = SPRITE_SIZE(16x16),
+    .priority = 3,
+};
+
 static const struct SpriteTemplate sSpriteTemplate_Star = {
     .tileTag = TILE_TAG_STARS,
     .paletteTag = PAL_TAG_STARS,
-    .oam = &sOamData_FlameOrLeaf,
+    .oam = &sOamData_Star,
     .anims = sSpriteAnim_FlameOrLeaf,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCallbackDummy
 };
 
+static const struct OamData sOamData_PressStart = {
+    .shape = SPRITE_SHAPE(32x16),
+    .size = SPRITE_SIZE(32x16),
+    .priority = 0,
+};
+
+static const union AnimCmd sSpriteAnim_PressStart0[] = {ANIMCMD_FRAME(0, 1), ANIMCMD_END};
+static const union AnimCmd sSpriteAnim_PressStart1[] = {ANIMCMD_FRAME(8, 1), ANIMCMD_END};
+static const union AnimCmd sSpriteAnim_PressStart2[] = {ANIMCMD_FRAME(16, 1), ANIMCMD_END};
+
+static const union AnimCmd *const sSpriteAnims_PressStart[] = {
+    sSpriteAnim_PressStart0,
+    sSpriteAnim_PressStart1,
+    sSpriteAnim_PressStart2,
+};
+
+static const struct SpriteTemplate sSpriteTemplate_PressStart = {
+    .tileTag = TILE_TAG_PRESS_START,
+    .paletteTag = PAL_TAG_PRESS_START,
+    .oam = &sOamData_PressStart,
+    .anims = sSpriteAnims_PressStart,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
+};
+
 static const struct SpritePalette sSpritePals[] = {
-    {sFlames_Pal,            PAL_TAG_DEFAULT},
     {gTitleScreen_Slash_Pal, PAL_TAG_SLASH},
     {}
 };
 
-static const u8 sFlameXPositions[] = {
-    4, 16, 26, 32, 48, 200, 216, 224, 232, 60, 76, 92, 108, 128, 144, 0
+// Open sky and open space, clear of the cracks, of DEOXYS and of the logo.
+static const u8 sStarPositions[][2] = {
+    {160, 73}, {79, 75}, {76, 62}, {8, 101}, {227, 90}, {48, 19}, {60, 28}, {48, 90},
+    {52, 67}, {146, 107}, {112, 139}, {142, 77}, {194, 8}, {233, 102}, {39, 6}, {191, 85},
+    {36, 100}, {153, 122}, {168, 86}, {91, 67}, {24, 84}, {173, 7}, {214, 82}, {65, 134},
+    {174, 63}, {196, 22}, {59, 81}, {75, 116}, {180, 94}, {19, 8}, {149, 63}, {78, 137},
+    {160, 6}, {233, 6}, {11, 85}, {106, 127}, {213, 6}, {40, 73}, {89, 6}, {169, 140},
+    {91, 100}, {53, 6}, {6, 6}, {119, 6}, {179, 79}, {65, 69}, {136, 61},
 };
 
 #elif defined(LEAFGREEN)
@@ -428,15 +515,16 @@ void CB2_InitTitleScreenFrlg(void)
         sTitleScreenTimerTaskId = TASK_NONE;
         break;
     case 1:
-        LoadPalette(gGraphics_TitleScreen_GameTitleLogoPals, BG_PLTT_ID(0), 13 * PLTT_SIZE_4BPP);
 #if defined(FIRERED)
-        // Interstellar: full-screen 8bpp title art, copied raw (38KB exceeds the smol pipeline)
-        DmaCopy16(3, gGraphics_TitleScreen_GameTitleLogoTiles, (void *)BG_CHAR_ADDR(0), sizeof(gGraphics_TitleScreen_GameTitleLogoTiles));
-        DmaCopy16(3, gGraphics_TitleScreen_GameTitleLogoMap, (void *)BG_SCREEN_ADDR(31), sizeof(gGraphics_TitleScreen_GameTitleLogoMap));
+        LoadPalette(sTitle_Pal, BG_PLTT_ID(0), sizeof(sTitle_Pal));
+        DmaCopy16(3, sTitle_Tiles, (void *)BG_CHAR_ADDR(0), sizeof(sTitle_Tiles));
+        DmaCopy16(3, sTitleLogo_Map, (void *)BG_SCREEN_ADDR(29), sizeof(sTitleLogo_Map));
+        DmaCopy16(3, sTitleDeoxys_Map, (void *)BG_SCREEN_ADDR(30), sizeof(sTitleDeoxys_Map));
+        DmaCopy16(3, sTitleBack_Map, (void *)BG_SCREEN_ADDR(31), sizeof(sTitleBack_Map));
 #else
+        LoadPalette(gGraphics_TitleScreen_GameTitleLogoPals, BG_PLTT_ID(0), 13 * PLTT_SIZE_4BPP);
         DecompressAndCopyTileDataToVram(0, gGraphics_TitleScreen_GameTitleLogoTiles, 0, 0, 0);
         DecompressAndCopyTileDataToVram(0, gGraphics_TitleScreen_GameTitleLogoMap, 0, 0, 1);
-#endif
         LoadPalette(gGraphics_TitleScreen_BoxArtMonPals, BG_PLTT_ID(13), PLTT_SIZE_4BPP);
         DecompressAndCopyTileDataToVram(1, gGraphics_TitleScreen_BoxArtMonTiles, 0, 0, 0);
         DecompressAndCopyTileDataToVram(1, gGraphics_TitleScreen_BoxArtMonMap, 0, 0, 1);
@@ -446,6 +534,7 @@ void CB2_InitTitleScreenFrlg(void)
         LoadPalette(gGraphics_TitleScreen_BackgroundPals, BG_PLTT_ID(14), PLTT_SIZE_4BPP);
         DecompressAndCopyTileDataToVram(3, sBorderBgTiles, 0, 0, 0);
         DecompressAndCopyTileDataToVram(3, sBorderBgMap, 0, 0, 1);
+#endif
         LoadSpriteGfxAndPals();
         break;
     case 2:
@@ -526,7 +615,9 @@ static void Task_TitleScreenMain(u8 taskId)
     {
         ScheduleStopScanlineEffect();
         LoadMainTitleScreenPalsAndResetBgs();
+#if defined(LEAFGREEN)
         SetPalOnOrCreateBlankSprite(tHasCreatedBlankSprite);
+#endif
         SetTitleScreenScene(data, TITLESCREENSCENE_RUN);
     }
     else
@@ -541,81 +632,268 @@ static void SetTitleScreenScene(s16 *data, u8 sceneNum)
 
 #if defined(FIRERED)
 // ============================================================================
-// Pokémon Interstellar title cinematic
-// starfield -> four rifts -> Deoxys silhouette + core flash -> logo -> press start
-// Palette groups in game_title_logo.pal:
-//   pals 0-2  background/starfield/mountains
-//   pal  3-6  rifts (amber, cyan, ghost-blue, magenta)
-//   pals 7-9  Deoxys
-//   pals 10-11 logo
-//   pal  12   PRESS START
-// Any button skips via Task_TitleScreenMain -> LoadMainTitleScreenPalsAndResetBgs.
+// Pokémon Interstellar title
+// dark space -> the crystal lights -> cracks run outward, the four regions
+// appear in story order -> DEOXYS turns from silhouette to colour -> logo ->
+// cry, flash and shock wave -> PRESS START. Then a calm idle: a pulse of light
+// runs out through the cracks, stars twinkle, DEOXYS floats.
+//
+// Everything but the logo's cross-fade is palette work. title_palette.h tells
+// for each of the 256 colours what it belongs to and when it wakes up. Rings
+// of cracks further out have a later start; the idle pulse uses the same
+// numbers. Any button skips the opening (Task_TitleScreenMain).
 // ============================================================================
 
-static const u8 sInterstellarRiftPals[4] = {3, 4, 5, 6};
+#define RGB_TITLE_SPACE RGB(1, 0, 3)
+#define RGB_TITLE_SPARK RGB(29, 27, 31)
+#define RGB_TITLE_FLASH RGB(26, 24, 31)
 
-static void SetTitleScreenScene_Init(s16 *data)
+#define TITLE_CRACK_START  14 // start of the innermost ring
+#define TITLE_LOGO_START   72
+#define TITLE_LOGO_FRAMES  16
+#define TITLE_FLASH_START  91
+#define TITLE_FLASH_UP     5
+#define TITLE_FLASH_DOWN   15
+#define TITLE_OPENING_END  (TITLE_FLASH_START + TITLE_FLASH_UP + TITLE_FLASH_DOWN)
+
+#define TITLE_CRYSTAL_Y    91
+#define TITLE_SHOCK_FRAMES 30
+#define TITLE_PULSE_PERIOD 176
+#define TITLE_PULSE_FRAMES 64
+
+// weight 0 = a, 32 = b
+static u16 MixColors(u32 a, u32 b, u32 weight)
+{
+    a = (a | (a << 16)) & 0x03E07C1F;
+    b = (b | (b << 16)) & 0x03E07C1F;
+    a = ((a * (32 - weight) + b * weight) >> 5) & 0x03E07C1F;
+    return a | (a >> 16);
+}
+
+static u32 Ramp(s32 frame, u32 length)
+{
+    if (frame <= 0)
+        return 0;
+    if (frame >= length)
+        return 32;
+    return frame * 32 / length;
+}
+
+static u32 GetTitleOpeningColor(u32 i, s32 frame)
+{
+    u32 color = sTitle_Pal[i];
+    s32 age = frame - sTitleColorStart[i];
+
+    switch (sTitleColorKind[i])
+    {
+    case TITLE_CRACK:
+        if (age < 4)
+            return MixColors(RGB_TITLE_SPACE, RGB_TITLE_SPARK, Ramp(age + 1, 4));
+        return MixColors(RGB_TITLE_SPARK, color, Ramp(age - 4, 20));
+    case TITLE_VOID:
+        return MixColors(RGB_TITLE_SPACE, color, Ramp(age, 18));
+    case TITLE_SKY:
+        return MixColors(RGB_TITLE_SPACE, color, Ramp(age, 24));
+    case TITLE_STAR:
+        return MixColors(RGB_TITLE_SPACE, color, Ramp(age, 10));
+    case TITLE_BODY:
+        return MixColors(RGB_TITLE_SPACE, color, Ramp(age, 22));
+    case TITLE_HALO:
+        if (age < 6)
+            return MixColors(RGB_TITLE_SPACE, RGB_TITLE_SPARK, Ramp(age, 6));
+        return MixColors(RGB_TITLE_SPARK, color, Ramp(age - 6, 18));
+    case TITLE_CRYSTAL:
+        color = MixColors(color, RGB_WHITE, 12 - Ramp(age - 44, 20) * 3 / 8);
+        return MixColors(RGB_TITLE_SPACE, color, Ramp(age, 8));
+    case TITLE_OUTLINE: // part of the silhouette until DEOXYS gets its colours
+        return MixColors(RGB_TITLE_SPACE, color, Ramp(frame - 52, 22));
+    case TITLE_BACKDROP:
+        return RGB_TITLE_SPACE;
+    default:
+        return color;
+    }
+}
+
+// The shock wave: lines of the background slide sideways, first at the height
+// of the crystal, then further and further away from it.
+static void Task_TitleShock(u8 taskId)
+{
+    s32 age = ++gTasks[taskId].data[0];
+    u16 *offsets = gScanlineEffectRegBuffers[gScanlineEffect.srcBuffer];
+    s32 y, distance;
+    s32 strength = max(0, TITLE_SHOCK_FRAMES - age);
+
+    for (y = 0; y < DISPLAY_HEIGHT; y++)
+    {
+        distance = abs(y - TITLE_CRYSTAL_Y);
+        if (distance < age * 8)
+            offsets[y] = Sin((distance * 7 - age * 22) & 0xFF, strength / 4);
+        else
+            offsets[y] = 0;
+    }
+    if (age >= TITLE_SHOCK_FRAMES + 2) // both buffers are flat by now
+    {
+        gScanlineEffect.state = 3;
+        DestroyTask(taskId);
+    }
+}
+
+static void StartTitleShock(void)
 {
     struct ScanlineEffectParams params;
 
-    ShowBg(0);
-    HideBg(1);
-    HideBg(2);
-    HideBg(3);
-
-    params.dmaDest = (volatile void *)REG_ADDR_BLDY;
+    if (FuncIsActiveTask(Task_TitleShock))
+        return;
+    ScanlineEffect_Clear();
+    params.dmaDest = (volatile void *)REG_ADDR_BG3HOFS;
     params.dmaControl = SCANLINE_EFFECT_DMACNT_16BIT;
     params.initState = 1;
     params.unused9 = 0;
-    CpuFill16(0, gScanlineEffectRegBuffers[0], 0x140);
-    CpuFill16(0, gScanlineEffectRegBuffers[1], 0x140);
     ScanlineEffect_SetParams(params);
+    CreateTask(Task_TitleShock, 6);
+}
 
-    BlendPalette(0, 13 * 16, 16, RGB_BLACK); // everything dark
-    SetTitleScreenScene(data, TITLESCREENSCENE_FLASHSPRITE);
+// Colours that breathe in the idle. A pulse of light leaves the crystal every
+// TITLE_PULSE_PERIOD frames and runs out through the rings of cracks.
+#define tFrame data[0]
+#define tFlare data[1]
+
+static void Task_TitleIdle(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+    s32 i, age, glow;
+    u32 pulse = (tFrame + TITLE_PULSE_PERIOD - 24) % TITLE_PULSE_PERIOD;
+    u32 color, light;
+
+    for (i = 0; i < ARRAY_COUNT(sTitle_Pal); i++)
+    {
+        light = RGB_TITLE_SPARK;
+        glow = 0;
+        age = pulse;
+        switch (sTitleColorKind[i])
+        {
+        case TITLE_CRACK:
+        case TITLE_VOID:
+            age -= (sTitleColorStart[i] - TITLE_CRACK_START) * 5 / 2;
+            break;
+        case TITLE_HALO:
+            age -= 24;
+            break;
+        case TITLE_CRYSTAL:
+            break;
+        case TITLE_STAR: // twinkle out of step
+            light = RGB_TITLE_SPACE;
+            glow = 10 - Cos((tFrame + i * 90) & 0xFF, 10);
+            break;
+        default:
+            continue;
+        }
+        if (light == RGB_TITLE_SPARK)
+        {
+            if (age >= 0 && age < TITLE_PULSE_FRAMES)
+                glow = Sin(age * 128 / TITLE_PULSE_FRAMES, 15);
+            glow = max(glow, tFlare);
+            if (sTitleColorKind[i] == TITLE_VOID)
+            {
+                light = RGB(18, 7, 31);
+                glow = glow * 3 / 8;
+            }
+        }
+        color = MixColors(sTitle_Pal[i], light, glow);
+        gPlttBufferUnfaded[i] = color;
+        gPlttBufferFaded[i] = color;
+    }
+
+    if (tFlare > 0)
+        tFlare--;
+    // DEOXYS floats: two pixels up and back in about four seconds
+    SetGpuReg(REG_OFFSET_BG2VOFS, (256 + 128 - Cos(tFrame & 0xFF, 256)) >> 8);
+    tFrame++;
+    if (tFrame == TITLE_PULSE_PERIOD * 256)
+        tFrame = 0;
+}
+
+static void FlareTitle(void)
+{
+    u32 taskId = FindTaskIdByFunc(Task_TitleIdle);
+
+    if (taskId != TASK_NONE)
+        gTasks[taskId].tFlare = 28;
+    StartTitleShock();
+}
+
+#undef tFrame
+#undef tFlare
+
+// Called before anything fades the screen or leaves it.
+static void StopTitleEffects(void)
+{
+    u32 taskId;
+
+    if ((taskId = FindTaskIdByFunc(Task_TitleIdle)) != TASK_NONE)
+        DestroyTask(taskId);
+    if ((taskId = FindTaskIdByFunc(Task_TitleShock)) != TASK_NONE)
+        DestroyTask(taskId);
+    ScheduleStopScanlineEffect();
+    SetGpuReg(REG_OFFSET_BG3HOFS, 0);
+}
+
+static void SetTitleScreenScene_Init(s16 *data)
+{
+    ShowBg(3);
+    ShowBg(2);
+    data[2] = 0;
+    PlaySE(SE_WARP_IN);
+    CreateTask(Task_FlameSpawner, 5);
+    SetTitleScreenScene(data, TITLESCREENSCENE_FADEIN);
+    SetTitleScreenScene_FadeIn(data);
 }
 
 static void SetTitleScreenScene_FlashSprite(s16 *data)
 {
-    // Unused in the Interstellar cinematic — straight into the reveal.
-    data[2] = 0;
-    data[3] = 0;
-    SetTitleScreenScene(data, TITLESCREENSCENE_FADEIN);
+    SetTitleScreenScene(data, TITLESCREENSCENE_FADEIN); // vanilla scene, not used here
 }
 
 static void SetTitleScreenScene_FadeIn(s16 *data)
 {
-    u32 c;
-    switch (tState)
+    s32 frame = data[2];
+    s32 i, flash;
+
+    if (frame < TITLE_FLASH_START + TITLE_FLASH_UP)
+        flash = Ramp(frame - TITLE_FLASH_START + 1, TITLE_FLASH_UP);
+    else
+        flash = 32 - Ramp(frame - TITLE_FLASH_START - TITLE_FLASH_UP + 1, TITLE_FLASH_DOWN);
+    flash = flash * 3 / 4;
+
+    for (i = 0; i < ARRAY_COUNT(sTitle_Pal); i++)
+        gPlttBufferFaded[i] = MixColors(GetTitleOpeningColor(i, frame), RGB_TITLE_FLASH, flash);
+
+    if (frame == TITLE_LOGO_START)
     {
-    case 0: // the whole painting emerges from the void as one image
-        c = ++data[2];
-        BlendPalette(0, 13 * 16, c >= 80 ? 0 : 16 - (c / 5), RGB_BLACK);
-        if (c == 1)
-            PlaySE(SE_WARP_IN);
-        if (c >= 96)
-        {
-            data[2] = 0;
-            PlayCry_Normal(SPECIES_DEOXYS, 0);
-            tState++;
-        }
-        break;
-    case 1: // Deoxys cries out: a full-screen pulse of rift light...
-        c = ++data[2];
-        BlendPalette(0, 13 * 16, c * 2 >= 10 ? 10 : c * 2, RGB(24, 26, 31));
-        if (c >= 6)
-        {
-            data[2] = 10;
-            tState++;
-        }
-        break;
-    case 2: // ...that settles back into the night sky
-        if (data[2] > 0)
-            BlendPalette(0, 13 * 16, --data[2], RGB(24, 26, 31));
-        else
-            SetTitleScreenScene(data, TITLESCREENSCENE_RUN);
-        break;
+        SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT1_BG1 | BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_BG3);
+        SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(0, 16));
+        ShowBg(1);
     }
+    if (frame >= TITLE_LOGO_START && frame < TITLE_LOGO_START + TITLE_LOGO_FRAMES)
+    {
+        i = TITLE_LOGO_FRAMES - 1 - (frame - TITLE_LOGO_START); // frames to go
+        SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(16 - i, i));
+        SetGpuReg(REG_OFFSET_BG1VOFS, i * i * 10 / (TITLE_LOGO_FRAMES * TITLE_LOGO_FRAMES));
+        if (i == 0)
+            SetGpuReg(REG_OFFSET_BLDCNT, 0);
+    }
+    if (frame == TITLE_FLASH_START)
+    {
+        PlayCry_Normal(SPECIES_DEOXYS, 0);
+        StartTitleShock();
+    }
+    if (frame == TITLE_FLASH_START + TITLE_FLASH_UP)
+        CreateTask(Task_TitleScreen_BlinkPressStart, 0);
+    if (frame >= TITLE_FLASH_START + TITLE_FLASH_UP)
+        BlendPalette(OBJ_PLTT_ID(IndexOfSpritePaletteTag(PAL_TAG_PRESS_START)), 16, flash / 2, RGB_TITLE_FLASH);
+
+    if (++data[2] > TITLE_OPENING_END)
+        SetTitleScreenScene(data, TITLESCREENSCENE_RUN);
 }
 
 #else // vanilla scenes (LEAFGREEN)
@@ -772,10 +1050,12 @@ static void SetTitleScreenScene_Run(s16 *data)
     case 0:
         if (QUICKSTART && QUICKSTART_HUD)
             CreateQuickstartHud();
-        CreateTask(Task_TitleScreen_BlinkPressStart, 0);
 #if defined(FIRERED)
-        CreateTask(Task_FlameSpawner, 5);
+        if (!FuncIsActiveTask(Task_TitleScreen_BlinkPressStart))
+            CreateTask(Task_TitleScreen_BlinkPressStart, 0);
+        CreateTask(Task_TitleIdle, 5);
 #elif defined(LEAFGREEN)
+        CreateTask(Task_TitleScreen_BlinkPressStart, 0);
         CreateTask(Task_LeafSpawner, 5);
 #endif
         SetGpuRegsForTitleScreenRun();
@@ -787,18 +1067,27 @@ static void SetTitleScreenScene_Run(s16 *data)
         {
             DeactivateSlashSprite(tSlashSpriteId);
             DestroyTask(FindTaskIdByFunc(Task_TitleScreenMain));
+#if defined(FIRERED)
+            StopTitleEffects();
+#endif
             SetMainCallback2(CB2_FadeOutTransitionToSaveClearScreen);
         }
         else if (JOY_HELD(KEYSTROKE_RESET_RTC) == KEYSTROKE_RESET_RTC && CanResetRTC() == TRUE)
         {
             DeactivateSlashSprite(tSlashSpriteId);
             DestroyTask(FindTaskIdByFunc(Task_TitleScreenMain));
+#if defined(FIRERED)
+            StopTitleEffects();
+#endif
             SetMainCallback2(CB2_FadeOutTransitionToResetRtcScreen);
         }
         else if (JOY_HELD(KEYSTROKE_BERRY_FIX) == KEYSTROKE_BERRY_FIX)
         {
             DeactivateSlashSprite(tSlashSpriteId);
             DestroyTask(FindTaskIdByFunc(Task_TitleScreenMain));
+#if defined(FIRERED)
+            StopTitleEffects();
+#endif
             SetMainCallback2(CB2_FadeOutTransitionToBerryFix);
         }
         else if (JOY_NEW(A_BUTTON | START_BUTTON))
@@ -808,6 +1097,9 @@ static void SetTitleScreenScene_Run(s16 *data)
         else if (QUICKSTART && (JOY_NEW(SELECT_BUTTON)
               || (INTERSTELLAR_DEBUG_ACT2_START && ++data[7] > 300)))
         {
+#if defined(FIRERED)
+            StopTitleEffects();
+#endif
             Quickstart();
         }
         else if (!FuncIsActiveTask(Task_TitleScreenTimer))
@@ -831,8 +1123,13 @@ static void SetGpuRegsForTitleScreenRun(void)
 {
     SetGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_OBJWIN_ON);
     SetGpuReg(REG_OFFSET_WINOUT, WINOUT_WIN01_BG_ALL | WINOUT_WIN01_OBJ | WINOUT_WINOBJ_ALL);
+#if defined(FIRERED)
+    SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT1_BG1 | BLDCNT_EFFECT_LIGHTEN); // the glint runs over the logo only
+    SetGpuReg(REG_OFFSET_BLDY, 9);
+#else
     SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT1_BG0 | BLDCNT_EFFECT_LIGHTEN);
     SetGpuReg(REG_OFFSET_BLDY, 13);
+#endif
 }
 
 static void SetTitleScreenScene_Restart(s16 *data)
@@ -846,6 +1143,9 @@ static void SetTitleScreenScene_Restart(s16 *data)
     case 1:
         if (!gPaletteFade.active && !IsSlashSpriteDeactivated(tSlashSpriteId))
         {
+#if defined(FIRERED)
+            StopTitleEffects();
+#endif
             FadeOutMapMusic(10);
             BeginNormalPaletteFade(PALETTES_ALL, 3, 0, 0x10, RGB_BLACK);
             SignalEndTitleScreenPaletteSomethingTask();
@@ -883,6 +1183,9 @@ static void SetTitleScreenScene_Cry(s16 *data)
         if (!gPaletteFade.active)
         {
             PlayCry_Normal(TITLE_SPECIES, 0);
+#if defined(FIRERED)
+            FlareTitle();
+#endif
             DeactivateSlashSprite(tSlashSpriteId);
             data[2] = 0;
             tState++;
@@ -893,6 +1196,9 @@ static void SetTitleScreenScene_Cry(s16 *data)
             data[2]++;
         else if (!IsSlashSpriteDeactivated(tSlashSpriteId))
         {
+#if defined(FIRERED)
+            StopTitleEffects();
+#endif
             BeginNormalPaletteFade((PALETTES_ALL & ~(1 << 0x1C) & ~(1 << 0x1D) & ~(1 << 0x1E) & ~(1 << 0x1F)), 0, 0, 16, RGB_WHITE);
             SignalEndTitleScreenPaletteSomethingTask();
             FadeOutBGM(4);
@@ -914,6 +1220,7 @@ static void SetTitleScreenScene_Cry(s16 *data)
 #undef tHasCreatedBlankSprite
 #undef tSlashSpriteId
 
+#if defined(LEAFGREEN)
 static void Task_TitleScreen_SlideWin0(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
@@ -1017,12 +1324,15 @@ static void Task_TitleScreen_BlinkPressStart(u8 taskId)
     }
 }
 
+#endif // LEAFGREEN
+
 static void SignalEndTitleScreenPaletteSomethingTask(void)
 {
     u8 taskId = FindTaskIdByFunc(Task_TitleScreen_BlinkPressStart);
     gTasks[taskId].data[15] = TRUE;
 }
 
+#if defined(LEAFGREEN)
 static void UpdateScanlineEffectRegBuffer(s16 y)
 {
     s32 i;
@@ -1053,6 +1363,8 @@ static void UpdateScanlineEffectRegBuffer(s16 y)
     }
 }
 
+#endif // LEAFGREEN
+
 static void ScheduleStopScanlineEffect(void)
 {
     if (gScanlineEffect.state)
@@ -1061,6 +1373,20 @@ static void ScheduleStopScanlineEffect(void)
     SetGpuReg(REG_OFFSET_BLDY, 0);
 }
 
+#if defined(FIRERED)
+static void LoadMainTitleScreenPalsAndResetBgs(void)
+{
+    StopTitleEffects();
+    ResetPaletteFadeControl();
+    LoadPalette(sTitle_Pal, BG_PLTT_ID(0), sizeof(sTitle_Pal));
+    LoadPalette(sPressStart_Pal, OBJ_PLTT_ID(IndexOfSpritePaletteTag(PAL_TAG_PRESS_START)), PLTT_SIZE_4BPP);
+    ResetBgPositions();
+    SetGpuReg(REG_OFFSET_BLDALPHA, 0);
+    ShowBg(1);
+    ShowBg(2);
+    ShowBg(3);
+}
+#else
 static void LoadMainTitleScreenPalsAndResetBgs(void)
 {
     u8 taskId;
@@ -1082,6 +1408,7 @@ static void LoadMainTitleScreenPalsAndResetBgs(void)
     ShowBg(0);
     ShowBg(3);
 }
+#endif
 
 static void CB2_FadeOutTransitionToSaveClearScreen(void)
 {
@@ -1107,68 +1434,84 @@ static void LoadSpriteGfxAndPals(void)
 #if defined(FIRERED)
     LoadSpriteSheet(&sFlamesSheetRaw);
     LoadSpritePalette(&sStarsPalRaw);
+    LoadSpriteSheet(&sPressStartSheet);
+    LoadSpritePalette(&sPressStartPal);
 #endif
     LoadSpritePalettes(sSpritePals);
 }
 
 #if defined(FIRERED)
 
-// Interstellar starfield: gentle twinkles scattered across the whole sky,
-// each playing the glint animation once and vanishing.
+// PRESS START: three sprites, one second on, half a second off.
+#define tTimer     data[0]
+#define tHidden    data[1]
+#define tSpriteIds 3
+
+static void Task_TitleScreen_BlinkPressStart(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+    u32 i;
+
+    if (!data[2])
+    {
+        for (i = 0; i < 3; i++)
+        {
+            data[tSpriteIds + i] = CreateSprite(&sSpriteTemplate_PressStart, 80 + 16 + i * 32, 146 + 8, 0);
+            if (data[tSpriteIds + i] != MAX_SPRITES)
+                StartSpriteAnim(&gSprites[data[tSpriteIds + i]], i);
+        }
+        data[2] = TRUE;
+    }
+    if (gPaletteFade.active) // the title is on its way out
+        return;
+    if (++tTimer >= (tHidden ? 30 : 60))
+    {
+        tTimer = 0;
+        tHidden ^= 1;
+        for (i = 0; i < 3; i++)
+        {
+            if (data[tSpriteIds + i] != MAX_SPRITES)
+                gSprites[data[tSpriteIds + i]].invisible = tHidden;
+        }
+    }
+}
+
+#undef tTimer
+#undef tHidden
+#undef tSpriteIds
+
+// Stars: each plays the glint animation once and vanishes. Many in the dark
+// space of the opening, a quiet few afterwards.
 static void SpriteCallback_TitleScreenFlame(struct Sprite *sprite)
 {
     if (sprite->animEnded)
         DestroySprite(sprite);
 }
 
-static bool32 CreateFlameSprite(s32 x, s32 y)
-{
-    u8 spriteId = CreateSpriteUnchecked(&sSpriteTemplate_Star, x, y, 0);
-
-    if (spriteId != MAX_SPRITES)
-    {
-        StartSpriteAnim(&gSprites[spriteId], 0);
-        gSprites[spriteId].callback = SpriteCallback_TitleScreenFlame;
-        return TRUE;
-    }
-    return FALSE;
-}
-
-#define tState       data[0]
-#define tTimer       data[1]
-#define tDelay       data[2]
-#define tOff_Seed       3   // data[3] and data[4]
+#define tFrame data[0]
+#define tDelay data[1]
+#define tPlace data[2]
 
 static void Task_FlameSpawner(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
-    s32 x, y;
+    u32 spriteId;
 
-    switch (tState)
-    {
-    case 0:
-        TitleScreen_srand(taskId, 3, 30840);
-        tDelay = 4;
-        tState++;
-        break;
-    case 1:
-        tTimer++;
-        if (tTimer >= tDelay)
-        {
-            tTimer = 0;
-            tDelay = 3 + (TitleScreen_rand(taskId, 3) % 5);
-            x = TitleScreen_rand(taskId, 3) % (DISPLAY_WIDTH - 16);
-            y = 18 + (TitleScreen_rand(taskId, 3) % 130);
-            CreateFlameSprite(x + 4, y);
-        }
-        break;
-    }
+    if (tFrame < 40)
+        tFrame++;
+    if (--tDelay > 0)
+        return;
+
+    tDelay = tFrame < 40 ? 3 : 14 + (tPlace & 15);
+    tPlace = (tPlace + 17) % ARRAY_COUNT(sStarPositions);
+    spriteId = CreateSprite(&sSpriteTemplate_Star, sStarPositions[tPlace][0], sStarPositions[tPlace][1], 0);
+    if (spriteId != MAX_SPRITES)
+        gSprites[spriteId].callback = SpriteCallback_TitleScreenFlame;
 }
 
-#undef tState
-#undef tTimer
+#undef tFrame
 #undef tDelay
-#undef tOff_Seed
+#undef tPlace
 
 #elif defined(LEAFGREEN)
 
@@ -1301,8 +1644,6 @@ static void Task_LeafSpawner(u8 taskId)
 #undef tData2
 #undef tData3And4
 
-#endif //FRLG
-
 static void TitleScreen_srand(u8 taskId, u8 field, u16 seed)
 {
     SetWordTaskArg(taskId, field, seed);
@@ -1337,6 +1678,8 @@ static void SetPalOnOrCreateBlankSprite(bool32 hasCreatedBlankSprite)
         CreateBlankSprite();
 }
 
+#endif //FRLG
+
 #define sState       data[0]
 #define sTimer       data[1]
 #define sDeactivate  data[2]
@@ -1347,7 +1690,11 @@ static u8 CreateSlashSprite(void)
     if (spriteId != MAX_SPRITES)
     {
         gSprites[spriteId].callback = SpriteCallback_Slash;
+#if defined(FIRERED)
+        gSprites[spriteId].sTimer = 90; // the first glint follows the opening
+#else
         gSprites[spriteId].sTimer = 540;
+#endif
     }
     return spriteId;
 }
