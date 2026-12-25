@@ -237,11 +237,12 @@ Interstellar_Pewter_Movement_BrockLeaves:
 	walk_up
 	step_end
 
+@ Out of BROCK's way first, or he walks through it.
 Interstellar_Pewter_Movement_CranidosLeaves:
-	delay_16
-	delay_16
-	delay_16
 	walk_right
+	delay_16
+	delay_16
+	delay_16
 	walk_up
 	walk_up
 	walk_up
