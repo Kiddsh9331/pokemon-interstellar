@@ -780,12 +780,17 @@ Interstellar_NewMauville_Movement_PlayerLooksAtAsh:
 	walk_in_place_faster_down
 	step_end
 
+@ Along the cable: a row lower the wall would hide them up to the ears. Both
+@ stop out of sight, ASH a tile further, or the PIKACHU would walk into him.
 Interstellar_NewMauville_Movement_AshLeaves:
 	walk_left
 	walk_left
 	walk_left
 	walk_left
 	walk_up
+	walk_up
+	walk_left
+	walk_left
 	walk_left
 	walk_left
 	walk_left
@@ -802,6 +807,8 @@ Interstellar_NewMauville_Movement_PikachuFollowsAsh:
 	walk_left
 	walk_left
 	walk_up
+	walk_up
+	walk_left
 	walk_left
 	walk_left
 	walk_left
